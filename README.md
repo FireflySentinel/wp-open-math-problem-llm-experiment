@@ -38,3 +38,10 @@ Toffoli and Margolus conjectured in 1990 that every reversible cellular automato
 
 - Paper: [reversible-cellular-automata/paper/revca.pdf](reversible-cellular-automata/paper/revca.pdf) (LaTeX source alongside; `anc/verify_revca.py` checks the explicit matrices and the local rule).
 - Zenodo: [doi:10.5281/zenodo.25150494](https://doi.org/10.5281/zenodo.25150494)
+
+## Leinster groups
+
+A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. Leinster asked whether there are infinitely many. We construct Leinster groups of unbounded order, so there are infinitely many; all of them are nonabelian, which also confirms Leinster's conjecture that there are infinitely many nonabelian perfect groups in his original sense.
+
+- Paper: [leinster-groups/paper/leinster.pdf](leinster-groups/paper/leinster.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25152350](https://doi.org/10.5281/zenodo.25152350)
