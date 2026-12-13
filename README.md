@@ -38,6 +38,7 @@ Toffoli and Margolus conjectured in 1990 that every reversible cellular automato
 
 - Paper: [reversible-cellular-automata/paper/revca.pdf](reversible-cellular-automata/paper/revca.pdf) (LaTeX source alongside; `anc/verify_revca.py` checks the explicit matrices and the local rule).
 - Zenodo: [doi:10.5281/zenodo.25150494](https://doi.org/10.5281/zenodo.25150494)
+- Lean 4 formalization: [reversible-cellular-automata/lean](reversible-cellular-automata/lean) — there is a reversible cellular automaton on a finite alphabet over ℤ³ that is not locally reversible; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Leinster groups
 

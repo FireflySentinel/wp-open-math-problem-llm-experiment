@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A three-dimensional reversible cellular automaton that is not locally reversible"
+  description: >-
+    Toffoli and Margolus (1990) conjectured that every reversible cellular
+    automaton is structurally reversible: after grouping cells into blocks, one
+    step is a finite composition of block permutations and partial shifts. Kari
+    (1996) proved this in dimensions one and two and asked whether it holds in
+    dimension three or higher (Kari 1996, Conjecture 5.3; Kari 2018, Problem 3).
+    This formalization disproves the conjecture in dimension three. It
+    constructs an explicit finite nonempty alphabet and a bijective 3D cellular
+    automaton whose inverse is a cellular automaton, such that under no
+    rectangular grouping of cells is the grouped automaton a finite composition
+    of periodic block permutations and partial shifts. The construction builds
+    two 2D subshifts of finite type X and Y over positive integer matrices
+    coming from a quaternion division algebra over ℚ, proves that X × Y is
+    conjugate to a full shift, and uses vertically periodic strip counts and an
+    algebraic obstruction in the division algebra to show that no grouping of X,
+    even after multiplying by a full shift, is conjugate to a full shift.
+  authors:
+    - "Alex Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alex Gu"
+
+classification:
+  arxiv: ["math.DS", "nlin.CG"]
+  msc2020: ["37B15", "37B51", "68Q80"]
+
+sources:
+  - title: "A three-dimensional reversible cellular automaton that is not locally reversible"
+    authors:
+      - "Alex Gu"
+    id: "doi:10.5281/zenodo.25152336"
+    type: "paper"
+    location: "Zenodo (2026), Theorem 1.2"
+    relationship: "formalizes"
+    note: "The construction of the 3D reversible cellular automaton, the 2D subshifts X and Y, the conjugacy X × Y ≃ F_T, the division-algebra obstruction, and the proof of Theorem 1.2 are formalized."
+    author_endorsement: "participated"
+  - title: "Invertible cellular automata: a review"
+    authors:
+      - "Tommaso Toffoli"
+      - "Norman H. Margolus"
+    id: "doi:10.1016/0167-2789(90)90185-R"
+    type: "paper"
+    location: "Physica D 45 (1990), 229–253, Conjecture 8.1"
+    relationship: "background"
+    note: "States the conjecture that all invertible cellular automata are structurally invertible, refuted here in dimension three."
+  - title: "Representation of reversible cellular automata with block permutations"
+    authors:
+      - "Jarkko Kari"
+    id: "doi:10.1007/BF01201813"
+    type: "paper"
+    location: "Mathematical Systems Theory 29 (1996), 47–61, Conjecture 5.3"
+    relationship: "background"
+    note: "Formalizes local reversibility via block permutations and partial shifts, proves it in dimensions one and two, and states Conjecture 5.3 for higher dimensions."
+  - title: "Reversible cellular automata: from fundamental classical results to recent developments"
+    authors:
+      - "Jarkko Kari"
+    id: "doi:10.1007/s00354-018-0034-6"
+    type: "paper"
+    location: "New Generation Computing 36 (2018), 145–172, Problem 3"
+    relationship: "background"
+    note: "Lists local reversibility of reversible cellular automata in dimensions d ≥ 3 as Problem 3 (p. 154)."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Gemini 4 Neon"]
+      framework: "internal agent harness"
+      tool_setup: "Obtained with an internal agent harness using GPT-6.3 Astra and Gemini 4 Neon."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The result and the Lean development were obtained with an internal agent harness using GPT-6.3 Astra and Gemini 4 Neon."
+
+status:
+  scope: >-
+    Formalized: there exist a finite nonempty alphabet A and a reversible 3D
+    cellular automaton F on A^{ℤ³} that is not locally reversible
+    (ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca), meaning
+    that under no rectangular grouping n 0 × n 1 × n 2 is F^{[n]} a finite
+    composition of periodic block permutations and partial shifts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    None known. A 3D configuration is a function (Fin 3 → ℤ) → A. A cellular
+    automaton is given by a finite neighbourhood N : Finset (Fin 3 → ℤ) and a
+    local rule f : (N → A) → A; it is reversible if it has a two-sided inverse
+    that is also a cellular automaton. Rectangular grouping groupConfig n groups
+    cells into n 0 × n 1 × n 2 blocks. A block permutation allows any positive
+    periods m : Fin 3 → ℕ, any finite fundamental domain D ⊂ ℤ³ whose translates
+    by m ⊙ ℤ³ partition ℤ³, and any permutation of B^D. A partial shift allows
+    any finite track index type ι, any bijection χ : B ≃ ∀ i, T i, and any
+    displacement vectors v : ι → ℤ³. This matches Definition 2.1 and Theorem 1.2
+    of the paper.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon"
+  notes: >-
+    Challenge.lean was compared with Definition 2.1 and Theorem 1.2 of the paper,
+    Toffoli–Margolus (1990, Conjecture 8.1), and Kari (1996, Conjecture 5.3;
+    2018, Problem 3). Lake comparator accepts Solution.lean against
+    Challenge.lean using only propext, Quot.sound and Classical.choice.
+
+alignment:
+  namespace: "ReversibleCellularAutomata"
+  statements:
+    - source: "Toffoli–Margolus Conjecture 8.1 / Kari Conjecture 5.3 & Problem 3; Theorem 1.2 of the paper"
+      lean: "ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean from RevCA.counterexampleCA,
+        RevCA.isLocallyReversible_implies_blocked_elem and
+        RevCA.counterexample_not_locally_reversible_blocked in RevCA/CA3D.lean.
+
+acknowledgements: "Built on Mathlib."
