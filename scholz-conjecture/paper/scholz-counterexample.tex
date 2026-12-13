@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{url}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{cite}
@@ -872,6 +873,12 @@ Since $2(q^{2.03})^{4/3}<q^{2.85}$, this contradicts \eqref{eq:37}. Hence the ch
  \ell(2^n-1)>n-1+c+K\ \ge\ n-1+\ell(n).
 \]
 This proves \Cref{thm:precise} and \Cref{thm:main}. \qed
+
+\section{Lean formalization}\label{sec:lean}
+
+The main result has been formalized in Lean~4 with Mathlib. The development is available at
+\url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/scholz-conjecture/lean}.
+The file \texttt{Challenge.lean} states that there is a positive integer $n$ with $\ell(2^n-1)>n-1+\ell(n)$ (\texttt{ScholzConjecture.exists\_counterexample}) and the negation of the Scholz conjecture as stated in the Formal Conjectures project (\texttt{ScholzConjecture.not\_scholz\_conjecture}), and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection*{Use of AI-assisted tools}
 The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Fable~5.2. The author takes full responsibility for the content.

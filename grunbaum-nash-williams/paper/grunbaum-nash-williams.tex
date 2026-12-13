@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{url}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{cite}
@@ -48,7 +49,7 @@
 \newcommand{\nreach}{\not\leadsto}
 
 \title{Four-connected toroidal graphs are Hamiltonian:\\ a proof of the Gr\"unbaum--Nash-Williams conjecture}
-\author{Alex Gu\thanks{%
+\author{Qiyuan Gu\thanks{%
 University of Chicago,
 Chicago, IL, USA.
 Email: \texttt{phoenix1203@uchicago.edu}.}
@@ -956,6 +957,12 @@ If $V$ passes through $w$, the two terminals obtained by splitting have level $c
 We claim that $\lambda(\pi)\le3$. A consecutive pair of $\pi$ can only occur at a place where the levels change their direction. Suppose first that both walks $W_L$ and $W_R$ have at least one step. The two terminals of the highest level $c+N$ form a pair, since there are no other terminals of this level. The two terminals of level $c$ next to the highest point of $V$ do not form a pair. If $V$ passes through the face $F_0$, then otherwise both copies of this place would give pairs, and a path $\Lambda_t$ would project to a closed curve in the cylinder. If $V$ passes through $w$, the two terminals come from one vertex of $\Lambda_c$; this path is simple and its ends lie on the two boundary components of the cylinder, so the two terminals are not joined by a piece of it in the disc. This leaves at most three consecutive pairs. If one of the walks has no step, the same holds after adjacent parts with the same direction have been merged.
 
 By \Cref{thm:threeleaves} there is a Tutte $\pi$-linkage, and by \Cref{lem:cover} it contains all vertices. Gluing the disc back along $V$, identifying the split terminals and removing the pendant edges, we obtain a linkage in the cylinder which joins $L_i$ to $R_{i-1}$ for all $i$ modulo $N$ and contains all vertices. Since $R_i$ is identified with $L_i$, its paths form a Hamilton cycle of $G$. This proves \Cref{prop:multN}. \qed
+
+\section{Lean formalization}\label{sec:lean}
+
+The main result has been formalized in Lean~4 with Mathlib. The development is available at
+\url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/grunbaum-nash-williams/lean}.
+The file \texttt{Challenge.lean} states that every finite $4$-connected simple graph with a crossing-free drawing on the torus $\mathbb{R}^2/\mathbb{Z}^2$ has a Hamilton cycle (\texttt{GrunbaumNashWilliams.toroidal\_four\_connected\_hamiltonian}), and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection*{Use of AI-assisted tools}
 The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5 and Claude Fable~5.2. The author takes full responsibility for the content.

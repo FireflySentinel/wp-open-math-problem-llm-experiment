@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{url}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{cite,xcolor}
@@ -598,6 +599,12 @@ and $\lambda=8L^2(1+\theta)$ is the $112$-digit integer
 The alphabet $T$ of \Cref{thm:main} has $\lambda^2$ letters, a $224$-digit number, and $X$ and $Y$ have alphabet $\Sigma$ with $|\Sigma|=16\mu$, where $\mu$ has $111$ digits.
 
 The ancillary file \texttt{verify\_revca.py} uses only the Python standard library and exact rational arithmetic. It constructs the matrices $K_{st}$, $N^0_{st}$, $R$, $R^{-1}$, computes $L$ and the integer matrices of \Cref{lem:integer}, and checks the identities \eqref{eq:UV}, the positivity of \Cref{prop:positive}, the rank-one property and trace of $H$ and $H'$, the factorization $\Gamma[\varsigma,\varsigma']=o_\varsigma r_{\varsigma'}$, and $|T|=\lambda^2$. It also implements $\Phi$, $\Phi^{-1}$ with the orderings of \Cref{prop:product}, and the local rules of $F$ and $F^{-1}$, and checks on a periodic test configuration that $F$ and $F^{-1}$ act as in \eqref{eq:F} and are mutually inverse. It runs in about one second. The proofs above do not depend on the computation.
+
+\section{Lean formalization}\label{sec:lean}
+
+The main result has been formalized in Lean~4 with Mathlib. The development is available at
+\url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/reversible-cellular-automata/lean}.
+The file \texttt{Challenge.lean} states that there are a finite nonempty alphabet and a reversible cellular automaton on its configurations over $\mathbb{Z}^3$ that is not locally reversible (\texttt{ReversibleCellularAutomata.exists\_non\_locally\_reversible\_3d\_ca}), with block permutations allowing arbitrary periods and fundamental domains, and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection*{Use of AI tools}
 The results of this paper were obtained with an internal agent harness using GPT-6.3 Astra and Claude Opus 5.5.
