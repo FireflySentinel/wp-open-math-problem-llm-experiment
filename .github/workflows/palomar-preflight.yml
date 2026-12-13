@@ -13,7 +13,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: grahampebblingpf1
+      request_id: grahampeb001
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"graham-pebbling/lean","comparator_config_path":"graham-pebbling/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
