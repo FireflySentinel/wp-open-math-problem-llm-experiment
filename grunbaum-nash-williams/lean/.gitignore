@@ -1,0 +1,11 @@
+/.cache/
+/.lake/
+/.b_refs/
+/.b_slots/
+/.b_slots_build_ty.log
+/NOTES*
+/PROMPT*
+/REPORT*
+/OZMAIN*
+/PLANAR*
+/scripts/

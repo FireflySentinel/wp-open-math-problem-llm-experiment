@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Four-connected toroidal graphs are Hamiltonian"
+  description: "Grünbaum (1970) and Nash-Williams (1973) independently conjectured that every 4-connected graph embedded in the torus has a Hamilton cycle, as Tutte had proved in 1956 for graphs embedded in the plane. This formalization proves the conjecture: every finite 4-connected simple graph that can be drawn without crossings on the torus ℝ²/ℤ² has a Hamilton cycle. The proof starts from Schrijver's description of the homotopy classes of families of disjoint cycles in a graph on the torus by an integer polygon. It cuts the torus along two curves through vertices of the graph, covers the resulting disc by disjoint paths with a prescribed pattern of ends on the boundary, and merges the cycles obtained in this way into a single cycle by changing the pattern on a block of consecutive paths."
+  authors:
+    - "Alex Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alex Gu"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C10", "05C38", "05C40"]
+
+sources:
+  - title: "Four-connected toroidal graphs are Hamiltonian: a proof of the Grünbaum–Nash-Williams conjecture"
+    authors:
+      - "Alex Gu"
+    id: "hexagon:2612.01537"
+    type: "paper"
+    location: "https://hexagonmath.org/2612.01537, Theorem 1.2"
+    relationship: "formalizes"
+    note: "The main theorem of the paper and every step of its proof, including the planar results it uses, are formalized. The paper is also in the Zenodo record https://doi.org/10.5281/zenodo.25141030."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Polytopes, graphs, and complexes"
+    authors:
+      - "Branko Grünbaum"
+    id: "doi:10.1090/S0002-9904-1970-12601-5"
+    type: "paper"
+    location: "Bulletin of the American Mathematical Society 76 (1970), 1131–1201"
+    relationship: "other"
+    note: "States the conjecture proved here."
+  - title: "Unexplored and semi-explored territories in graph theory"
+    authors:
+      - "C. St. J. A. Nash-Williams"
+    type: "paper"
+    location: "New Directions in the Theory of Graphs (Proc. Third Ann Arbor Conf., 1971), Academic Press, 1973, pp. 149–186"
+    relationship: "other"
+    note: "States the conjecture proved here."
+  - title: "A theorem on planar graphs"
+    authors:
+      - "W. T. Tutte"
+    id: "doi:10.1090/S0002-9947-1956-0081471-8"
+    type: "paper"
+    location: "Transactions of the American Mathematical Society 82 (1956), 99–116"
+    relationship: "independently-proves"
+    note: "Tutte's theorem that 4-connected planar graphs are Hamiltonian is proved in the development and used for the planar case."
+  - title: "A shorter proof of Thomassen's theorem on Tutte paths in plane graphs"
+    authors:
+      - "Kenta Ozeki"
+    id: "doi:10.55937/sut/1424794984"
+    type: "paper"
+    location: "SUT Journal of Mathematics 50 (2014), 417–425, Theorem 2(I)"
+    relationship: "independently-proves"
+    note: "The Tutte path theorem used in the proof is proved in the development."
+  - title: "4-connected projective-planar graphs are Hamiltonian"
+    authors:
+      - "Robin Thomas"
+      - "Xingxing Yu"
+    id: "doi:10.1006/jctb.1994.1058"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 62 (1994), 114–132, (2.4), (2.6), (2.7)"
+    relationship: "independently-proves"
+    note: "The three statements on Tutte subgraphs of plane graphs used in the proof are proved in the development."
+  - title: "Circuits in graphs embedded on the torus"
+    authors:
+      - "Alexander Schrijver"
+    id: "doi:10.1016/0012-365X(92)90572-W"
+    type: "paper"
+    location: "Discrete Mathematics 106/107 (1992), 415–433, Theorems 1, 2, 6"
+    relationship: "independently-proves"
+    note: "The parts of Schrijver's description of families of disjoint cycles on the torus used in the proof are proved in the development."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "internal agent harness"
+      tool_setup: "Obtained with an internal agent harness using GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The result and the Lean development were obtained with an internal agent harness using GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2."
+
+status:
+  scope: "Formalized: every finite 4-connected simple graph with a crossing-free drawing on the torus ℝ²/ℤ² has a Hamilton cycle (GrunbaumNashWilliams.toroidal_four_connected_hamiltonian). Graphs that can be drawn in the plane can be drawn on the torus and are included."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GrunbaumNashWilliams.toroidal_four_connected_hamiltonian"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: "Graphs are finite simple graphs (SimpleGraph on a Fintype). A graph is 4-connected if it has more than four vertices and the subgraph induced on the complement of any set of fewer than four vertices is connected. A drawing on the torus ℝ²/ℤ² (UnitAddTorus (Fin 2)) places the vertices at distinct points and draws each edge as an injective path between the positions of its ends, the path of a reversed dart being the reversed path, such that the interior of each path meets no vertex and the interiors of the paths of distinct edges are disjoint; this is the usual notion of an embedding of a graph in the torus. A Hamilton cycle is Mathlib's SimpleGraph.IsHamiltonian. No other divergences are known."
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5"
+  notes: "The statement in Challenge.lean was compared with the conjecture as stated by Grünbaum and by Nash-Williams. Comparator accepts Solution.lean against Challenge.lean using only propext, Quot.sound and Classical.choice."
+
+alignment:
+  namespace: "GrunbaumNashWilliams"
+  statements:
+    - source: "Grünbaum–Nash-Williams conjecture; Theorem 1.2 of the paper"
+      lean: "GrunbaumNashWilliams.toroidal_four_connected_hamiltonian"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved from GNW.grunbaum_nash_williams_top in GNW/Main.lean, which combines the passage from a drawing to a rotation system of nonnegative Euler characteristic (GNW.torusDrawingBridge) with the combinatorial theorem GNW.grunbaum_nash_williams."
+
+acknowledgements: "Built on Mathlib."
