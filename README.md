@@ -6,7 +6,7 @@ Results on named open problems, obtained with an internal agent harness using Op
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
 
-- Paper: [grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) (LaTeX source alongside), also on Zenodo, [doi:10.5281/zenodo.25141030](https://doi.org/10.5281/zenodo.25141030), and submitted to Hexagon as hexagon:2612.01537.
+- Paper: [grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) (LaTeX source alongside), also on Zenodo, [doi:10.5281/zenodo.25153575](https://doi.org/10.5281/zenodo.25153575), and submitted to Hexagon as hexagon:2612.01537.
 
 - Lean 4 formalization: [grunbaum-nash-williams/lean](grunbaum-nash-williams/lean) — every 4-connected graph embeddable on the torus is Hamiltonian; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
@@ -15,7 +15,7 @@ Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured 
 Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π(H) for all connected graphs G and H, where π is the pebbling number. We give a counterexample with G = K₂: a connected graph H and an integer D with π(H) = 2^D and π(K₂□H) > 2^(D+1).
 
 - Paper: [graham-pebbling/paper/graham_pebbling_counterexample.pdf](graham-pebbling/paper/graham_pebbling_counterexample.pdf) (LaTeX source alongside).
-- Zenodo: [doi:10.5281/zenodo.25141604](https://doi.org/10.5281/zenodo.25141604)
+- Zenodo: [doi:10.5281/zenodo.25153601](https://doi.org/10.5281/zenodo.25153601)
 - Lean 4 formalization: [graham-pebbling/lean](graham-pebbling/lean) — the negation of the Formal Conjectures statement `PebblingNumberConjecture.pebbling_number_conjecture` and the counterexample with G = K₂; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Scholz conjecture
@@ -23,7 +23,7 @@ Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π
 Scholz conjectured in 1937 that the shortest addition chain length satisfies ℓ(2ⁿ−1) ≤ n−1+ℓ(n) for every positive integer n. We give a counterexample: an integer n whose binary expansion records the point–line incidences of a finite projective plane, with integers c and K such that ℓ(n) ≤ c+K and ℓ(2ⁿ−1) > n−1+c+K.
 
 - Paper: [scholz-conjecture/paper/scholz-counterexample.pdf](scholz-conjecture/paper/scholz-counterexample.pdf) (LaTeX source alongside).
-- Zenodo: [doi:10.5281/zenodo.25145212](https://doi.org/10.5281/zenodo.25145212)
+- Zenodo: [doi:10.5281/zenodo.25153604](https://doi.org/10.5281/zenodo.25153604)
 - Lean 4 formalization: [scholz-conjecture/lean](scholz-conjecture/lean) — there is a positive integer n with ℓ(2ⁿ − 1) > n − 1 + ℓ(n), so the Scholz conjecture is false; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Monotonicity of the graph colouring game
@@ -38,7 +38,7 @@ In the graph colouring game, Alice and Bob alternately colour vertices of a grap
 Toffoli and Margolus conjectured in 1990 that every reversible cellular automaton is locally reversible: after grouping cells into blocks, one step is a finite composition of block permutations and partial shifts. Wikipedia's list of unsolved problems asks whether this holds in three or more dimensions. We construct a three-dimensional counterexample: a bijective cellular automaton whose inverse is a cellular automaton, but which under no grouping of cells is a finite composition of block permutations and partial shifts.
 
 - Paper: [reversible-cellular-automata/paper/revca.pdf](reversible-cellular-automata/paper/revca.pdf) (LaTeX source alongside; `anc/verify_revca.py` checks the explicit matrices and the local rule).
-- Zenodo: [doi:10.5281/zenodo.25150494](https://doi.org/10.5281/zenodo.25150494)
+- Zenodo: [doi:10.5281/zenodo.25153565](https://doi.org/10.5281/zenodo.25153565)
 - Lean 4 formalization: [reversible-cellular-automata/lean](reversible-cellular-automata/lean) — there is a reversible cellular automaton on a finite alphabet over ℤ³ that is not locally reversible; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Leinster groups
