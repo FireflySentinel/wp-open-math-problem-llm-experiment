@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to the Scholz conjecture on addition chains"
+  description: >-
+    An addition chain for a positive integer n is a sequence 1 = a_0, a_1, ..., a_r = n
+    in which every term after the first is the sum of two earlier terms, and ℓ(n) denotes
+    the smallest possible length r. Scholz conjectured in 1937 that ℓ(2^n - 1) ≤ n - 1 + ℓ(n)
+    for every positive integer n. This formalization disproves the conjecture. It constructs
+    an explicit positive integer n whose binary expansion records the point-line incidences of
+    the finite projective plane PG(2, q) (with q² tags per point and per line and widely
+    separated power-of-T exponents), together with integers c and K, proves ℓ(n) ≤ c + K,
+    and proves ℓ(2^n - 1) > n - 1 + c + K. The refuted statement is the Formal Conjectures
+    theorem ScholzConjecture.scholz_conjecture, whose definitions IsAdditionChain and
+    additionChainLength are used verbatim.
+  authors:
+    - "Alex Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alex Gu"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B83", "11Y55", "05B25"]
+
+sources:
+  - title: "A counterexample to the Scholz conjecture on addition chains"
+    authors:
+      - "Alex Gu"
+    id: "doi:10.5281/zenodo.25145212"
+    type: "paper"
+    location: "Zenodo (2026), Theorems 1.2 and 1.3"
+    relationship: "formalizes"
+    note: >-
+      The explicit construction of n, c, K and the complete proofs of ℓ(n) ≤ c + K
+      (Proposition 2.1) and ℓ(2^n - 1) > n - 1 + c + K (Theorem 2.2) are formalized here.
+    author_endorsement: "participated"
+  - title: "Aufgabe 253"
+    authors:
+      - "Arnold Scholz"
+    type: "paper"
+    location: "Jahresbericht der Deutschen Mathematiker-Vereinigung 47 (1937), 2. Abteilung, 41–42"
+    relationship: "background"
+    note: "Poses the conjecture ℓ(2^n - 1) ≤ n - 1 + ℓ(n) refuted here."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/ScholzConjecture.lean"
+    relationship: "other"
+    note: >-
+      Formal Conjectures states the conjecture as ScholzConjecture.scholz_conjecture
+      with proof sorry, using IsAdditionChain and additionChainLength defined in
+      FormalConjecturesForMathlib/NumberTheory/AdditionChain.lean at the same commit.
+      Those two definitions are copied verbatim into Challenge.lean and Scholz/Defs.lean,
+      and ScholzConjecture.not_scholz_conjecture in Challenge.lean is the negation of
+      ScholzConjecture.scholz_conjecture. Formal Conjectures is not imported.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon"]
+      framework: "internal agent harness"
+      tool_setup: >-
+        Obtained with an internal agent harness using GPT-6.3 Astra, Claude Fable 5.2,
+        Claude Opus 5.5 and Gemini 4 Neon.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The result and the Lean development were obtained with an internal agent harness
+    using GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 and Gemini 4 Neon.
+
+status:
+  scope: >-
+    Formalized: the negation of the Scholz conjecture
+    (ScholzConjecture.not_scholz_conjecture) and the existence of a positive integer
+    counterexample (ScholzConjecture.exists_counterexample), proved from the explicit
+    counterexample Scholz.n satisfying ℓ(n) ≤ c + K (Scholz.additionChainLength_n_le)
+    and ℓ(2^n - 1) > n - 1 + c + K (Scholz.lowerBound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ScholzConjecture.not_scholz_conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ScholzConjecture.exists_counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    None known. The definitions IsAdditionChain and additionChainLength are copied
+    verbatim from Formal Conjectures: IsAdditionChain requires the list to start at 1,
+    be strictly increasing, and write every entry other than 1 as a sum of two entries
+    of the list (which automatically lie earlier in the list by strict monotonicity);
+    deleting repeated values and sorting any addition chain does not increase its length,
+    so the minimum length additionChainLength n agrees with the standard definition.
+    ScholzConjecture.not_scholz_conjecture is the negation of Formal Conjectures'
+    ScholzConjecture.scholz_conjecture, and ScholzConjecture.exists_counterexample
+    existentially quantifies the positive integer n (witnessed in Scholz/Main.lean by
+    the explicit integer Scholz.n of Theorem 1.3 of the paper).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon"
+  notes: >-
+    Challenge.lean was compared with Scholz's conjecture and with the Formal Conjectures
+    definitions and statement (IsAdditionChain, additionChainLength,
+    ScholzConjecture.scholz_conjecture). lake comparator accepts Solution.lean against
+    Challenge.lean under Lean v4.35.0-rc4 and Mathlib v4.35.0-rc4 using only propext,
+    Quot.sound and Classical.choice.
+
+alignment:
+  namespace: "ScholzConjecture"
+  statements:
+    - source: "Scholz conjecture; Formal Conjectures ScholzConjecture.scholz_conjecture"
+      lean: "ScholzConjecture.not_scholz_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved by Scholz.not_scholz in Scholz/Main.lean from Scholz.counterexample."
+    - source: "Theorem 1.2 of the paper (existence of a counterexample)"
+      lean: "ScholzConjecture.exists_counterexample"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Witnessed by the explicit Scholz.n of Scholz/Defs.lean (Theorem 1.3 of the paper),
+        using Scholz.n_pos and Scholz.counterexample in Scholz/Main.lean (combining
+        Scholz.additionChainLength_n_le and Scholz.lowerBound).
+
+acknowledgements: >-
+  Built on Mathlib. The definitions IsAdditionChain and additionChainLength and the
+  negated statement of the conjecture follow the Formal Conjectures project (Apache-2.0).

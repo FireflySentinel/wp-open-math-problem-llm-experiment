@@ -24,6 +24,7 @@ Scholz conjectured in 1937 that the shortest addition chain length satisfies ℓ
 
 - Paper: [scholz-conjecture/paper/scholz-counterexample.pdf](scholz-conjecture/paper/scholz-counterexample.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25145212](https://doi.org/10.5281/zenodo.25145212)
+- Lean 4 formalization: [scholz-conjecture/lean](scholz-conjecture/lean) — there is a positive integer n with ℓ(2ⁿ − 1) > n − 1 + ℓ(n), so the Scholz conjecture is false; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Monotonicity of the graph colouring game
 
