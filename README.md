@@ -7,3 +7,9 @@ Results on named open problems, obtained with an internal agent harness using Op
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
 
 - Paper: [grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) (LaTeX source alongside), also on Zenodo, [doi:10.5281/zenodo.25141030](https://doi.org/10.5281/zenodo.25141030), and submitted to Hexagon as hexagon:2612.01537.
+
+## Graham's pebbling conjecture
+
+Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π(H) for all connected graphs G and H, where π is the pebbling number. We give a counterexample with G = K₂: a connected graph H and an integer D with π(H) = 2^D and π(K₂□H) > 2^(D+1).
+
+- Paper: [graham-pebbling/paper/graham_pebbling_counterexample.pdf](graham-pebbling/paper/graham_pebbling_counterexample.pdf) (LaTeX source alongside).
