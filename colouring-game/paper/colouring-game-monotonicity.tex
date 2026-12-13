@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{url}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{cite}
@@ -420,6 +421,12 @@ What is the least $k$ for which there is a graph on which Alice wins with $k$ co
 \end{question}
 
 Zhu~\cite{Zhu99} also asked a weaker question, which is stated in~\cite{Hol24} as follows: is there a function $f$ such that Alice wins with $\ell$ colours on a graph $G$ whenever she wins with $k$ colours on $G$ and $\ell\ge f(k)$? This question remains open. It is also open whether the answer to \Cref{q:zhu} is positive for restricted classes of graphs such as forests or planar graphs.
+
+\section{Lean formalization}\label{sec:lean}
+
+The main result has been formalized in Lean~4 with Mathlib. The development is available at
+\url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/colouring-game/lean}.
+The file \texttt{Challenge.lean} states that there is a finite simple graph on which Alice wins the colouring game with $101$ colours while Bob wins with $102$ colours (\texttt{GameColor.counterexample}), and that Alice having a winning strategy with $k$ colours does not imply that she has one with $k+1$ colours (\texttt{GameColor.not\_monotoneInColours}), and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection*{Use of AI-assisted tools}
 The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Fable~5.2. The author takes full responsibility for the content.
