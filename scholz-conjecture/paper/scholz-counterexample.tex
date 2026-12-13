@@ -68,9 +68,9 @@ An \emph{addition chain} for a positive integer $n$ is a sequence
 \[
  1=a_0,a_1,\ldots,a_r=n
 \]
-of positive integers such that every $a_j$ with $j\ge1$ is of the form $a_j=a_s+a_t$ with $0\le s,t<j$. The number $r$ is the \emph{length} of the chain, and $\ell(n)$ denotes the smallest length of an addition chain for $n$. Equivalently, $\ell(n)$ is the smallest number of multiplications needed to compute $x^n$ from $x$.
+of positive integers such that every $a_j$ with $j\ge1$ is of the form $a_j=a_s+a_t$ with $0\le s,t<j$. The number $r$ is the \emph{length} of the chain, and $\ell(n)$ denotes the smallest length of an addition chain for $n$. Equivalently, $\ell(n)$ is the smallest number of multiplications needed to compute $x^n$ from $x$. We refer to Knuth~\cite[Section~4.6.3]{Knu97} for the theory of addition chains.
 
-In 1937 Scholz~\cite{Sch37} posed the problem of comparing $\ell(2^n-1)$ with $\ell(n)$. The resulting conjecture, known as the Scholz conjecture, is the following.
+In 1937 Scholz~\cite{Sch37} posed the problem of comparing $\ell(2^n-1)$ with $\ell(n)$. The resulting conjecture, known as the Scholz conjecture or the Scholz--Brauer conjecture, is the following.
 
 \begin{conjecture}[Scholz~\cite{Sch37}]\label{conj:scholz}
 For every positive integer $n$,
@@ -78,6 +78,8 @@ For every positive integer $n$,
  \ell(2^n-1)\le n-1+\ell(n).
 \]
 \end{conjecture}
+
+Brauer~\cite{Bra39} proved that $\ell(2^n-1)\le n-1+\ell^*(n)$, where $\ell^*(n)$ is the smallest length of a \emph{star chain} for $n$, that is, of an addition chain in which every term is the sum of the immediately preceding term and an earlier term. Hansen~\cite{Han59} showed that there are integers $n$ with $\ell(n)<\ell^*(n)$, so that Brauer's theorem does not settle the conjecture, and he extended Brauer's inequality to a larger class of chains, proving that $\ell(2^n-1)\le n-1+\ell^0(n)$, where $\ell(n)\le\ell^0(n)\le\ell^*(n)$ and $\ell^0(n)$ is the smallest length of an $\ell^0$-chain for $n$. Clift~\cite{Cli11} found by computer that $\ell^0(n)=\ell(n)$ for all $n<5784689$, so that \Cref{conj:scholz} holds in this range, and that equality holds in \Cref{conj:scholz} for all $n\le64$.
 
 We disprove \Cref{conj:scholz}.
 
@@ -100,6 +102,8 @@ Let $n$, $c$, and $K$ be the integers defined in \Cref{sec:n}. Then
  \ell(n)\le c+K\qquad\text{and}\qquad \ell(2^n-1)>n-1+c+K.
 \]
 \end{restatable}
+
+By the theorem of Hansen quoted above, the integer $n$ of \Cref{thm:precise} also satisfies $\ell^0(n)>c+K\ge\ell(n)$.
 
 The upper bound $\ell(n)\le c+K$ is elementary. The number $n$ has $m(q+1)q^2$ binary digits equal to one below its leading digit, which is of order $q^7$, whereas $K$ is of order $q^4$. The chain for $n$ adds the $q^2$ powers of two belonging to a point only once, and this sum is then read by all $q+1$ lines through the point. The sum belonging to a line is in turn read at each of the $q^2$ exponents $\beta_j$ attached to that line.
 
@@ -874,7 +878,30 @@ The results of this paper were obtained with an internal agent harness using Ope
 
 \begingroup
 \small
-\begin{thebibliography}{Sch37}
+\begin{thebibliography}{Han59}
+
+\bibitem[Bra39]{Bra39}
+Alfred Brauer.
+\newblock On addition chains.
+\newblock {\em Bulletin of the American Mathematical Society},
+  45(10):736--739, 1939.
+
+\bibitem[Cli11]{Cli11}
+Neill~Michael Clift.
+\newblock Calculating optimal addition chains.
+\newblock {\em Computing}, 91(3):265--284, 2011.
+
+\bibitem[Han59]{Han59}
+Walter Hansen.
+\newblock Zum {S}cholz--{B}rauerschen {P}roblem.
+\newblock {\em Journal f\"ur die reine und angewandte Mathematik},
+  202:129--136, 1959.
+
+\bibitem[Knu97]{Knu97}
+Donald~E. Knuth.
+\newblock {\em The Art of Computer Programming, Volume 2: Seminumerical
+  Algorithms}.
+\newblock Addison-Wesley, Reading, MA, third edition, 1997.
 
 \bibitem[Sch37]{Sch37}
 Arnold Scholz.
