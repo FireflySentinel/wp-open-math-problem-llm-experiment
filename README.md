@@ -14,3 +14,4 @@ Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π
 
 - Paper: [graham-pebbling/paper/graham_pebbling_counterexample.pdf](graham-pebbling/paper/graham_pebbling_counterexample.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25141604](https://doi.org/10.5281/zenodo.25141604)
+- Lean 4 formalization: [graham-pebbling/lean](graham-pebbling/lean) — the negation of the Formal Conjectures statement `PebblingNumberConjecture.pebbling_number_conjecture` and the counterexample with G = K₂; no `sorry`, axioms propext, Classical.choice, Quot.sound.

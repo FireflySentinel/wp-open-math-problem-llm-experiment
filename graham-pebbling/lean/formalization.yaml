@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to Graham's pebbling conjecture"
+  description: >-
+    A pebbling move on a graph removes two pebbles from a vertex and places one
+    pebble on an adjacent vertex, and the pebbling number π(G) of a connected
+    finite graph G is the least n such that from every distribution of n
+    pebbles a pebble can be moved to any prescribed vertex. Graham's pebbling
+    conjecture, recorded by Chung in 1989, asserts that π(G □ H) ≤ π(G) π(H)
+    for the Cartesian product of any two connected finite graphs. This
+    formalization proves that the conjecture is false. It constructs a
+    connected finite graph H, made of levels between two vertices x and s at
+    distance D = 10^32, proves π(H) = 2^D, and exhibits a distribution of
+    2^(D+1) pebbles on K₂ □ H from which no pebble can be moved to (1, s);
+    since π(K₂) = 2, this gives π(K₂ □ H) > 2^(D+1) = π(K₂) π(H). The refuted
+    statement is the Formal Conjectures theorem
+    PebblingNumberConjecture.pebbling_number_conjecture, whose definitions are
+    used verbatim.
+  authors:
+    - "Alex Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alex Gu"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C57", "05C76"]
+
+sources:
+  - title: "A counterexample to Graham's pebbling conjecture"
+    authors:
+      - "Alex Gu"
+    id: "doi:10.5281/zenodo.25141604"
+    type: "paper"
+    location: "Zenodo (2026)"
+    relationship: "formalizes"
+    note: "The construction of H and the proofs of π(H) = 2^D and π(K₂ □ H) > 2^(D+1) formalized here."
+  - title: "Pebbling in hypercubes"
+    authors:
+      - "Fan R. K. Chung"
+    id: "doi:10.1137/0402041"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 2 (1989), 467–472"
+    relationship: "background"
+    note: "Records Graham's conjecture π(G □ H) ≤ π(G) π(H), which is refuted here."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/Wikipedia/PebblingNumberConjecture.lean"
+    relationship: "other"
+    note: >-
+      Formal Conjectures states the conjecture as
+      PebblingNumberConjecture.pebbling_number_conjecture, with proof sorry.
+      Its definitions (PebbleDistribution, NumberOfPebbles, IsPebblingMove,
+      PebblePath, ExistsPebblePath, IsReachable, PebblingNumber) are copied
+      verbatim into Challenge.lean and GrahamPebbling/FC.lean, and
+      PebblingNumberConjecture.not_pebbling_number_conjecture in Challenge.lean
+      is the negation of that statement. Formal Conjectures is not imported.
+
+status:
+  scope: >-
+    Formalized: the negation of Graham's conjecture
+    (PebblingNumberConjecture.not_pebbling_number_conjecture) and the
+    quantitative counterexample with G = K₂
+    (PebblingNumberConjecture.exists_counterexample_K2): a connected finite
+    graph H and D with π(K₂) = 2, π(H) = 2^D and π(K₂ □ H) > 2^(D+1).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "Claude Fable 5.2"]
+      framework: "internal agent harness"
+      tool_setup: >-
+        Obtained with an internal agent harness using GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The result and the Lean development were obtained with an internal agent
+    harness using GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2.
+
+fidelity:
+  divergences: >-
+    None known. The definitions are those of Formal Conjectures: PebblingNumber G
+    is the infimum of the set of n such that every distribution of exactly n
+    pebbles reaches every vertex, and G □ H is Mathlib's SimpleGraph.boxProd.
+    In exists_counterexample_K2, K₂ is (⊤ : SimpleGraph (Fin 2)) and the graph
+    H, its vertex type and its Fintype and DecidableEq instances are
+    existentially quantified.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5"
+  notes: >-
+    Challenge.lean was compared with the Formal Conjectures statement. The
+    elaborated types of the two compared theorems and of the seven definitions
+    were checked to be identical (pp.all) in the Challenge and Solution
+    environments; the development builds with Lean v4.35.0 and Mathlib v4.35.0
+    using only propext, Quot.sound and Classical.choice.
+
+alignment:
+  namespace: "PebblingNumberConjecture"
+  statements:
+    - source: "Graham's pebbling conjecture; Formal Conjectures pebbling_number_conjecture"
+      lean: "PebblingNumberConjecture.not_pebbling_number_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "Follows from exists_counterexample_K2 and the connectivity of K₂."
+    - source: "The counterexample with G = K₂"
+      lean: "PebblingNumberConjecture.exists_counterexample_K2"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved as PebblingLean.main_theorem in GrahamPebbling/Final.lean."
+
+acknowledgements: >-
+  Built on Mathlib. The Lean statement of the conjecture and the pebbling
+  definitions are those of the Formal Conjectures project (Apache-2.0).
