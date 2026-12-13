@@ -24,3 +24,9 @@ Scholz conjectured in 1937 that the shortest addition chain length satisfies ℓ
 
 - Paper: [scholz-conjecture/paper/scholz-counterexample.pdf](scholz-conjecture/paper/scholz-counterexample.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25145212](https://doi.org/10.5281/zenodo.25145212)
+
+## Monotonicity of the graph colouring game
+
+In the graph colouring game, Alice and Bob alternately colour vertices of a graph with k colours so that adjacent vertices get different colours; Alice wins if every vertex gets coloured. Zhu asked in 1999 whether Alice, if she wins with k colours, also wins with k+1 colours. We answer this in the negative: we construct a graph on which Alice wins with 101 colours and Bob wins with 102 colours.
+
+- Paper: [colouring-game/paper/colouring-game-monotonicity.pdf](colouring-game/paper/colouring-game-monotonicity.pdf) (LaTeX source alongside).
