@@ -1,6 +1,6 @@
 # Open math problems: results obtained with an internal agent harness
 
-Results on named open problems, obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus 5.5 and Claude Fable 5.2. Author: Alex Gu (University of Chicago).
+Results on named open problems, obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus 5.5 and Claude Fable 5.2.
 
 ## Grünbaum–Nash-Williams conjecture
 
