@@ -37,3 +37,4 @@ In the graph colouring game, Alice and Bob alternately colour vertices of a grap
 Toffoli and Margolus conjectured in 1990 that every reversible cellular automaton is locally reversible: after grouping cells into blocks, one step is a finite composition of block permutations and partial shifts. Wikipedia's list of unsolved problems asks whether this holds in three or more dimensions. We construct a three-dimensional counterexample: a bijective cellular automaton whose inverse is a cellular automaton, but which under no grouping of cells is a finite composition of block permutations and partial shifts.
 
 - Paper: [reversible-cellular-automata/paper/revca.pdf](reversible-cellular-automata/paper/revca.pdf) (LaTeX source alongside; `anc/verify_revca.py` checks the explicit matrices and the local rule).
+- Zenodo: [doi:10.5281/zenodo.25150494](https://doi.org/10.5281/zenodo.25150494)
