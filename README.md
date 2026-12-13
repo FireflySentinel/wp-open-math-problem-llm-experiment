@@ -32,6 +32,7 @@ In the graph colouring game, Alice and Bob alternately colour vertices of a grap
 
 - Paper: [colouring-game/paper/colouring-game-monotonicity.pdf](colouring-game/paper/colouring-game-monotonicity.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25146549](https://doi.org/10.5281/zenodo.25146549)
+- Lean 4 formalization: [colouring-game/lean](colouring-game/lean) — there is a finite simple graph on which Alice wins the colouring game with 101 colours and Bob wins with 102 colours; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Local reversibility of reversible cellular automata
 

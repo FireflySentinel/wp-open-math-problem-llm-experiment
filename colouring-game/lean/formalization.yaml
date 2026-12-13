@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The graph colouring game is not monotone in the number of colours"
+  description: >-
+    In the graph colouring game on a finite simple graph G with k colours, Alice and Bob
+    alternately colour an uncoloured vertex with a colour not used on any of its neighbours;
+    Alice moves first and wins if all vertices are eventually coloured, while Bob wins if some
+    uncoloured vertex loses all available colours. Zhu asked in 1999 (Question 1) whether Alice,
+    if she has a winning strategy on G with k colours, also has one with k + 1 colours. This
+    formalization answers the question in the negative by constructing an explicit finite simple
+    graph G₀ = GameColor.graph 50 100000 1000, proving via an involution pairing strategy that
+    Alice wins on G₀ with 101 colours, and proving via a two-stage strategy (colour placement on
+    pairs followed by a matching dichotomy into type-I and type-II gadgets) that Bob wins on G₀
+    with 102 colours.
+  authors:
+    - "Alex Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alex Gu"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C57"]
+
+sources:
+  - title: "The graph colouring game is not monotone in the number of colours"
+    authors:
+      - "Alex Gu"
+    id: "doi:10.5281/zenodo.25152417"
+    type: "paper"
+    location: "Zenodo (2026), Theorem 1.2, Propositions 4.1 and 5.1"
+    relationship: "formalizes"
+    note: >-
+      The counterexample graph G₀ = graph 50 100000 1000 (Section 3) and the complete proofs
+      that Alice wins with 101 colours (Proposition 4.1) and Bob wins with 102 colours
+      (Proposition 5.1) are formalized here.
+    author_endorsement: "participated"
+  - title: "The game coloring number of planar graphs"
+    authors:
+      - "Xuding Zhu"
+    id: "doi:10.1006/jctb.1998.1878"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 75 (1999), 245–258, Question 1"
+    relationship: "background"
+    note: "Poses Question 1 on monotonicity of the graph colouring game in the number of colours, answered negatively here."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "internal agent harness"
+      tool_setup: >-
+        Obtained with an internal agent harness using GPT-6.3 Astra, Claude Fable 5.2,
+        and Claude Opus 5.5.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The result and the Lean development were obtained with an internal agent harness
+    using GPT-6.3 Astra, Claude Fable 5.2, and Claude Opus 5.5.
+
+status:
+  scope: >-
+    Formalized: the negative answer to Zhu's Question 1 (GameColor.not_monotoneInColours) and
+    the explicit existence of a finite simple graph counterexample (GameColor.counterexample)
+    witnessed by G₀ = GameColor.graph 50 100000 1000, on which Alice wins with 101 colours
+    (GameColor.alice_wins_101) and Bob wins with 102 colours (GameColor.bob_wins_102).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GameColor.not_monotoneInColours"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "GameColor.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    None known. Graphs are finite simple graphs (SimpleGraph V with Fintype V and DecidableEq V)
+    and the set of k colours is Fin k. Positions are partial colourings V → Option (Fin k),
+    starting from the empty colouring with Alice moving first. The inductive predicates AliceWins
+    and BobWins terminate when no legal move exists (Alice wins iff every vertex is coloured; Bob
+    wins iff some uncoloured vertex remains); as proved in GameColor.bobWins_of_dead
+    (GameColor/Game.lean), this is equivalent to Bob winning as soon as any uncoloured vertex has
+    no available colour, matching Section 2 of the paper.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon"
+  notes: >-
+    Challenge.lean was compared with Section 2 and Theorem 1.2 of the paper and Zhu (1999,
+    Question 1). lake comparator accepts Solution.lean against Challenge.lean under Lean
+    v4.35.0-rc4 and Mathlib v4.35.0-rc4 using only propext, Quot.sound, and Classical.choice.
+
+alignment:
+  namespace: "GameColor"
+  statements:
+    - source: "Zhu (1999), Question 1 (negative answer)"
+      lean: "GameColor.not_monotoneInColours"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean (and GameColor/Main.lean) from GameColor.alice_wins_101 and GameColor.bob_wins_102."
+    - source: "Theorem 1.2 of the paper (101 vs. 102 colours counterexample)"
+      lean: "GameColor.counterexample"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Witnessed by G₀ = GameColor.graph 50 100000 1000 (GameColor/Graph.lean), using
+        GameColor.alice_wins_101 (GameColor/Sec2.lean) and GameColor.bob_wins_102
+        (GameColor/Bob102.lean).
+
+acknowledgements: "Built on Mathlib."
