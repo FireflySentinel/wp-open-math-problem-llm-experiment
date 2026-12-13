@@ -4,6 +4,13 @@
 
 Results on named open problems, obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus 5.5 and Claude Fable 5.2.
 
+## Jacobson's conjecture
+
+The intersection of all powers of the Jacobson radical of a left and right Noetherian ring is zero. Posed by Jacobson (1956); Herstein (1965) showed that it fails for rings that are Noetherian on one side only. See [Wikipedia](https://en.wikipedia.org/wiki/Jacobson%27s_conjecture). We disprove the conjecture: over an algebraically closed field of characteristic 5 we construct a local algebra that is left and right Noetherian and in which a nonzero element lies in every power of the Jacobson radical.
+
+- Paper: [jacobson-conjecture/paper/jacobson-counterexample.pdf](jacobson-conjecture/paper/jacobson-counterexample.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25165511](https://doi.org/10.5281/zenodo.25165511)
+
 ## Grünbaum–Nash-Williams conjecture
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).

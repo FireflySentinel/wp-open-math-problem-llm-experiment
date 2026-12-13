@@ -1,0 +1,974 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{aliascnt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{setting}{theorem}
+\newtheorem{setting}[setting]{Setting}
+\aliascntresetthe{setting}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{setting}{Setting}{Settings}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+
+\numberwithin{equation}{section}
+
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Ab}{\bar A}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Cdim}{\operatorname{Cdim}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\Ic}{\mathcal I}
+\newcommand{\Fc}{\mathcal F}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Lt}{\otimes^{\mathbf L}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Pol}{{\mathbf S}}
+
+\title{Jacobson's conjecture fails:\\ a left and right Noetherian ring\\ whose radical powers have nonzero intersection}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jacobson asked whether the intersection of the powers of the Jacobson radical of a Noetherian ring is zero. Herstein showed that the answer is negative for rings that are Noetherian on one side only, and the question for rings that are Noetherian on both sides became known as Jacobson's conjecture. We disprove the conjecture. Over an algebraically closed field $k$ of characteristic $5$ we construct a local $k$-algebra $E$ which is left and right Noetherian and satisfies $\bigcap_{n\ge1}J(E)^n=kh\neq0$. The construction starts from the completed group algebra $A$ over $k$ of the first congruence subgroup of $\SL_3(\mathbb Z_5)$. A determinant computation over truncated polynomial rings, based on the relation $UV=(1+x)^5VU$ between group elements, shows that $A$ has no infinite-dimensional finitely generated modules of linear growth, and this makes the first local cohomology of every finitely generated module finite-dimensional. A surjective derivation with values in a flat bimodule of sequences transfers this finiteness to the kernel of the derivation, which is a left and right Noetherian ring. A nonzero second $\operatorname{Tor}$ group produces relations among fixed generators of the radical of this ring that lie in arbitrarily high powers of the radical and all have the same nonzero class. A one-dimensional square-zero extension turns these relations into a nonzero element lying in every power of the radical.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $R$ be a ring and $J(R)$ its Jacobson radical. If $R$ is commutative and Noetherian, Krull's intersection theorem gives $\bigcap_{n\ge1}J(R)^n=0$. Jacobson~\cite{Jac56} asked whether the same holds for noncommutative Noetherian rings. Herstein~\cite{Her65} answered this negatively for rings that are Noetherian on one side only, and the question that remained is known as Jacobson's conjecture.
+
+\begin{conjecture}[Jacobson's conjecture]\label{conj:jacobson}
+If $R$ is a left and right Noetherian ring, then $\bigcap_{n\ge1}J(R)^n=0$.
+\end{conjecture}
+
+The conjecture holds for fully bounded Noetherian rings~\cite{Jat74} and for Noetherian rings of Krull dimension one~\cite{Len77}. We show that it is false in general.
+
+\begin{theorem}\label{thm:main}
+Let $k$ be an algebraic closure of the field $\mathbb F_5(X_\xi:\xi<2^{\aleph_0})$. There are a local $k$-algebra $E$ with identity which is left and right Noetherian and an element $0\neq h\in E$ such that
+\[
+\bigcap_{n\ge1}J(E)^n=kh,\qquad J(E)h=hJ(E)=0 .
+\]
+\end{theorem}
+
+The ideal $kh$ is one-dimensional, and $E/kh$ is a left and right Noetherian local algebra in which the powers of the radical have zero intersection. Thus the failure of \Cref{conj:jacobson} is located in a single square-zero extension.
+
+\subsection*{Outline of the construction}
+
+Let $A=\varprojlim_nk[G_n]$, where $G_n$ is the group of matrices in $\SL_3(\mathbb Z/5^{n+1})$ that are congruent to $1$ modulo $5$; thus $A$ is the completed group algebra of the first congruence subgroup of $\SL_3(\mathbb Z_5)$. In \Cref{sec:iwasawa} we show from first principles that $A$ is a complete local Noetherian ring whose associated graded ring is a polynomial ring in eight variables. The essential input is \Cref{lem:no-linear-growth}: $A$ has no infinite-dimensional finitely generated module $M$ with $\dim M/\mm^nM=O(n)$. For each of eight group elements $g=1+5R$ there are group elements $U,V$ commuting with $x=g-1$ such that $UV=(1+x)^5VU$, and on a module of linear growth one finds a subquotient which is free over a truncated polynomial ring $k[T]/(T^s)$ with $T$ acting as $x$; taking determinants of $U$ and $V$ there gives a contradiction. Combined with a comparison of $\Ext$ groups over $A$ and over the polynomial ring, this makes $\Ext^{d-1}_A(M,A)$ finite-dimensional, and therefore the first local cohomology of every finitely generated module, over $A$ or over any ring which is finite over $A$ on both sides and has a compatible radical topology, is finite-dimensional (\Cref{prop:H1-finite}).
+
+In \Cref{sec:C} we pass to a prime quotient $\Ab$ of $A$ all of whose nonzero ideals have finite codimension, and to its ring $C$ of right quotients with respect to the powers of its maximal ideal. The ring $C$ is semilocal, complete, and left and right Noetherian, its centre is $k$, and the local cohomology of $C$ vanishes in degrees $0$ and $1$ on both sides. Using the $k$-dual of the local cohomology complex of $C$ we construct in \Cref{sec:W} a $C$-bimodule $W$ such that $\Tor^C_1(M,W)$ is finite-dimensional for every finitely generated right module $M$ and vanishes when $M$ has finite length, the same holds on the left, and $\Tor_2^C(C/J(C),W)$ is finite-dimensional and nonzero.
+
+In \Cref{sec:derivation} we fix algebraically independent elements $z_1,z_2,\ldots$ of $k$ and consider the subring $R\subseteq C$ of elements whose coordinates in a window of degrees around $n^2$ depend affinely on $z_n$, with the coefficient of $z_n$ starting near degree $n^2$. Recording these coefficients gives a surjective derivation $\delta\colon R\to P$ into a bimodule $P$ of sequences which is flat on both sides; moreover, linear equations over $R$ that are solvable over $C$ are solvable over $R$. In \Cref{sec:placing} we construct a bimodule $V$, flat on both sides, which maps onto $W$ and embeds into $P$ in such a way that $P/V$ is again flat on both sides. Then $Z=P/\ker(V\to W)$ has the same $\Tor$ groups as $W$. Let $\Lambda$ be the kernel of the composite derivation $\partial\colon R\to Z$. The obstruction to solving over $\Lambda$ a linear equation with coefficients in $\Lambda$ that is solvable over $C$ lies in $\Tor_1^C(-,Z)$, and this makes $\Lambda$ left and right Noetherian (\Cref{sec:Lambda}). The nonzero class in $\Tor_2^C(C/J(C),Z)$, on the other hand, yields relations among fixed generators of $J(\Lambda)$ which lie in arbitrarily high powers of $J(\Lambda)$ and all have the same nonzero image in a finite-dimensional space (\Cref{sec:final}). A linear functional on $J(\Lambda)\otimes_\Lambda J(\Lambda)$ that takes the value $1$ on all these relations defines a one-dimensional square-zero extension $E$ of $k+J(\Lambda)$ in which a single nonzero element lies in every power of the radical.
+
+\subsection*{Conventions}
+
+Rings have identity elements and modules are unital. Dimensions are dimensions over $k$, and $(-)\dual=\Hom_k(-,k)$. Tensor products, $\Hom$ and derivations are taken in the algebraic sense; the topologies that occur are always specified. Bimodules over $k$-algebras are assumed to have the same $k$-action on both sides, so that bimodules over $S$ are left modules over $S\otimes_kS^{\rm op}$. Elements of free right modules are columns and matrices act on them from the left; elements of free left modules are rows. A statement about $n$ holds \emph{eventually} if it holds for all sufficiently large $n$.
+
+\section{The starting algebra}\label{sec:iwasawa}
+
+Throughout, $p=5$ and $d=8$. Let $k$ be the field of \Cref{thm:main}; in this section only $\operatorname{char}k=5$ is used. For $n\ge0$ let
+\[
+G_n=\{g\in\SL_3(\mathbb Z/5^{n+1}\mathbb Z):g\equiv1\pmod5\},
+\]
+with the reduction maps $G_n\to G_{n-1}$, and put
+\[
+A=\varprojlim_nk[G_n],\qquad\mm=\ker(A\to k),
+\]
+where $A\to k$ is the augmentation. Let $e_1,e_2,e_3$ be the standard columns and $e_1^*,e_2^*,e_3^*$ the corresponding rows. Let $R_1,\ldots,R_6$ be the six off-diagonal matrix units $e_ae_b^*$ ($a\neq b$), and
+\[
+R_7=(e_1+e_2)(e_1^*-e_2^*),\qquad R_8=(e_2+e_3)(e_2^*-e_3^*).
+\]
+Each $R_i$ has the form $u_if_i$ with a column $u_i$, a row $f_i$ and $f_iu_i=0$. Hence $R_i^2=0$, $\det(1+5R_i)=1+5f_iu_i=1$ and $(1+5R_i)^a=1+5aR_i$. Modulo $5$, the $R_i$ form a basis of the trace-zero $3\times3$ matrices over $\mathbb F_5$. Let $g_i$ be the image of $1+5R_i$ in each $G_n$ and in $A$, and $x_i=g_i-1$.
+
+\begin{lemma}\label{lem:normal-form}
+Let $n\ge1$. Every $g\in G_n$ can be written uniquely as $g=g_1^{a_1}g_2^{a_2}\cdots g_8^{a_8}$ with $0\le a_i<5^n$. In particular $|G_n|=5^{8n}$, the maps $G_n\to G_{n-1}$ are surjective, and if $g\equiv1\pmod{25}$ then all $a_i$ are divisible by $5$.
+\end{lemma}
+
+\begin{proof}
+Elements congruent to $1$ modulo $5^j$ commute with all of $G_n$ modulo $5^{j+1}$, because $(1+5^jX)(1+5Y)-(1+5Y)(1+5^jX)=5^{j+1}(XY-YX)$. We determine the $5$-adic digits of the exponents successively. Let $1\le j\le n$ and suppose that $g'=\prod_ig_i^{a_i}$ with $0\le a_i<5^{j-1}$ satisfies $g'\equiv g\pmod{5^j}$ (for $j=1$ take $g'=1$). Then $g'^{-1}g\equiv1+5^jH\pmod{5^{j+1}}$, and $\operatorname{tr}H\equiv0\pmod5$ since the determinant is $1$. Replacing $a_i$ by $a_i+5^{j-1}b_i$ with $0\le b_i<5$ multiplies the $i$-th factor by $g_i^{5^{j-1}b_i}=1+5^jb_iR_i$, so the new product is congruent to $g'(1+5^j\sum_ib_iR_i)$ modulo $5^{j+1}$. It is congruent to $g$ if and only if $\sum_ib_iR_i\equiv H\pmod5$, which has exactly one solution. Induction on $j$ proves existence and uniqueness; the other assertions follow.
+\end{proof}
+
+\begin{lemma}\label{lem:finite-level}
+Let $n\ge1$ and let $\mm_n$ be the augmentation ideal of $k[G_n]$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mm_n$ is nilpotent and is generated as a left and as a right ideal by $x_1,\ldots,x_8$.
+\item $x_ix_j-x_jx_i\in\mm_n^5$ and $x_i^{5^n}=0$.
+\item The ordered monomials $x^a=x_1^{a_1}\cdots x_8^{a_8}$ with $0\le a_i<5^n$ form a basis of $k[G_n]$, and for every $t$ those with $|a|=\sum_ia_i\ge t$ form a basis of $\mm_n^t$. The reduction map $k[G_n]\to k[G_{n-1}]$ sends $x^a$ to $x^a$ if all $a_i<5^{n-1}$ and to $0$ otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \Cref{lem:normal-form} the $g_i$ generate $G_n$, and $gh-1=(g-1)h+(h-1)$, $g^{-1}-1=-(g-1)g^{-1}$; so the $x_i$ generate $\mm_n$ as a right ideal, and similarly as a left ideal. The kernel $N_n$ of $G_n\to G_{n-1}$ consists of the elements congruent to $1$ modulo $5^n$; by \Cref{lem:normal-form} it is generated by the elements $h_i=g_i^{5^{n-1}}=1+5^nR_i$, which are central in $G_n$. The kernel of $k[G_n]\to k[G_n/N_n]=k[G_{n-1}]$ is generated by the central elements $h_i-1$, which satisfy $(h_i-1)^5=h_i^5-1=0$; hence this kernel is nilpotent. Since $k[G_0]=k$, induction on $n$ shows that $\mm_n$ is nilpotent.
+
+(b) Write $g_ig_j=g_jg_ic$. As matrices congruent to $1$ modulo $5$ commute modulo $25$, $c\equiv1\pmod{25}$, so by \Cref{lem:normal-form} $c$ is a product of powers of the elements $g_l^5=(1+x_l)^5=1+x_l^5$. Hence $c-1\in\mm_n^5$ and $x_ix_j-x_jx_i=g_ig_j-g_jg_i=g_jg_i(c-1)\in\mm_n^5$. Finally $g_i^{5^n}=1+5^{n+1}R_i=1$.
+
+(c) By (a), $\gr_{\mm_n}k[G_n]$ is generated by the classes $X_i$ of the $x_i$, which commute by (b) and satisfy $X_i^{5^n}=0$. Thus $k[X_1,\ldots,X_8]/(X_i^{5^n})$ maps onto it. Both have dimension $5^{8n}=|G_n|$ (as $\mm_n$ is nilpotent), so this map is an isomorphism, which gives the assertions about bases. The last assertion holds because $x_i\mapsto x_i$ and $x_i^{5^{n-1}}=0$ in $k[G_{n-1}]$.
+\end{proof}
+
+Let $\Pol=k[X_1,\ldots,X_d]$ be the polynomial ring in $d=8$ variables of degree one.
+
+\begin{proposition}\label{prop:A-structure}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every element of $A$ is uniquely a formal sum $\sum_{a\in\mathbb N^8}\lambda_ax^a$ with $\lambda_a\in k$, namely the compatible family of the sums $\sum_{a_i<5^n}\lambda_ax^a\in k[G_n]$.
+\item For $t\ge0$, $\mm^t$ consists of the formal sums with $\lambda_a=0$ for $|a|<t$. In particular $A/\mm^t$ is finite-dimensional, $\bigcap_t\mm^t=0$, and $A$ is complete in its $\mm$-adic topology.
+\item $A$ is local with $J(A)=\mm$ and $A/\mm=k$, and $\gr A=\bigoplus_t\mm^t/\mm^{t+1}$ is isomorphic to $\Pol$, with $X_i$ the class of $x_i$.
+\item Inversion on the groups $G_n$ induces an anti-automorphism of $A$ which maps $\mm$ onto $\mm$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) follows from \Cref{lem:finite-level}(c). (b) Let $F^t$ be the set of formal sums with $\lambda_a=0$ for $|a|<t$. By \Cref{lem:finite-level}(c), $F^t=\varprojlim_n\mm_n^t$, so $F^sF^t\subseteq F^{s+t}$ and $F^1=\mm$; hence $\mm^t\subseteq F^t$. Conversely, if $|a|\ge t$, splitting off the first $t$ letters of the word $x_1\cdots x_1x_2\cdots x_8$ representing $x^a$ writes $x^a=wx^{a'}$ with $w$ an ordered monomial of degree $t$. Collecting terms, every element of $F^t$ is a finite sum $\sum_ww\,y_w$ with $y_w\in A$ (this identity holds in each $k[G_n]$), so $F^t\subseteq\mm^t$. The remaining assertions are clear. (c) An element $\lambda+y$ with $\lambda\in k^\times$ and $y\in\mm$ is invertible by the geometric series, so $A$ is local. By (b) and \Cref{lem:finite-level}, the classes of the ordered monomials of degree $t$ form a basis of $\mm^t/\mm^{t+1}$ and the $X_i$ commute; so $\Pol\to\gr A$ is surjective and an isomorphism in each degree. (d) is clear.
+\end{proof}
+
+In what follows, the $\mm$-adic filtration of a finitely generated right $A$-module $M$ is $(M\mm^t)$, and that of a left module $N$ is $(\mm^tN)$. By \Cref{prop:A-structure}(d), every statement below about left modules has a counterpart for right modules, and conversely.
+
+\begin{lemma}\label{lem:elimination}
+Let $X$ be a finitely generated free right $A$-module with basis $\varepsilon_1,\ldots,\varepsilon_q$ of degrees $e_1,\ldots,e_q\in\mathbb Z$, filtered by $X^t=\sum_l\varepsilon_l\mm^{t-e_l}$, where $\mm^j=A$ for $j\le0$. Let $L\subseteq X$ be a submodule with the induced filtration $L^t=L\cap X^t$, so that $\gr L\subseteq\gr X$. Then $X$ is complete and separated, $L$ is closed in $X$, and if $g_1,\ldots,g_s\in L$ with $g_j\in L^{f_j}$ have classes generating the $\Pol$-module $\gr L$, then
+\[
+L^t=\sum_jg_j\mm^{t-f_j}\qquad\text{for all }t.
+\]
+In particular $L$ is generated by $g_1,\ldots,g_s$, and $L\cap X^t\subseteq L\mm^{t-c}$ for $c=\max_jf_j$ and $t\ge c$.
+\end{lemma}
+
+\begin{proof}
+Completeness and separatedness of $X$ follow from \Cref{prop:A-structure}(b). Since $\gr X\cong \Pol^q$ (with shifts) is Noetherian, elements $g_j$ as in the statement exist. Let $x\neq0$ lie in the closure of $L$ and let $\nu$ be the largest integer with $x\in X^\nu$. Choosing $y\in L$ with $x-y\in X^{\nu+1}$ shows that the class of $x$ in $\gr_\nu X$ lies in $\gr_\nu L=\sum_jS_{\nu-f_j}\bar g_j$. Lifting the coefficients to $a_j\in\mm^{\nu-f_j}$, the element $x-\sum_jg_ja_j$ again lies in the closure of $L$ and in $X^{\nu+1}$. Iterating, the coefficients of the $g_j$ form convergent series in $A$, and $x=\sum_jg_ja_j$ with $a_j\in\mm^{\nu-f_j}$. Hence $x\in L$, so $L$ is closed, and if $x\in L^t$ we get $x\in\sum_jg_j\mm^{t-f_j}$.
+\end{proof}
+
+\begin{lemma}[Artin--Rees]\label{lem:AR}
+$A$ is left and right Noetherian. Let $M$ be a finitely generated right $A$-module and $L\subseteq M$ a submodule. Then $M$ is complete and separated in its $\mm$-adic topology, $L$ is closed in $M$, and there is $c\ge0$ such that
+\begin{equation}\label{eq:AR}
+L\cap M\mm^n\subseteq L\mm^{n-c}\qquad(n\ge c).
+\end{equation}
+In particular, for every homomorphism $f\colon M\to N$ of finitely generated right $A$-modules there is $c\ge0$ with $f(M)\cap N\mm^n\subseteq f(M\mm^{n-c})$ for $n\ge c$. The same statements hold for left modules.
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:elimination} with all $e_l=0$, every submodule of $A^q$ is finitely generated, so $A$ is right Noetherian, and the assertions hold for $M=A^q$. In general write $M=A^q/L'$. Then $\bigcap_nM\mm^n$ is the closure of $L'$ modulo $L'$, hence zero, and Cauchy sequences in $M$ lift to Cauchy sequences in $A^q$, so $M$ is complete. If $\tilde L\supseteq L'$ is the preimage of $L$, then $\tilde L$ is closed and $\tilde L\cap(A^q\mm^n+L')=(\tilde L\cap A^q\mm^n)+L'\subseteq\tilde L\mm^{n-c}+L'$, which gives \eqref{eq:AR}. The last assertion follows by applying \eqref{eq:AR} to $f(M)\subseteq N$.
+\end{proof}
+
+\begin{lemma}\label{lem:filtered-resolution}
+Every finitely generated left $A$-module $M$ has a resolution
+\[
+0\to P_d\to\cdots\to P_1\to P_0\to M\to0
+\]
+by finitely generated free modules $P_i$ with bases of given degrees, such that, with the filtrations of \Cref{lem:elimination} on the $P_i$ and $(\mm^tM)$ on $M$, all maps are strict and $\gr P_\bullet\to\gr M$ is a minimal graded free resolution of the $\Pol$-module $\gr M$. In particular $A$ has left and right global dimension at most $d$.
+\end{lemma}
+
+\begin{proof}
+Choose homogeneous elements of $\gr M$ forming a basis of $\gr M/\Pol_+\gr M$, lift them to $y_l\in\mm^{e_l}M$, and let $P_0$ have basis elements of degrees $e_l$ mapping to $y_l$. The argument of \Cref{lem:elimination}, applied to $M$, which is complete and separated by \Cref{lem:AR}, shows that $P_0^t$ maps onto $\mm^tM$ for every $t$. So $P_0\to M$ is strict, and with the induced filtration on the kernel $K$ the sequence $0\to\gr K\to\gr P_0\to\gr M\to0$ is exact. By \Cref{lem:elimination}, $K$ is closed in $P_0$; choosing homogeneous elements of $\gr K$ forming a basis of $\gr K/\Pol_+\gr K$ and repeating, we obtain a resolution whose associated graded complex is a minimal graded free resolution of $\gr M$. As the Koszul complex resolves $k$ over $\Pol$, $\Tor^\Pol_i(\gr M,k)=0$ for $i>d$, so the minimal resolution has length at most $d$; hence the $(d+1)$-st kernel has zero associated graded module and is zero. Since every cyclic module has projective dimension at most $d$, so does every module.
+\end{proof}
+
+\begin{proposition}\label{prop:Ext-comparison}
+Let $M$ be a finitely generated left $A$-module and $i\ge0$. Then $\Ext^i_A(M,A)$ has a separated filtration $(Y^q)_{q\in\mathbb Z}$ with $Y^q=\Ext^i_A(M,A)$ for $q\ll0$, which differs from its $\mm$-adic filtration by a bounded shift of indices, and whose associated graded module is a graded subquotient of $\Ext^i_\Pol(\gr M,\Pol)$. Consequently, for $1\le i\le d$,
+\[
+\dim\Ext^i_A(M,A)/\Ext^i_A(M,A)\mm^n=O(n^{d-i})\qquad(n\to\infty).
+\]
+The same holds for right modules.
+\end{proposition}
+
+\begin{proof}
+Let $P_\bullet$ be as in \Cref{lem:filtered-resolution}, and let $E^i=\Hom_A(P_i,A)$, a free right module, filtered by letting $E^{i,q}$ consist of the maps sending each basis element of degree $e$ into $\mm^{e+q}$. The differentials preserve these filtrations because the maps of $P_\bullet$ are filtered, and $\gr E^\bullet=\Hom_\Pol(\gr P_\bullet,\Pol)$, whose cohomology is $\Ext^\bullet_\Pol(\gr M,\Pol)$. Let $Z^i\supseteq B^i$ be the cocycles and coboundaries in $E^i$, with induced filtrations. The initial form of a cocycle is a cocycle of $\gr E^\bullet$, and the image under $\gr d$ of a homogeneous element is either zero or the initial form of the image of a lift; hence
+\[
+\operatorname{im}(\gr d^{i-1})\subseteq\gr B^i\subseteq\gr Z^i\subseteq\ker(\gr d^i),
+\]
+and $\gr(Z^i/B^i)=\gr Z^i/\gr B^i$ is a subquotient of $\Ext^i_\Pol(\gr M,\Pol)$. The filtration $E^{i,q}$ differs from the $\mm$-adic filtration of $E^i$ by a bounded shift, so by \Cref{lem:AR} the same holds for the induced filtration on $Z^i$ and for the quotient filtration on $Z^i/B^i=\Ext^i_A(M,A)$; it is separated because $B^i$ is closed.
+
+For the growth estimate let $1\le i\le d$ and $N=\Ext^i_\Pol(\gr M,\Pol)$, a finitely generated graded $\Pol$-module. Let $I\subseteq\{1,\ldots,d\}$ with $|I|=d-i+1$, and let $K_I$ be the field of fractions of $k[X_l:l\in I]$. Then $\Pol\otimes_{k[X_l:l\in I]}K_I$ is a polynomial ring in $i-1$ variables over $K_I$, of global dimension $i-1$, and localization commutes with $\Ext$ of finitely generated modules; so $N$ becomes zero after inverting the nonzero elements of $k[X_l:l\in I]$. Taking a product of denominators for a finite set of homogeneous generators and then a nonzero homogeneous component, we find a nonzero homogeneous $h_I\in k[X_l:l\in I]$ with $h_IN=0$ (if $fN=0$ then every homogeneous component of $f$ annihilates every homogeneous element of $N$). Fix a monomial order and let $b$ exceed the degrees of all $h_I$. A monomial of $\Pol$ with at least $d-i+1$ exponents $\ge b$ is divisible by the leading monomial of $h_I$, where $I$ is a set of $d-i+1$ such indices. Hence the standard monomials of the ideal generated by the $h_I$ have at most $d-i$ exponents $\ge b$, and there are $O(n^{d-i})$ of them of degree $\le n$. The same bound holds for the sum of the dimensions of the homogeneous components of degree $\le n$ of $N$, of its subquotients, and, after the bounded shift, for $\dim\Ext^i_A(M,A)/\Ext^i_A(M,A)\mm^n$.
+\end{proof}
+
+\begin{lemma}\label{lem:no-linear-growth}
+Let $M$ be a finitely generated left $A$-module with $\dim M/\mm^nM=O(n)$. Then $M$ is finite-dimensional. The same holds for right modules with $\dim M/M\mm^n=O(n)$.
+\end{lemma}
+
+\begin{proof}
+Fix $i\in\{1,\ldots,8\}$ and write $R_i=uf$ as above. Choose a standard column $w$ such that neither $u$ nor $f$ involves the corresponding coordinate, and put $P=uw^*$ and $Q=wf$. Then $PQ=R_i$, $QP=0$, $P^2=Q^2=0$, and $P,Q$ multiply $R_i$ to zero on both sides. Hence $U=1+5P$ and $V=1+5Q$ have determinant $1$ (as $P$ and $Q$ are nilpotent of rank one), lie in every $G_n$, commute with $g_i$, and
+\[
+UV=1+5(P+Q)+25R_i=(1+25R_i)(1+5(P+Q))=g_i^5\,VU .
+\]
+In $A$ this gives, with $x=x_i$,
+\begin{equation}\label{eq:heisenberg}
+UV=(1+x)^5VU,\qquad Ux=xU,\qquad Vx=xV .
+\end{equation}
+Write $M_j=\mm^jM$ and $D_{j,s}=M_j/M_{j+s}$. Left multiplication by $x^t$ induces maps $x^t\colon D_{j,s}\to D_{j+t,s}$ of finite-dimensional spaces whose kernels increase with $t$; so their rank is eventually constant, say $r_{j,s}$. For $t\ge0$ the space $M_{j+t}/M_{j+t+1}$ has dimension at least $r_{j,1}$, so $\dim M/M_n\ge(n-j)r_{j,1}$, and the hypothesis shows that $r=\max_jr_{j,1}$ exists.
+
+We claim $r_{j,s}\le sr$ for all $j,s$. For $s=1$ this is the definition. For $s\ge2$ choose $t_1$ such that $x^{t_1}$ has rank at most $(s-1)r$ on $D_{j,s-1}$; then the image $Y$ of $x^{t_1}\colon D_{j,s}\to D_{j+t_1,s}$ has dimension at most $(s-1)r$ modulo the bottom layer $M_{j+t_1+s-1}/M_{j+t_1+s}$. Choose $t_2$ such that $x^{t_2}$ has rank at most $r$ on this bottom layer. Then $x^{t_1+t_2}$ has rank at most $sr$ on $D_{j,s}$, which proves the claim.
+
+Suppose $r>0$ and choose $j$ with $r_{j,1}=r$. Lifting a basis of a complement of the stable kernel of the powers of $x$ on $D_{j,1}$, we obtain $v_1,\ldots,v_r\in M_j$ such that for every $q\ge0$ the classes of $x^qv_1,\ldots,x^qv_r$ in $M_{j+q}/M_{j+q+1}$ are linearly independent. Let $s=5r+1$ and choose $t$ such that $x^t\colon D_{j,s}\to D_{j+t,s}$ has rank at most $sr$; let $L$ be its image. Left multiplication by $x$ induces a nilpotent endomorphism $T$ of $D_{j+t,s}$ with $T^s=0$, and $L$ is $T$-stable since $xM_j\subseteq M_j$. The $sr$ vectors $T^a(x^tv_l)=x^{t+a}v_l$ ($0\le a<s$, $1\le l\le r$) lie in $L$ and are linearly independent, since those with a given $a$ are independent modulo $M_{j+t+a+1}$. Hence they form a basis of $L$, and $L$ is a free module of rank $r$ over $k[T]/(T^s)$.
+
+The group elements $U,V$ and their inverses preserve every $M_j$, because $\mm$ is stable under conjugation, and commute with $x$ by \eqref{eq:heisenberg}. So they induce $k[T]/(T^s)$-linear automorphisms of $L$. Taking determinants in \eqref{eq:heisenberg} and cancelling the units $\det U$ and $\det V$ gives $(1+T)^{5r}=1$ in $k[T]/(T^s)$. But the coefficient of $T^{5r}$ in $(1+T)^{5r}=(1+T^5)^r$ is $1$ and $5r<s$, a contradiction. Hence $r=0$.
+
+Thus, for each $i$, every homogeneous element of $\gr M$ is annihilated by a power of $X_i$. As $\gr M$ is a finitely generated module over the commutative ring $\Pol$, some power $X_i^N$ annihilates $\gr M$ for all $i$, so $\gr M$ is finite-dimensional. Then $\mm^nM=\mm^{n+1}M$ for some $n$, so $\mm^nM=0$ by Nakayama's lemma and $M$ is finite-dimensional. The statement for right modules follows from \Cref{prop:A-structure}(d).
+\end{proof}
+
+\begin{proposition}\label{prop:A}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $A$ has left and right global dimension $d$, and $A$ has injective dimension $d$ as a left and as a right module over itself.
+\item $\Ext^i_A(k,A)=0$ for $i\neq d$, and $\Ext^d_A(k,A)\cong k$.
+\item For every finitely generated $A$-module $M$, the spaces $\Ext^{d-1}_A(M,A)$ and $\Ext^d_A(M,A)$ are finite-dimensional.
+\end{enumerate}
+These statements hold for left and for right modules.
+\end{proposition}
+
+\begin{proof}
+(b) For $M=k$ the minimal graded free resolution of $\gr M=k$ is the Koszul complex, so $\Ext^i_\Pol(k,\Pol)=0$ for $i\neq d$ and $\Ext^d_\Pol(k,\Pol)$ is one-dimensional. By \Cref{prop:Ext-comparison}, $\Ext^i_A(k,A)=0$ for $i\neq d$ and $\dim\Ext^d_A(k,A)\le1$. In the resolution of \Cref{lem:filtered-resolution} all basis elements of $P_i$ have degree $i$, because $\Tor^\Pol_i(k,k)$ is concentrated in degree $i$; hence all matrix entries of the differentials lie in $\mm$, and $P_d$ has rank one. So the image of $\Hom_A(P_{d-1},A)\to\Hom_A(P_d,A)=A$ lies in $\mm$, and $\Ext^d_A(k,A)$ maps onto $A/\mm=k$.
+
+(a) The global dimension is at most $d$ by \Cref{lem:filtered-resolution}, hence so is the injective dimension of $A$; by (b) both equal $d$.
+
+(c) By \Cref{prop:Ext-comparison}, $\dim\Ext^{d-1}_A(M,A)/\Ext^{d-1}_A(M,A)\mm^n=O(n)$, and $\Ext^{d-1}_A(M,A)$ is a finitely generated module on the opposite side; it is finite-dimensional by \Cref{lem:no-linear-growth}. For $i=d$ the same proposition shows that $\dim\Ext^d_A(M,A)/\Ext^d_A(M,A)\mm^n$ is bounded, so $\Ext^d_A(M,A)$ is finite-dimensional by Nakayama's lemma.
+\end{proof}
+
+\section{Two-sided local cohomology}\label{sec:localcoh}
+
+\begin{setting}\label{set:S}
+$S$ is a ring with a homomorphism of $k$-algebras $\varphi\colon A\to S$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $S$ is finitely generated as a left and as a right $A$-module;
+\item the sequences $(J_S^n)_n$ and $(\varphi(\mm^n))_n$ of additive subgroups of $S$ are cofinal, that is, each term of either sequence contains some term of the other; here $J_S=J(S)$;
+\item $S/J_S$ is finite-dimensional.
+\end{enumerate}
+\end{setting}
+
+For a right $S$-module $M$ we write $M\mm^n=M\varphi(\mm^n)$, and $\mm^nN=\varphi(\mm^n)N$ for a left $S$-module $N$.
+
+\begin{lemma}\label{lem:S-basic}
+In \Cref{set:S}:
+\begin{enumerate}[label=(\alph*)]
+\item $S$ is left and right Noetherian;
+\item for every finitely generated right $S$-module $M$ the filtrations $(MJ_S^n)$ and $(M\mm^n)$ are cofinal, $M$ is complete and separated in the topology they define, and for every submodule $L\subseteq M$ and every $n$ there is $n'$ with $L\cap MJ_S^{n'}\subseteq LJ_S^n$;
+\item a right $S$-module has finite length if and only if it is finite-dimensional, and every such module is annihilated by a power of $J_S$.
+\end{enumerate}
+The same holds for left modules.
+\end{lemma}
+
+\begin{proof}
+(a) holds because $A$ is Noetherian. (b) If $J_S^m\subseteq\varphi(\mm^n)$ then $MJ_S^m\subseteq M\mm^n$, and if $\varphi(\mm^m)\subseteq J_S^n$ then $M\mm^m\subseteq MJ_S^n$. The rest follows from \Cref{lem:AR}, since $M$ and $L$ are finitely generated $A$-modules. (c) Simple modules are annihilated by $J_S$, hence are finite-dimensional by (iii); a finite-dimensional module has finite length, and a module of length $\ell$ is annihilated by $J_S^\ell$.
+\end{proof}
+
+For a right $S$-module $N$ let $\Gamma_r(N)=\{x\in N:xJ_S^n=0\text{ for some }n\}$, and let $H^i_r=R^i\Gamma_r$ be the right derived functors of $\Gamma_r$ on the category of right $S$-modules. On left modules define $\Gamma_l$ and $H^i_l$ in the same way. A module $N$ with $\Gamma_r(N)=N$ is called \emph{torsion}. Since $J_S^n$ is finitely generated, $\Gamma_r=\varinjlim_n\Hom_S(S/J_S^n,-)$ and $H^i_r(N)=\varinjlim_n\Ext^i_S(S/J_S^n,N)$. If $N$ is an $S$-bimodule, then $\Gamma_r(N)$ is a sub-bimodule and $H^i_r(N)$ is a left $S$-module.
+
+\begin{lemma}\label{lem:restriction}
+For every right $S$-module $N$ there are isomorphisms, natural in $N$,
+\begin{equation}\label{eq:restrict}
+H^i_r(N)\cong\varinjlim_n\Ext^i_A(A/\mm^n,N),
+\end{equation}
+where $N$ is regarded as a right $A$-module via $\varphi$. In particular $H^i_r(N)=0$ for $i>d$. The same holds for left modules.
+\end{lemma}
+
+\begin{proof}
+By the cofinality in \Cref{set:S}(ii), $\Gamma_r(N)$ is the $\mm$-torsion submodule of $N$ regarded as an $A$-module, so $\Gamma_r$ is the composite of restriction of scalars, which is exact, with the $\mm$-torsion functor $\Gamma^A=\varinjlim_n\Hom_A(A/\mm^n,-)$. It suffices to show that an injective right $S$-module $Q$ is acyclic for $\Gamma^A$.
+
+Let $X_\bullet\to A/\mm^n$ be a resolution by free right $A$-modules. Then $\Hom_A(X_\bullet,Q)\cong\Hom_S(X_\bullet\otimes_AS,Q)$, and since $Q$ is injective,
+\[
+\Ext^i_A(A/\mm^n,Q)\cong\Hom_S\bigl(\Tor^A_i(A/\mm^n,S),Q\bigr).
+\]
+We claim that for $i>0$ and every $n$ there is $n'\ge n$ such that the map $\Tor^A_i(A/\mm^{n'},S)\to\Tor^A_i(A/\mm^n,S)$ is zero; then the direct limit of the groups above vanishes. Let $Y_\bullet\to S$ be a resolution of the left $A$-module $S$ by finitely generated free modules, so that $\Tor^A_i(A/\mm^n,S)=H_i(Y_\bullet/\mm^nY_\bullet)$. Let $c$ be a constant as in \Cref{lem:AR} for the submodule $\partial Y_i\subseteq Y_{i-1}$ and put $n'=n+c$. If $v\in Y_i$ satisfies $\partial v\in\mm^{n'}Y_{i-1}$, then $\partial v\in\partial Y_i\cap\mm^{n'}Y_{i-1}\subseteq\mm^n\partial Y_i$, so $\partial v=\partial w$ with $w\in\mm^nY_i$. Now $v-w$ is a cycle, hence a boundary, and $v\equiv v-w$ modulo $\mm^nY_i$. This proves the claim.
+
+Finally $A$ has global dimension $d$ (\Cref{prop:A}(a)), so $\Ext^i_A=0$ for $i>d$.
+\end{proof}
+
+\begin{lemma}\label{lem:torsion-inj}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The injective hull of a torsion right $S$-module is torsion.
+\item If $Q$ is an injective right $S$-module, then $\Gamma_r(Q)$ is injective.
+\item If $T$ is a torsion right $S$-module, then $H^i_r(T)=0$ for $i>0$.
+\end{enumerate}
+The same holds for left modules.
+\end{lemma}
+
+\begin{proof}
+(a) Let $T\subseteq E$ be an injective hull with $T$ torsion, let $x\in E$, and put $M=xS$ and $N=M\cap T$. As $N$ is finitely generated, $NJ_S^{n_0}=0$ for some $n_0$. By \Cref{lem:S-basic}(b) there is $n$ with $N\cap MJ_S^n\subseteq NJ_S^{n_0}=0$. As $N$ is essential in $M$, we get $MJ_S^n=0$, so $x$ is torsion. (b) An injective hull of $\Gamma_r(Q)$ can be chosen inside $Q$; by (a) it is torsion, hence equal to $\Gamma_r(Q)$. (c) By (a), $T$ has an injective resolution by torsion modules, on which $\Gamma_r$ is the identity.
+\end{proof}
+
+\begin{lemma}\label{lem:H-of-S-torsion}
+For all $i$ and $n$, the space $\Ext^i_A(A/\mm^n,S)$, computed from the right $A$-module structure of $S$, is finite-dimensional. Consequently $H^i_r(S)$ is a torsion left $S$-module, and likewise $H^i_l(S)$ is a torsion right $S$-module.
+\end{lemma}
+
+\begin{proof}
+By \Cref{prop:A}(b), $\Ext^i_A(k,A)$ is finite-dimensional for all $i$. As $A/\mm^n$ has a finite filtration with subquotients $k$, the same holds for $\Ext^i_A(A/\mm^n,A)$, hence for $\Ext^i_A(A/\mm^n,X)$ with $X$ finitely generated free. Since $A$ is Noetherian of finite global dimension, $S_A$ has a finite resolution by finitely generated free modules, and the long exact sequences show that $\Ext^i_A(A/\mm^n,S)$ is finite-dimensional. The left action of $S$ on itself makes it a finite-dimensional left $S$-module, which is torsion by \Cref{lem:S-basic}(c). By \Cref{lem:restriction} and the naturality of \eqref{eq:restrict}, $H^i_r(S)$ is the direct limit of these torsion left modules.
+\end{proof}
+
+\begin{proposition}\label{prop:two-sided}
+Let $I^\bullet$ be an injective resolution of $S$ in the category of $S$-bimodules.
+\begin{enumerate}[label=(\alph*)]
+\item Every $I^j$ is injective as a left and as a right $S$-module; $\Gamma_r(I^j)$ is an injective left $S$-module and $\Gamma_l(I^j)$ is an injective right $S$-module.
+\item The natural maps of complexes of bimodules
+\begin{equation}\label{eq:twosided}
+\Gamma_r(I^\bullet)\longleftarrow\Gamma_l\Gamma_r(I^\bullet)=\Gamma_r\Gamma_l(I^\bullet)\longrightarrow\Gamma_l(I^\bullet)
+\end{equation}
+are quasi-isomorphisms.
+\end{enumerate}
+\end{proposition}
+
+We write $\Kc_S=\Gamma_r(I^\bullet)$. By \Cref{prop:two-sided} it represents both $R\Gamma_r(S)$ and $R\Gamma_l(S)$ in the derived category of $S$-bimodules, and $H^i(\Kc_S)=H^i_r(S)\cong H^i_l(S)$, which vanishes for $i<0$ and for $i>d$.
+
+\begin{proof}
+(a) Put $S^e=S\otimes_kS^{\rm op}$; it is free as a module over $S$ and over $S^{\rm op}$, so restriction from $S^e$-modules to $S$-modules or to $S^{\rm op}$-modules has an exact left adjoint and preserves injectivity. Let $Q$ be an injective bimodule and $Q_n=\{x\in Q:xJ_S^n=0\}$. For a left $S$-module $X$,
+\[
+\Hom_S(X,Q_n)\cong\Hom_{S^e}(X\otimes_kS/J_S^n,Q),\qquad g\mapsto\bigl(x\otimes\bar s\mapsto g(x)s\bigr),
+\]
+which is exact in $X$. So $Q_n$ is an injective left module, and $\Gamma_r(Q)=\bigcup_nQ_n$ is injective because $S$ is left Noetherian (Baer's criterion). The statement for $\Gamma_l$ is symmetric.
+
+(b) Both $\Gamma_l\Gamma_r$ and $\Gamma_r\Gamma_l$ take a bimodule $N$ to $\{x\in N:J_S^nx=xJ_S^n=0\text{ for some }n\}$. By (a), $\Gamma_r(I^\bullet)$ is a bounded below complex of injective left modules, so $\Gamma_l\Gamma_r(I^\bullet)$ represents $R\Gamma_l(\Gamma_r(I^\bullet))$. The cohomology $H^i_r(S)$ of $\Gamma_r(I^\bullet)$ is left torsion by \Cref{lem:H-of-S-torsion} and vanishes outside $[0,d]$ by \Cref{lem:restriction}. For a torsion left module $T$ the map $R\Gamma_l(T)\to T$ is an isomorphism by \Cref{lem:torsion-inj}(c); by induction on the number of nonzero cohomology modules, using truncation triangles, the same holds for every complex with bounded torsion cohomology. Hence the left map in \eqref{eq:twosided} is a quasi-isomorphism, and the right one is a quasi-isomorphism by symmetry.
+\end{proof}
+
+\begin{proposition}\label{prop:tensor}
+For every finitely generated right $S$-module $M$ and every $i$,
+\begin{equation}\label{eq:tensorformula}
+H^i\bigl(M\Lt_S\Kc_S\bigr)\cong H^i_r(M),
+\end{equation}
+and for every finitely generated left $S$-module $N$, $H^i(\Kc_S\Lt_SN)\cong H^i_l(N)$.
+\end{proposition}
+
+\begin{proof}
+If $X^\bullet$ is a bounded complex of finitely generated free right $S$-modules, then the total complex $X^\bullet\otimes_SI^\bullet$ is a bounded below complex of injective right $S$-modules (\Cref{prop:two-sided}(a)) quasi-isomorphic to $X^\bullet$, and $\Gamma_r(X^\bullet\otimes_SI^\bullet)=X^\bullet\otimes_S\Gamma_r(I^\bullet)$ because each $X^j$ is finite free. Hence $R\Gamma_r(X^\bullet)\cong X^\bullet\otimes_S\Kc_S$.
+
+For general $M$ let $X_\bullet\to M$ be a resolution by finitely generated free modules, written as a complex in nonpositive degrees, and let $X^{(n)}$ be its truncation in degrees $-n,\ldots,0$. Its only cohomology besides $H^0=M$ is the syzygy $\Omega=\ker(X_n\to X_{n-1})$ in degree $-n$, so there is a triangle $\Omega[n]\to X^{(n)}\to M\to$. By \Cref{lem:restriction}, $R\Gamma_r(\Omega[n])$ has cohomology only in degrees $\le d-n$. Replacing $\Kc_S$ by its truncation $\tau_{\le d}\Kc_S$, which is quasi-isomorphic, and resolving $\Omega$ by free modules in nonpositive degrees, we see that $\Omega[n]\Lt_S\Kc_S$ also has cohomology only in degrees $\le d-n$. For a given $i$ take $n>d-i$; then $H^i(M\Lt_S\Kc_S)\cong H^i(X^{(n)}\otimes_S\Kc_S)\cong H^i(R\Gamma_r(X^{(n)}))\cong H^i_r(M)$. For left modules we use that $\Kc_S$ also represents $R\Gamma_l(S)$ by \Cref{prop:two-sided}.
+\end{proof}
+
+\begin{proposition}\label{prop:H1-finite}
+For every finitely generated right $S$-module $M$ and every finitely generated left $S$-module $N$,
+\begin{equation}\label{eq:H1finite}
+\dim H^1_r(M)<\infty,\qquad\dim H^1_l(N)<\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \Cref{lem:restriction} we may compute $H^1_r(M)$ over $A$, and $M$ is a finitely generated $A$-module; so it suffices to treat $S=A$, which satisfies \Cref{set:S}. By \Cref{lem:restriction} and \Cref{prop:A}(b), $H^i_r(A)=\varinjlim_n\Ext^i_A(A/\mm^n,A)=0$ for $i\neq d$; hence $\Kc_A\cong\Hc[-d]$ in the derived category of bimodules, where $\Hc=H^d_r(A)$.
+
+Let $A^\circ=\bigcup_n(A/\mm^n)\dual\subseteq A\dual$ be the continuous dual, a left $A$-module via $(a\phi)(x)=\phi(xa)$. We claim that $\Hc\cong A^\circ$ as left modules.
+
+First, $A^\circ$ is an injective hull of $k$. It is torsion, and its socle is $\{\phi:\phi(\mm)=0\}=k$. For injectivity we use Baer's criterion. Let $I\subseteq A$ be a left ideal generated by $x_1,\ldots,x_s$ and $f\colon I\to A^\circ$ left linear, and put $\lambda(x)=f(x)(1)$. Choose $N$ with $f(x_j)(\mm^N)=0$ for all $j$. For $a_j\in\mm^N$ we have $\lambda(\sum_ja_jx_j)=\sum_jf(x_j)(a_j)=0$, so $\lambda$ vanishes on $\mm^NI$, hence on $I\cap\mm^{N+c}$ by \Cref{lem:AR}. Extend $\lambda$ to a functional $\tilde\lambda$ on $A$ vanishing on $\mm^{N+c}$; then $a\mapsto a\tilde\lambda$ is a left linear map $A\to A^\circ$ extending $f$, since $(a\tilde\lambda)(x)=\lambda(xa)=f(xa)(1)=f(a)(x)$ for $a\in I$.
+
+Next, by \Cref{prop:two-sided}, $\Hc$ is also $H^d$ of $R\Gamma_l(A)$. If $T$ is a torsion left module, a homomorphism from $T$ to an injective module lands in its torsion part, which is again injective (\Cref{lem:torsion-inj}); hence $R\Hom_A(T,R\Gamma_l(A))\cong R\Hom_A(T,A)$, that is,
+\[
+\Ext^j_A(T,\Hc)\cong\Ext^{d+j}_A(T,A).
+\]
+For $j=1$ this vanishes because $A$ has injective dimension $d$ (\Cref{prop:A}(a)). As $\Hc$ is torsion, so is its injective hull $E(\Hc)$ (\Cref{lem:torsion-inj}(a)), and $\Ext^1_A(E(\Hc)/\Hc,\Hc)=0$ shows that $\Hc$ is injective. For $j=0$ and $T=k$ we get $\Hom_A(k,\Hc)\cong\Ext^d_A(k,A)$, which is one-dimensional by \Cref{prop:A}(b). The socle of a torsion module is essential, so $\Hc$ is an injective hull of $k$, that is, $\Hc\cong A^\circ$.
+
+Now \eqref{eq:tensorformula} gives $H^1_r(M)\cong H^{1-d}(M\Lt_A\Hc)=\Tor^A_{d-1}(M,\Hc)$, and
+\[
+\Tor^A_{d-1}(M,\Hc)\dual\cong\Ext^{d-1}_A(M,\Hc\dual)\cong\Ext^{d-1}_A(M,A),
+\]
+because $(A^\circ)\dual=\varprojlim_nA/\mm^n=A$ as right $A$-modules by completeness. This is finite-dimensional by \Cref{prop:A}(c), hence so is $H^1_r(M)$. The left case is symmetric.
+\end{proof}
+
+\section{A prime ring of right quotients}\label{sec:C}
+
+The family of two-sided ideals $I$ of $A$ with $A/I$ infinite-dimensional contains $0$; since $A$ is Noetherian, it has a maximal element $\pp$. Fix one and put
+\[
+\Ab=A/\pp,\qquad \nn=\mm\Ab .
+\]
+
+\begin{lemma}\label{lem:Abar}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every nonzero two-sided ideal of $\Ab$ contains a power of $\nn$, and $\nn^s\neq0$ for all $s$.
+\item $\Ab$ is prime and local with $J(\Ab)=\nn$ and $\Ab/\nn=k$, and $\Ab$ with $A\to\Ab$ satisfies \Cref{set:S}.
+\item $\Gamma_r(\Ab)=\Gamma_l(\Ab)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $I\neq0$, then $\Ab/I$ is finite-dimensional by the maximality of $\pp$. It is a local algebra whose radical is the image of $\nn$, and this radical is nilpotent; so $\nn^s\subseteq I$ for some $s$. Since $\Ab$ is infinite-dimensional and $\Ab/\nn^s$ is finite-dimensional, $\nn^s\ne0$. (b) If $I,I'$ are nonzero ideals, then $II'$ contains a nonzero power of $\nn$. The rest is clear. (c) $\Gamma_r(\Ab)$ is a two-sided ideal. If it were nonzero it would contain some $\nn^t$; being finitely generated as a right ideal, it is annihilated on the right by some $\nn^s$, so $\nn^{t+s}=0$, contradicting (a).
+\end{proof}
+
+For $s\ge0$ let $C^{(s)}=\Hom_{\Ab}(\nn^s,\Ab)$ be the space of right $\Ab$-linear maps, and let
+\[
+C=\varinjlim_sC^{(s)},
+\]
+the limit being taken along the restriction maps.
+
+\begin{lemma}\label{lem:C-def}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Composition of maps makes $C$ a ring, and left multiplication embeds $\Ab$ into $C$ as a subring; we identify $\Ab$ with its image. If $f\in C$ is represented on $\nn^s$ and $x\in\nn^s$, then $fx=f(x)$.
+\item $C/\Ab\cong H^1_r(\Ab)$ as left $\Ab$-modules; in particular $C/\Ab$ is finite-dimensional.
+\item There is $e\ge1$ with $C\nn^e+\nn^eC\subseteq\Ab$.
+\item Every nonzero two-sided ideal of $C$ meets $\Ab$ in a nonzero ideal and contains some $\nn^s$. In particular $C$ is prime.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $f\colon\nn^s\to\Ab$ is right linear, then $f(\nn^{s+t})=f(\nn^s)\nn^t\subseteq\nn^t$. Hence for $g$ defined on $\nn^{s'}$ the composite $f\circ g$ is defined on $\nn^{s+s'}$; this is compatible with restriction and associative, and the identity is a unit. If left multiplication by $a\in\Ab$ is zero on some $\nn^s$, then $a\in\Gamma_r(\Ab)=0$. For $x\in\nn^s$ and $y\in\Ab$ we have $f(xy)=f(x)y$, which is the identity $fx=f(x)$ in $C$.
+
+(b) Apply $\Hom_{\Ab}(-,\Ab)$ to $0\to\nn^s\to\Ab\to\Ab/\nn^s\to0$ and pass to the direct limit over $s$. Since $\varinjlim_s\Hom_{\Ab}(\Ab/\nn^s,\Ab)=\Gamma_r(\Ab)=0$ and $\Ext^1_{\Ab}(\Ab,\Ab)=0$, we obtain an exact sequence $0\to\Ab\to C\to H^1_r(\Ab)\to0$ of left $\Ab$-modules. By \Cref{lem:Abar}(b) and \Cref{prop:H1-finite} the last term is finite-dimensional.
+
+(c) $C/\Ab$ is a finite-dimensional $\Ab$-bimodule, so it is annihilated on both sides by a power of $\nn$ (\Cref{lem:S-basic}(c)).
+
+(d) Let $0\neq f\in I$, represented on $\nn^s$. Choose $x\in\nn^s$ with $f(x)\neq0$; then $fx=f(x)$ is a nonzero element of $I\cap\Ab$, which is an ideal of $\Ab$ and contains some $\nn^t$ by \Cref{lem:Abar}(a). If $II'=0$ for nonzero ideals of $C$, then $(I\cap\Ab)(I'\cap\Ab)=0$, contradicting \Cref{lem:Abar}(b).
+\end{proof}
+
+Note that $C$ is finitely generated as a left and as a right $\Ab$-module, hence as an $A$-module. We fix $e$ as in \Cref{lem:C-def}(c) and define
+\[
+C_i=\nn^i\ (i\ge1),\qquad C_i=C\ (i\le0),\qquad J=J(C),\qquad D=C/J .
+\]
+For a right $C$-module $M$ we have $M\mm^i=M\nn^i=MC_i$ for $i\ge1$, and similarly on the left.
+
+\begin{lemma}\label{lem:C-filtration}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $CC_{i+e}+C_{i+e}C\subseteq C_i$ for all $i$, and $C_{i+2e}\subseteq CC_{i+2e}C\subseteq C_i$ for $i\ge1$.
+\item $C_uC_v\subseteq C_{u+v-e}$ for all $u,v$, and $C_uC_v=C_{u+v}$ for $u,v\ge1$.
+\item $C_i\subseteq J$ for $i>e$; hence $C_{(e+1)t}\subseteq J^t$ for all $t$.
+\item For every $i$ there is $t$ with $J^t\subseteq C_i$.
+\item $C$ with $A\to\Ab\subseteq C$ satisfies \Cref{set:S}. In particular $C$ is left and right Noetherian, $D$ is a finite-dimensional semisimple algebra, and $C$ is complete and separated in its $J$-adic topology.
+\item $C_i\subseteq C\mm^i\cap\mm^iC$ and $C\mm^i+\mm^iC\subseteq C_{i-e}$ for $i\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $i\ge1$, $C\nn^{i+e}=C\nn^e\nn^i\subseteq\Ab\nn^i=\nn^i$, and similarly on the right; for $i\le0$ there is nothing to prove. The second chain follows by applying the first twice. (b) follows from (a). (c) For $x\in C_i$ and $c\in C$ we have $xc\in\nn^{i-e}\nn^eC\subseteq\nn^{i-e}\Ab\subseteq\nn$, so $1-xc$ is a unit of the local ring $\Ab$; hence $x\in J$. (d) The ideal $I=CC_{i+2e}C$ is contained in $C_i$ and has finite codimension, since $I\supseteq\nn^{i+2e}$ and $C/\Ab$, $\Ab/\nn^{i+2e}$ are finite-dimensional. The image of $J$ in the finite-dimensional algebra $C/I$ lies in its radical, which is nilpotent. (e) Condition (i) has been noted, (ii) is (c) and (d) since $\varphi(\mm^i)=\nn^i=C_i$, and (iii) holds because $C/C_{e+1}$ is finite-dimensional and $C_{e+1}\subseteq J$. Then $D$ is finite-dimensional with zero radical, and completeness follows from \Cref{lem:S-basic}(b). (f) $\nn^i\subseteq C\nn^i\cap\nn^iC$, and $C\nn^i+\nn^iC\subseteq C_{i-e}$ by (a).
+\end{proof}
+
+\begin{lemma}\label{lem:C-vanishing}
+\begin{equation}\label{eq:C-vanishing}
+H^0_r(C)=H^1_r(C)=H^0_l(C)=H^1_l(C)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\Gamma_r(C)$ is a two-sided ideal. If it were nonzero it would contain some $\nn^t$ (\Cref{lem:C-def}(d)) and, being finitely generated, be annihilated on the right by some $J^s\supseteq C_{(e+1)s}$; then $\nn^{t+(e+1)s}=0$, which is false. Similarly $\Gamma_l(C)=0$.
+
+By \Cref{lem:restriction}, applied to $C$ and to $\Ab$, both $H^1_r$ computed over $C$ and $H^1_r$ computed over $\Ab$ agree with $\varinjlim_n\Ext^1_A(A/\mm^n,-)$; so $H^1_r(C)=\varinjlim_s\Ext^1_{\Ab}(\Ab/\nn^s,C)$, which is the cokernel of $C\to\varinjlim_s\Hom_{\Ab}(\nn^s,C)$. Let $\psi\colon\nn^s\to C$ be right $\Ab$-linear. Then $\psi(\nn^{s+e})=\psi(\nn^s)\nn^e\subseteq C\nn^e\subseteq\Ab$, so the restriction of $\psi$ to $\nn^{s+e}$ is an element $f\in C^{(s+e)}$, and by \Cref{lem:C-def}(a) it agrees with left multiplication by $f$ on $\nn^{s+e}$. Hence $H^1_r(C)=0$. Finally $H^1_l(C)\cong H^1(\Kc_C)\cong H^1_r(C)$ by \Cref{prop:two-sided}.
+\end{proof}
+
+\begin{lemma}\label{lem:C-centre}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every nonzero two-sided ideal of $C$ has finite codimension, and $C$ has no nonzero finite-dimensional sub-bimodule.
+\item The centre of $C$ is $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A nonzero ideal contains some $\nn^s$, and $C/\nn^s$ is finite-dimensional. A nonzero finite-dimensional sub-bimodule would be an ideal of finite codimension, forcing $C$ to be finite-dimensional.
+
+(b) Let $Z(C)$ be the centre and suppose $0\neq z\in Z(C)\cap J$. Then $zC$ is a nonzero ideal, so $C/zC$ is finite-dimensional. Since $z$ is central, each $z^iC/z^{i+1}C$ is a quotient of $C/zC$, so $\dim C/z^nC\le n\dim C/zC$. Choose $t$ with $J^t\subseteq C_1=\nn$ (\Cref{lem:C-filtration}(d)). Then $z^t\in\nn$ and $z^{tn}C=Cz^{tn}\subseteq C\nn^n=C\mm^n$, so $\dim C/C\mm^n\le tn\dim C/zC$. As $C$ is an infinite-dimensional finitely generated right $A$-module, this contradicts \Cref{lem:no-linear-growth}. Hence $Z(C)\cap J=0$ and $Z(C)$ embeds into $D$, so it is finite-dimensional. It is a commutative domain because $C$ is prime, hence a finite field extension of $k$, which is algebraically closed.
+\end{proof}
+
+\begin{lemma}\label{lem:C-bimodule-maps}
+Let $I$ be a nonzero two-sided ideal of $C$. Every homomorphism of bimodules $I\to C$ is multiplication by an element of $k$.
+\end{lemma}
+
+\begin{proof}
+First, $\Ext^1_C(T,C)=0$ for every right $C$-module $T$ of finite length. Indeed, let $I^\bullet$ be an injective resolution of $C_C$. As $T$ is torsion, $\Hom_C(T,I^\bullet)=\Hom_C(T,X^\bullet)$ with $X^\bullet=\Gamma_r(I^\bullet)$, whose cohomology vanishes in degrees $0$ and $1$ by \eqref{eq:C-vanishing}. If $f\colon T\to X^1$ satisfies $d^1f=0$, then $f(T)\subseteq\ker d^1=d^0(X^0)$, and since $d^0$ is injective, $f=d^0g$ with $g=(d^0)^{-1}f$.
+
+Now let $\psi\colon I\to C$ be a bimodule map. Since $C/I$ has finite length (\Cref{lem:C-centre}(a)), $\psi$ extends to a right linear map $C\to C$, so $\psi(x)=cx$ for some $c\in C$. For $y\in C$ and $x\in I$, $cyx=\psi(yx)=y\psi(x)=ycx$, so $(cy-yc)I=0$. The left annihilator of $I$ is a two-sided ideal annihilating $I$, hence zero since $C$ is prime. So $c$ is central and $c\in k$ by \Cref{lem:C-centre}(b).
+\end{proof}
+
+\begin{proposition}\label{prop:independence}
+Let $r_1,\ldots,r_q\in C$ be linearly independent over $k$. Then the sub-bimodule of $C^q$ generated by $(r_1,\ldots,r_q)$ contains $(C_N)^q$ for some $N\ge1$. Equivalently, for every $i\le q$ and every $f\in C_N$ there are finitely many $c_\lambda,c'_\lambda\in C$ with
+\begin{equation}\label{eq:independence}
+\sum_\lambda c_\lambda r_lc'_\lambda=\delta_{il}f\qquad(l=1,\ldots,q).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We argue by induction on $q$. For $q=1$, $Cr_1C$ is a nonzero ideal and contains some $C_N$ by \Cref{lem:C-def}(d). Let $q\ge2$, let $X\subseteq C^q$ be the sub-bimodule generated by $(r_1,\ldots,r_q)$, and let $\pi\colon X\to C^{q-1}$ be the projection to the first $q-1$ coordinates. By induction $\pi(X)\supseteq(C_{N'})^{q-1}$; choose $s$ with $J^s\subseteq C_{N'}$, and note $J^s\neq0$.
+
+Suppose $\ker\pi=0$. Then there is a bimodule map $\psi\colon\pi(X)\to C$ with $x_q=\psi(x_1,\ldots,x_{q-1})$ for all $x\in X$. For $l<q$, the restriction of $\psi$ to the $l$-th copy of $J^s$ in $(J^s)^{q-1}\subseteq\pi(X)$ is multiplication by some $\lambda_l\in k$ (\Cref{lem:C-bimodule-maps}). The map $\psi-\sum_l\lambda_l\mathrm{pr}_l$ vanishes on $(J^s)^{q-1}$ and therefore induces a bimodule map from the finite-dimensional bimodule $\pi(X)/(J^s)^{q-1}$ to $C$, whose image is zero by \Cref{lem:C-centre}(a). Applying $\psi=\sum_l\lambda_l\mathrm{pr}_l$ to $(r_1,\ldots,r_{q-1})$ gives $r_q=\sum_{l<q}\lambda_lr_l$, a contradiction.
+
+Hence $\ker\pi=0^{q-1}\times I$ for a nonzero ideal $I$ of $C$. Then $\dim C^q/X\le\dim C^{q-1}/\pi(X)+\dim C/I<\infty$, so the left module $C^q/X$ is annihilated by some $J^{s'}$ (\Cref{lem:S-basic}(c)), that is, $(J^{s'})^q\subseteq X$. Choose $N$ with $C_N\subseteq J^{s'}$.
+\end{proof}
+
+\section{A bimodule controlling both sides}\label{sec:W}
+
+\begin{proposition}\label{prop:W}
+There is a $C$-bimodule $W$ of cardinality at most $2^{\aleph_0}$ with the following properties.
+\begin{enumerate}[label=(W\arabic*)]
+\item $JW=W=WJ$.
+\item For every finitely generated right $C$-module $M$, $\Tor_1^C(M,W)$ is finite-dimensional, and it is zero if $M$ has finite length.
+\item For every finitely generated left $C$-module $N$, $\Tor_1^C(W,N)$ is finite-dimensional, and it is zero if $N$ has finite length.
+\item $0<\dim\Tor_2^C(D,W)<\infty$.
+\end{enumerate}
+\end{proposition}
+
+We need two auxiliary facts.
+
+\begin{lemma}\label{lem:minimal}
+Let $\Gamma$ be a ring and $\Ic^\bullet$ a complex of injective $\Gamma$-modules with $\Ic^j=0$ for $j<j_0$. Then $\Ic^\bullet$ is the direct sum of a complex $\Ic'^\bullet$ of injective modules in which $\ker(d^j)$ is essential in $\Ic'^j$ for every $j$, and of a contractible complex.
+\end{lemma}
+
+\begin{proof}
+We modify the complex degree by degree, starting with $j=j_0$. Let $Z=\ker d^j\subseteq\Ic^j$, choose an injective hull $E\subseteq\Ic^j$ of $Z$ and a complement, $\Ic^j=E\oplus Q$. As $Q\cap Z=0$, $d^j$ maps $Q$ isomorphically onto $d^j(Q)$, which is injective; choose a retraction $\pi$ of $\Ic^{j+1}$ onto $d^j(Q)$. Put $K=\ker(\pi d^j)$ and $Y=\ker\pi$. Then $\Ic^j=K\oplus Q$, $\Ic^{j+1}=Y\oplus d^j(Q)$, $d^{j-1}(\Ic^{j-1})\subseteq Z\subseteq K$, $d^j(K)\subseteq Y$ and $d^{j+1}d^j(Q)=0$. So the complex is the direct sum of the complex obtained by replacing $\Ic^j,\Ic^{j+1}$ by $K,Y$ and of the contractible complex $Q\to d^j(Q)$. The projection along $Q$ maps $K$ isomorphically onto $E$ and is the identity on $Z$, so $Z$ is essential in $K$. Proceeding with $j+1,j+2,\ldots$, each degree is changed at most twice, and the result is as claimed.
+\end{proof}
+
+\begin{lemma}\label{lem:dual-flat}
+Let $Q$ be an injective right $C$-module. Then $Q\dual$ is a flat left $C$-module, and $M\otimes_CQ\dual\cong\Hom_C(M,Q)\dual$ naturally for every finitely generated right $C$-module $M$. The same holds with the sides exchanged.
+\end{lemma}
+
+\begin{proof}
+The natural map $M\otimes_CQ\dual\to\Hom_C(M,Q)\dual$, $m\otimes\phi\mapsto(f\mapsto\phi(f(m)))$, is an isomorphism for $M=C$. Both sides are right exact in $M$ because $\Hom_C(-,Q)$ is exact, so it is an isomorphism for every finitely presented $M$, and $C$ is right Noetherian. The right-hand side is exact in $M$, so $Q\dual$ is flat.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:W}]
+\emph{Step 1: a minimal injective complex.} Let $\Kc=\tau_{\le d}\Kc_C$, a complex of $C$-bimodules in degrees $0,\ldots,d$ quasi-isomorphic to $\Kc_C$ (\Cref{prop:two-sided}, \Cref{lem:restriction}). Its dual $\Kc\dual$ is a complex of bimodules in degrees $-d,\ldots,0$. Let $\Kc\dual\to\Ic^\bullet$ be an injective resolution in the category of bimodules with $\Ic^j=0$ for $j<-d$; by \Cref{lem:minimal} we may assume that $\ker(d^j)$ is an essential sub-bimodule of $\Ic^j$ for every $j$. By \Cref{prop:two-sided}(a) every $\Ic^j$ is injective as a left and as a right module.
+
+\emph{Step 2: duality.} For every finitely generated right $C$-module $M$ and every $i$,
+\begin{equation}\label{eq:dualHom}
+H^{-i}\Hom_C(M,\Ic^\bullet)\cong H^i_r(M)\dual ,
+\end{equation}
+and similarly $H^{-i}\Hom_C(N,\Ic^\bullet)\cong H^i_l(N)\dual$ for finitely generated left modules $N$. Indeed, let $X_\bullet\to M$ be a resolution by finitely generated free modules. Since $\Ic^\bullet$ is a bounded below complex of injective right modules quasi-isomorphic to $\Kc\dual$, the complexes $\Hom_C(M,\Ic^\bullet)$, $\Hom_C(X_\bullet,\Ic^\bullet)$ and $\Hom_C(X_\bullet,\Kc\dual)\cong(X_\bullet\otimes_C\Kc)\dual$ are quasi-isomorphic, and $H^i(X_\bullet\otimes_C\Kc)\cong H^i_r(M)$ by \Cref{prop:tensor}. The left case uses the left half of \Cref{prop:tensor}.
+
+\emph{Step 3: no socle in negative degrees.} For $j<0$, $\Ic^j$ has no simple right submodule and no simple left submodule. We prove this for right submodules by induction on $j\ge-d$. The right socle of $\Ic^j$ is a sub-bimodule. If it is nonzero, it meets the essential sub-bimodule $\ker d^j$, and the intersection contains a simple right module $T$. By induction $\Hom_C(T,\Ic^{j-1})=0$, so the inclusion $T\to\ker d^j$ represents a nonzero class in $H^j\Hom_C(T,\Ic^\bullet)$. By \eqref{eq:dualHom} this class lies in $H^{-j}_r(T)\dual$, which is zero because $-j>0$ and $T$ is torsion (\Cref{lem:torsion-inj}(c)). The left case is the same.
+
+\emph{Step 4: a flat complex.} Put $\Fc^i=(\Ic^{-i})\dual$, with the dual differentials, a complex in degrees $\le d$. By \Cref{lem:dual-flat} every $\Fc^i$ is flat as a left and as a right module. Its cohomology is $H^i(\Fc^\bullet)\cong H^{-i}(\Ic^\bullet)\dual\cong H^i(\Kc)^{\vee\vee}$, which vanishes for $i\le1$ by \eqref{eq:C-vanishing}. Let
+\[
+W_0=\coker(\Fc^1\to\Fc^2).
+\]
+Then $\cdots\to\Fc^0\to\Fc^1\to\Fc^2\to W_0\to0$ is a flat resolution of $W_0$ on both sides.
+
+\emph{Step 5: the $\Tor$ groups of $W_0$.} Let $M$ be a finitely generated right module. By \Cref{lem:dual-flat}, $M\otimes_C\Fc^\bullet\cong\Hom_C(M,\Ic^{-\bullet})\dual$, so by \eqref{eq:dualHom}
+\begin{equation}\label{eq:TorW0}
+\Tor^C_j(M,W_0)\cong H^{2-j}(M\otimes_C\Fc^\bullet)\cong H^{2-j}_r(M)^{\vee\vee}\qquad(j=1,2),
+\end{equation}
+and similarly on the left. Moreover $D\otimes_C\Fc^2\cong\Hom_C(D,\Ic^{-2})\dual=0$ by Step~3, because $D$ is semisimple; as $\Fc^2$ maps onto $W_0$, we get $W_0/JW_0=D\otimes_CW_0=0$, and similarly $W_0J=W_0$. By \eqref{eq:H1finite} and \Cref{lem:torsion-inj}(c), $\Tor_1^C(M,W_0)\cong H^1_r(M)^{\vee\vee}$ is finite-dimensional and vanishes when $M$ has finite length, and $\Tor_2^C(D,W_0)\cong H^0_r(D)^{\vee\vee}=D^{\vee\vee}$ is finite-dimensional and nonzero. So $W_0$ has the properties (W1)--(W4).
+
+\emph{Step 6: cardinality.} The ring $C$ has cardinality at most $2^{\aleph_0}$: as a vector space it is a product of countably many finite-dimensional spaces (\Cref{lem:C-filtration}(e)), and $|k|=2^{\aleph_0}$. Call a sub-bimodule $W\subseteq W_0$ \emph{pure} if every finite system of equations $\sum_jc_{ij}y_j=w_i$, and every finite system $\sum_jy_jc_{ji}=w_i$, with $c_{ij}\in C$ and $w_i\in W$, that has a solution in $W_0$ has a solution in $W$. Fix a resolution of $D$ by finitely generated free right modules and a cycle in the second term tensored with $W_0$ representing a nonzero element of $\Tor_2^C(D,W_0)$. Let $W^{(0)}$ be the sub-bimodule generated by the finitely many entries of this cycle, and let $W^{(m+1)}$ be the sub-bimodule generated by $W^{(m)}$ and by one solution of each solvable finite system as above with right-hand sides in $W^{(m)}$. There are at most $2^{\aleph_0}$ such systems, so $W=\bigcup_mW^{(m)}$ has cardinality at most $2^{\aleph_0}$, and it is pure.
+
+Let $X_\bullet\to M$ be a resolution by finitely generated free right modules, so that $X_i\otimes_CW=W^{n_i}$ and the differentials are given by matrices acting from the left. If a cycle of $X_i\otimes_CW$ is a boundary in $X_i\otimes_CW_0$, the corresponding linear system is solvable in $W_0$, hence in $W$. So $\Tor_i^C(M,W)\to\Tor^C_i(M,W_0)$ is injective for $i\ge1$, and similarly on the left; and the chosen cycle shows that $\Tor_2^C(D,W)\neq0$. Hence $W$ satisfies (W2)--(W4). For (W1), let $J=\sum_lg_lC$ with finitely many $g_l$. Then $W_0=JW_0=\sum_lg_lW_0$, so every $w\in W$ satisfies a solvable system $w=\sum_lg_ly_l$, which is solvable in $W$; thus $JW=W$, and $WJ=W$ in the same way.
+\end{proof}
+
+\section{A derivation recording coefficients}\label{sec:derivation}
+
+\subsection{Coordinates}\label{subsec:coordinates}
+
+On $A$ we use the filtration $(\mm^i)_{i\ge0}$, and on $C$ the three filtrations $(C_i)$, $(C\mm^i)$ and $(\mm^iC)$, $i\ge0$. Each of them is separated and complete with finite-dimensional graded pieces (\Cref{prop:A-structure}, \Cref{lem:C-filtration}). For each of them choose a $k$-basis of every graded piece and lift it into the filtration step; the lifted elements of the $i$-th graded piece are the \emph{basis elements of degree $i$}. Every element $x$ is then uniquely a convergent sum $\sum_{i\ge0}x_i$ with $x_i$ in the span of the basis elements of degree $i$; the coefficients of the $x_i$ are the \emph{coordinates} of $x$ in the given system. For vectors and matrices we use the coordinates of the entries. Unless said otherwise, coordinates of elements of $C$ refer to the filtration $(C_i)$. By \Cref{lem:C-filtration} we have:
+\begin{enumerate}[label=(C\arabic*)]
+\item The coordinates of degree $\le t$ of an element of $C$ in one of the three systems are fixed linear combinations of its coordinates of degree $\le t+e$ in any other system. The coordinates of degree $\le t$ of the image in $C$ of $a\in A$ are fixed linear combinations of the coordinates of $a$ of degree $\le t$.
+\item For the products $C\times C\to C$, $A\times A\to A$, $C\times A\to C$ and $A\times C\to C$, computed in the systems $(C_i)$, $(\mm^i)$, $(C\mm^i)$ and $(\mm^iC)$ respectively, each coordinate of a product is a finite sum of products of a coordinate of each factor with a fixed scalar.
+\item $C_uC_v\subseteq C_{u+v-e}$ for all $u,v\ge0$; $C_uC_v=C_{u+v}$ for $u,v\ge1$; $(C\mm^u)\mm^v\subseteq C\mm^{u+v}$ and $\mm^u(\mm^vC)\subseteq\mm^{u+v}C$.
+\end{enumerate}
+The fixed scalars occurring in (C1) and (C2) are called \emph{structure constants}; there are countably many.
+
+We fix once and for all an exact sequence of right $C$-modules
+\begin{equation}\label{eq:resD}
+C^t\xrightarrow{\;T\;}C^s\xrightarrow{\;B\;}C^r\xrightarrow{\;a\;}C\longrightarrow D\to0,
+\end{equation}
+given by matrices $T$, $B$ and a row $a=(a_1,\ldots,a_r)$, and a finite subset of $\nn$ generating $\nn$ both as a left and as a right ideal of $\Ab$. For $l\ge1$ the products of $l$ elements of this subset, called \emph{words of length $l$}, generate $C_l=\nn^l$ as a left and as a right $\Ab$-module. Let $k^{(0)}\subseteq k$ be the subfield generated by the structure constants and by the coordinates of the entries of $T$, $B$, $a$ and of the chosen generators of $\nn$; it is countable.
+
+\subsection{Subfields}
+
+Recall that $k$ is an algebraic closure of $\mathbb F_5(X_\xi:\xi<2^{\aleph_0})$. As $k^{(0)}$ is countable, it is algebraic over the subfield generated by countably many $X_\xi$. Choose distinct indices $\xi_1,\xi_2,\ldots$ outside this countable set, put $z_n=X_{\xi_n}$, and let $k_n$ be the algebraic closure in $k$ of the subfield generated by all $X_\xi$ with $\xi\notin\{\xi_m:m\ge n\}$. Then
+\[
+k^{(0)}\subseteq k_1\subseteq k_2\subseteq\cdots,\qquad k=\bigcup_nk_n,\qquad z_m\in k_n\ (m<n),
+\]
+and $z_n$ is transcendental over $k_n$; in particular distinct powers of $z_n$ are linearly independent over $k_n$.
+
+For a subfield $K$ with $k^{(0)}\subseteq K\subseteq k$ let $C_K$ (resp.\ $A_K$) be the set of elements of $C$ (resp.\ $A$) all of whose coordinates lie in $K$; by (C1) this does not depend on the coordinate system. By (C2), $C_K$ is a $K$-subalgebra of $C$, and it contains $T$, $B$, $a$ and the words. An element with only finitely many nonzero coordinates lies in some $C_{k_m}$, so $\bigcup_mC_{k_m}$ is dense in $C$.
+
+For every $n$ fix a $k_n$-linear map $\pi_n\colon k\to k_n$ which is the identity on $k_n$, and apply it to the coordinates of elements and vectors over $C$. By (C2), $\pi_n(Xy)=X\pi_n(y)$ and $\pi_n(yX)=\pi_n(y)X$ whenever $X$ is a matrix over $C_{k_n}$, and $\pi_n(C_i)\subseteq C_i$.
+
+For $c\in C$, an \emph{approximating sequence} is a sequence $(c_n)$ with $c_n\in C_{k_n}$ such that for every $u$, eventually $c-c_n\in C_u$. Truncations of $c$ provide approximating sequences, and if $c\in C_u$ we may take all $c_n\in C_u$.
+
+\subsection{The bimodule $P$}
+
+Put $d_n=n^2$. Let $\mathcal N$ be the space of sequences $(p_n)_{n\ge1}$ with $p_n\in C_{k_n}$ for which there is $c\in\mathbb Z$ with $p_n\in C_{d_n-c}$ eventually, and let $\mathcal N_0\subseteq\mathcal N$ be the subspace of sequences such that for every $\tau\in\mathbb Z$, eventually $p_n\in C_{d_n+\tau}$. Let
+\begin{equation}\label{eq:P}
+P=\mathcal N/\mathcal N_0 ,
+\end{equation}
+and for $\ell\in\mathbb Z$ let $P_\ell\subseteq P$ be the subspace of classes represented by sequences with $p_n\in C_{d_n+\ell}$ eventually. Then $P=\bigcup_\ell P_\ell$, $P_{\ell+1}\subseteq P_\ell$, and $\bigcap_\ell P_\ell=0$: if $[p]\in P_\ell$ for all $\ell$, then for every $\ell$ we have $p_n\in C_{d_n+\ell}$ eventually, so $p\in\mathcal N_0$.
+
+For $c\in C$ with approximating sequence $(c_n)$ put $c[(p_n)]=[(c_np_n)]$ and $[(p_n)]c=[(p_nc_n)]$. This is well defined: $c_np_n\in C_{k_n}$, the sequence lies in $\mathcal N$ by (C3), $\mathcal N_0$ is preserved, and two approximating sequences give results differing by an element of $\mathcal N_0$. In this way $P$ is a $C$-bimodule with $C_iP_\ell+P_\ell C_i\subseteq P_{\ell+i-e}$ for $i\ge0$.
+
+\begin{lemma}\label{lem:P-flat}
+$P$ is flat as a left and as a right $C$-module.
+\end{lemma}
+
+\begin{proof}
+We show flatness as a left module. Let $\Phi$ be an $l\times q$ matrix over $C$ and $\Psi$ a $q\times q'$ matrix whose columns generate the right kernel of $\Phi$ in $C^q$. We must show that every $v\in P^q$ with $\Phi v=0$ lies in $\Psi P^{q'}$. Let $(v_n)$ represent $v$, with $v_n\in C^q_{d_n-c}$ eventually. Since $\Phi v=0$, there are integers $\tau_n\to\infty$ with $\Phi v_n\in C^l_{d_n+\tau_n}$. By \Cref{lem:AR} and \Cref{lem:C-filtration}(f), applied to the right $A$-modules $\Phi C^q\subseteq C^l$ and $\ker\Phi\subseteq C^q$, there are $u_n\in C^q_{d_n+\tau_n-c'}$ with $\Phi u_n=\Phi v_n$, and $w_n\in C^{q'}_{d_n-c''}$ with $v_n-u_n=\Psi w_n$, for constants $c',c''$. Let $(\Psi_n)$ be an approximating sequence for $\Psi$. Applying $\pi_n$ to $v_n=\Psi_nw_n+(\Psi-\Psi_n)w_n+u_n$ gives
+\[
+v_n=\Psi_n\pi_n(w_n)+\pi_n\bigl((\Psi-\Psi_n)w_n+u_n\bigr),
+\]
+where the last term is eventually in $C^q_{d_n+\tau}$ for every $\tau$. Hence $v=\Psi\,[(\pi_n(w_n))]$. The right case is symmetric.
+\end{proof}
+
+\subsection{The subring $R$ and the derivation}
+
+\begin{definition}\label{def:R}
+Let $R\subseteq C$ be the set of $x\in C$ for which there is $c\in\mathbb Z$ such that for every $\tau\in\mathbb Z$, eventually there are $x^0_n,p_n\in C_{k_n}$ with
+\begin{equation}\label{eq:R}
+p_n\in C_{d_n-c}\qquad\text{and}\qquad x-x^0_n-z_np_n\in C_{d_n+\tau}.
+\end{equation}
+An element $a\in A$ is \emph{admissible} if the same holds with $C$, $C_i$ and $C_{k_n}$ replaced by $A$, $\mm^i$ and $A_{k_n}$.
+\end{definition}
+
+If $x^0_n+z_np_n$ and $y^0_n+z_nq_n$ both satisfy \eqref{eq:R} for the same $\tau$, then $(x^0_n-y^0_n)+z_n(p_n-q_n)\in C_{d_n+\tau}$; since all coordinates of $x^0_n-y^0_n$ and of $p_n-q_n$ lie in $k_n$ and $1,z_n$ are linearly independent over $k_n$, we get $p_n-q_n\in C_{d_n+\tau}$. Choosing, for $n$ in successive intervals, representations for $\tau=1,2,3,\ldots$, we obtain single sequences $(x^0_n)$, $(p_n)$ satisfying \eqref{eq:R} for every $\tau$ eventually, and the class $[(p_n)]\in P$ does not depend on the choices. We define
+\[
+\delta\colon R\to P,\qquad\delta x=[(p_n)] .
+\]
+By (C1) the image in $C$ of an admissible element of $A$ lies in $R$.
+
+\begin{lemma}\label{lem:R-algebra}
+$R$ is a $k$-subalgebra of $C$ containing $C_{k_m}$ for every $m$; in particular $R$ and $\ker\delta$ are dense in $C$, and $T$, $B$, $a$ and all words lie in $\ker\delta$. The map $\delta$ is a $k$-linear derivation.
+\end{lemma}
+
+\begin{proof}
+If $x\in C_{k_m}$, take $x^0_n=x$ and $p_n=0$ for $n\ge m$; so $C_{k_m}\subseteq\ker\delta$. Each $\lambda\in k$ lies in some $k_m$, which gives $k$-linearity. Let $x,y\in R$ with representations $x^0_n+z_np_n$ and $y^0_n+z_nq_n$. Note that $(x^0_n)$ is an approximating sequence for $x$. Then
+\[
+xy-x^0_ny^0_n-z_n(p_ny^0_n+x^0_nq_n)-z_n^2p_nq_n
+\]
+is eventually in $C_{d_n+\tau-e}$ for every $\tau$, by (C3). As $p_nq_n\in C_{2d_n-2c-e}$ and $2d_n-2c-e\ge d_n+\tau$ eventually, the last term may be dropped. Hence $xy\in R$ and $\delta(xy)=[(p_ny^0_n+x^0_nq_n)]=\delta(x)y+x\delta(y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:integrate}
+Let $\ell\in\mathbb Z$ and $v\in P_\ell$, and let $(v_n)$ be a representative with $v_n\in C_{d_n+\ell}$ for $n\ge N$. Then
+\begin{equation}\label{eq:integrate}
+y=\sum_{n\ge N}z_nv_n\in R,\qquad\delta y=v,\qquad y\in C_{d_N+\ell}.
+\end{equation}
+In particular every element of $P$, and every vector over $P$, is $\delta$ of elements of $R$ lying in arbitrarily deep $C_i$.
+\end{lemma}
+
+\begin{proof}
+The series converges since $d_n\to\infty$. For $n\ge N$ put $y^0_n=\sum_{N\le m<n}z_mv_m$, which lies in $C_{k_n}$ because $z_m\in k_n$ and $v_m\in C_{k_m}\subseteq C_{k_n}$ for $m<n$. Then $y-y^0_n-z_nv_n=\sum_{m>n}z_mv_m\in C_{d_{n+1}+\ell}$, and $d_{n+1}-d_n=2n+1\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:linear-ode}
+Let $\mathbf p$ be a $q\times q$ matrix over $P$ and $v\in P^q$. Then there is $y\in R^q$ with
+\begin{equation}\label{eq:linear-ode}
+\delta y+\mathbf py=v .
+\end{equation}
+Similarly, for a row $v$ there is a row $y$ over $R$ with $\delta y+y\mathbf p=v$.
+\end{lemma}
+
+\begin{proof}
+Let $c_0,c_p$ be such that $v\in P^q_{-c_0}$ and the entries of $\mathbf p$ lie in $P_{-c_p}$; then $\mathbf py\in P^q_{u-c_p-e}$ for $y\in C^q_u$. Put $v_0=v$ and $\ell_0=-c_0$, $\ell_i=i$ for $i\ge1$. Inductively, given $v_i\in P^q_{\ell_i}$, choose a representative $(v_{i,n})_n$ with $v_{i,n}\in C^q_{d_n+\ell_i}$ for $n\ge N_i$ and $v_{i,n}=0$ for $n<N_i$, where $N_i>\max(N_{i-1},i)$ is so large that $y_i=\sum_nz_nv_{i,n}$ lies in $C^q_{i+1+c_p+e}$. By \Cref{lem:integrate}, $y_i\in R^q$ and $\delta y_i=v_i$. Put $v_{i+1}=-\mathbf py_i\in P^q_{i+1}$.
+
+We cannot assume that $\delta$ commutes with infinite sums, so we argue directly. Put $v'_n=\sum_{i:N_i\le n}v_{i,n}$, a finite sum since $N_i>i$; then $v'_n\in C^q_{k_n}\cap C^q_{d_n-c_0}$. In each fixed degree only finitely many terms $z_nv_{i,n}$ contribute, so $y=\sum_iy_i=\sum_nz_nv'_n$, and by \Cref{lem:integrate}, $y\in R^q$ with $\delta y=[(v'_n)]$. For every $m$, $[(v'_n)]-\sum_{i\le m}v_i$ is represented by $\sum_{i>m}v_{i,n}\in C^q_{d_n+m+1}$, so it lies in $P^q_{m+1}$. Moreover $\mathbf p\sum_{i\le m}y_i=-\sum_{i=1}^{m+1}v_i$ and $\mathbf p(y-\sum_{i\le m}y_i)\in P^q_{m+1}$. Adding up,
+\[
+\delta y+\mathbf py-v\in P^q_{m+1}+P^q_{m+1}-v_{m+1}\subseteq P^q_{m+1}
+\]
+for every $m$. As $\bigcap_mP_m=0$, \eqref{eq:linear-ode} follows. The row version is the same.
+\end{proof}
+
+\subsection{Linear equations over $R$}
+
+\begin{proposition}\label{prop:R-linear}
+Let $L$ be an $l\times q$ matrix over $R$.
+\begin{enumerate}[label=(\alph*)]
+\item If $b\in R^l$ and $Lx=b$ has a solution $x\in C^q$, then it has a solution $x\in R^q$.
+\item The right $C$-module $\ker(L\colon C^q\to C^l)$ is generated by finitely many elements of $R^q$.
+\end{enumerate}
+The analogous statements for rows ($yL=b$ and left kernels) also hold.
+\end{proposition}
+
+\begin{proof}
+(a) Filter $C^l$ by $G_i=(C\mm^i)^l$ for $i\ge0$, and regard $Y=LC^q$ as a finitely generated right $A$-submodule. Then $\gr C^l=\bigoplus_iG_i/G_{i+1}$ is a finitely generated graded $\gr A$-module, and the initial forms of the elements of $Y$ generate a graded submodule $\gr Y$. If $Y=0$ there is nothing to prove. Otherwise choose $g_j=Lu_j\in Y$ ($1\le j\le s$) of orders $e_j$ whose initial forms generate $\gr Y$. Replacing $u_j$ by a truncation $u'_j$ with $L(u_j-u'_j)\in G_{e_j+1}$ does not change the initial forms, so we may assume that $u_j$ has finitely many nonzero coordinates; then $u_j\in C^q_{k_{m}}\subseteq R^q$ for some $m$, and $g_j\in R^l$. For each $\nu\ge0$ consider the linear map
+\[
+\mu_\nu\colon\bigoplus_{j:e_j\le\nu}\gr_{\nu-e_j}A\longrightarrow\gr_\nu C^l,\qquad(\bar w_j)\mapsto\sum_j\ini(g_j)\bar w_j ,
+\]
+whose image is $(\gr Y)_\nu$. In the coordinate bases its matrix has entries in a fixed subfield $k_{m'}$, since it involves only the coordinates of degree $e_j$ of the $g_j$ and structure constants. Choose a $k_{m'}$-linear map $\sigma_\nu$ in the opposite direction with $\mu_\nu\sigma_\nu=\mathrm{id}$ on the image of $\mu_\nu$.
+
+Now let $b\in Y$. Put $b^{(0)}=b$, and for $\nu\ge0$, given $b^{(\nu)}\in Y\cap G_\nu$, let $(\bar w_{j,\nu-e_j})_j=\sigma_\nu$ applied to the class of $b^{(\nu)}$ in $\gr_\nu C^l$, lift $\bar w_{j,\nu-e_j}$ to $w_{j,\nu-e_j}\in\mm^{\nu-e_j}$ using the basis elements of $A$, and put $b^{(\nu+1)}=b^{(\nu)}-\sum_jg_jw_{j,\nu-e_j}\in Y\cap G_{\nu+1}$. Then $w_j=\sum_tw_{j,t}$ converges in $A$, $b=\sum_jg_jw_j$, and $x=\sum_ju_jw_j$ solves $Lx=b$. If $b\in G_{\nu_0}$, then $w_{j,t}=0$ for $t<\nu_0-e_j$, so the solution has bounded loss of order.
+
+It remains to show $x\in R^q$; since $u_j\in R^q$ and $R$ is a ring, it suffices that each $w_j$ is admissible. Since $b$ and the $g_j$ lie in $R^l$, (C1) gives a constant $c_0$ such that for every $\tau$, eventually there are vectors $b^0_n,b^1_n,g^0_{j,n},g^1_{j,n}$ whose coordinates in the system $(G_i)$ lie in $k_n$, with $b^1_n,g^1_{j,n}\in G_{d_n-c_0}$ and
+\[
+b\equiv b^0_n+z_nb^1_n,\qquad g_j\equiv g^0_{j,n}+z_ng^1_{j,n}\pmod{G_{d_n+\tau}} .
+\]
+Fix $\tau$, put $e_*=\max_je_j$, and let $n$ be large; in particular $n\ge m'$ and $2d_n-2c_0-e_*>d_n+\tau$. The element $w_{j,t}$ depends only on the coordinates of $b$ and of the $g_{j'}$ of degree $\le t+e_j$. By induction on $\nu<d_n+\tau$ we show that $w_{j,\nu-e_j}=w^0+z_nw^1$ with $w^0,w^1$ in the span of the basis elements of degree $\nu-e_j$ with coefficients in $k_n$, and $w^1=0$ for $\nu<d_n-c_0$. Indeed, the class of $b^{(\nu)}$ in $\gr_\nu C^l$ is determined by the coordinates of degree $\le\nu$ of $b$ and of the products $g_{j'}w_{j',t'}$ already constructed. Substituting the expansions, these are of the form $\beta^0+z_n\beta^1+z_n^2\beta^2$ with $\beta^0,\beta^1,\beta^2$ having coordinates in $k_n$, where $\beta^2$ comes from the products $g^1_{j',n}w^1_{j',t'}\in G_{d_n-c_0}\mm^{d_n-c_0-e_*}\subseteq G_{2d_n-2c_0-e_*}$ and therefore vanishes in degree $\nu$; and $\beta^1$ vanishes in degrees below $d_n-c_0$. Applying the $k_n$-linear map $\sigma_\nu$ proves the claim. Hence $w_j\equiv w^0_{j,n}+z_nw^1_{j,n}\pmod{\mm^{d_n+\tau-e_*}}$ with $w^0_{j,n},w^1_{j,n}\in A_{k_n}$ and $w^1_{j,n}\in\mm^{d_n-c_0-e_*}$. As $\tau$ was arbitrary, $w_j$ is admissible.
+
+(b) Let $\kappa_1,\ldots,\kappa_g$ generate $\ker L$ over $C$; they exist because $C$ is right Noetherian. Let $c$ be a constant as in \Cref{lem:AR} for $\ker L\subseteq C^q$, transported to the filtration $(C_i)$ by \Cref{lem:C-filtration}(f), and let $c'$ bound the loss of order in (a). Choose truncations $\kappa'_i$ of $\kappa_i$ with $\kappa_i-\kappa'_i\in C^q_u$, where $u$ is so large that $C_{u-c-c'-e}\subseteq J$. Then $\kappa'_i\in R^q$ and $L\kappa'_i=L(\kappa'_i-\kappa_i)\in R^l$ is deep, so by (a) there is $x_i\in R^q$ with $Lx_i=L\kappa'_i$ and $x_i\in C^q_{u-c'-e}$. Then $\kappa''_i=\kappa'_i-x_i\in\ker L\cap R^q$, and $\kappa''_i-\kappa_i\in\ker L\cap C^q_{u-c'-e}\subseteq(\ker L)J$. By Nakayama's lemma, the $\kappa''_i$ generate $\ker L$.
+
+For rows one uses the filtration $(\mm^iC)$ and the left versions of the same arguments.
+\end{proof}
+
+\section{Placing the bimodule inside $P$}\label{sec:placing}
+
+Choose $b\ge1$ with $C_b\subseteq J$, and let $\alpha_1,\ldots,\alpha_\mu$ be the words of length $b$. Since $C_b$ is generated by them as a left and as a right $\Ab$-module and $\Ab C_l\Ab=C_l$ for $l\ge1$,
+\begin{equation}\label{eq:words}
+\sum_{i,j}\alpha_iC_l\alpha_j=C_{l+2b}\qquad(l\ge1).
+\end{equation}
+Moreover $\sum_i\alpha_iW=W=\sum_jW\alpha_j$: indeed $C_b$ contains a power of $J$, so $C_bW=W$ by (W1), and $C_bW=\sum_i\alpha_i\Ab W\subseteq\sum_i\alpha_iW$.
+
+\subsection{Trees}
+
+For every $w\in W$ take a rooted tree $\mathcal T_w$ in which every node has $\mu^2$ children, indexed by the pairs $(i,j)$, $1\le i,j\le\mu$. Since $|W|\le2^{\aleph_0}$, we can label the roots by pairwise distinct infinite binary strings $\lambda(w)\in\{0,1\}^{\mathbb N}$. For $j\ge0$ let $\mathcal V_j$ be the set of nodes of depth $j$ of all these trees, and let $X_j=\bigoplus_{v\in\mathcal V_j}C\otimes_kC$ be the free $C$-bimodule with basis $\mathcal V_j$. Define bimodule maps $X_j\to X_{j+1}$ by
+\begin{equation}\label{eq:transition}
+v\longmapsto\sum_{i,j'}\alpha_i\,v_{ij'}\,\alpha_{j'},
+\end{equation}
+where $v_{ij'}$ are the children of $v$, and let $V=\varinjlim_jX_j$. For $v\in\mathcal V_j$ and $r\in C$ we write $vr$ and $rv$ for the corresponding elements of $X_j$ and of $V$.
+
+\begin{lemma}\label{lem:V}
+$V$ is flat as a left and as a right $C$-module, $C_NV=V=VC_N$ for every $N\ge1$, and there is a surjective bimodule map $V\to W$.
+\end{lemma}
+
+\begin{proof}
+Each $X_j$ is free on both sides, so $V$ is flat on both sides. In $V$ we may iterate \eqref{eq:transition} $s$ times; so for $c,c'\in C$ the element $cvc'$ is a sum of elements $c\alpha_{i_1}\cdots\alpha_{i_s}v'\alpha_{j_s}\cdots\alpha_{j_1}c'$ with $c\alpha_{i_1}\cdots\alpha_{i_s}\in CC_{bs}\subseteq C_{bs-e}$ and $\alpha_{j_s}\cdots\alpha_{j_1}c'\in C_{bs-e}$. Taking $bs-e\ge N$ gives $C_NV=V=VC_N$. For the map to $W$, assign to the root of $\mathcal T_w$ the value $w$, and, recursively, to the children of a node with value $w'$ values $w_{ij'}\in W$ with $w'=\sum_{i,j'}\alpha_iw_{ij'}\alpha_{j'}$, which is possible since $\sum_i\alpha_iW=W=\sum_{j'}W\alpha_{j'}$. These values define compatible bimodule maps $X_j\to W$, hence $V\to W$, which is surjective because every $w$ is the value of a root.
+\end{proof}
+
+\subsection{The map into $P$}
+
+We define a bimodule map $\iota\colon V\to P$. Let $n_0$ be such that $d_n-2bn>0$ for $n\ge n_0$, and let $n\ge n_0$. For each string $\pi\in\{0,1\}^n$ let $\mathcal T_\pi$ be a copy of the complete tree of height $n$ in which every node has $\mu^2$ children indexed as above; a node of depth $j\le n$ of $\mathcal T_w$ corresponds to the node with the same address in $\mathcal T_\pi$, where $\pi$ consists of the first $n$ bits of $\lambda(w)$. Thus, in the $n$-th coordinate, trees whose labels agree in the first $n$ bits are treated as one tree. To each leaf of each $\mathcal T_\pi$ we assign the element
+\[
+\sum_\beta z_{n-1}^{m(\pi,\text{leaf},\beta)}\,\beta\ \in C_{k_n},
+\]
+where $\beta$ runs over the basis elements of $C$ (for the filtration $(C_i)$) of degrees $d_n-2bn,\ldots,d_n+n-1$, and the exponents $m(\pi,\text{leaf},\beta)$ are pairwise distinct positive integers. These leaf values lie in $C_{d_n-2bn}$. Assign values to all other nodes of $\mathcal T_\pi$ recursively by $y_v=\sum_{i,j'}\alpha_iy_{v_{ij'}}\alpha_{j'}$. A node of depth $j$ then has a value in $C_{d_n-2bj}\cap C_{k_n}$.
+
+For a node $v$ of depth $j$ of some $\mathcal T_w$ let $v(n)$ be the value of the corresponding node of $\mathcal T_\pi$, for $n\ge\max(n_0,j)$. Then $(v(n))_n\in\mathcal N$, and $v(n)=\sum_{i,j'}\alpha_iv_{ij'}(n)\alpha_{j'}$ for $n>j$. Hence $v\mapsto[(v(n))]$ defines compatible bimodule maps $X_j\to P$ and thus a bimodule map $\iota\colon V\to P$.
+
+\subsection{Purity}
+
+\begin{proposition}\label{prop:pure}
+For every finitely generated right $C$-module $M$ the map
+\begin{equation}\label{eq:pure}
+M\otimes_CV\longrightarrow M\otimes_CP
+\end{equation}
+induced by $\iota$ is injective. For every finitely generated left $C$-module $M'$ the map $V\otimes_CM'\to P\otimes_CM'$ is injective. Consequently $\iota$ is injective, and $P/\iota(V)$ is flat as a left and as a right $C$-module.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: an evaluation map.} Let $\mathcal S(M)$ be the space of sequences $(y_n)$ in $M$ such that $y_n\in M\mm^{d_n-c}$ eventually for some $c$, modulo those such that for every $\tau$, eventually $y_n\in M\mm^{d_n+\tau}$. Then $x\otimes[(p_n)]\mapsto[(xp_n)]$ defines a linear map $\ev\colon M\otimes_CP\to\mathcal S(M)$. Indeed $xp_n\in M\mm^{d_n-c}$ because $C_i\subseteq C\mm^i$, the subspace $\mathcal N_0$ is mapped to zero, and for $c\in C$ with approximating sequence $(c_n)$ the elements $x(c-c_n)p_n$ are eventually in $M\mm^{d_n+\tau}$ for every $\tau$, so the map is balanced. The same estimate shows $\ev(x\otimes[(p_n)]c)=[(xp_nc)]$.
+
+\emph{Step 2: normal form.} Let $\xi\in M\otimes_CV$ map to zero. It is the image of an element of $M\otimes_CX_j$ for some $j$, and $M\otimes_C(C\otimes_kC)\cong M\otimes_kC$. Hence
+\[
+\xi=\sum_v\sum_ix_{vi}\otimes v\,r_{vi},
+\]
+where $v$ runs over finitely many nodes of depth $j$, $x_{vi}\in M$, $r_{vi}\in C$, and for each $v$ the elements $r_{vi}$ are linearly independent over $k$. It suffices to show $x_{vi}\otimes vr_{vi}=0$ in $M\otimes_CV$ for all $v,i$. Applying $\ev$ we obtain, for every $\tau$,
+\begin{equation}\label{eq:test}
+\sum_{v,i}x_{vi}\,v(n)\,r_{vi}\in M\mm^{d_n+\tau}\qquad\text{eventually}.
+\end{equation}
+
+\emph{Step 3: arbitrary leaf values.} Fix $\tau\ge0$. Write $M=C^u/Y$, fix representatives $\tilde x_{vi}\in C^u$ of the $x_{vi}$, and put $G_t=(C\mm^t)^u$. By (C3) there is $c\ge0$ with $\sum_{v,i}\tilde x_{vi}y_vr_{vi}\in G_{d_n-c}$ whenever all $y_v\in C_{d_n-2bj}$. Let $c'$ be the constant of \Cref{lem:AR} for $Y\subseteq C^u$, so that $Y\cap G_{d_n-c}\subseteq Y\mm^{d_n-c-c'}\subseteq Y$. For large $n$ consider the finite-dimensional space $Q_n=G_{d_n-c-c'}/G_{d_n+\tau}$, with the basis given by coordinates, and its subspace $\mathcal Y_n$, the intersection of the images of $Y\mm^{d_n-c-c'}$ and of $G_{d_n-c}$. Then \eqref{eq:test} says that the class of $\sum\tilde x_{vi}v(n)r_{vi}$ in $Q_n$ lies in $\mathcal Y_n$.
+
+Let $\Phi_n$ be the linear map that sends an arbitrary assignment of scalars to the leaf coordinates used in the construction of $\iota$ (for the leaves below the finitely many nodes $v$) to the class in $Q_n$ of $\sum\tilde x_{vi}y_vr_{vi}$, where the $y_v$ are computed from the leaves by the recursion. We claim that for large $n$ the matrix of $\Phi_n$ has entries in $k_{n-1}$ and $\mathcal Y_n$ is spanned by vectors with coordinates in $k_{n-1}$. The recursion from leaves to nodes uses only the $\alpha_i$ and structure constants. Since $y_v\in C_{d_n-2bj}$, the class of $\sum\tilde x_{vi}y_vr_{vi}$ modulo $G_{d_n+\tau}$ depends only on finitely many coordinates of the $\tilde x_{vi}$ and $r_{vi}$, which lie in $k_{n-1}$ for large $n$. Next let $y_1,\ldots,y_g$ generate $Y$ as a right $A$-module. The image of $Y\mm^{d_n-c-c'}$ in $Q_n$ is spanned by the classes of the elements $y_l\omega$, where $\omega$ runs over the basis elements of $A$ of degrees $d_n-c-c',\ldots,d_n+\tau-1$, and by (C3) these classes depend only on the coordinates of the $y_l$ of degree $<\tau+c+c'$, which lie in $k_{n-1}$ for large $n$. The image of $G_{d_n-c}$ is a coordinate subspace, and the intersection of two subspaces spanned by $k_{n-1}$-rational vectors is spanned by $k_{n-1}$-rational vectors. This proves the claim.
+
+Hence the composite of $\Phi_n$ with $Q_n\to Q_n/\mathcal Y_n$ is given by a matrix over $k_{n-1}$, and by \eqref{eq:test} it vanishes on the vector whose entries are the pairwise distinct powers of $z_{n-1}$ used in the construction. As $z_{n-1}$ is transcendental over $k_{n-1}$, every row of this matrix is zero. Thus, for every $\tau$ and all large $n$, \eqref{eq:test} holds for every assignment of the leaf coordinates.
+
+\emph{Step 4: one node at a time.} For large $n$ the labels of the finitely many trees containing the nodes $v$ differ already in their first $n$ bits, so distinct $v$ correspond to distinct nodes of the trees $\mathcal T_\pi$, and the sets of leaves below distinct $v$ are disjoint. By \eqref{eq:words}, applied $n-j$ times, the leaf values in $C_{d_n-2bn}$ below $v$ produce at $v$ every element of $C_{d_n-2bj}$. Truncating the leaf values in degrees $\ge d_n+n$ changes $\sum\tilde x_{vi}y_vr_{vi}$ only by an element of $G_{d_n+n-c''}$ for a constant $c''$, which lies in $G_{d_n+\tau}$ for large $n$. Choosing all leaves below the other nodes zero, Step~3 gives, for each node $v$ and with $v$ dropped from the notation,
+\begin{equation}\label{eq:test-node}
+\sum_ix_i\,t\,r_i\in M\mm^{d_n+\tau}\qquad\text{for all }t\in C_{d_n-2bj},
+\end{equation}
+for every $\tau$ and all $n\ge n(\tau)$.
+
+\emph{Step 5: separating the coefficients.} Fix $i$. By \Cref{prop:independence} there is $N$ such that for every $f\in C_N$ there are $c_\lambda,c'_\lambda\in C$ with $\sum_\lambda c_\lambda r_lc'_\lambda=\delta_{il}f$ for all $l$. Let $t\in C_{d_n-2bj+e}$. Then $tc_\lambda\in C_{d_n-2bj}$ by \Cref{lem:C-filtration}(a), so \eqref{eq:test-node} applies to $tc_\lambda$; multiplying on the right by $c'_\lambda$ and summing over $\lambda$ gives
+\[
+x_itf\in(M\mm^{d_n+\tau})C\subseteq M\mm^{d_n+\tau-e},
+\]
+because $M\mm^q=MC_q$ and $C_qC\subseteq C_{q-e}$. Since $C_{d_n-2bj+e}C_N=C_{d_n-2bj+e+N}$, we get $x_i\mm^{d_n+c_1}\subseteq M\mm^{d_n+\tau-c_2}$ with $c_1=N+e-2bj$ and $c_2=e$. Let $c_3$ be the constant of \Cref{lem:AR} for the submodule $x_iA\subseteq M$. Then
+\[
+x_i\mm^{d_n+c_1}\subseteq x_iA\cap M\mm^{d_n+\tau-c_2}\subseteq x_i\mm^{d_n+\tau-c_2-c_3}.
+\]
+Choosing at the outset $\tau\ge c_1+c_2+c_3+1$ for all of the finitely many pairs $(v,i)$, we obtain $x_i\mm^{d_n+c_1}=x_i\mm^{d_n+c_1}\mm$ for some large $n$, so $x_i\mm^{d_n+c_1}=0$ by Nakayama's lemma. Thus $x_iC_s=0$ for $s=d_n+c_1$. Since $C_sV=V$ (\Cref{lem:V}), we can write $vr_i=\sum_\rho f_\rho w_\rho$ with $f_\rho\in C_s$ and $w_\rho\in V$, and then $x_i\otimes vr_i=\sum_\rho x_if_\rho\otimes w_\rho=0$.
+
+\emph{Step 6: the left side and the consequences.} For a finitely generated left module $M'$ the same argument applies with the filtration $(\mm^iC)$, the normal form $\sum r_{vi}v\otimes x_{vi}$, and the test $\sum_ir_itx_i\in\mm^{d_n+\tau}M'$; one replaces $t$ by $c'_\lambda t$ and multiplies on the left by $c_\lambda$, using $CC_{q+e}\subseteq C_q$ and \Cref{lem:AR} for $Ax_i\subseteq M'$. Taking $M=C$ shows that $\iota$ is injective. From $0\to V\to P\to P/V\to0$, the flatness of $P$ (\Cref{lem:P-flat}) and the injectivity of \eqref{eq:pure}, we get $\Tor_1^C(M,P/V)=0$ for every finitely generated right module $M$, so $P/V$ is flat as a left module; similarly as a right module.
+\end{proof}
+
+\subsection{The bimodule $Z$}
+
+We identify $V$ with $\iota(V)\subseteq P$ and put
+\[
+U=\ker(V\to W),\qquad Z=P/U ,
+\]
+where $V\to W$ is the surjection of \Cref{lem:V}.
+
+\begin{proposition}\label{prop:Z}
+For all finitely generated right modules $M$, left modules $N$ and all $i\ge1$, $\Tor^C_i(M,Z)\cong\Tor^C_i(M,W)$ and $\Tor^C_i(Z,N)\cong\Tor^C_i(W,N)$. In particular $Z$ satisfies {\rm(W2)}--{\rm(W4)}. Moreover, for every $l\ge1$, $Z=\sum_\beta\beta Z=\sum_\beta Z\beta$, the sums running over the words $\beta$ of length $l$.
+\end{proposition}
+
+\begin{proof}
+There is an exact sequence $0\to W\to Z\to P/V\to0$, and $P/V$ is flat on both sides by \Cref{prop:pure}; the long exact $\Tor$ sequences give the first assertion. For the second, let $[(p_n)]\in P$ with $p_n\in C_{d_n-c}\cap C_{k_n}$. For large $n$, $C_{d_n-c}=\sum_\beta\beta C_{d_n-c-l}$, so $p_n=\sum_\beta\beta q_{n,\beta}$ with $q_{n,\beta}\in C_{d_n-c-l}$, and applying $\pi_n$ we may assume $q_{n,\beta}\in C_{k_n}$, because the words lie in $C_{k_1}$. Hence $P=\sum_\beta\beta P$, and $Z=\sum_\beta\beta Z$; the right side is symmetric.
+\end{proof}
+
+\section{The kernel of the derivation is Noetherian}\label{sec:Lambda}
+
+Let $\partial\colon R\to Z$ be the composite of $\delta$ with the projection $P\to Z$; it is a derivation. Put
+\[
+\Lambda=\ker\partial ,
+\]
+a $k$-subalgebra of $R$ containing $\ker\delta$; in particular $\Lambda$ contains $C_{k_m}$ for all $m$, the matrices $T$, $B$, $a$ and all words. For a matrix $X$ over $R$ and a vector $y$ over $R$ we have $\partial(Xy)=(\partial X)y+X\partial y$.
+
+\begin{proposition}\label{prop:Lambda-gap}
+Let $L$ be an $s\times r$ matrix over $\Lambda$. Then
+\begin{equation}\label{eq:Lambda-gap}
+\frac{LC^r\cap\Lambda^s}{L\Lambda^r}
+\end{equation}
+is finite-dimensional, and it is zero if $C^s/LC^r$ has finite length. The same holds for rows: $(C^rL\cap\Lambda^s)/\Lambda^rL$ is finite-dimensional, and zero if $C^s/C^rL$ has finite length.
+\end{proposition}
+
+\begin{proof}
+Let $M=C^s/LC^r$. By \Cref{prop:R-linear}(b) there is an $r\times q$ matrix $K$ over $R$ whose columns generate the right kernel of $L$ over $C$; then
+\[
+\ker(L\colon Z^r\to Z^s)/KZ^q\cong\Tor_1^C(M,Z).
+\]
+Let $b\in LC^r\cap\Lambda^s$. By \Cref{prop:R-linear}(a) there is $x\in R^r$ with $Lx=b$, and then $L\partial x=\partial(Lx)=0$ since $\partial L=0$ and $\partial b=0$. Two such solutions differ by an element of $\ker(L\colon R^r\to R^s)$; let $B_0=\partial(\ker(L\colon R^r\to R^s))\subseteq\ker(L\colon Z^r\to Z^s)$. The class of $\partial x$ modulo $B_0$ depends only on $b$, and it is zero if and only if $b\in L\Lambda^r$. So \eqref{eq:Lambda-gap} embeds into $\ker(L\colon Z^r\to Z^s)/B_0$, and it suffices to show $KZ^q\subseteq B_0$; then \eqref{eq:Lambda-gap} embeds into a quotient of $\Tor^C_1(M,Z)$, and (W2) for $Z$ (\Cref{prop:Z}) gives the claim.
+
+If $q=0$ there is nothing to show. From $LK=0$ we get $L\,\partial K=0$, so the columns of $\partial K$ define elements of the finite-dimensional right $C$-module $\Tor^C_1(M,Z)$, which is annihilated by some $J^{N'}$ (\Cref{lem:S-basic}(c)). Choose $l$ with $C_l\subseteq J^{N'}$, let $\beta_1,\ldots,\beta_g$ be the words of length $l$, and let $K'=(K\beta_1\mid\cdots\mid K\beta_g)$, an $r\times qg$ matrix over $R$. By \Cref{prop:Z}, $K'Z^{qg}=K(\sum_\beta\beta Z)^q=KZ^q$. Since $\partial\beta=0$, $\partial K'=((\partial K)\beta_1\mid\cdots\mid(\partial K)\beta_g)$, and the columns of $(\partial K)\beta$ represent the zero class in $\Tor^C_1(M,Z)$, that is, they lie in $KZ^q=K'Z^{qg}$. So $\partial K'=K'\mathbf p$ for some $qg\times qg$ matrix $\mathbf p$ over $Z$, and for $y\in R^{qg}$
+\[
+\partial(K'y)=K'(\partial y+\mathbf py),\qquad K'y\in\ker(L\colon R^r\to R^s).
+\]
+Lift $\mathbf p$ to a matrix over $P$. By \Cref{lem:linear-ode}, $\partial y+\mathbf py$ takes every value in $Z^{qg}$ as $y$ ranges over $R^{qg}$. Hence $B_0\supseteq K'Z^{qg}=KZ^q$.
+
+For rows, let $K$ be a matrix over $R$ whose rows generate the left kernel of $L$ (\Cref{prop:R-linear}(b)); multiplying the rows by words on the left gives $K'$ with $Z^{qg}K'=Z^qK$ and $\partial K'=\mathbf pK'$, and one uses $\partial(yK')=(\partial y+y\mathbf p)K'$, the row version of \Cref{lem:linear-ode}, and (W3) for $Z$.
+\end{proof}
+
+\begin{corollary}\label{cor:Lambda-noeth}
+$\Lambda$ is left and right Noetherian.
+\end{corollary}
+
+\begin{proof}
+Let $I$ be a right ideal of $\Lambda$. Since $C$ is right Noetherian, $IC$ is generated by finitely many elements of $I$; let $L$ be the row formed by them. Then $I\subseteq IC\cap\Lambda=LC^r\cap\Lambda$, so $I/L\Lambda^r$ is finite-dimensional by \Cref{prop:Lambda-gap}, and $I$ is generated by the entries of $L$ together with finitely many further elements. Left ideals are treated in the same way with columns and the row version of \Cref{prop:Lambda-gap}.
+\end{proof}
+
+\begin{lemma}\label{lem:Lambda-radical}
+Let $\jj=J\cap\Lambda$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item the map $\Lambda\to D$ is surjective;
+\item an element of $\Lambda$ which is a unit of $C$ is a unit of $\Lambda$;
+\item $J(\Lambda)=\jj$;
+\item $J^n\cap\Lambda=\jj^n$ for all $n\ge1$, and $a\Lambda^r=\jj$, where $a$ is the row in \eqref{eq:resD}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Lambda\supseteq\ker\delta$ is dense in $C$ and $J$ is open. (b) If $\lambda\in\Lambda$ is a unit of $C$, the equation $\lambda x=1$ has a solution in $R$ by \Cref{prop:R-linear}(a), necessarily $x=\lambda^{-1}$, and $\partial(\lambda^{-1})=-\lambda^{-1}(\partial\lambda)\lambda^{-1}=0$. (c) If $x\in\jj$ and $\lambda\in\Lambda$, then $1-\lambda x$ is a unit of $C$, hence of $\Lambda$; so $\jj\subseteq J(\Lambda)$. Conversely, the image of $J(\Lambda)$ under the surjection $\Lambda\to D$ lies in $J(D)=0$. (d) The entries of $a$ lie in $\ker\delta\cap J\subseteq\jj$, and since $J=\sum_ia_iC$, the products of $n$ entries of $a$ generate $J^n$ as a right ideal of $C$. Let $L$ be the row of these products. Then $LC^{r^n}=J^n$ and $C/J^n$ has finite length, so \Cref{prop:Lambda-gap} gives $J^n\cap\Lambda=L\Lambda^{r^n}\subseteq\jj^n$. The reverse inclusion is clear, and the case $n=1$ gives $a\Lambda^r=\jj$.
+\end{proof}
+
+\section{A relation of infinite depth and the proof of \Cref{thm:main}}\label{sec:final}
+
+We use the exact sequence \eqref{eq:resD} and put
+\[
+H_2=\ker(B\colon Z^s\to Z^r)/TZ^t=\Tor^C_2(D,Z),\qquad\Omega=\ker(a\colon\Lambda^r\to\Lambda).
+\]
+By \Cref{prop:Z} and (W4), $H_2$ is a nonzero finite-dimensional right $C$-module.
+
+\begin{lemma}\label{lem:Theta}
+For $b\in\Omega$ choose $x\in R^s$ with $Bx=b$ and put $\Theta(b)=[\partial x]\in H_2$. This is well defined, and $\Theta\colon\Omega\to H_2$ is right $\Lambda$-linear.
+\end{lemma}
+
+\begin{proof}
+Since $ab=0$, $b\in\ker(a\colon C^r\to C)=BC^s$, so $x$ exists by \Cref{prop:R-linear}(a). As $\partial B=0$ and $\partial b=0$, $B\partial x=0$. If also $Bx'=b$ with $x'\in R^s$, then $x'-x\in TC^t$, and by \Cref{prop:R-linear}(a) $x'-x=Ty$ with $y\in R^t$; since $\partial T=0$, $\partial x'-\partial x=T\partial y\in TZ^t$. For $\lambda\in\Lambda$, $\partial(x\lambda)=(\partial x)\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:deep-relations}
+There are $u\in\ker(B\colon Z^s\to Z^r)$ with $[u]\notin H_2J$ and, for every $n\ge1$, an element $b_n\in\Omega$ with
+\begin{equation}\label{eq:deep-relation}
+b_n\in(\jj^n)^r\qquad\text{and}\qquad\Theta(b_n)=[u].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As $H_2\neq0$ is finitely generated, $H_2J\neq H_2$ by Nakayama's lemma, so $u$ exists. Lift $u$ to $P^s$. By \Cref{lem:integrate} and \Cref{lem:C-filtration}(c) there is $x_n\in R^s\cap(J^n)^s$ with $\delta x_n$ equal to this lift, so $\partial x_n=u$. Put $b_n=Bx_n$. Then $\partial b_n=Bu=0$, so $b_n\in\Lambda^r$; $ab_n=aBx_n=0$, so $b_n\in\Omega$; and $b_n\in(J^n\cap\Lambda)^r=(\jj^n)^r$ by \Cref{lem:Lambda-radical}(d). Finally $\Theta(b_n)=[\partial x_n]=[u]$.
+\end{proof}
+
+\begin{lemma}\label{lem:functional}
+There is a linear map $\chi\colon\jj\otimes_\Lambda\jj\to k$ with
+\begin{equation}\label{eq:functional}
+\chi\Bigl(\sum_{i=1}^ra_i\otimes(b_n)_i\Bigr)=1\qquad\text{for all }n\ge1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:Lambda-radical}(d) the sequence $\Omega\to\Lambda^r\xrightarrow{a}\jj\to0$ of right $\Lambda$-modules is exact. Tensoring with the left module $\jj$ gives $\jj\otimes_\Lambda\jj\cong\jj^r/\Omega\jj$, the isomorphism sending the class of $(y_i)$ to $\sum_ia_i\otimes y_i$. Hence the map $\Omega\cap\jj^r\to\jj\otimes_\Lambda\jj$, $(b_i)\mapsto\sum_ia_i\otimes b_i$, has kernel $\Omega\jj$. Let $\psi$ be a linear functional on $H_2/H_2J$ with $\psi([u])=1$. Since $\Theta$ is right $\Lambda$-linear and $\jj\subseteq J$, the composite $\psi\circ\Theta$ vanishes on $\Omega\jj$, so it induces a linear functional on the image of $\Omega\cap\jj^r$ in $\jj\otimes_\Lambda\jj$. Any linear extension $\chi$ to $\jj\otimes_\Lambda\jj$ satisfies \eqref{eq:functional} by \Cref{lem:deep-relations}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Let $A'=k1+\jj\subseteq\Lambda$. It is left and right Noetherian: $\Lambda/A'$ is finite-dimensional because $\Lambda/\jj\cong D$; if $I$ is a right ideal of $A'$, choose finitely many $a'_i\in I$ generating $I\Lambda$ (\Cref{cor:Lambda-noeth}); then $I/\sum_ia'_iA'$ embeds into $\sum_ia'_i\Lambda/\sum_ia'_iA'$, which is finite-dimensional, so $I$ is finitely generated; left ideals are treated in the same way. $A'$ is local with $J(A')=\jj$: an element $\lambda+x$ with $\lambda\in k^\times$ and $x\in\jj$ is a unit of $\Lambda$ by \Cref{lem:Lambda-radical}(c), and its inverse lies in $\lambda^{-1}+\jj\subseteq A'$.
+
+Let $\chi$ be as in \Cref{lem:functional}, and let $E=k\oplus\jj\oplus kh$ with the multiplication
+\begin{equation}\label{eq:E-mult}
+(\lambda,x,t)(\mu,y,s)=\bigl(\lambda\mu,\ \lambda y+\mu x+xy,\ \lambda s+\mu t+\chi(x\otimes y)\bigr).
+\end{equation}
+This is the unitalization of the algebra $\jj\oplus kh$ with product $(x,t)(y,s)=(xy,\chi(x\otimes y))$, which is associative because $\chi(xy\otimes z)=\chi(x\otimes yz)$ for $x,y,z\in\jj$, as $y\in\Lambda$. So $E$ is an associative $k$-algebra with identity $(1,0,0)$. Put $h=(0,0,1)$. Then $kh$ is an ideal with $h^2=0$ and $J(E)h=hJ(E)=0$, and $E/kh\cong A'$. As $kh$ is one-dimensional, $E$ is left and right Noetherian, and since $kh$ is a nilpotent ideal and $A'$ is local, $E$ is local with $J(E)=\jj\oplus kh$.
+
+Let $n\ge1$. Lift the entries $(b_n)_i\in\jj^n$ to elements $y_i\in J(E)^n$, which is possible because $J(E)\to\jj$ is surjective, and let $\tilde a_i=(0,a_i,0)\in J(E)$. By \eqref{eq:E-mult}, and since the $kh$-components of the factors do not contribute to products of elements of $J(E)$,
+\[
+\sum_i\tilde a_iy_i=\Bigl(0,\ \sum_ia_i(b_n)_i,\ \chi\bigl(\sum_ia_i\otimes(b_n)_i\bigr)\Bigr)=(0,0,1)=h,
+\]
+using $ab_n=0$ and \eqref{eq:functional}. Hence $h\in J(E)^{n+1}$ for every $n$. Conversely, the image of $\bigcap_nJ(E)^n$ in $A'$ lies in $\bigcap_n\jj^n\subseteq\bigcap_nJ^n=0$ (\Cref{lem:C-filtration}(e)). Therefore $\bigcap_{n\ge1}J(E)^n=kh\neq0$.
+\end{proof}
+
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{Jat74}
+
+\bibitem[Her65]{Her65}
+I.~N. Herstein.
+\newblock A counterexample in {N}oetherian rings.
+\newblock {\em Proceedings of the National Academy of Sciences of the U.S.A.},
+  54:1036--1037, 1965.
+
+\bibitem[Jac56]{Jac56}
+Nathan Jacobson.
+\newblock {\em Structure of Rings}, volume~37 of {\em American Mathematical
+  Society Colloquium Publications}.
+\newblock American Mathematical Society, Providence, RI, 1956.
+
+\bibitem[Jat74]{Jat74}
+Arun~Vinayak Jategaonkar.
+\newblock Jacobson's conjecture and modules over fully bounded {N}oetherian
+  rings.
+\newblock {\em Journal of Algebra}, 30:103--121, 1974.
+
+\bibitem[Len77]{Len77}
+T.~H. Lenagan.
+\newblock Noetherian rings with {K}rull dimension one.
+\newblock {\em Journal of the London Mathematical Society (2)}, 15(1):41--47,
+  1977.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
