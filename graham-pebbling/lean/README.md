@@ -97,8 +97,7 @@ lake build
 
 ## Production
 
-The result and the Lean development were obtained with an internal agent harness using Claude
-Opus 5.5. Alex Gu is responsible for the content.
+The result and the Lean development were obtained with an internal agent harness using GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2.
 
 ## Licence
 
