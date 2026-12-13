@@ -17,3 +17,9 @@ Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π
 - Paper: [graham-pebbling/paper/graham_pebbling_counterexample.pdf](graham-pebbling/paper/graham_pebbling_counterexample.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25141604](https://doi.org/10.5281/zenodo.25141604)
 - Lean 4 formalization: [graham-pebbling/lean](graham-pebbling/lean) — the negation of the Formal Conjectures statement `PebblingNumberConjecture.pebbling_number_conjecture` and the counterexample with G = K₂; no `sorry`, axioms propext, Classical.choice, Quot.sound.
+
+## Scholz conjecture
+
+Scholz conjectured in 1937 that the shortest addition chain length satisfies ℓ(2ⁿ−1) ≤ n−1+ℓ(n) for every positive integer n. We give a counterexample: an integer n whose binary expansion records the point–line incidences of a finite projective plane, with integers c and K such that ℓ(n) ≤ c+K and ℓ(2ⁿ−1) > n−1+c+K.
+
+- Paper: [scholz-conjecture/paper/scholz-counterexample.pdf](scholz-conjecture/paper/scholz-counterexample.pdf) (LaTeX source alongside).
