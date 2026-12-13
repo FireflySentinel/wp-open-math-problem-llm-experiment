@@ -1,0 +1,1022 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite}
+\usepackage{tikz}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{thm-restate}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{figure}{Figure}{Figures}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\reach}{\leadsto}
+\newcommand{\nreach}{\not\leadsto}
+
+\title{Four-connected toroidal graphs are Hamiltonian:\\ a proof of the Gr\"unbaum--Nash-Williams conjecture}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gr\"unbaum in 1970 and Nash-Williams in 1973 independently conjectured that every $4$-connected graph embedded in the torus has a Hamilton cycle, as Tutte had proved for graphs embedded in the plane. We prove this conjecture. The proof starts from Schrijver's description of the homotopy classes of families of disjoint cycles in a graph on the torus by an integer polygon. It cuts the torus along two curves through vertices of the graph, covers the resulting disc by disjoint paths with a prescribed pattern of ends on the boundary, and merges the cycles obtained in this way into a single cycle by changing the pattern on a block of consecutive paths.
+\end{abstract}
+
+\section{Introduction}
+
+A recurring theme in the theory of Hamilton cycles is that sufficiently connected graphs on a fixed surface are Hamiltonian. The starting point is the theorem of Tutte~\cite{Tut56} that every $4$-connected planar graph has a Hamilton cycle. Gr\"unbaum~\cite{Gru70} conjectured that the same holds for graphs embeddable in the projective plane, and this was proved by Thomas and Yu~\cite{TY94}. A graph is \emph{toroidal} if it can be embedded in the torus. For toroidal graphs, Gr\"unbaum~\cite{Gru70} and Nash-Williams~\cite{NW73} independently made the following conjecture.
+
+\begin{conjecture}[Gr\"unbaum~\cite{Gru70}, Nash-Williams~\cite{NW73}]\label{conj:GNW}
+Every $4$-connected toroidal graph has a Hamilton cycle.
+\end{conjecture}
+
+Thomas and Yu~\cite{TY97} proved the conjecture for $5$-connected toroidal graphs, and Thomas, Yu, and Zang~\cite{TYZ05} proved that every $4$-connected toroidal graph has a Hamilton path. We prove \Cref{conj:GNW}:
+
+\begin{restatable}{theorem}{mainThm}\label{thm:main}
+Every $4$-connected toroidal graph has a Hamilton cycle.
+\end{restatable}
+
+We now describe the proof. Let $G$ be a $4$-connected graph embedded in the torus; by Tutte's theorem we may assume that $G$ is not planar. The starting point is a theorem of Schrijver~\cite{Sch92} on disjoint cycles: the homotopy classes of families of pairwise disjoint cycles of $G$ are the lattice points of a centrally symmetric integer polygon $\cP$, which is determined by the minimum numbers of points in which closed curves of given homotopy classes meet $G$. We fix an edge of $\cP$ with ends $A=ka$ and $B=\ell b$, where $a$ and $b$ are primitive, and a simple closed curve $S$ in the direction $\Gamma$ of this edge which meets $G$ in the minimum number $N$ of points, all of them vertices. A family of $k$ disjoint cycles of class $a$ passes through all $N$ vertices on $S$. Cutting the torus along $S$, and then along a suitable arc across the resulting cylinder, we obtain a disc in which this family is a linkage of parallel paths; see \Cref{fig:strip}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+ \fill[gray!20] (0,-3.6) -- (6,-2.0) -- (6,-6.8) -- (0,-8.4) -- cycle;
+ \draw[thick] (0,-1.1) -- (0,-9.3);
+ \draw[thick] (6,-1.1) -- (6,-9.3);
+ \foreach \i in {2,...,11} {
+   \draw (0,-0.8*\i) -- (6,-0.8*\i);
+   \fill (0,-0.8*\i) circle (1.6pt);
+   \fill (6,-0.8*\i) circle (1.6pt);
+ }
+ \draw[dashed,thick] (0,-3.6) -- (6,-2.0);
+ \draw[dashed,thick] (0,-8.4) -- (6,-6.8);
+ \fill (1.5,-3.2) circle (2pt);
+ \fill (4.5,-2.4) circle (2pt);
+ \fill (1.5,-8.0) circle (2pt);
+ \fill (4.5,-7.2) circle (2pt);
+ \node[above] at (1.5,-3.2) {$p_4$};
+ \node[above] at (4.5,-2.4) {$p_3$};
+ \node[below] at (1.5,-8.0) {$q_{10}$};
+ \node[below] at (4.5,-7.2) {$q_{9}$};
+ \node[left] at (0,-3.6) {$V$};
+ \node[left] at (0,-4.0) {$L_5=p_5$};
+ \node[left] at (0,-8.0) {$L_{10}=p_{10}$};
+ \node[left] at (0,-8.45) {$V+\Gamma$};
+ \node[right] at (6,-2.4) {$R_3=q_3$};
+ \node[right] at (6,-6.4) {$R_8=q_8$};
+ \node[above] at (0,-1.1) {$S$};
+ \node[above] at (6,-1.1) {$S+T$};
+ \node[above] at (3,-5.6) {$Z_7$};
+\end{tikzpicture}
+\caption{The strip between two lifts of the curve $S$ in the universal cover, for $N=6$, with the lifts $Z_2,\dots,Z_{11}$ of the cycles of a family of class $A$. Cutting the cylinder along the arc $V$ gives a disc, the shaded region between $V$ and its translate $V+\Gamma$, in which the cycles form a linkage of parallel paths with ends $p_3,\dots,p_{10}$ and $q_3,\dots,q_{10}$. The notation is explained in \Cref{sec:secondcut}.}
+\label{fig:strip}
+\end{figure}
+
+The planar part of the proof, in \Cref{sec:disc}, shows that a linkage in a disc can be exchanged for a Tutte linkage with the same pattern, that is, for disjoint paths with the same ends such that every bridge of their union has at most three attachments. We prove this for patterns in which at most three pairs consist of consecutive vertices of the boundary (\Cref{thm:threeleaves}), and for the pattern shown on the right of \Cref{fig:patterns} when linkages with both patterns of \Cref{fig:patterns} exist (\Cref{thm:switch}). In a $4$-connected graph a Tutte linkage of this kind contains all vertices. For the parallel pattern this yields $2$-factors of $G$ which consist of $k$ cycles of class $a$, and of $\ell$ cycles of class $b$ (\Cref{prop:spanning}), so the theorem follows if $k=1$ or $\ell=1$.
+
+In general we change the pattern on $k$ consecutive paths as in \Cref{fig:patterns}, which turns the $k$ cycles of the $2$-factor into one cycle. A linkage with the new pattern is found by means of integer height functions on the faces of $G$. It exists if $A-B=d\,\Gamma$ with $d\ge2$ and $N\ge2k$ (\Cref{prop:dge2}). If $d=1$, it may fail to exist for both $A$ and $B$, and then the obstructions provide short arcs across the cylinder near every vertex of $S$. In this case we reroute the $2$-factor of class $A$ along two alternating paths in the universal cover; the short arcs show that the two reroutings do not interfere with each other, and together they produce a Hamilton cycle (\Cref{prop:deq1}). The remaining case $k=\ell=N$, in which every cycle of both $2$-factors meets $S$ exactly once, is treated by cutting the cylinder along an arc on which a height function first increases and then decreases (\Cref{prop:multN}).
+
+The paper is organized as follows. \Cref{sec:prelim} contains the terminology and the results from the literature which we use: four lemmas on Tutte paths and cycles in plane graphs, and Schrijver's theorem. In \Cref{sec:outline} we choose the edge of $\cP$, state the four propositions mentioned above, and deduce \Cref{thm:main} from them. \Cref{sec:disc} contains the results on linkages in a disc. In \Cref{sec:torus} we cut the torus and prove \Cref{prop:spanning}. \Cref{prop:dge2,prop:deq1,prop:multN} are proved in \Cref{sec:switch,sec:shift,sec:multN}, respectively.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All graphs are finite and simple, except for the lifts of graphs to the universal cover of the torus, which are infinite and locally finite. A graph is \emph{$k$-connected} if it has more than $k$ vertices and remains connected whenever fewer than $k$ vertices are deleted. A path may consist of a single vertex. For a path $Q$ and vertices $x,y$ of $Q$ we write $Q[x,y]$ for the subpath of $Q$ between $x$ and $y$. A \emph{$2$-factor} of a graph is a family of pairwise disjoint cycles which together contain all vertices.
+
+\subsection{Bridges and Tutte subgraphs}\label{sec:tutte}
+
+Let $H$ be a subgraph of a graph $G$. An \emph{$H$-bridge} of $G$ is either an edge of $G-E(H)$ with both ends in $H$, or a component of $G-V(H)$ together with all edges from this component to $H$ and the ends of these edges. Bridges of the second kind are \emph{nontrivial}, and the vertices of the component are the \emph{inner vertices} of the bridge. The \emph{attachments} of a bridge are its vertices in $H$. A set $X$ of vertices is also regarded as the subgraph with vertex set $X$ and no edges, so that $H\cup X$ is a subgraph of $G$.
+
+Following~\cite{TYZ05,Oze14}, we say that $H$ is a \emph{Tutte subgraph} of $G$ if every $H$-bridge of $G$ has at most three attachments. If $C$ is another subgraph of $G$, then $H$ is a \emph{$C$-Tutte subgraph} of $G$ if it is a Tutte subgraph and every $H$-bridge of $G$ which contains an edge of $C$ has at most two attachments. A \emph{Tutte path} or \emph{Tutte cycle} is a path or cycle which is a Tutte subgraph, and similarly for $C$-Tutte paths and cycles.
+
+A \emph{plane graph} is a graph drawn in the plane without crossings. The boundary of the outer face of a connected plane graph $H$ is traversed by a closed walk, the \emph{outer walk} of $H$; if $H$ is $2$-connected it is a cycle, the \emph{outer cycle}. For a cycle $C$ in the plane and distinct vertices $u,v$ of $C$, we write $uCv$ for the path in $C$ which leads from $u$ to $v$ in the clockwise direction. We use the following four results.
+
+\begin{lemma}[Thomassen~\cite{Tho83}; see~{\cite[Theorem~2\,(I)]{Oze14}}]\label{lem:thomassen}
+Let $H$ be a connected plane graph with outer walk $C$, let $x\in V(C)$, let $y\in V(H)\setminus\{x\}$, and let $e\in E(C)$. If $H$ has a path from $x$ to $y$ through $e$, then $H$ has a $C$-Tutte path from $x$ to $y$ through $e$.
+\end{lemma}
+
+\begin{lemma}[Thomas and Yu~{\cite[(2.6)]{TY94}}]\label{lem:twoedges}
+Let $H$ be a $2$-connected plane graph with outer cycle $C$, let $u,v\in V(C)$ be distinct, and let $e,f\in E(C)$ be such that $u,v,e,f$ occur on $C$ in this clockwise order. Then $H$ has a $vCu$-Tutte path between $u$ and $v$ which contains $e$ and $f$.
+\end{lemma}
+
+\begin{lemma}[Thomas and Yu~{\cite[(2.7)]{TY94}}]\label{lem:threeedges}
+Let $H$ be a $2$-connected plane graph with outer cycle $C$, and let $e_1,e_2,e_3\in E(C)$. Then $H$ has a $C$-Tutte cycle which contains $e_1$, $e_2$ and $e_3$.
+\end{lemma}
+
+\begin{lemma}[Thomas and Yu~{\cite[(2.4)]{TY94}}]\label{lem:avoid}
+Let $H$ be a plane graph, and let $Q$ be a path in $H$ with ends $s$ and $t$ such that every vertex and every edge of $Q$ is incident with the outer face. Let $R\subseteq V(H)\setminus V(Q)$ be a set of at most two vertices which are incident with the outer face. Then $H-R$ has a path $Q^*$ between $s$ and $t$ such that $Q^*\cup R$ is a $Q$-Tutte subgraph of $H$.
+\end{lemma}
+
+In \Cref{lem:thomassen,lem:twoedges} a vertex can be prescribed instead of an edge, by prescribing an edge incident with it. We need versions of \Cref{lem:twoedges,lem:threeedges} for graphs which are not $2$-connected. In a connected plane graph, the outer walk may pass through a vertex several times, and we distinguish these passages by the corresponding corners of the outer face. A part of the outer walk between two such passages is regarded as a walk, and also as the subgraph formed by its vertices and edges.
+
+\begin{lemma}\label{lem:side}
+Let $H$ be a connected plane graph, let $x\neq y$ be vertices on its outer walk, and let $W$ be a part of the outer walk which leads from $x$ to $y$. Let $X\subseteq V(W)$ be a set of at most two vertices. Then $H$ has a $W$-Tutte path $P$ from $x$ to $y$ such that every vertex of $X$ lies on $P$ or is an inner vertex of a $P$-bridge with exactly one attachment.
+\end{lemma}
+
+\begin{proof}
+The blocks and the cut vertices of $H$ form a tree. Let $B_1,\dots,B_n$ be the blocks on the path of this tree from $x$ to $y$, so that $x\in V(B_1)$, $y\in V(B_n)$, and $B_i$ and $B_{i+1}$ have exactly one common vertex $c_i$; put $c_0=x$ and $c_n=y$. Let $H_0=B_1\cup\dots\cup B_n$. Every component of $H-V(H_0)$ has exactly one neighbour in $H_0$, which we call its root. Deleting from $W$ all closed subwalks which leave $H_0$ at a vertex and return to the same vertex, we obtain a path $W_1\cup\dots\cup W_n$, where $W_i$ is a path from $c_{i-1}$ to $c_i$ in the outer cycle of $B_i$, or $W_i=B_i$ if $B_i$ is a single edge. Each deleted closed subwalk runs in components of $H-V(H_0)$ whose root is the vertex at which it leaves $H_0$.
+
+Replace every vertex of $X$ outside $H_0$ by the root of its component, which lies on some $W_i$. If $W_i$ is a single edge, let $P_i=W_i$. Otherwise apply \Cref{lem:twoedges} to $B_i$, where $u,v$ are the vertices $c_{i-1},c_i$, named such that $W_i=vC_iu$ for the outer cycle $C_i$ of $B_i$, and where $e,f$ are two edges of $W_i$ which are incident with the vertices of $X$ in the interior of $W_i$, if there are any. We obtain a $W_i$-Tutte path $P_i$ of $B_i$ between $c_{i-1}$ and $c_i$ which contains the vertices of $X$ in $W_i$. Let $P=P_1\cup\dots\cup P_n$.
+
+Let $B$ be a nontrivial $P$-bridge of $H$. If $B$ has no inner vertex in $H_0$, then its only attachment is the root of the component of $H-V(H_0)$ which contains its inner vertices. Otherwise the inner vertices of $B$ are those of a $P_i$-bridge $B'$ of $B_i$, for one index $i$, together with components of $H-V(H_0)$ whose roots are inner vertices of $B'$. Then $B$ has the same attachments as $B'$, hence at most three. If $B$ contains an edge of $W$, then $B'$ contains an edge of $W_i$, because the root of a component met by $W$ lies on some $W_j$; so $B$ has at most two attachments. Finally, a vertex of $X$ in $H_0$ lies on $P$, and a vertex of $X$ outside $H_0$ is an inner vertex of a bridge whose only attachment is its root.
+\end{proof}
+
+\begin{lemma}\label{lem:threeblock}
+Let $H$ be a connected plane graph with outer walk $C$, and let $e_1,e_2,e_3$ be edges of $C$ which lie in one $2$-connected block $B$ of $H$. Then $B$ has a cycle through $e_1$, $e_2$ and $e_3$ which is a $C$-Tutte subgraph of $H$.
+\end{lemma}
+
+\begin{proof}
+The three edges lie on the outer cycle $C_B$ of $B$. Let $Z$ be a $C_B$-Tutte cycle of $B$ through them, which exists by \Cref{lem:threeedges}. Every component of $H-V(B)$ has exactly one neighbour in $B$, and if it contains a vertex of $C$, then this neighbour lies on $C_B$. As in the proof of \Cref{lem:side}, a nontrivial $Z$-bridge of $H$ either has only one attachment, or has the same attachments as a $Z$-bridge $B'$ of $B$, and if it contains an edge of $C$, then $B'$ contains an edge of $C_B$.
+\end{proof}
+
+When we add an edge to a plane graph below and an edge with the same ends is already present, we first delete the old edge and restore it at the end as a trivial bridge.
+
+We shall use the following fact several times. If two pairs of corners of a face of a connected plane graph interlace on the boundary walk of this face, then two paths of the graph which join the vertices of the two pairs have a common vertex. This also holds if the two corners of a pair are at the same vertex, because a closed curve through this vertex and through the two corners then separates the corners of the other pair.
+
+\subsection{Graphs on the torus and disjoint cycles}\label{sec:schrijver}
+
+Let $G$ be a connected graph embedded in the torus. The embedding is \emph{cellular} if every face is an open disc. A \emph{corner} of a face $F$ at a vertex $v$ is one of the angles of $F$ at $v$. All closed curves are assumed to meet $G$ in finitely many points. We identify the first homology group of the torus with $\Z^2$ and write
+\[
+ [X,Y]=\det(X,Y)\qquad(X,Y\in\R^2).
+\]
+On the torus the free homotopy classes of closed curves correspond to the elements of $\Z^2$, and we call the element of a closed curve, or of an oriented cycle of $G$, its \emph{class}. The intersection number of two closed curves of classes $X$ and $Y$ is $[X,Y]$, for a suitable orientation of the torus. A vector of $\Z^2$ is \emph{primitive} if it is not a multiple of another vector of $\Z^2$ by an integer greater than one.
+
+The \emph{length} of a closed curve is the number of points, counted with multiplicity, in which it meets $G$. For $Y\in\Z^2$ let $\rho(Y)$ be the minimum length of a closed curve of class $Y$, and call a closed curve of class $Y$ \emph{shortest} if its length is $\rho(Y)$. A point of a curve in the interior of an edge can be moved along the edge to one of its ends, and any two points of a face can be joined by an arc inside the face. Hence there are shortest curves which meet $G$ only in vertices.
+
+The class of a family of pairwise disjoint oriented cycles of $G$ is the sum of the classes of its cycles.
+
+\begin{theorem}[Schrijver~{\cite[Theorems~1, 2 and~6]{Sch92}}]\label{thm:schrijver}
+Let $G$ be a graph with a cellular embedding in the torus. The set
+\[
+ \cP=\{X\in\R^2:\ [X,Y]\le\rho(Y)\ \text{for all }Y\in\Z^2\}
+\]
+is a centrally symmetric convex polygon with integer vertices and with $0$ in its interior, and
+\[
+ \max_{X\in\cP}\,[X,Y]=\rho(Y)\qquad\text{for all }Y\in\Z^2 .
+\]
+A lattice point $X=ka$, where $k\ge1$ and $a$ is primitive, belongs to $\cP$ if and only if $G$ has $k$ pairwise disjoint cycles of class $a$.
+\end{theorem}
+
+In~\cite{Sch92} the polygon is defined with the scalar product in place of the determinant; to $X=(x_1,x_2)$ corresponds the vector $(-x_2,x_1)$ of~\cite[(10)]{Sch92}, whose scalar product with $Y$ is $[X,Y]$, and by the central symmetry vectors can be replaced by their negatives. For a cellular embedding, $\rho$ is the restriction to $\Z^2$ of a norm~\cite[(9)]{Sch92}, so $\cP$ is bounded and $0$ is an interior point. The last statement of the theorem is~\cite[Theorem~1]{Sch92} for a simple closed curve of class $a$, whose minimum number of intersections with a curve of class $Y$ is $|[a,Y]|$.
+
+The class $X$ of an arbitrary family of pairwise disjoint oriented cycles lies in $\cP$. Indeed, a shortest curve of class $Y$ through vertices of $G$ has intersection number $[X,Y]$ with the family, and each of its $\rho(Y)$ points on $G$ contributes at most one to this number.
+
+In the universal cover of the torus, the lift of $G$ is an infinite plane graph on which $\Z^2$ acts by translations. The \emph{radial graph} of an embedded graph has the vertices and the faces as its vertices, and a vertex is adjacent to the faces with which it is incident. For two faces $F,F'$ we write $\dist(F,F')$ for half of their distance in the radial graph. Thus $\dist(F,F')\le n$ if and only if there are faces $F=F_0,F_1,\dots,F_n=F'$ and vertices $v_1,\dots,v_n$ such that $v_i$ is incident with $F_{i-1}$ and with $F_i$. We call such a sequence a \emph{radial walk with $n$ steps} from $F$ to $F'$, and say that it \emph{passes through} $v_1,\dots,v_n$.
+
+\section{Structure of the proof}\label{sec:outline}
+
+Loops and parallel edges are irrelevant for \Cref{thm:main}, and for planar graphs the theorem was proved by Tutte~\cite{Tut56}. \emph{From now on, $G$ is a $4$-connected simple graph which is not planar, with a fixed embedding in the torus.} This embedding is cellular. Indeed, let $U$ be a closed regular neighbourhood of $G$. If some boundary circle of $U$ is not contractible in the torus, then cutting the torus along it gives a cylinder containing $G$, and $G$ is planar. Otherwise every boundary circle of $U$ bounds a disc in the torus, and such a disc either contains $U$, in which case $G$ is planar, or meets $U$ only in this circle. Hence these discs are the closures of the components of the complement of $U$, and the faces of $G$ are open discs.
+
+Let $\cP$ be the polygon of \Cref{thm:schrijver}. For each edge of $\cP$ there is a unique primitive vector $\Gamma\in\Z^2$ such that the edge is the set of points of $\cP$ at which $[X,\Gamma]$ is maximal. Among the edges of $\cP$ we choose one for which $\rho(\Gamma)$ is as large as possible, and we fix the following notation for it:
+\begin{equation}\label{eq:edge}
+ N=\rho(\Gamma),\qquad A=ka,\qquad B=\ell b,\qquad A-B=d\,\Gamma,\qquad d\ge1 .
+\end{equation}
+Here $A$ and $B$ are the two ends of the edge, labelled such that $d>0$, the vectors $a,b$ are primitive, and $k,\ell\ge1$. Since $[A,\Gamma]=[B,\Gamma]=N$, both $k$ and $\ell$ divide $N$. The two ends play symmetric roles: if the orientation of the torus is reversed and $\Gamma$ is replaced by $-\Gamma$, then $A$ and $B$ are exchanged, and $N$ and $d$ do not change.
+
+By \Cref{thm:schrijver}, $G$ has $k$ pairwise disjoint cycles of class $a$ and $\ell$ pairwise disjoint cycles of class $b$. The first step is to make them cover all vertices.
+
+\begin{proposition}\label{prop:spanning}
+The graph $G$ has a $2$-factor which consists of $k$ cycles of class $a$, and a $2$-factor which consists of $\ell$ cycles of class $b$.
+\end{proposition}
+
+In particular, $G$ has a Hamilton cycle if $k=1$ or $\ell=1$. For $k,\ell\ge2$ we distinguish three cases.
+
+\begin{proposition}\label{prop:dge2}
+If $k\ge2$, $d\ge2$ and $N\ge2k$, then $G$ has a Hamilton cycle.
+\end{proposition}
+
+\begin{proposition}\label{prop:deq1}
+If $k,\ell\ge2$ and $d=1$, then $G$ has a Hamilton cycle.
+\end{proposition}
+
+\begin{proposition}\label{prop:multN}
+If $k=\ell=N\ge2$, then $G$ has a Hamilton cycle.
+\end{proposition}
+
+\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{prop:spanning,prop:dge2,prop:deq1,prop:multN}]
+By \Cref{prop:spanning} we may assume that $k,\ell\ge2$. If $N=k=\ell$, the theorem follows from \Cref{prop:multN}. Otherwise, as $k$ and $\ell$ divide $N$, we have $N\ge2k$ or $N\ge2\ell$, and by the symmetry between the two ends we may assume that $N\ge2k$. Then the theorem follows from \Cref{prop:dge2} if $d\ge2$, and from \Cref{prop:deq1} if $d=1$.
+\end{proof}
+
+The proofs of the four propositions occupy \Cref{sec:torus,sec:switch,sec:shift,sec:multN}. They all cut the torus into a disc and apply the results of the next section to the graph in this disc.
+
+
+\section{Tutte linkages in a disc}\label{sec:disc}
+
+\subsection{Patterns and the two theorems}\label{sec:conv}
+
+Let $\Delta$ be a closed disc. Throughout this section, $K$ denotes a graph drawn in $\Delta$ without crossings such that $K\cap\partial\Delta$ is a set of vertices of $K$. These vertices are the \emph{terminals}. Two terminals are \emph{consecutive} if they are the ends of an arc of $\partial\Delta$ which contains no other terminal; such an arc is a \emph{boundary arc}. For a boundary arc $\sigma$ we denote by $K_\sigma$ the subgraph of $K$ formed by the vertices and edges which are incident with the face of $K$ containing $\sigma$.
+
+\begin{definition}\label{def:linkage}
+A \emph{pattern} is a partition $\pi$ of the set of terminals into sets with one or two elements. A \emph{$\pi$-linkage} is a family $P=(P_X)_{X\in\pi}$ of pairwise disjoint paths of $K$ such that $P_X$ joins the two terminals of $X$ if $X$ is a pair, and $P_X$ is the trivial path $X$ if $X$ has one element. We also write $P$ for the union of these paths. A \emph{Tutte linkage} is a linkage which is a Tutte subgraph of $K$. A pair of $\pi$ is \emph{consecutive} if its two terminals are consecutive, and $\lambda(\pi)$ denotes the number of one-element sets of $\pi$ plus the number of consecutive pairs of $\pi$.
+\end{definition}
+
+\begin{theorem}\label{thm:threeleaves}
+Let $\pi$ be a pattern with $\lambda(\pi)\le3$. If $K$ has a $\pi$-linkage, then $K$ has a Tutte $\pi$-linkage which is a $K_\sigma$-Tutte subgraph of $K$ for every boundary arc $\sigma$ between the two terminals of a consecutive pair of $\pi$.
+\end{theorem}
+
+The second theorem concerns a particular pattern with four consecutive pairs. Let $n\ge2$, and suppose that the terminals of $K$ are $p_1,\dots,p_n,q_n,\dots,q_1$ in this cyclic order, possibly together with one terminal between $q_1$ and $p_1$ and one terminal between $p_n$ and $q_n$. The \emph{parallel pattern} $\pi_n$ consists of the pairs $\{p_i,q_i\}$, $1\le i\le n$, and of the remaining terminals as one-element sets. For $1\le s<e\le n$ let $\pi_n^{s,e}$ be the pattern obtained from $\pi_n$ when the pairs $\{p_i,q_i\}$ with $s\le i\le e$ are replaced by
+\begin{equation}\label{eq:switchpattern}
+ \{p_s,p_{s+1}\},\qquad \{p_{i+2},q_i\}\ \ (s\le i\le e-2),\qquad \{q_{e-1},q_e\};
+\end{equation}
+see \Cref{fig:patterns}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+ \begin{scope}
+  \draw (0,0) circle (2);
+  \foreach \i/\a/\b in {1/150/30,2/170/10,3/190/-10,4/210/-30} {
+    \draw[thick] (\a:2) -- (\b:2);
+    \fill (\a:2) circle (1.6pt);
+    \fill (\b:2) circle (1.6pt);
+    \node[left] at (\a:2.05) {$p_{\i}$};
+    \node[right] at (\b:2.05) {$q_{\i}$};
+  }
+  \node at (0,-2.6) {$\pi_4$};
+ \end{scope}
+ \begin{scope}[xshift=7cm]
+  \draw (0,0) circle (2);
+  \foreach \i/\a/\b in {1/150/30,2/170/10,3/190/-10,4/210/-30} {
+    \fill (\a:2) circle (1.6pt);
+    \fill (\b:2) circle (1.6pt);
+    \node[left] at (\a:2.05) {$p_{\i}$};
+    \node[right] at (\b:2.05) {$q_{\i}$};
+  }
+  \draw[thick] (150:2) .. controls +(0.9,0) and +(0.9,0) .. (170:2);
+  \draw[thick] (190:2) .. controls +(1.6,0) and +(-1.6,0) .. (30:2);
+  \draw[thick] (210:2) .. controls +(1.6,0) and +(-1.6,0) .. (10:2);
+  \draw[thick] (-10:2) .. controls +(-0.9,0) and +(-0.9,0) .. (-30:2);
+  \node at (0,-2.6) {$\pi_4^{1,4}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The parallel pattern $\pi_4$ and the pattern $\pi_4^{1,4}$.}
+\label{fig:patterns}
+\end{figure}
+
+\begin{theorem}\label{thm:switch}
+Let $1\le s<e\le n$. Suppose that $K$ has a $\pi_n$-linkage and a $\pi_n^{s,e}$-linkage which contain the same path between $p_i$ and $q_i$ for every $i<s$ and every $i>e$. Then $K$ has a Tutte $\pi_n^{s,e}$-linkage.
+\end{theorem}
+
+\Cref{thm:threeleaves,thm:switch} are proved in \Cref{sec:proofthree,sec:proofswitch}. They will be applied to discs which are obtained by cutting a surface on which $G$ is drawn along curves that meet $G$ only in vertices. A vertex on the cut is then split into several terminals, one on each side of the cut, and all other vertices and all edges are unchanged; a terminal can be joined to $\partial\Delta$ by a short pendant edge if necessary. A terminal which is not used by the paths under consideration forms a one-element set of the pattern. If two paths start at the same terminal, we split this terminal into two consecutive terminals according to the order of the first edges of the two paths, and identify the two terminals again at the end. The following two lemmas show that the resulting Tutte linkages contain all vertices.
+
+\begin{lemma}\label{lem:fourconn}
+Let $G$ be a $4$-connected graph, let $K$ be a graph, and let $\varphi\colon V(K)\to V(G)$ be a map. Let $B$ be a nontrivial bridge of a subgraph of $K$ with at most three attachments, and let $M$ be the set of its inner vertices. Suppose that $\varphi$ is injective on $M$ and that, for every $z\in M$, every neighbour of $\varphi(z)$ in $G$ is the image of a neighbour of $z$ in $K$. Then at most three vertices of $G$ lie outside $\varphi(M)$, and each of them is the image of an attachment of $B$.
+\end{lemma}
+
+\begin{proof}
+Every vertex outside $\varphi(M)$ with a neighbour in $\varphi(M)$ is the image of an attachment of $B$. There are at most three such vertices, and since $G$ is $4$-connected they do not separate $\varphi(M)$ from another vertex.
+\end{proof}
+
+\begin{lemma}\label{lem:cover}
+Let $G$ be a $4$-connected simple graph which is not planar, embedded in the torus, and let $K$ be the graph in a disc obtained by cutting the torus along curves which meet $G$ only in vertices. Let $P$ be a Tutte linkage of $K$ whose paths are glued to a nonempty family of pairwise disjoint cycles of $G$. Then $P$ has no nontrivial bridge, and the cycles form a $2$-factor of $G$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be a nontrivial $P$-bridge with set $M$ of inner vertices, and let $\varphi$ be the projection. The vertices of $M$ lie in the interior of the disc, so \Cref{lem:fourconn} applies. A cycle of $G$ has at least three vertices, and these lie outside $\varphi(M)$. Hence exactly three vertices of $G$ lie outside $\varphi(M)$, and they are the images of three attachments of $B$. The paths of $P$ cut the disc into regions which are discs. The inner vertices of $B$ lie in one of them, and the attachments of $B$ lie on the boundary of this region. So $B$ is drawn in a disc with its three attachments on the boundary. Adding the edges of $G$ between these three vertices outside this disc gives a drawing of $G$ in the plane, a contradiction.
+\end{proof}
+
+\subsection{Extending a linkage along a boundary path}\label{sec:extend}
+
+The proofs of both theorems build a linkage path by path, starting from a consecutive pair. This subsection contains the step which adds one path.
+
+Let $\pi$ be a pattern of $K$ which consists of pairs, and let $\{a,b\}\in\pi$ be a consecutive pair with boundary arc $\sigma$. Let $Q$ be a path in $K$ from $a$ to $b$ such that the face of $K$ containing $\sigma$ is bounded by $Q$ and $\sigma$; thus $K_\sigma=Q$. Let $L$ be the union of the components of $K-V(Q)$ which contain a terminal. We regard $L$ as a graph in $\Delta$ whose terminals are the terminals of $K$ other than $a$ and $b$. Then $\sigma$ is contained in a boundary arc $\sigma'$ of $L$. Let $\pi'=\pi\setminus\{\{a,b\}\}$, and suppose that
+\begin{equation}\label{eq:extendhyp}
+ P \text{ is a Tutte } \pi'\text{-linkage of } L \text{ which is an } L_{\sigma'}\text{-Tutte subgraph of } L .
+\end{equation}
+We want to add a path from $a$ to $b$ to $P$; see \Cref{fig:extend}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \draw (0,0) ellipse (4 and 2.4);
+ \coordinate (a) at (215:4 and 2.4);
+ \coordinate (b) at (325:4 and 2.4);
+ \coordinate (s1) at (-2.6,-1.12);
+ \coordinate (t1) at (-1.7,-0.98);
+ \coordinate (s2) at (-0.3,-0.9);
+ \coordinate (t2) at (0.9,-0.9);
+ \coordinate (x1) at (1.35,-0.93);
+ \coordinate (x2) at (1.85,-0.98);
+ \coordinate (s3) at (2.4,-1.07);
+ \coordinate (r1) at (-2.2,0.5);
+ \coordinate (r2) at (-0.4,0.76);
+ \coordinate (r3) at (0.9,0.74);
+ \coordinate (r4) at (2.4,0.48);
+ \draw[very thick] plot[smooth] coordinates {(a) (s1) (t1) (s2) (t2) (x1) (x2) (s3) (b)};
+ \draw[very thick] plot[smooth] coordinates {(-4,0) (r1) (r2) (r3) (r4) (4,0)};
+ \fill[gray!35] (-2.15,-0.2) ellipse (0.4 and 0.28);
+ \draw (r1) -- (-2.15,0.08);
+ \draw (-2.4,-0.4) -- (s1);
+ \draw (-1.95,-0.42) -- (t1);
+ \fill[gray!35] (0.3,-0.05) ellipse (0.65 and 0.3);
+ \draw (r2) -- (-0.1,0.2);
+ \draw (r3) -- (0.7,0.2);
+ \draw (0,-0.32) -- (s2);
+ \draw (0.6,-0.32) -- (t2);
+ \draw (r4) -- (s3);
+ \fill[gray!35] (1.6,-0.6) ellipse (0.28 and 0.16);
+ \draw (1.45,-0.72) -- (x1);
+ \draw (1.75,-0.73) -- (x2);
+ \foreach \v in {a,b,s1,t1,s2,t2,x1,x2,s3,r1,r2,r3,r4} \fill (\v) circle (1.6pt);
+ \fill (-4,0) circle (1.6pt);
+ \fill (4,0) circle (1.6pt);
+ \node[below left] at (a) {$a$};
+ \node[below right] at (b) {$b$};
+ \node[below] at (s1) {$s_1$};
+ \node[below] at (t1) {$t_1$};
+ \node[below] at (s2) {$s_2$};
+ \node[below] at (t2) {$t_2$};
+ \node[below left] at (2.45,-1.08) {$s_3{=}t_3$};
+ \node at (0,-2.05) {$\sigma$};
+ \node at (-3.1,-0.75) {$Q$};
+ \node at (-3.2,0.6) {$P$};
+ \node at (0,1.6) {$L$};
+\end{tikzpicture}
+\caption{The path $Q$, the graph $L$ with a path of the linkage $P$, three classes of $L$--$Q$ edges, and a bridge attached to $Q$ only. Nontrivial bridges are shaded.}
+\label{fig:extend}
+\end{figure}
+
+An \emph{$L$--$Q$ edge} is an edge of $K$ with one end in $L$ and the other end in $Q$. The remaining $(L\cup Q)$-bridges of $K$ have all their attachments on $Q$. Let $e$ be an $L$--$Q$ edge with end $u$ in $L$. If $u\in V(P)$, put $A(e)=\{u\}$. Otherwise $u$ is an inner vertex of a $P$-bridge of $L$. This bridge contains an edge of $L_{\sigma'}$, because $u$ is incident with the face of $L$ containing $\sigma'$; so by~\eqref{eq:extendhyp} it has one or two attachments, and we let $A(e)$ be the set of its attachments. Two $L$--$Q$ edges $e,e'$ are \emph{equivalent} if $A(e)=A(e')$ is a one-element set, or if their ends in $L$ are inner vertices of the same $P$-bridge of $L$. We order the $L$--$Q$ edges by their ends on $Q$, from $a$ to $b$, and those with the same end on $Q$ by their order around this vertex.
+
+\begin{lemma}\label{lem:groups}
+Each equivalence class of $L$--$Q$ edges consists of consecutive edges in this order. No $(L\cup Q)$-bridge with all attachments on $Q$ has two attachments such that the end on $Q$ of an $L$--$Q$ edge lies between them.
+\end{lemma}
+
+\begin{proof}
+Let $e_1,e_2$ be two equivalent edges. Their ends in $L$ are joined by a path in $L$ which, apart from at most one vertex $r$ of $P$, consists of inner vertices of $P$-bridges of $L$; here $r$ occurs only if $A(e_1)=\{r\}$. This path, the edges $e_1,e_2$, and the part of $Q$ between them form a closed curve. Suppose that an $L$--$Q$ edge $e_3$ which is not equivalent to them lies between $e_1$ and $e_2$ in the order. From the end of $e_3$ in $L$ one can walk through inner vertices of a $P$-bridge to a vertex of $A(e_3)$ different from $r$, and then along the path of $P$ through this vertex to a terminal of $L$, in the direction which avoids $r$. This walk meets neither the closed curve nor $Q$, although the end of $e_3$ in $L$ is enclosed by the curve and the terminals of $L$ are not; a contradiction. If $e_1$ and $e_2$ have the same end on $Q$, the same argument applies to the corresponding corners. In the same way, if an $(L\cup Q)$-bridge with all attachments on $Q$ had attachments on both sides of the end of an $L$--$Q$ edge, then the end of this edge in $L$ could not be joined to a terminal of $L$ in $L$.
+\end{proof}
+
+Let $E_1,\dots,E_m$ be the equivalence classes, in their order along $Q$, and let $A_i$ be the common value of $A(e)$ for $e\in E_i$; thus $|A_i|\in\{1,2\}$. Let $s_i$ and $t_i$ be the ends on $Q$ of the first and of the last edge of $E_i$, and put $Q_i=Q[s_i,t_i]$. By \Cref{lem:groups} the vertices
+\[
+ a=t_0,\ s_1,\ t_1,\ s_2,\ t_2,\ \dots,\ s_m,\ t_m,\ s_{m+1}=b
+\]
+occur on $Q$ in this order. By \Cref{lem:groups} again, the attachments of every $(L\cup Q)$-bridge with all attachments on $Q$ lie in one of the paths $Q_i$, $1\le i\le m$, or $Q[t_i,s_{i+1}]$, $0\le i\le m$, and we assign each such bridge to one of these paths.
+
+\begin{lemma}\label{lem:extend}
+In the situation described above, $K-V(P)$ contains a path $Q^*$ from $a$ to $b$ through all the vertices $s_i$ and $t_i$ such that $P\cup Q^*$ is a Tutte $\pi$-linkage of $K$ and a $Q$-Tutte subgraph of $K$, and such that every $P$-bridge of $L$ none of whose inner vertices is an end of an $L$--$Q$ edge is a $(P\cup Q^*)$-bridge of $K$. Moreover, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=3em]
+\item\label{ext:retain} Let $v\in V(Q)$. If $v$ is not an interior vertex of a path $Q_i$ with $|A_i|=2$, then $Q^*$ can be chosen to contain $v$. This is the case, in particular, if $|A(e)|=1$ for the first $L$--$Q$ edge $e$ whose end on $Q$ is $v$ or comes after $v$.
+\item\label{ext:start} Suppose that $L$ is connected, and let $a'$ be the terminal of $L$ such that $a',a$ are consecutive in $K$, with boundary arc $\sigma_a$. If $|A_1|=1$, then $Q^*$ can be chosen such that $P\cup Q^*$ is also a $K_{\sigma_a}$-Tutte subgraph of $K$. The analogous statement holds for $A_m$ and the boundary arc $\sigma_b$ between $b$ and the next terminal $b'$ of $L$.
+\item\label{ext:both} The choices in \ref{ext:retain} and \ref{ext:start} can be made simultaneously, provided that $v$ is not an interior vertex of a path $Q_i$ which is used in \ref{ext:start}, and that $m\ge2$ if both $Q_1$ and $Q_m$ are used in \ref{ext:start}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $0\le i\le m$ let $T_i$ be the union of $Q[t_i,s_{i+1}]$ and of the bridges assigned to it. For $1\le i\le m$ let $U_i$ be the union of $Q_i$, the edges of $E_i$, the $P$-bridges of $L$ which contain ends of edges of $E_i$, the vertices of $A_i$, and the bridges assigned to $Q_i$. In the drawing inherited from $K$, the path $Q_i$ lies on the outer face of $U_i$, and so do the vertices of $A_i$, because from a vertex of $A_i$ one can walk along its path of $P$ to a terminal; if $A_i$ consists of two vertices of the same path of $P$, they can be led out towards the two different ends of this path. Hence edges between $A_i$ and $Q_i$ can be added to $U_i$ along these paths and along $\partial\Delta$. We replace each of the paths $Q[t_i,s_{i+1}]$ and $Q_i$ by a path with the same ends in $T_i$ or in $U_i-A_i$.
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item If $t_i\neq s_{i+1}$, then by \Cref{lem:thomassen} the graph $T_i$ has a path from $t_i$ to $s_{i+1}$ which is a Tutte subgraph with respect to the outer walk of $T_i$ and which contains a prescribed edge, hence a prescribed vertex, of $Q[t_i,s_{i+1}]$.
+\item If $s_i\neq t_i$ and $A_i=\{r\}$, add the edges $rs_i$ and $rt_i$ to $U_i$ such that they form, together with $Q_i$, the boundary of the outer face. By \Cref{lem:threeblock} there is a cycle through $rs_i$, $rt_i$ and a prescribed edge of $Q_i$ which is a Tutte subgraph with respect to the outer walk. Deleting $r$ from it leaves a path from $s_i$ to $t_i$. So a prescribed vertex of $Q_i$ can be kept in this case as well.
+\item If $s_i\neq t_i$ and $A_i=\{r,r'\}$, then \Cref{lem:avoid}, applied to $U_i$, the path $Q_i$ and the set $A_i$, gives a path $Q_i^*$ from $s_i$ to $t_i$ in $U_i-A_i$ such that $Q_i^*\cup A_i$ is a $Q_i$-Tutte subgraph of $U_i$.
+\item If $s_i=t_i$, we keep this vertex. The rest of $U_i$ is then attached to $s_i$ and to the vertices of $A_i$.
+\end{enumerate}
+Let $Q^*$ be the union of the new paths. Any two of the graphs $T_i$ and $U_i$ have only vertices $s_j$, $t_j$ and vertices of $P$ in common, and these lie in $P\cup Q^*$. Hence every nontrivial $(P\cup Q^*)$-bridge of $K$ which is not a $P$-bridge of $L$ lies in one of these graphs, with all its attachments; in each of the four cases it has at most three attachments, and at most two if it contains an edge of $Q$. The $P$-bridges of $L$ none of whose inner vertices is an end of an $L$--$Q$ edge are unchanged. This proves the first statement.
+
+For \ref{ext:retain}, note that $v$ is one of the vertices $s_i,t_i$, or lies on a path $Q[t_i,s_{i+1}]$, or is an interior vertex of some $Q_i$. In the last case the first $L$--$Q$ edge at or after $v$ belongs to $E_i$, by \Cref{lem:groups}. So in all cases allowed in \ref{ext:retain} the vertex $v$ is kept automatically or can be prescribed in case~1 or case~2.
+
+For \ref{ext:start}, let $W'$ be the part of the outer walk of $L$ along $\sigma'$, read from $a'$. The ends in $L$ of the $L$--$Q$ edges occur on $W'$ in the same order as their ends on $Q$, since otherwise two of these edges would cross. The boundary of the face of $K$ containing $\sigma_a$ first follows $W'$ from $a'$ to the first $L$--$Q$ edge, then this edge to $s_1$, and after that it meets only $Q[a,s_1]$ and bridges attached to $Q[a,s_1]$; indeed, the first $L$--$Q$ edge and a path in $L$ from its end to a terminal of $L$ separate the vertices of $Q$ after $s_1$ from $\sigma_a$. If a $P$-bridge of $L$ has an inner vertex on the part of $W'$ before the first $L$--$Q$ edge and also contains an end of an $L$--$Q$ edge, then this edge belongs to $E_1$. Otherwise a path through inner vertices of this bridge between these two places would separate the end $u$ of the first $L$--$Q$ edge from all terminals of $L$, since there is no terminal between the two places; but from $u$ one can walk to the vertex of $A_1$ and then along $P$ to a terminal.
+
+Let $A_1=\{r\}$. If $s_1\neq t_1$, we add to $U_1$ only the edge $rt_1$, drawn on the side away from $a$: it leaves $r$ along the path of $P$ through $r$ towards the end different from $a'$, and then runs along $\partial\Delta$ to $t_1$. Then $Q_1$ and the vertices of $U_1$ which are incident with the face containing $\sigma_a$ are still on the outer face. By \Cref{lem:thomassen} there is a path from $r$ to $s_1$ through $rt_1$ which is a Tutte subgraph with respect to the whole outer walk, and we delete $r$ from it. If $s_1=t_1$, the rest of $U_1$ is attached only to $s_1$ and $r$. For the path $Q[a,s_1]$ we use case~1. The $P$-bridges of $L$ which contain an edge of $W'$ and no end of an $L$--$Q$ edge are unchanged and have at most two attachments by~\eqref{eq:extendhyp}. Hence $P\cup Q^*$ is a $K_{\sigma_a}$-Tutte subgraph. The argument for $A_m$ is symmetric. Finally, \ref{ext:both} holds because the special choice in \ref{ext:start} affects only $U_1$ or $U_m$.
+\end{proof}
+
+\subsection{Proof of \Cref{thm:threeleaves}}\label{sec:proofthree}
+
+Let $\pi$ be a pattern with $\lambda(\pi)\le3$ such that $K$ has a $\pi$-linkage. For every one-element set $\{z\}$ of $\pi$ we add a new terminal $z'$ next to $z$ on $\partial\Delta$, joined to $z$ by an edge, and replace $\{z\}$ by the pair $\{z,z'\}$. This does not change $\lambda(\pi)$, and a Tutte linkage of the new graph gives a Tutte $\pi$-linkage of $K$ with the same bridges when the new terminals are deleted. So we may assume that $\pi$ consists of pairs. We may also assume that every component of $K$ contains a terminal, since the other components are bridges without attachments for every linkage.
+
+Join the two terminals of each pair of $\pi$ by a chord of $\Delta$ such that the chords are pairwise disjoint; this is possible because $\pi$ has a linkage. The chords cut $\Delta$ into regions, and the regions, two of them being adjacent if they share a chord, form a tree. If $\pi$ has at least two pairs, the leaves of this tree correspond to the consecutive pairs of $\pi$, so the tree has at most three leaves. We prove the theorem by induction on the number of pairs. Note that the paths of a linkage separate the boundary arcs of different consecutive pairs.
+
+If $\pi$ has only one pair, \Cref{lem:thomassen} gives a path between the two terminals which is a Tutte subgraph with respect to the whole outer walk of its component; for the prescribed edge we take an edge of the outer walk which lies on a path between the terminals. Suppose next that the tree is a vertex of degree three with three leaves. Then the terminals are $a_1,b_1,a_2,b_2,a_3,b_3$ in cyclic order, and $\pi$ consists of the pairs $\{a_i,b_i\}$. Add the edges $b_1a_2$, $b_2a_3$, $b_3a_1$ along $\partial\Delta$. The three paths of a $\pi$-linkage and the three new edges form a cycle, so the new edges lie in one $2$-connected block, and they are on the outer walk. By \Cref{lem:threeblock} there is a cycle $Z$ through the three new edges which is a Tutte subgraph with respect to the outer walk. A cycle through the six terminals passes through them in their cyclic order or in the reverse order, so deleting the three new edges from $Z$ leaves a $\pi$-linkage. The three boundary arcs between $a_i$ and $b_i$ lie in the outer face of the graph with the new edges, so the linkage has the required property.
+
+In all other cases the tree has a leaf whose neighbour has degree two. Let $\{a,b\}$ be the corresponding consecutive pair and $\sigma$ its boundary arc. In the component of $K$ containing $a$ and $b$, let $Q$ be the path from $a$ to $b$ obtained from the part of the outer walk along $\sigma$ by deleting all closed subwalks, as in the proof of \Cref{lem:side}. The path of a $\pi$-linkage between $a$ and $b$ separates the other paths of the linkage from $\sigma$, so these are disjoint from $Q$. The parts of $K$ between $Q$ and $\sigma$ are attached to $Q$ in one vertex each, and we remove them for the moment; then $K_\sigma=Q$.
+
+Let $L$ and $\pi'$ be as in \Cref{sec:extend}. The tree of $\pi'$ arises from the tree of $\pi$ by deleting a leaf whose neighbour has degree two, so it has at most three leaves again, and $\sigma'$ is the boundary arc of a consecutive pair of $\pi'$, or $\pi'$ has only one pair. By induction $L$ has a Tutte $\pi'$-linkage $P$ which satisfies~\eqref{eq:extendhyp} and is $L_\tau$-Tutte for the boundary arcs $\tau$ of the other consecutive pairs of $\pi'$. By \Cref{lem:extend} we can add a path $Q^*$ from $a$ to $b$. A $P$-bridge of $L$ which contains an edge of $L_\tau$ for such an arc $\tau\ne\sigma'$ is separated from $Q$ by a path of $P$, so it contains no end of an $L$--$Q$ edge and is not changed. Finally we put back the parts of $K$ between $Q$ and $\sigma$. Such a part is added to the bridge of its vertex on $Q$ if this vertex does not lie on $Q^*$, without new attachments, and otherwise it is a bridge with one attachment. This completes the proof of \Cref{thm:threeleaves}. \qed
+
+\subsection{Proof of \Cref{thm:switch}}\label{sec:proofswitch}
+
+We first treat the case $s=1$, $e=n$ without one-element sets, in a stronger form.
+
+\begin{lemma}\label{lem:switchback}
+Let $k\ge2$, and suppose that the terminals of $K$ are $p_1,\dots,p_k,q_k,\dots,q_1$ in this cyclic order. Let $\tau$ be the boundary arc between $p_1$ and $q_1$, and $\omega$ the boundary arc between $p_k$ and $q_k$. If $K$ has a $\pi_k$-linkage and a $\pi_k^{1,k}$-linkage, then $K$ has a Tutte $\pi_k^{1,k}$-linkage which is $K_\tau$-Tutte and $K_\omega$-Tutte, and such that none of its bridges contains edges of both $K_\tau$ and $K_\omega$.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ (a_1,\dots,a_k)=(p_2,\dots,p_k,q_k),\qquad (b_1,\dots,b_k)=(p_1,q_1,\dots,q_{k-1}).
+\]
+Then the terminals are $a_1,\dots,a_k,b_k,\dots,b_1$ in cyclic order, $\pi_k^{1,k}$ is the parallel pattern $\{a_j,b_j\}$, and the paths of a $\pi_k$-linkage join $b_1$ to $b_2$, $a_{j-1}$ to $b_{j+1}$ for $2\le j<k$, and $a_{k-1}$ to $a_k$. The union of a $\pi_k$-linkage and a $\pi_k^{1,k}$-linkage is connected: the paths of the latter join the first path of the former to the second, the last to the one before, and the $i$th to the $(i+2)$nd. We may delete the other components of $K$; they are bridges without attachments, and none of them contains edges of both $K_\tau$ and $K_\omega$, because the paths of a $\pi_k$-linkage separate $\tau$ from $\omega$.
+
+We prove the following statement by induction on $i\ge2$. Let $K$ be connected, with terminals $a_1,\dots,a_i,b_i,\dots,b_1$ in this cyclic order, such that $K$ has a linkage for the parallel pattern $\pi=\{\{a_j,b_j\}:1\le j\le i\}$. Let $\sigma$ be the boundary arc between $a_i$ and $b_i$, let $W$ be the part of the outer walk of $K$ along $\sigma$, read from $a_i$ to $b_i$, and let $\tau$ be the boundary arc between $b_1$ and $b_2$. Suppose that there are pairwise disjoint paths $D_1,\dots,D_i$ in $K$, where $D_1$ joins $b_1$ to $b_2$, $D_j$ joins $a_{j-1}$ to $b_{j+1}$ for $2\le j<i$, and $D_i$ joins $a_{i-1}$ to a vertex $z$ of $W$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
+\item\label{sw:a} $K$ has a Tutte $\pi$-linkage which is $K_\tau$-Tutte and $K_\sigma$-Tutte. Moreover, for a prescribed corner $v$ on $W$ which is not later than the first vertex of $D_i$ on $W$, the linkage can be chosen such that the vertex at $v$ lies on it or is an inner vertex of a bridge with exactly one attachment.
+\item\label{sw:b} If $z=a_i$, then $K$ has a Tutte $\pi$-linkage which is $K_\tau$-Tutte, $K_\sigma$-Tutte, and $K_\omega$-Tutte, where $\omega$ is the boundary arc between $a_{i-1}$ and $a_i$.
+\end{enumerate}
+For $i=k$ and $z=a_k$ the paths $D_j$ are the paths of a $\pi_k$-linkage, and $\tau$ and $\omega$ are the boundary arcs of the lemma.
+
+\emph{Step 1: the outer path.} Let $Q$ be the path from $a_i$ to $b_i$ obtained from $W$ by deleting all closed subwalks. The path between $a_i$ and $b_i$ of a $\pi$-linkage separates the other paths of this linkage from $W$, so it can be replaced by $Q$. The parts of $K$ between $Q$ and $\sigma$ are attached to $Q$ in one vertex each; we remove them for the moment, and if the prescribed corner $v$ lies in such a part, we prescribe its vertex on $Q$ instead. If $z$ lies in such a part, then $D_i$ passes through its vertex on $Q$ first. Let $z_0$ be the first vertex of $D_i$ on $Q$, starting from $a_{i-1}$. The prescribed vertex $v$ is not later than $z_0$ on $Q$.
+
+The path $D_{i-1}$ ends in $b_i$. Let $t_0$ be its first vertex on $Q$. Then $t_0$ is strictly later than $z_0$, because the part of $D_i$ from $a_{i-1}$ to $z_0$ separates the part of $Q$ before $z_0$ from the first vertex of $D_{i-1}$, and the two paths are disjoint. If $i\ge3$, then $D_{i-1}$ joins $a_{i-2}$ to $b_i$ and so separates $D_1,\dots,D_{i-2}$ from $Q$. In these arguments, and in similar ones below, every terminal can be joined to $\partial\Delta$ by a short arc, and where a path touches the boundary of the face, the boundary can be pushed outwards slightly; they only use that two interlacing pairs of corners cannot be joined by disjoint paths.
+
+Let $L$ and $\pi'$ be as in \Cref{sec:extend}, for the pair $\{a_i,b_i\}$. Then $L$ is connected. For $i=2$ it is the component of $K-V(Q)$ containing the path between $a_1$ and $b_1$ of the linkage. For $i\ge3$ the paths $D_1,\dots,D_{i-2}$ lie in $K-V(Q)$ and join the first path of the linkage to the second, and the $(j-1)$st to the $(j+1)$st for $2\le j\le i-2$. Let $W'$ be the part of the outer walk of $L$ along $\sigma'$, read from $a_{i-1}$ to $b_{i-1}$. The ends in $L$ of the $L$--$Q$ edges lie on $W'$, in the same order as their ends on $Q$.
+
+\emph{Step 2: the linkage in $L$.} Let $u_0z_0$ and $z't_0$ be the edges through which $D_i$ and $D_{i-1}$ reach $Q$ for the first time, with $u_0,z'\in V(L)$, and let $D'_{i-1}$ be the part of $D_{i-1}$ from its first vertex to $z'$. The part of $W'$ from $a_{i-1}$ to $u_0$ contains no vertex of $D'_{i-1}$: otherwise $D'_{i-1}$ and the part of $D_i$ from $a_{i-1}$ to $u_0$ would interlace on the outer walk of $L$, or have a common vertex. If a vertex $v$ of $Q$ is prescribed, let $u$ be the end in $L$ of the first $L$--$Q$ edge at or after $v$. Since $v$ is not later than $z_0$, the vertex $u$ is not later than $u_0$ on $W'$. In case~\ref{sw:b} let $u$ be the end in $L$ of the first $L$--$Q$ edge; again $u$ is not later than $u_0$.
+
+If $i\ge3$, we apply \ref{sw:a} to $L$, with the paths $D_1,\dots,D_{i-2},D'_{i-1}$ and with the prescribed corner $u$, which is admissible by the preceding paragraph. This gives a Tutte $\pi'$-linkage $P$ of $L$ which is $L_\tau$-Tutte and satisfies~\eqref{eq:extendhyp}, such that $u$ lies on $P$ or is an inner vertex of a $P$-bridge with exactly one attachment. If $i=2$, then \Cref{lem:side} gives a $W'$-Tutte path $P$ of $L$ from $a_1$ to $b_1$ such that each of $u$ and the end in $L$ of the last $L$--$Q$ edge lies on $P$ or is an inner vertex of a $P$-bridge with exactly one attachment. In both cases $|A(e)|=1$ for the $L$--$Q$ edge $e$ at $u$.
+
+\emph{Step 3: adding the outer path.} We now apply \Cref{lem:extend}. A prescribed vertex $v$ can be kept by \Cref{lem:extend}\,\ref{ext:retain}. In case~\ref{sw:b} we have $|A_1|=1$, and \Cref{lem:extend}\,\ref{ext:start} makes the new linkage $K_\omega$-Tutte. If $i=2$, then $|A_m|=1$, and \Cref{lem:extend}\,\ref{ext:start} makes the new linkage $K_\tau$-Tutte, since $\tau$ is the boundary arc between $b_2$ and $b_1$. These choices are compatible. Indeed, for $i=2$ the edges $u_0z_0$ and $z't_0$ are not equivalent $L$--$Q$ edges with $|A(u_0z_0)|=1$, since otherwise the part of $D_2$ from $a_1$ to $u_0$ and the path $D'_1$ would both contain the vertex of $A(u_0z_0)$. Hence $Q_m$ begins at $z_0$ or later, so that $v$ is not an interior vertex of $Q_m$, and $m\ge2$. By \Cref{lem:extend} the new linkage is $K_\sigma$-Tutte, and $K_\omega$-Tutte in case~\ref{sw:b}. For $i\ge3$ it is still $K_\tau$-Tutte, because $\tau$ is separated from $Q$ by the path of $P$ from $a_{i-1}$ to $b_{i-1}$. Putting back the parts between $Q$ and $\sigma$ does not affect these properties, as in the proof of \Cref{thm:threeleaves}. This proves \ref{sw:a} and \ref{sw:b}.
+
+It remains to show, for the linkage given by \ref{sw:b} with $i=k$, that no bridge $B$ contains edges of both $K_\tau$ and $K_\omega$. Otherwise there is an arc in $\Delta$ from $\tau$ to $\omega$ which meets $K$ only in inner vertices and edges of $B$. The paths of a $\pi_k$-linkage from $p_1$ to $q_1$ and from $p_k$ to $q_k$ both cross this arc, so both contain inner vertices of $B$. Each of them contains an attachment of $B$ before its first inner vertex of $B$ and another one after its last, and the two paths are disjoint. So $B$ has at least four attachments, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:switch}]
+Remove the terminals which form one-element sets, if there are any. Starting from both ends of the parallel family, we remove the paths between $p_i$ and $q_i$ with $i<s$ or $i>e$ one at a time, each time replacing the outermost path of both given linkages by the path $Q$ along the corresponding boundary arc as in the proof of \Cref{thm:threeleaves}; the inner paths of both linkages are kept. To the remaining graph we apply \Cref{lem:switchback}, and then we add the removed paths in the reverse order by \Cref{lem:extend}. At every step the linkage is a Tutte subgraph with respect to the boundary arcs at both ends, and no bridge contains edges of the boundaries of both corresponding faces. Therefore an extension at one end does not change the bridges at the other end. Finally, a removed terminal is an attachment only of bridges which contain edges of $K_\sigma$ for the boundary arc $\sigma$ on which it lies, and these have at most two other attachments.
+\end{proof}
+
+
+\section{Cutting the torus}\label{sec:torus}
+
+\subsection{A shortest curve and the cylinder}\label{sec:polygon}
+
+We use the notation~\eqref{eq:edge}. We choose the basis of $\Z^2$ such that $a=(1,0)$, and write $\Gamma=(s,r)$, so that $N=[A,\Gamma]=kr$. In the universal cover of the torus we draw the class $a$ horizontally to the right, and we let the second coordinate increase downwards.
+
+\begin{lemma}\label{lem:tight}
+There is a shortest curve of class $\Gamma$ which is a simple closed curve, meets $G$ in $N$ distinct vertices, and passes through no face of $G$ more than once.
+\end{lemma}
+
+\begin{proof}
+Let $S$ be a shortest curve of class $\Gamma$ which meets $G$ only in vertices. Suppose that $S$ passes through a vertex twice, or through a face twice. Then $S$ can be split at this vertex, or by two arcs inside this face, into two closed curves of lengths $N_1,N_2\ge1$ with $N_1+N_2=N$. Let $Y_1,Y_2$ be their classes, so that $Y_1+Y_2=\Gamma$. Since $[A,Y_i]\le\rho(Y_i)\le N_i$ and $[A,Y_1]+[A,Y_2]=[A,\Gamma]=N$, we get $[A,Y_i]=N_i$, and in the same way $[B,Y_i]=N_i$. Hence $[d\,\Gamma,Y_i]=0$, so $Y_i$ is a multiple of $\Gamma$, and a positive multiple because $[A,Y_i]>0$. This contradicts $Y_1+Y_2=\Gamma$. So $S$ passes through $N$ distinct vertices and through each face at most once, and inside the faces we can take simple arcs.
+\end{proof}
+
+From now on, a shortest curve of class $\Gamma$ is always assumed to have the properties of \Cref{lem:tight}. Fix such a curve $S$. A family of pairwise disjoint oriented cycles of class $A$ or of class $B$ has intersection number $N$ with $S$, and each of the $N$ vertices on $S$ contributes at most one. Hence such a family passes through every vertex on $S$, and all its cycles cross $S$ in the same direction.
+
+Let $\cC$ be a family of $k$ pairwise disjoint cycles of class $a$, which exists by \Cref{thm:schrijver}. Cutting the torus along $S$ gives a cylinder. We unroll it to a strip in the universal cover, bounded by two lifts of $S$, the \emph{left side} and the \emph{right side} of the strip. The lifts of the cycles of $\cC$ are pairwise disjoint two-way infinite paths which run to the right. Each of them meets every lift of $S$ exactly once, since its two ends tend to the two sides of this lift and all crossings have the same direction. We denote these paths by $Z_i$, $i\in\Z$, numbered from top to bottom, and call them the \emph{lines} of $\cC$. The translation by the second basis vector maps $Z_i$ to $Z_{i+k}$, and the translation by $\Gamma$ maps $Z_i$ to $Z_{i+N}$. Let $L_i$ and $R_i$ be the vertices of $Z_i$ on the left and on the right side of the strip, and let $P_i=Z_i[L_i,R_i]$. The left side passes from $L_i$ to $L_{i+1}$ through one face of $G$, and we denote by $L[i]$ the part of this face inside the strip; the faces $R[i]$ of the strip are defined in the same way on the right side.
+
+Choose $T=(t_1,t_2)\in\Z^2$ with $[T,\Gamma]=1$ and $0\le t_2<r$, and put $\sigma=kt_2$. The translation by $T$ maps the left side of the strip to its right side, and it maps $Z_i$ to $Z_{i+\sigma}$. Therefore
+\begin{equation}\label{eq:AB}
+ A=NT-\sigma\Gamma,\qquad B=NT-(\sigma+d)\Gamma,\qquad R_i=L_{i-\sigma}+T .
+\end{equation}
+Thus, when the cylinder is glued back to the torus, $R_i$ is identified with $L_{i-\sigma}$, with indices modulo $N$. The paths $P_i$ with $1\le i\le N$ form a linkage in the cylinder which joins $L_i$ to $R_i$. For a family of cycles of class $B$ the corresponding paths join $L_i$ to $R_{i-d}$, since $[B,T]=\sigma+d$.
+
+\subsection{Height functions}\label{sec:heights}
+
+A family of pairwise disjoint oriented cycles of class $X$ defines an integer \emph{height} on the faces of the lifted graph in the universal cover, up to an additive constant: the height increases by one when a lift of a cycle which runs to the right is crossed from above, it decreases by one when such a lift is crossed from below, and it does not change across other edges. This is well defined because every vertex of a cycle has one incoming and one outgoing edge, and a translation by $V\in\Z^2$ increases the height by $[X,V]$. As the cycles are disjoint, the heights at the corners of one vertex differ by at most one. When the graph has been cut along a curve, the pieces of a face are treated as separate faces, and the corners of a vertex on the cut are only those on the side under consideration.
+
+We normalize the heights $h_A$ and $h_B$ of families of classes $A$ and $B$ in the strip by
+\begin{equation}\label{eq:hAhB}
+ h_A(L[i])=i,\quad h_A(R[j])=j,\qquad h_B(L[i])=i,\quad h_B(R[j])=j+d .
+\end{equation}
+Heights change by at most one in every step of a radial walk. Applying this to $h_A$ and $h_B$ and to radial walks in the strip, we get from~\eqref{eq:hAhB}
+\begin{equation}\label{eq:distance}
+ \dist(L[i],R[j])\ \ge\ \max\{|j-i|,\,|j-i+d|\},
+\end{equation}
+where the distance is measured in the strip.
+
+\begin{lemma}\label{lem:levels}
+Let $K$ be a graph in a disc $\Delta$ as in \Cref{sec:disc}, and let an integer be prescribed for every boundary arc such that the prescribed values of any two boundary arcs differ by at most the distance of the faces containing them. Then the prescribed values extend to an integer function $h$ on the faces of $K$ which changes by at most one in every step of a radial walk. For such a function $h$ and an integer $t$, let $E_t$ be the set of edges which have a face of value less than $t$ on one side and a face of value at least $t$ on the other side. Then every vertex in the interior of $\Delta$ is incident with an even number of edges of $E_t$, the sets $E_t$ for different $t$ have no common vertex, and a terminal of degree one is incident with an edge of $E_t$ if and only if the values of its two boundary arcs are $t-1$ and $t$. In particular, if exactly two terminals are incident with edges of $E_t$, then $E_t$ contains a path joining them.
+\end{lemma}
+
+\begin{proof}
+Let $h(F)$ be the minimum, over all boundary arcs, of the prescribed value plus the distance from the face of the boundary arc to $F$. This function changes by at most one in every step, and it agrees with the prescribed values by the assumption. The values of $h$ at the corners of a vertex differ by at most one. Hence the edges at a vertex belong to at most one set $E_t$, and going around an interior vertex the value crosses $t$ an even number of times. The statement about terminals is clear. The last statement holds because every component of a graph has an even number of vertices of odd degree.
+\end{proof}
+
+When we apply \Cref{lem:levels}, the terminals are joined to $\partial\Delta$ by short pendant edges as in \Cref{sec:conv}. If the values of the two boundary arcs at each terminal differ by one, this does not change the condition on the distances, and all corners of the original vertex still count as one step.
+
+\subsection{The second cut and the proof of \Cref{prop:spanning}}\label{sec:secondcut}
+
+Let $\Gamma'=(p,-q)$ be the primitive vector such that $[X,\Gamma']$ attains its minimum on $\cP$ along the other edge of $\cP$ at $A$. Then $[A,\Gamma']=-kq<0$ and $[B,\Gamma']>[A,\Gamma']$. From $A-B=d\,\Gamma$ and from the choice of the edge~\eqref{eq:edge} we get
+\begin{equation}\label{eq:delta}
+ \delta:=[\Gamma',\Gamma]=pr+qs>0,\qquad kq=\rho(\Gamma')\le N .
+\end{equation}
+
+\begin{definition}\label{def:arc}
+A \emph{descending arc} is a simple arc $V$ in the cylinder from a point of its left boundary to a point of its right boundary whose interior does not meet the boundary, which meets $G$ only in vertices, and along which $h_A$ decreases by one at each vertex; moreover, if its first point is a vertex of $G$, then $V$ starts in the corner of lower height of this vertex, and if its last point is a vertex of $G$, then $V$ ends in the corner of higher height. We write $a_0$ for the number of vertices in the interior of $V$, and $u_0$ and $v_0$ for the heights of its first and of its last corner, so that $u_0-v_0=a_0$.
+\end{definition}
+
+If the first point of a descending arc is not a vertex, it lies in $L[u_0]$, and otherwise it is $L_{u_0+1}$; if its last point is not a vertex it lies in $R[v_0]$, and otherwise it is $R_{v_0}$.
+
+\begin{lemma}\label{lem:arc}
+For every shortest curve $S$ of class $\Gamma$ there is a descending arc with
+\begin{equation}\label{eq:a0}
+ a_0\le kq/\delta .
+\end{equation}
+If $r\ge2$, then there is a descending arc with
+\begin{equation}\label{eq:a0N}
+ a_0\le N-k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $S'$ be a shortest curve of class $\Gamma'$ which is simple and passes through $kq$ distinct vertices; it exists by the proof of \Cref{lem:tight}, applied to the edge of $\cP$ on which $[X,-\Gamma']$ is maximal. As $[A,\Gamma']=-kq$, the height $h_A$ decreases by one at every vertex of $S'$. We may assume that $S$ and $S'$ have finitely many common points. Let $S_j$ be the lift of $S$ obtained from the left side of the strip by the translation by $jT$. Follow a lift of $S'$ in its positive direction, and let $\tau_j$ be the first time at which it reaches $S_j$. Since $[\Gamma',\Gamma]=\delta>0$, the lift comes from the side of the lifts $S_j$ with large negative $j$, so $\tau_j<\tau_{j+1}$, and $\tau_{j+\delta}$ is exactly one period later than $\tau_j$. Between $\tau_j$ and $\tau_{j+1}$ take the arc from the last point on $S_j$ to the point reached at time $\tau_{j+1}$. The interior of this arc lies between $S_j$ and $S_{j+1}$, and $\delta$ consecutive arcs of this kind contain at most $kq$ vertices in their interiors; if $S$ and $S'$ have a common vertex, an arc may begin or end at this vertex, which is then not counted. Hence one of the arcs has at most $kq/\delta$ vertices in its interior. Its projection to the cylinder is simple, because it is a part of the simple curve $S'$, and its ends lie on different boundary components. If one of its ends is a vertex, then the arc leaves or reaches it as required, because $h_A$ decreases at this vertex along $S'$. This proves~\eqref{eq:a0}.
+
+Let $r\ge2$. If $\delta\ge2$, then $a_0\le kq/2\le N/2\le N-k$ by~\eqref{eq:delta}. If $\delta=1$, then $q\neq r$, since otherwise $r$ would divide $\delta=pr+qs$; as $kq\le N=kr$, we get $q\le r-1$ and $a_0\le kq\le N-k$.
+\end{proof}
+
+
+Let a descending arc $V$ be given. Cutting the cylinder along $V$ gives a disc; in the strip this is the region between $V$ and $V+\Gamma$. \Cref{fig:strip} shows an example with $N=6$, $a_0=2$, $u_0=4$ and $v_0=2$. The cycles of $\cC$ become a linkage of the graph in this disc, whose paths are subpaths of the lines $Z_i$ with
+\begin{equation}\label{eq:slots}
+ v_0+1\ \le\ i\ \le\ u_0+N .
+\end{equation}
+To see this, follow the boundary of the disc from the last point of $V$ in both directions. Along $V$ in the backward direction the height rises from $v_0$ to $u_0$, and then along the left side it rises to $u_0+N$. In the other direction the height rises along the right side to $v_0+N$, and then along $V+\Gamma$ in the backward direction to $u_0+N$. Each increase by one is an end of a path of the linkage. Let $p_i$ be the end of the path on $Z_i$ in the first of these two chains and $q_i$ its end in the second. For $v_0<i\le u_0$ the path is the part of $Z_i$ from $V$ to $q_i=R_i$, for $u_0<i\le v_0+N$ it is the path $P_i$ from $p_i=L_i$ to $q_i=R_i$, and for $v_0+N<i\le u_0+N$ it is the part of $Z_i$ from $p_i=L_i$ to $V+\Gamma$. So the linkage has the parallel pattern on the terminals $p_{v_0+1},\dots,p_{u_0+N},q_{u_0+N},\dots,q_{v_0+1}$.
+
+If an end of $V$ is a vertex of $G$, then the line through this vertex uses one of its two copies on the boundary of the disc, and the other copy is a terminal which forms a one-element set of the pattern. More precisely, if $V$ starts at $L_{u_0+1}$, then all corners of the copy of this vertex next to $L[u_0]$ have height $u_0$; the translate of this copy by $\Gamma$ is a terminal between $p_{u_0+N}$ and $q_{u_0+N}$. If $V$ ends at $R_{v_0}$, then all corners of the copy next to $R[v_0]$ have height $v_0$, and this copy is a terminal between $q_{v_0+1}$ and $p_{v_0+1}$. This only uses that every vertex on the boundary of the strip is incident with exactly one edge of the paths $P_i$. The two copies are treated according to their sides even if they come from the same vertex of $G$.
+
+\begin{proof}[Proof of \Cref{prop:spanning}]
+Cut the cylinder along a descending arc, which exists by \Cref{lem:arc}. In the resulting disc the cycles of $\cC$ form a linkage with a parallel pattern $\pi$, with at most two one-element sets, so that $\lambda(\pi)\le3$. By \Cref{thm:threeleaves} there is a Tutte $\pi$-linkage. When the disc is glued back, its paths form $k$ pairwise disjoint cycles, and their classes are the same as before, because the paths were changed inside the disc only and their ends are the same. By \Cref{lem:cover} these cycles form a $2$-factor. Exchanging the roles of $A$ and $B$ gives the statement for $B$.
+\end{proof}
+
+\emph{From now on, $\cC$ denotes a $2$-factor of $G$ which consists of $k$ cycles of class $a$}, and the notation of this section is used for it.
+
+\section{Changing the pattern: the case $d\ge2$}\label{sec:switch}
+
+In this section $k\ge2$. Fix a shortest curve $S$ of class $\Gamma$ and a descending arc $V$, with the notation of \Cref{sec:secondcut}. An \emph{interval} is a set of consecutive integers. Let $s_0<e_0$ be integers with $e_0-s_0=k-1$ and
+\[
+ [s_0,e_0]\subseteq[u_0+1,\,v_0+N],
+\]
+so that the paths of the linkage with indices in $[s_0,e_0]$ are the paths $P_i$ from $p_i=L_i$ to $q_i=R_i$, which are not cut by $V$.
+
+\begin{proposition}\label{prop:merge}
+Suppose that
+\begin{equation}\label{eq:obstruction}
+ \dist(L[i],R[j])\ \ge\ j-i+2\qquad\text{whenever } s_0\le i\le j<e_0,
+\end{equation}
+where the distance is measured in the strip. Then $G$ has a Hamilton cycle.
+\end{proposition}
+
+\begin{proof}
+Let $\pi$ be the parallel pattern of the linkage in the disc, and let $\pi^*$ be the pattern obtained from $\pi$ when the pairs $\{p_i,q_i\}$ with $s_0\le i\le e_0$ are replaced as in~\eqref{eq:switchpattern}, with $s=s_0$ and $e=e_0$. We first construct a $\pi^*$-linkage which has the same paths as the given one for $i<s_0$ and $i>e_0$.
+
+On each of the two chains of terminals, read in the direction of increasing height, the boundary arc after the terminal of index $i$ has height $i$. We denote these boundary arcs by $p[i]$ and $q[i]$ and prescribe the new values
+\begin{equation}\label{eq:newvalues}
+ h(p[i])=i-2\cdot\mathbf 1_{i\ge s_0},\qquad h(q[i])=i-2\cdot\mathbf 1_{i\ge e_0}.
+\end{equation}
+The boundary arc before the first terminals, which belongs to both chains, gets the value $v_0$, and the boundary arc after the last terminals gets the value $u_0+N-2$, in agreement with both rules. If there is a terminal which forms a one-element set, the two boundary arcs next to it get the same value.
+
+We verify the assumption of \Cref{lem:levels}. The heights before the change satisfy it. For two boundary arcs on the same chain the difference of the values has not increased. For $p[i]$ and $q[j]$ the difference of the new values exceeds $|i-j|$ only if $s_0\le i\le j<e_0$, and then it is $j-i+2$. In this case $p[i]$ and $q[j]$ are parts of the faces $L[i]$ and $R[j]$ of the strip. A radial walk in the disc is also a radial walk in the strip, so the distance in the disc is at least the distance in the strip, and the assumption follows from~\eqref{eq:obstruction}.
+
+Let $f$ be the height $h_A$ on the faces of the disc, and let $h$ be an extension of~\eqref{eq:newvalues} as in \Cref{lem:levels}. We replace $h$ by the function obtained by restricting its values to the range between
+\[
+ f-2\cdot\mathbf 1_{f\ge s_0}\qquad\text{and}\qquad f-2\cdot\mathbf 1_{f\ge e_0}.
+\]
+Both bounds change by at most one in every step, so the same is true for the new function, and the prescribed values are not changed because they lie between the two bounds. At the corners of the vertices of a path with index $j<s_0$ the function $h$ now agrees with $f$, and at the corners of the vertices of a path with index $j>e_0$ it agrees with $f-2$. Hence every path with index outside $[s_0,e_0]$ is contained in one of the sets $E_t$ of \Cref{lem:levels} for the new function, and its vertices are incident with no other edges of these sets. At a terminal which forms a one-element set all corners still have the same value. If an end of $V$ is the terminal of a path with index in $[s_0,e_0]$, then~\eqref{eq:newvalues} refers to the copy of this vertex which is used by the linkage.
+
+Remove from the sets $E_t$ the edges of the paths with indices outside $[s_0,e_0]$. By~\eqref{eq:newvalues}, the terminals which are still incident with edges of these sets are $p_{s_0}$ and $p_{s_0+1}$ in $E_{s_0-1}$, $q_{e_0-1}$ and $q_{e_0}$ in $E_{e_0-1}$, and $p_{i+2}$ and $q_i$ in $E_i$ for $s_0\le i\le e_0-2$. By \Cref{lem:levels} each of these sets contains a path joining its two terminals. Together with the paths with indices outside $[s_0,e_0]$, these paths form the required $\pi^*$-linkage.
+
+By \Cref{thm:switch} there is a Tutte $\pi^*$-linkage, and by \Cref{lem:cover} its paths are glued to a $2$-factor of $G$. It remains to see that this $2$-factor is a single cycle. Two lines $Z_i,Z_j$ are lifts of the same cycle of $\cC$ if and only if $i\equiv j$ modulo $k$, so each of the $k$ cycles of $\cC$ contains exactly one of the paths $P_i$ with $s_0\le i\le e_0$. For the indices outside $[s_0,e_0]$ the patterns $\pi^*$ and $\pi$ agree. Hence, after gluing, the paths of the new linkage with indices outside $[s_0,e_0]$ join $q_i$ to $p_i$ for every $i\in[s_0,e_0]$. Contracting these connections, we are left with the paths which join $p_{s_0}$ to $p_{s_0+1}$, $q_{e_0-1}$ to $q_{e_0}$, and $p_{i+2}$ to $q_i$. They form two chains, through the indices $s_0+1,s_0+3,\dots$ and through the indices $s_0,s_0+2,\dots$, which are joined to each other at both ends. So the $2$-factor is a Hamilton cycle of $G$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:dge2}]
+Since $r=N/k\ge2$, \Cref{lem:arc} gives a descending arc with $a_0\le N-k$. Then $[u_0+1,v_0+N]$ contains $N-a_0\ge k$ integers, so there are $s_0,e_0$ as above. Condition~\eqref{eq:obstruction} holds by~\eqref{eq:distance}, because $d\ge2$. Hence $G$ has a Hamilton cycle by \Cref{prop:merge}.
+\end{proof}
+
+
+\section{The case $d=1$}\label{sec:shift}
+
+In this section $d=1$ and $k,\ell\ge2$. Since $T$ and $\Gamma$ form a basis of $\Z^2$, \eqref{eq:AB} gives
+\[
+ k=\gcd(N,\sigma),\qquad \ell=\gcd(N,\sigma+1).
+\]
+Hence $k$ and $\ell$ are coprime, $k\ell$ divides $N$, and with
+\[
+ m=k-1,\qquad n=\ell-1
+\]
+we have
+\begin{equation}\label{eq:Nkl}
+ N\ \ge\ k\ell\ \ge\ 2(m+n).
+\end{equation}
+\emph{We assume that $G$ has no Hamilton cycle, and derive a contradiction.} This will prove \Cref{prop:deq1}.
+
+\subsection{Radial walks of minimum length across the strip}\label{sec:redblue}
+
+By~\eqref{eq:distance}, $\dist(L[u],R[v])\ge u-v$ and $\dist(L[u],R[v])\ge v-u+1$ in the strip of every shortest curve $S$ of class $\Gamma$. We record the pairs for which equality holds. The distances are invariant under the translation by $\Gamma$, which increases all indices by $N$, so only the residues modulo $N$ matter. For integers $x\le y<x+N$ we regard the interval $[x,y]$ also as a set of residues modulo $N$, and we speak of an \emph{interval of residues}.
+
+\begin{definition}\label{def:IAIB}
+Let $S$ be a shortest curve of class $\Gamma$. We denote by $\cI_A(S)$ the set of all intervals of residues $[v+1,u]$ with $v<u<v+N$ and $\dist(L[u],R[v])=u-v$, and by $\cI_B(S)$ the set of all intervals of residues $[u,v]$ with $u\le v<u+N-1$ and $\dist(L[u],R[v])=v-u+1$.
+\end{definition}
+
+By~\eqref{eq:hAhB}, $h_A$ decreases by one in every step of a radial walk with $u-v$ steps from $L[u]$ to $R[v]$, and $h_B$ increases by one in every step of a radial walk with $v-u+1$ steps from $L[u]$ to $R[v]$.
+
+\begin{lemma}\label{lem:bluearc}
+For every $[v+1,u]\in\cI_A(S)$ there is a descending arc with $v\le v_0\le u_0\le u$. Consequently every interval of residues which is disjoint from $[v+1,u]$ is represented by an interval of integers in $[u+1,v+N]\subseteq[u_0+1,v_0+N]$.
+\end{lemma}
+
+\begin{proof}
+Consider a radial walk with $u-v$ steps from $L[u]$ to $R[v]$. If it meets the boundary of the strip in between, we take its part from the last time it leaves the left side before the first time it reaches the right side. If this part begins or ends at a vertex, then the walk descends at this vertex, so it leaves the vertex on the left side through its corner of lower height, or reaches the vertex on the right side through its corner of higher height. As the walk has fewer than $N$ steps and the height decreases in every step, its projection to the cylinder passes through no face and no vertex twice, and it can be drawn as a simple arc.
+\end{proof}
+
+\begin{lemma}\label{lem:twofacts}
+Let $S$ be a shortest curve of class $\Gamma$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=3em]
+\item\label{fact:red} If $X$ is an interval of $m$ residues and some member of $\cI_A(S)$ is disjoint from $X$ and does not contain the residue following $X$, then $X$ contains a member of $\cI_B(S)$.
+\item\label{fact:blue} If $Y$ is an interval of $n$ residues and some member of $\cI_B(S)$ is disjoint from $Y$ and does not contain the residue preceding $Y$, then $Y$ contains a member of $\cI_A(S)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \ref{fact:red}, let $[s_0,e_0]$ consist of $X$ and of the residue following $X$. By \Cref{lem:bluearc} there is a descending arc such that $[s_0,e_0]$ is represented by an interval of $k$ integers in $[u_0+1,v_0+N]$. If $X$ contained no member of $\cI_B(S)$, then~\eqref{eq:obstruction} would hold, and \Cref{prop:merge} would give a Hamilton cycle. Statement~\ref{fact:blue} is the same statement with the roles of $A$ and $B$ exchanged. With respect to $B$ the vertices on the boundary of the strip are $L'_t=L_{-t}$ and $R'_t=R_{-t-1}$, so that $L'[i]=L[-i-1]$ and $R'[j]=R[-j-2]$. The sets $\cI_A(S)$ and $\cI_B(S)$ are exchanged, the residues are reflected by $i\mapsto-i-1$, and the residue following an interval becomes the residue preceding it.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+For every shortest curve $S$ of class $\Gamma$, every interval of $m$ residues contains a member of $\cI_B(S)$, and every interval of $n$ residues contains a member of $\cI_A(S)$.
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:arc} there is a descending arc with $a_0\le N-k$, and by \Cref{prop:merge} condition~\eqref{eq:obstruction} fails for an interval $[s_0,e_0]$ of $k$ integers in $[u_0+1,v_0+N]$. By~\eqref{eq:distance} this gives a member $R_0$ of $\cI_B(S)$ with at most $m$ elements.
+
+Let $X$ be an interval of $m$ residues. We look for an interval $Y$ of $n$ residues which is disjoint from $X$ and does not contain the residue following $X$, and such that $R_0$ is disjoint from $Y$ and does not contain the residue preceding $Y$. The first elements of the intervals $Y$ excluded by the first condition form an interval of $m+n$ residues, and those excluded by the second condition form an interval of at most $m+n$ residues. By~\eqref{eq:Nkl}, a suitable $Y$ exists unless $N=2(m+n)$, $R_0$ has $m$ elements, and the two excluded intervals are complementary. If $Y$ exists, then $Y$ contains a member of $\cI_A(S)$ by \Cref{lem:twofacts}\,\ref{fact:blue}, and then $X$ contains a member of $\cI_B(S)$ by \Cref{lem:twofacts}\,\ref{fact:red}. In the exceptional case, $X$ is determined by $R_0$. Since $N\ge4$, there is an interval $X'$ of $m$ residues different from $X$ and from $R_0$. It contains a member $R_1$ of $\cI_B(S)$, and $R_1\neq R_0$. Repeating the argument for $X$ with $R_1$ in place of $R_0$, the exceptional case does not occur again, because $R_1$ has fewer elements than $R_0$ or is a different interval with the same number of elements. So every interval of $m$ residues contains a member of $\cI_B(S)$.
+
+Finally let $Y$ be an interval of $n$ residues. The complement of $Y$ and of the residue preceding $Y$ has $N-n-1\ge m$ elements, so it contains an interval of $m$ residues and hence a member of $\cI_B(S)$. By \Cref{lem:twofacts}\,\ref{fact:blue}, $Y$ contains a member of $\cI_A(S)$.
+\end{proof}
+
+\subsection{A digraph on the edges of the lines}\label{sec:digraph}
+
+If the two ends $A$ and $B$ are exchanged, then $\Gamma$ is replaced by $-\Gamma$ and the sign of the determinant is reversed. With the translation $T-\Gamma$ in place of $T$, the new value of $\sigma$ is $-[B,T-\Gamma]=N-\sigma-1$, which lies between $0$ and $N-1$. Hence the two possible values of $N-\sigma$ add up to $N+1\ge2(k+\ell-1)-1$ by~\eqref{eq:Nkl}, and we can choose the end $A$ such that
+\begin{equation}\label{eq:beta}
+ \beta:=N-\sigma\ \ge\ k+\ell-1 .
+\end{equation}
+Moreover $\sigma$ is a multiple of $k$, and $\sigma=0$ would give $\ell=\gcd(N,1)=1$; hence $\sigma\ge k$.
+
+Recall that $\cC$ is a $2$-factor. In the universal cover all vertices lie on the lines $Z_i$, and every edge joins two vertices of the same line or of two adjacent lines. Let $F$ be the set of edges of the lines, oriented to the right. For a vertex $z$ let $z^-$ and $z^+$ be the edges of $F$ which end and begin at $z$. Let $\cD$ be the digraph with vertex set $F$ and with the arcs
+\[
+ z^-\longrightarrow z^+\ \text{ for every vertex } z,\qquad
+ z^-\longrightarrow w^+\ \text{ and }\ w^-\longrightarrow z^+\ \text{ for every edge } zw .
+\]
+For $g,g'\in F$ we write $g\reach g'$ if $\cD$ has a directed walk from $g$ to $g'$, possibly of length zero. Every element of $F$ reaches all edges to its right on its line, and an arc of $\cD$ leads to an edge of the same line or of an adjacent line. The digraph $\cD$ is invariant under all translations. Its quotient is a finite digraph on the torus, and a directed closed walk in the quotient has a class in $\Z^2$, the translation between the two ends of a lift.
+
+\begin{lemma}\label{lem:classc}
+Let $c$ be the class of a directed closed walk of $\cD$ on the torus. Then
+\begin{equation}\label{eq:classc}
+ [c,\Gamma]\ge0,\qquad\text{and if } [c,\Gamma]=0, \text{ then } c=j\Gamma \text{ with } j\ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A closed walk decomposes into directed cycles, so let the walk be a directed cycle with vertices $g_j=u_jv_j\in F$, where $g_j$ leads from $u_j$ to $v_j$. By the definition of the arcs, $u_{j+1}=v_j$ or $u_{j+1}v_j$ is an edge of $G$. Delete all edges $g_j$ from the cycles of $\cC$ and insert, for each $j$, an edge from $u_{j+1}$ to $v_j$, which is a loop if $u_{j+1}=v_j$. Every vertex still has one incoming and one outgoing edge. Removing the loops and the pairs of opposite orientations of the same edge leaves a family of pairwise disjoint oriented cycles. The class $c$ can be read along the edges $u_jv_j$ and $v_ju_{j+1}$, so the new family has class $A-c$. This class lies in $\cP$, whence $[A-c,\Gamma]\le N=[A,\Gamma]$. If equality holds, then $A-c$ lies on the edge of $\cP$ between $A$ and $B=A-\Gamma$, so $c=j\Gamma$ with $j\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:cycleGamma}
+On the torus, $\cD$ has a directed cycle of class $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Take a $2$-factor of class $B$, which exists by \Cref{prop:spanning}. For every vertex $v$, let $w$ be the vertex from which the edge of this $2$-factor arrives at $v$, and choose the arc $v^-\to w^+$ of $\cD$. Every element of $F$ is the beginning of one chosen arc and the end of one chosen arc. So the chosen arcs form directed cycles, and by the computation in the proof of \Cref{lem:classc} their classes add up to $A-B=\Gamma$. By~\eqref{eq:classc} each of these classes is a nonnegative multiple of $\Gamma$, so one of them is $\Gamma$.
+\end{proof}
+
+We say that $g$ reaches $g'$ \emph{modulo $\Gamma$} if $g\reach g'+j\Gamma$ for some $j\in\Z$. Consider the quotient of $\cD$ by the translations by multiples of $\Gamma$, and its strong component which contains the directed cycle of \Cref{lem:cycleGamma}. Let $C_0\subseteq F$ be the set of all edges which lie over this strong component, and let $C_j=C_0+jT$ for $j\in\Z$.
+
+\begin{lemma}\label{lem:classes}
+No element of $C_j$ reaches an element of $C_i$ with $i<j$ modulo $\Gamma$. Every line contains elements of every $C_j$; they form a finite set of consecutive edges of the line, and these sets are arranged from left to right in the order of their indices. If $c_i$ denotes the last element of $C_0$ on $Z_i$ and $c'_i$ the first element of $C_1$ on $Z_i$, then
+\begin{equation}\label{eq:cc}
+ c_i\reach c_{i+1},\qquad c'_i\reach c'_{i+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If an element of $C_j$ reached an element of $C_i$ modulo $\Gamma$ with $i<j$, then, together with a walk inside the strong component, we would get a directed closed walk on the torus of class $c=(i-j)T+h\Gamma$ for some $h$, and $[c,\Gamma]=i-j<0$ would contradict~\eqref{eq:classc}. In particular the sets $C_j$ are pairwise disjoint. A lift of the cycle of class $\Gamma$ passes through $N$ consecutive lines, so $C_0$ meets every line. If two edges of a line belong to $C_j$, then so do all edges between them, because each of them is reached from the first and reaches the second. Since one can move to the right on a line, the sets are arranged in the order of their indices, and each of them is finite on a line, because the two neighbouring sets occur on the same line.
+
+Every element of $C_0$ lies, modulo $\Gamma$, on a directed closed walk which winds once in the direction of $\Gamma$: walk to the cycle of class $\Gamma$, around it, and back. The lift of such a walk which starts at $c_i$ meets $C_0$ on $Z_{i+1}$, and from there one can move to the right to $c_{i+1}$. The lift which ends at $c'_{i+1}$ meets $C_1$ on $Z_i$, at an edge which is reached from $c'_i$ by moving to the right.
+\end{proof}
+
+\subsection{Closed sets and shortest curves}\label{sec:classes}
+
+A set $X\subseteq F$ is \emph{closed} if no arc of $\cD$ leads from an element of $X$ to an element of $F\setminus X$. Let $\cX$ be the family of all closed sets $X\subseteq F$ which are invariant under the translation by $\Gamma$ and satisfy $C_j\cap X=\emptyset$ and $C_{j+1}\subseteq X$ for some $j\in\Z$. Let $X\in\cX$. By \Cref{lem:classes} every line $Z_i$ contains elements of $X$ and elements of $F\setminus X$, and since every edge reaches the edges to its right on its line, $X$ contains exactly the edges of $Z_i$ to the right of some vertex, which we denote by $z_i(X)$. Clearly $X+T\in\cX$ and $z_{i+\sigma}(X+T)=z_i(X)+T$.
+
+\begin{lemma}\label{lem:division}
+Let $X\subseteq F$ be a set which contains, for every $i$, exactly the edges of $Z_i$ to the right of some vertex $z_i$. Then $X$ is closed if and only if, for every $i$, the vertices $z_i$ and $z_{i+1}$ are incident with a common face.
+\end{lemma}
+
+\begin{proof}
+A vertex $w$ of $Z_i$ lies strictly to the right of $z_i$ if and only if $w^-\in X$, and strictly to the left of $z_i$ if and only if $w^+\notin X$. Hence $X$ is closed if and only if no edge joins a vertex strictly to the right of the vertex $z_i$ of its line to a vertex strictly to the left of the vertex $z_j$ of its line. In the band between $Z_i$ and $Z_{i+1}$ all vertices lie on the two lines, and the edges inside the band are pairwise non-crossing chords, possibly with both ends on the same line. Join $z_i$ and $z_{i+1}$ by an arc inside the band which crosses these chords as few times as possible; only finitely many chords are involved, because the lifted graph is locally finite. Such an arc crosses no chord at $z_i$ or $z_{i+1}$ and crosses every chord at most once, since otherwise it could be shortened by following the chord. Hence every chord which it crosses separates $z_i$ from $z_{i+1}$ in the band, and is an edge of the kind just described. So if $X$ is closed, the arc crosses no chord, and $z_i$ and $z_{i+1}$ are incident with a common face. Conversely, an edge of the kind described, in the band between $Z_i$ and $Z_{i+1}$ or with both ends on $Z_i$, would separate $z_i$ from $z_{i+1}$ or from $z_{i-1}$ in a band.
+\end{proof}
+
+Let $X\in\cX$. By \Cref{lem:division} there is a curve through the vertices $z_i(X)$, in the order of the lines, which meets the lifted graph only in these vertices, and we choose its arcs inside the faces invariant under the translation by $\Gamma$. On every line the vertices $z_i(X)$ and $z_i(X+T)$ are distinct, because an edge of some $C_{j+1}$ lies between them. Hence the curve projects to a simple closed curve of class $\Gamma$ on the torus through $N$ vertices, that is, to a shortest curve of class $\Gamma$, which we denote by $S_X$. The region between the curve and its translate by $T$ is a strip for $S_X$ as in \Cref{sec:polygon}, in which $L_i=z_i(X)$ and $R_i=z_i(X+T)$.
+
+The first member of $\cX$ which we use is the set $X_0$ of all elements of $F$ which do not reach $C_0$ modulo $\Gamma$. It is closed and invariant under the translation by $\Gamma$, it is disjoint from $C_0$, and it contains $C_1$ by \Cref{lem:classes}. An edge of $Z_i$ to the right of $c_i$ does not reach $C_0$ modulo $\Gamma$, since otherwise it would lie over the strong component. So $z_i(X_0)$ is the end of $c_i$.
+
+\begin{lemma}\label{lem:barrier}
+Let $X\in\cX$, and let $g\reach g'$, where $g\in X$ is an edge of $Z_i$ and $g'$ is an edge of $Z_j$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=3em]
+\item\label{bar:one} If $i-j\ge\ell$, then $g'\in X+T$.
+\item\label{bar:two} If $i-j-1\ge2(\ell-1)$, then $g'\in X+2T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \ref{bar:one}, the interval $[j+1,i-1]$ contains at least $n=\ell-1$ integers. By \Cref{lem:dense}, applied to $S_X$, there are integers $j\le v<u\le i-1$ with $[v+1,u]\in\cI_A(S_X)$. A radial walk with $u-v$ steps from $L[u]$ to $R[v]$ in the strip of $S_X$ descends in every step, so it passes through one vertex $w_h$ on each of the lines $Z_h$, $h=u,u-1,\dots,v+1$. Let $X'\subseteq F$ consist of the edges of $X$ on the lines $Z_h$ with $h>u$, of the edges of $Z_h$ to the right of $w_h$ for $v<h\le u$, and of the edges of $X+T$ on the lines $Z_h$ with $h\le v$. The vertices $w_h$ and $w_{h-1}$ are incident with a common face, the vertices $z_{u+1}(X)=L_{u+1}$ and $w_u$ are incident with the face of $L[u]$, and the vertices $w_{v+1}$ and $z_v(X+T)=R_v$ are incident with the face of $R[v]$. By \Cref{lem:division}, $X'$ is closed. Since $i>u$, we have $g\in X'$, hence $g'\in X'$, and since $j\le v$, this means $g'\in X+T$.
+
+For \ref{bar:two}, choose two consecutive intervals of $\ell-1$ integers in $[j+1,i-1]$. In the interval with the larger integers we use a member of $\cI_A(S_X)$ as before, and in the other interval a member of $\cI_A(S_{X+T})$, whose radial walk leads from the lift of $S_X$ translated by $T$ to its translate by $2T$; the indices are those of the lines. The same construction, with the two radial walks joined through a common face in the band between two lines, gives a closed set which agrees with $X$ on the lines $Z_h$ with large $h$ and with $X+2T$ on the lines $Z_h$ with $h\le j$. Hence $g'\in X+2T$.
+\end{proof}
+
+\subsection{The choice of two vertices}\label{sec:choice}
+
+\begin{lemma}\label{lem:rowzero}
+There is an integer $i$ such that $c_i+T$ does not reach $c'_{i+m}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $c_i+T\reach c'_{i+m}$ for all $i$. Put $\alpha=\sigma-m\ge1$. The edge $c_{j-m}+T$ is the last element of $C_1$ on $Z_{j+\alpha}$, so $c'_{j+\alpha}\reach c_{j-m}+T\reach c'_j$ for every $j$. Choose $h$ with $h\alpha\ge N$. By~\eqref{eq:cc}, $c'_j+\Gamma=c'_{j+N}$ reaches $c'_{j+h\alpha}$, and this reaches $c'_j$ by the relation just proved. This is a directed closed walk on the torus of class $-\Gamma$, which contradicts~\eqref{eq:classc}.
+\end{proof}
+
+We number the lines such that \Cref{lem:rowzero} holds for $i=0$. Let $y$ be the vertex of $Z_m$ with $y^+=c'_m$. The edge $c_0$ reaches $y^-$: by~\eqref{eq:cc} it reaches $c_m$, which is not to the right of $y^-$. On the other hand $c'_0$ does not reach $y^-$, because $y^-$ lies to the left of $C_1$ on its line and reaches $C_1$. Let $x$ be the vertex of $Z_0$ such that $x^+$ is the first edge of $Z_0$ which does not reach $y^-$. Then $x^+$ lies to the right of $c_0$ and not to the right of $c'_0$, and
+\begin{equation}\label{eq:xy}
+ x^-\reach y^-,\qquad x^+\reach y^+,\qquad x^+\nreach y^- ,
+\end{equation}
+where the second relation follows from $x^+\reach c'_0\reach c'_m$.
+
+\begin{lemma}\label{lem:xyperiodic}
+For all $h\in\Z$,
+\begin{equation}\label{eq:xyh}
+ x^+\nreach y^-+h\Gamma .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $h=0$ this is part of~\eqref{eq:xy}. Let $h>0$, and suppose that there is a directed walk from $x^+$ to $y^-+h\Gamma$. The first edge of $Z_m$ on this walk is $y^+$ or lies to the right of it, by~\eqref{eq:xy}. So $y^+$ reaches $y^-$ modulo $\Gamma$. As $y^-$ reaches $y^+$, this would put $y^-$ into $C_1$, a contradiction. Let $h<0$. Then $x^+\in X_0$ and $y^-+h\Gamma\notin X_0+T$, and $y^-+h\Gamma$ is an edge of $Z_j$ with $0-j\ge N-m\ge\ell$. This contradicts \Cref{lem:barrier}\,\ref{bar:one}.
+\end{proof}
+
+Now let $X^*$ be the set of all elements of $F$ which are reached from $x^+$ modulo $\Gamma$. It is closed and invariant under the translation by $\Gamma$. It contains $C_1$, because $x^+\reach y^+$. It contains no element of $C_0$, because the elements of $C_0$ reach $y^-$ modulo $\Gamma$, and $y^-\notin X^*$ by~\eqref{eq:xyh}. So $X^*\in\cX$. Moreover $x^-\notin X^*$, since $x^-\reach y^-$. Hence
+\[
+ z_0(X^*)=x,\qquad z_m(X^*)=y ,
+\]
+and the shortest curve $S_{X^*}$ passes through $x$ and $y$. For every $h$ we have $y^-+T+h\Gamma\notin X^*+T$, and for $h\le-1$ this is an edge of $Z_j$ with $0-j\ge\beta-m\ge\ell$, by~\eqref{eq:beta}. Therefore \Cref{lem:barrier}\,\ref{bar:one} gives
+\begin{equation}\label{eq:xyT}
+ x^+\nreach y^-+T+h\Gamma\qquad\text{for all } h\le-1 .
+\end{equation}
+
+\subsection{Two disjoint regions}\label{sec:regions}
+
+Let
+\[
+ J_+=\{g\in F:\ x^+\reach g\reach y^+\},\qquad J_-=\{g\in F:\ x^-\reach g\reach y^-\}.
+\]
+
+\begin{lemma}\label{lem:norepeat}
+The sets $J_+$ and $J_-$ are disjoint, and $J_+\cup J_-$ is disjoint from all its translates by nonzero vectors of $\Z^2$. In particular, both sets are finite.
+\end{lemma}
+
+\begin{proof}
+The two sets are disjoint by~\eqref{eq:xy}. Suppose that $J_+\cup J_-$ meets its translate by $w=\nu T+h\Gamma\neq0$; exchanging the set and its translate we may assume $\nu\ge0$. If $J$ and $J'$ are two of the sets $J_+,J_-$ and $J$ meets $J'+w$, then the first element of $J'+w$ reaches the last element of $J$, and the first element of $J$ reaches the last element of $J'+w$. On $Z_0$ the edges $x^\pm$ are not to the left of $c_0$, and on $Z_m$ the edges $y^\pm$ are not to the right of $c'_m$. By \Cref{lem:classes} this excludes $\nu\ge2$.
+
+Let $\nu=1$. The edge $x^++w$ lies to the right of $C_1$ on its line, so it reaches neither $y^+$ nor $y^-$, and $x^-+w$ does not reach $y^-$, which lies to the left of $C_1$. Hence $J=J_+$, $J'=J_-$, and
+\[
+ x^-+T+h\Gamma\reach y^+,\qquad x^+\reach y^-+T+h\Gamma .
+\]
+If $h\ge0$, then $c_0+T$ reaches $c_0+T+h\Gamma$ by~\eqref{eq:cc}, from there $x^-+T+h\Gamma$ by moving to the right, and then $y^+=c'_m$, which contradicts the choice of the line $Z_0$. If $h\le-1$, the second relation contradicts~\eqref{eq:xyT}.
+
+Let $\nu=0$; we may assume $h\ge1$. In each of the possible cases $x^-+h\Gamma$ reaches $y^+$, because $x^-\reach x^+$ and $y^-\reach y^+$. Now $x^-\in X_0-T$ and $y^+-h\Gamma\notin X_0+T$, and $y^+-h\Gamma$ is an edge of $Z_j$ with
+\[
+ 0-j-1\ \ge\ N-m-1=N-k\ \ge\ k(\ell-1)\ \ge\ 2(\ell-1).
+\]
+This contradicts \Cref{lem:barrier}\,\ref{bar:two}, applied to $X_0-T$.
+\end{proof}
+
+\subsection{Rerouting}\label{sec:reroute}
+
+Let $J$ be one of $J_+,J_-$, with first element $g_*$ and last element $g^*$, so that $J=\{g:\ g_*\reach g\reach g^*\}$. The lines which contain elements of $J$ are consecutive, because every element of $J$ lies on a directed walk from $g_*$ to $g^*$ and arcs lead to the same or to an adjacent line. On each of these lines $Z_i$ the elements of $J$ form a path, which we denote by $Z_i^J$, with first vertex $p_i$ and last vertex $q_i$. Where necessary, we write $p_i^\pm$, $q_i^\pm$ for the ends of the paths $Z_i^{J_\pm}$.
+
+Let $z$ be an interior vertex of a path $Z_i^J$ and $w$ a neighbour of $z$. Then
+\[
+ g_*\reach z^-\to w^+,\qquad w^-\to z^+\reach g^* .
+\]
+If the line of $w$ contains elements of $J$, it follows that $w$ lies on the path $Z_h^J$ of this line, possibly as an end. Otherwise $w$ lies on the line above the first or below the last line of $J$, and there is at most one such vertex $w$ on each of these two lines: if there were two, the edges between them would belong to $J$.
+
+We draw the paths $Z_i^J$ and the part of the lifted graph between them in a disc. In each band between two adjacent lines we keep the vertices on the two paths and the edges with both ends kept; an edge with both ends on the same line stays on its side. This finite part of the band lies in a rectangle with the two paths on two opposite sides, and consecutive rectangles are glued along the common paths. The two outer sides are treated in the same way, including the at most one additional vertex on each side. In the resulting graph in a disc the terminals are the vertices $p_i$ in the order of increasing $i$, followed by the vertices $q_i$ in the reverse order, and the additional vertices, which lie between the first $p_i$ and the first $q_i$, and between the last $p_i$ and the last $q_i$. All neighbours of an interior vertex of a path $Z_i^J$ are present.
+
+By~\eqref{eq:xy}, $x^+$ reaches no earlier edge of $Z_0$ and no edge of $Z_m$ before $y^+$. Hence, in the disc of $J_+$,
+\[
+ x=p_0^+,\qquad y=p_m^+ .
+\]
+Since neither $x^+$ nor $y^+$ reaches $y^-$, in the disc of $J_-$
+\[
+ x=q_0^-,\qquad y=q_m^- .
+\]
+
+In $J_+$ choose a directed path of $\cD$ from $x^+$ to $y^+$, and in $J_-$ a directed path from $x^-$ to $y^-$. In each case let $g_j=u_jv_j$, $0\le j\le t$, be its vertices in order. In both discs we insert an edge from $u_{j+1}$ to $v_j$ for $0\le j<t$, as in the proof of \Cref{lem:classc}. In the disc of $J_+$ we delete $g_0,\dots,g_{t-1}$, and in the disc of $J_-$ we delete $g_1,\dots,g_t$. The $g_j$ are distinct, so the vertices $u_j$ are distinct and the vertices $v_j$ are distinct. In the disc of $J_+$ each of $v_0,\dots,v_{t-1}$ keeps one incoming edge, while the vertices which lose or gain an outgoing edge are $u_0$ and $u_t$. Thus $x=u_0$ has no outgoing edge any more, $y=u_t$ has two, and nothing else has changed. In the disc of $J_-$ each of $u_1,\dots,u_t$ keeps one outgoing edge, while the vertices which gain or lose an incoming edge are $v_0$ and $v_t$. Thus $x=v_0$ has two incoming edges and $y=v_t$ has none.
+
+In both discs the vertices $p_i$ have only outgoing edges, the vertices $q_i$ have only incoming edges, and every interior vertex of a path $Z_i^J$ has one incoming and one outgoing edge. We remove the closed directed cycles, including loops and pairs of opposite orientations of an edge, and we split a terminal with two edges into two consecutive terminals in the order of these edges. What remains is a linkage which joins the terminals $p_i$ to the terminals $q_i$. In the disc of $J_+$ the terminal $p_0$ forms a one-element set of its pattern and $p_m$ is split, and in the disc of $J_-$ the terminal $q_0$ is split and $q_m$ forms a one-element set. Together with the additional vertices, each pattern $\pi$ consists of a parallel pattern, at most one one-element set between its first two terminals, at most one between its last two terminals, and one further one-element set. Hence $\lambda(\pi)\le3$, and by \Cref{thm:threeleaves} each of the two discs has a Tutte $\pi$-linkage.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \foreach \i in {0,...,3} {
+   \fill (0,-\i) circle (1.7pt);
+   \fill (3,-\i) circle (1.7pt);
+   \node[left] at (0,-\i) {$a_{\i}$};
+   \node[right] at (3,-\i) {$b_{\i}$};
+ }
+ \draw[thick] (0,0) -- (3,0);
+ \draw[thick] (0,-3) -- (3,-3);
+ \foreach \i/\j in {1/0,2/1,3/2} {
+   \draw[thick] (3,-\i) -- (0,-\j);
+   \draw[thick] (0,-\i) -- (3,-\j);
+ }
+\end{tikzpicture}
+\caption{The connections between the vertices $a_i$ and $b_i$ in the proof of \Cref{prop:deq1}, for $m=3$.}
+\label{fig:chains}
+\end{figure}
+
+\begin{proof}[Proof of \Cref{prop:deq1}]
+We continue with the assumptions and the notation of this section. First we show that the two Tutte linkages have no nontrivial bridges. Let $B$ be a nontrivial bridge in one of the discs, with set $M$ of inner vertices, and let $\varphi$ be the projection to $G$. The vertices of $M$ are interior vertices of paths $Z_i^J$. Both edges of $F$ at such a vertex belong to $J_+\cup J_-$, so by \Cref{lem:norepeat} the projection $\varphi$ is injective on these vertices, and none of them is mapped to the image of an end of a path $Z_i^J$. By \Cref{lem:fourconn}, at most three vertices of $G$ lie outside $\varphi(M)$. On the other hand, the disc contains a path $Z_i^J$ for each $i=0,\dots,m$, and these lines are lifts of the $k$ different cycles of $\cC$. The two ends of $Z_i^J$ have different images, because the other disc contains an edge of the same cycle. So the ends of these paths give at least $2k\ge4$ vertices of $G$ outside $\varphi(M)$, a contradiction.
+
+Now replace in the $2$-factor $\cC$, for both discs, the paths $Z_i^J$ by the paths of the Tutte linkages. By \Cref{lem:norepeat} the images of the paths $Z_i^J$ in $G$ have no common edges, so they meet at most in their ends. At a common end other than $x$ and $y$ one incoming and one outgoing edge are used; the vertices $x$ and $y$ are each the end of two paths in one disc and of no path in the other. Hence every vertex of $G$ has degree two in the resulting subgraph, and it remains to show that this subgraph is connected.
+
+The paths of a linkage which joins the terminals $p_i$ to the terminals $q_i$ in a disc are disjoint, so they join them in order. Therefore each of the two discs contains paths from $p_i$ to $q_{i-1}$ for $1\le i\le m$; the disc of $J_+$ contains a further path from $p_m$ to $q_m$, and the disc of $J_-$ a further path from $p_0$ to $q_0$. On all other lines the paths join $p_i$ to $q_i$, as the paths $Z_i^J$ did. Each of the $k$ cycles of $\cC$ contains exactly one path $Z_i^{J_+}$ and one path $Z_i^{J_-}$ with $0\le i\le m$. Contract the two parts of this cycle between these two paths to vertices
+\[
+ a_i=p_i^-=q_i^+,\qquad b_i=p_i^+=q_i^-\qquad(0\le i\le m);
+\]
+for $i=0$ and $i=m$ the vertex $b_i$ is $x$ and $y$, respectively. The paths listed above become the edges $b_ia_{i-1}$ and $a_ib_{i-1}$ for $1\le i\le m$, together with $a_0b_0$ and $a_mb_m$; see \Cref{fig:chains}. These edges form one cycle through all the vertices $a_i$ and $b_i$. Hence the subgraph is a Hamilton cycle of $G$, contrary to the assumption of this section.
+\end{proof}
+
+
+\section{The case $k=\ell=N$}\label{sec:multN}
+
+In this section $k=\ell=N\ge2$. Then $r=1$ and $\sigma=0$, so $R_i$ is identified with $L_i$ when the cylinder is glued back, and $N=\ell=\gcd(N,\sigma+d)$ divides $d$ by~\eqref{eq:AB}; in particular $d\ge2$. We shall find a linkage in the cylinder which joins $L_i$ to $R_{i-1}$ for all $i$ modulo $N$ and contains all vertices. After gluing, its paths form a Hamilton cycle. We first construct some linkage with this pattern, and then cut the cylinder along an arc such that the resulting pattern in the disc satisfies the assumption of \Cref{thm:threeleaves}.
+
+\subsection{A linkage from $L_i$ to $R_{i-1}$}\label{sec:levelpaths}
+
+As in \Cref{sec:heights} we join every vertex on the two sides of the strip to the boundary by a short pendant edge; the terminals and the faces $L[i]$, $R[j]$ keep their names. For a face $F$ of the strip let
+\begin{align*}
+ f(F)&=\min_i\bigl(i+\dist(L[i],F)\bigr),\qquad
+ g(F)=\min_j\bigl(j+1+\dist(R[j],F)\bigr),\\
+ h(F)&=\min\{f(F),g(F)\}.
+\end{align*}
+By~\eqref{eq:hAhB} we have $f\ge h_B$ and $g\ge h_A+1$, so the minima exist. The three functions change by at most one in every step of a radial walk, and the translation by $\Gamma$ increases them by $N$. By~\eqref{eq:distance} and $d\ge2$,
+\begin{equation}\label{eq:fg}
+ f(L[i])=i<g(L[i]),\qquad g(R[j])=j+1<f(R[j]).
+\end{equation}
+The strip has two ends; we denote by $E^-$ the end in the direction of $-\Gamma$ and by $E^+$ the end in the direction of $\Gamma$. There are only finitely many faces modulo $\Gamma$. Hence, for every integer $t$, all faces far enough towards $E^-$ have $h<t$, and all faces far enough towards $E^+$ have $h\ge t$. Two faces are \emph{adjacent} if they have a common edge.
+
+Fix an integer $t$. Every face $F$ with $h(F)<t$ can be joined to $E^-$ by a sequence of faces with $h<t$ in which consecutive faces are adjacent. Indeed, suppose that $h(F)=f(F)$; the other case is similar. A radial walk from $F$ to a face $L[i]$ with $i+\dist(L[i],F)=f(F)$ decreases $f$ by one in every step, since the difference of the values at its ends equals the number of its steps. All corners of a vertex through which it passes have $h<t$, so the step can be replaced by a sequence of adjacent faces around this vertex. From $L[i]$ we continue along the left side towards $E^-$, and again all corners of the vertices passed have $h<t$.
+
+Let $U_t$ be the set of faces with $h\ge t$ which can be joined to $E^+$ by a sequence of faces with $h\ge t$ in which consecutive faces are adjacent. The set of faces outside $U_t$ is connected in the same sense, because the set of faces with $h<t$ is, and every other component of the set of faces with $h\ge t$ is adjacent to a face with $h<t$. Let $\Lambda_t$ be the set of edges which have a face of $U_t$ on one side and a face outside $U_t$ on the other side.
+
+\begin{lemma}\label{lem:levelpaths}
+For every integer $t$, the edges of $\Lambda_t$ form a path in the strip from $L_t$ to $R_{t-1}$. Every edge of $\Lambda_t$ has a face with $h=t$ on one side and a face with $h=t-1$ on the other side. The paths $\Lambda_t$, $t\in\Z$, are pairwise disjoint, and $\Lambda_{t+N}=\Lambda_t+\Gamma$. In particular, they project to a linkage in the cylinder which joins $L_t$ to $R_{t-1}$ for all $t$ modulo $N$.
+\end{lemma}
+
+\begin{proof}
+An interior vertex is incident with no edge or with two edges of $\Lambda_t$. Otherwise there would be two pairs of interlacing corners on a small circle around the vertex, one pair in faces of $U_t$ and one pair in faces outside $U_t$, and each pair would be joined outside the circle through its own set of faces, which is impossible. A face $L[i]$ or $R[j]$ with $h\ge t$ can be joined to $E^+$ along the boundary, so on the boundary $U_t$ changes only at $L_t$ and at $R_{t-1}$. The edges of $\Lambda_t$ lie in a bounded part of the strip. Hence $\Lambda_t$ consists of a path from $L_t$ to $R_{t-1}$ and possibly of cycles. There is no cycle, because the faces next to a cycle on its inside could not be joined to the end to which they belong. A face outside $U_t$ which is adjacent to a face of $U_t$ has $h<t$, so the two faces at an edge of $\Lambda_t$ have the values $t$ and $t-1$. As $h$ takes at most two values at the corners of a vertex, the paths $\Lambda_t$ are pairwise disjoint. The last statements follow from the periodicity of $h$.
+\end{proof}
+
+\subsection{An arc across the cylinder}\label{sec:peak}
+
+\begin{lemma}\label{lem:peakface}
+There are an integer $c$ and a face $F_0\in U_c$ with $f(F_0)=g(F_0)=c$.
+\end{lemma}
+
+\begin{proof}
+The difference $f-g$ is invariant under the translation by $\Gamma$. On the cylinder, consider the set of edges which have a face with $f<g$ on one side and a face with $f\ge g$ on the other side. By~\eqref{eq:fg} the faces $L[i]$ are of the first kind and the faces $R[j]$ are of the second kind. Every interior vertex is incident with an even number of these edges, and an arc from the left boundary to the right boundary in general position crosses an odd number of them. Decomposing the set into cycles, we find a cycle among them which is not contractible in the cylinder.
+
+Follow a lift of this cycle in the direction of $\Gamma$. For a vertex $w$ let $M(w)$ be the minimum of $h$ at the corners of $w$. For adjacent vertices the values of $M$ differ by at most one, and $M$ increases by $N$ along one period. Let $uv$ be the last edge of the lift along which $M$ increases from some value $c-1$ to $c$. Then $M\ge c$ at all later vertices, and both faces at $uv$ have $h=c$. The vertex $u$ has a corner with $f<g$. Hence the minimum of $f$ at the corners of $u$ is at most the minimum of $g$ at them, because both functions take at most two consecutive values there; so the minimum of $f$ is $c-1$. Let $F_0$ be the face at $uv$ with $f(F_0)\ge g(F_0)$. Then $f(F_0)\le c$, and therefore $f(F_0)=g(F_0)=c$. The corners of $v$ and of the later vertices of the lift all have $h\ge c$, and the faces at these corners join $F_0$ to $E^+$. So $F_0\in U_c$.
+\end{proof}
+
+Let $c$ and $F_0$ be as in \Cref{lem:peakface}. Let $W_L$ be a radial walk from $F_0$ to a face $L[i]$ along which $f$ decreases by one in every step, and let $W_R$ be a radial walk from $F_0$ to a face $R[j]$ along which $g$ decreases by one in every step; they exist by the definition of $f$ and $g$. Along $W_L$ we have $h=f$, and along $W_R$ we have $h=g$, so $h$ decreases by one in every step of both walks.
+
+Consider a step of $W_L$ or $W_R$ from a face with $h=t$ to a face with $h=t-1$. The first of these faces belongs to $U_t$. For the first step this holds because $F_0\in U_c$. For a later step, the corners of the vertex of the preceding step have $h\ge t$, and the faces at these corners join the face to the preceding face of the walk, which belongs to $U_{t+1}$. The face with $h=t-1$ does not belong to $U_t$. Hence the vertex of the step lies on $\Lambda_t$, and the walk crosses $\Lambda_t$ there.
+
+The walk $W_L$ does not pass through a vertex $R_j$ of the right side: all corners of $R_j$ have $f\ge j+d-1\ge j+1$, whereas $h\le j+1$ there. Similarly $W_R$ does not pass through a vertex $L_j$ of the left side, because all corners of $L_j$ have $g\ge j$, whereas $h\le j$. We end each of the two walks when it first reaches a face $L[i]$, respectively $R[j]$, so that it does not pass through the terminals of degree one. If it first meets the vertex $L_i$ or $R_j$ of a pendant edge of its own side, then in the step at this vertex it can pass directly to the one of the two faces $L[i-1],L[i]$, respectively $R[j-1],R[j]$, with the smaller value of $h$, because $h$ takes only two consecutive values at the corners of this vertex. The other walk does not pass through this face, because $f\neq g$ there by~\eqref{eq:fg}.
+
+We now modify $F_0$, $W_L$ and $W_R$ such that the projections of the two walks to the cylinder have only their first face in common. For this we regard a radial walk as an alternating sequence of faces and vertices; the arcs inside the faces are chosen at the end.
+\begin{itemize}[leftmargin=2em]
+\item If one of the walks passes twice through faces with the same projection, we translate its later part and shorten the walk. The values of $f$, $g$ and $h$ change by the same constant, every remaining step still descends by one, and the walk ends in a translate of its last face. If it passes twice through vertices with the same projection, we pass in the same way from the corner with the larger value at the first passage to the translate of the corner with the smaller value at the second passage; the two values at a vertex differ by one, so this is again a step which descends by one.
+\item If $W_L$ and $W_R$ pass through faces with the same projection, then after a translation this face has $f=g$, and it is joined to $E^+$ along the removed parts of the walks. So it has the properties of $F_0$ in \Cref{lem:peakface}, and we start both walks from it.
+\item If $W_L$ and $W_R$ pass through vertices with the same projection, we translate one of the walks such that they pass through the same vertex $w$. The two steps at $w$ descend between the same two values, say from $c$ to $c-1$. We pass directly from the corner of $W_L$ with value $c-1$ through $w$ to the corner of $W_R$ with value $c-1$. If these two corners belong to the same face, we are in the preceding case. Otherwise $w$ has a corner with value $c$ in a face of $U_c$, and the faces of the two corners with value $c-1$ do not belong to $U_c$. Hence the two edges of $\Lambda_c$ at $w$ lie on the same side of the new arc, namely on the side of the corner in $U_c$.
+\end{itemize}
+We first remove the repetitions within each walk. Then, among the faces and vertices with the same projection on the two walks, we choose one for which the remaining two parts of the walks are shortest in total. After this no repetitions remain. Drawing the remaining parts of $W_L$ and $W_R$ as arcs, we obtain a simple arc $V$ in the cylinder from a face $L[i]$ on the left boundary to a face $R[j]$ on the right boundary. Either $V$ passes through a face $F_0$ as in \Cref{lem:peakface}, in which the two walks begin, or it passes through a vertex $w$ as in the third case. In the latter case the side of $V$ which contains the corner of $w$ in $U_c$ is the side of $E^+$ in the strip: apart from $w$ the arc passes only through faces with $h\le c-1$, so a sequence of adjacent faces of $U_c$ which leads from this corner to $E^+$ does not meet $V$.
+
+\subsection{Proof of \Cref{prop:multN}}\label{sec:cutcover}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \fill[gray!20] (0,0) -- (2.2,0.9) -- (5,0.3) -- (5,-3) -- (2.2,-2.4) -- (0,-3.3) -- cycle;
+ \draw[dashed,thick] (0,0) -- (2.2,0.9) -- (5,0.3);
+ \draw[dashed,thick] (0,-3.3) -- (2.2,-2.4) -- (5,-3);
+ \draw[thick] (0,0) -- (0,-3.3);
+ \draw[thick] (5,0.3) -- (5,-3);
+ \node[left] at (0,0) {$a$};
+ \node[above] at (2.2,0.9) {$c$};
+ \node[right] at (5,0.3) {$b$};
+ \node[right] at (5,-3) {$b+N$};
+ \node[above] at (2.2,-2.4) {$c+N$};
+ \node[left] at (0,-3.3) {$a+N$};
+ \node at (1.0,0.72) {$V$};
+ \node at (3.4,-3.15) {$V+\Gamma$};
+\end{tikzpicture}
+\caption{The disc in the proof of \Cref{prop:multN}, bounded by the arc $V$, its translate by $\Gamma$ and the two sides of the strip, with the values of $h$ at its corners. Along each of the six parts of the boundary the values of $h$ are monotone.}
+\label{fig:peak}
+\end{figure}
+
+Cut the cylinder along the arc $V$ constructed in \Cref{sec:peak}; in the strip the resulting disc is the region between $V$ and $V+\Gamma$, see \Cref{fig:peak}. Let $a$ and $b$ be the values of $h$ at the first and at the last face of $V$. If $V$ passes through a vertex $w$ as in the third case above, we regard $V$ as rising from $c-1$ to $c$ and descending to $c-1$ again at $w$. In this case we split the copy of $w$ on $V$, which lies on $\Lambda_c$, into two consecutive terminals, and to its copy on $V+\Gamma$ we add a new terminal of degree one which is joined to it.
+
+The vertices on the boundary of the disc are terminals, and each of them lies on one of the paths $\Lambda_t$; we call $t$ its \emph{level}. Going around the disc, along $V$ from its first to its last point, then along the right side, along $V+\Gamma$ backwards, and along the left side, the levels of the terminals are the integers crossed in the successive parts
+\[
+ a\ \nearrow\ c\ \searrow\ b\ \nearrow\ b+N\ \nearrow\ c+N\ \searrow\ a+N\ \searrow\ a .
+\]
+If $V$ passes through $w$, the two terminals obtained by splitting have level $c$, and the pair formed by the copy of $w$ on $V+\Gamma$ and the new terminal has level $c+N$. If the pendant edge of a vertex on $S$ is cut off as a separate piece, its two ends form a pair of terminals. Every other vertex on the cut lies on exactly one path $\Lambda_t$, which crosses the cut there. So the pieces of the paths $\Lambda_t$ in the disc form a linkage, and in its pattern $\pi$ the two terminals of each pair have the same level.
+
+We claim that $\lambda(\pi)\le3$. A consecutive pair of $\pi$ can only occur at a place where the levels change their direction. Suppose first that both walks $W_L$ and $W_R$ have at least one step. The two terminals of the highest level $c+N$ form a pair, since there are no other terminals of this level. The two terminals of level $c$ next to the highest point of $V$ do not form a pair. If $V$ passes through the face $F_0$, then otherwise both copies of this place would give pairs, and a path $\Lambda_t$ would project to a closed curve in the cylinder. If $V$ passes through $w$, the two terminals come from one vertex of $\Lambda_c$; this path is simple and its ends lie on the two boundary components of the cylinder, so the two terminals are not joined by a piece of it in the disc. This leaves at most three consecutive pairs. If one of the walks has no step, the same holds after adjacent parts with the same direction have been merged.
+
+By \Cref{thm:threeleaves} there is a Tutte $\pi$-linkage, and by \Cref{lem:cover} it contains all vertices. Gluing the disc back along $V$, identifying the split terminals and removing the pendant edges, we obtain a linkage in the cylinder which joins $L_i$ to $R_{i-1}$ for all $i$ modulo $N$ and contains all vertices. Since $R_i$ is identified with $L_i$, its paths form a Hamilton cycle of $G$. This proves \Cref{prop:multN}. \qed
+
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5 and Claude Fable~5.2. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{TYZ05}
+
+\bibitem[Gr{\"u}70]{Gru70}
+Branko Gr{\"u}nbaum.
+\newblock Polytopes, graphs, and complexes.
+\newblock {\em Bulletin of the American Mathematical Society},
+  76(6):1131--1201, 1970.
+
+\bibitem[NW73]{NW73}
+C.~St. J.~A. Nash-Williams.
+\newblock Unexplored and semi-explored territories in graph theory.
+\newblock In {\em New Directions in the Theory of Graphs ({P}roc. {T}hird {A}nn
+  {A}rbor {C}onf., {U}niv. {M}ichigan, {A}nn {A}rbor, {M}ich., 1971)}, pages
+  149--186. Academic Press, New York, 1973.
+
+\bibitem[Oze14]{Oze14}
+Kenta Ozeki.
+\newblock A shorter proof of {T}homassen's theorem on {T}utte paths in plane
+  graphs.
+\newblock {\em SUT Journal of Mathematics}, 50(2):417--425, 2014.
+
+\bibitem[Sch92]{Sch92}
+Alexander Schrijver.
+\newblock Circuits in graphs embedded on the torus.
+\newblock {\em Discrete Mathematics}, 106/107:415--433, 1992.
+
+\bibitem[Tho83]{Tho83}
+Carsten Thomassen.
+\newblock A theorem on paths in planar graphs.
+\newblock {\em Journal of Graph Theory}, 7(2):169--176, 1983.
+
+\bibitem[Tut56]{Tut56}
+W.~T. Tutte.
+\newblock A theorem on planar graphs.
+\newblock {\em Transactions of the American Mathematical Society},
+  82(1):99--116, 1956.
+
+\bibitem[TY94]{TY94}
+Robin Thomas and Xingxing Yu.
+\newblock $4$-connected projective-planar graphs are {H}amiltonian.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 62(1):114--132,
+  1994.
+
+\bibitem[TY97]{TY97}
+Robin Thomas and Xingxing Yu.
+\newblock Five-connected toroidal graphs are {H}amiltonian.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 69(1):79--96, 1997.
+
+\bibitem[TYZ05]{TYZ05}
+Robin Thomas, Xingxing Yu, and Wenan Zang.
+\newblock Hamilton paths in toroidal graphs.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 94(2):214--236,
+  2005.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
