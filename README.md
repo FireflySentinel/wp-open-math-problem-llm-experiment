@@ -6,4 +6,4 @@ Results on named open problems, obtained with an internal agent harness using Op
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
 
-- Paper: [grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) (LaTeX source alongside), also submitted to Hexagon as hexagon:2612.01537.
+- Paper: [grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) (LaTeX source alongside), also on Zenodo, [doi:10.5281/zenodo.25141030](https://doi.org/10.5281/zenodo.25141030), and submitted to Hexagon as hexagon:2612.01537.
