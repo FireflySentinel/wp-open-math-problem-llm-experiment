@@ -1,0 +1,52 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: grunbaum-nash-williams
+            theorems: GrunbaumNashWilliams.toroidal_four_connected_hamiltonian
+          - project: graham-pebbling
+            theorems: PebblingNumberConjecture.not_pebbling_number_conjecture PebblingNumberConjecture.exists_counterexample_K2
+          - project: scholz-conjecture
+            theorems: ScholzConjecture.not_scholz_conjecture ScholzConjecture.exists_counterexample
+          - project: reversible-cellular-automata
+            theorems: ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca
+          - project: colouring-game
+            theorems: GameColor.not_monotoneInColours GameColor.counterexample
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build
+      - name: Check axioms of the main theorems
+        run: |
+          {
+            echo "import Solution"
+            for t in ${{ matrix.theorems }}; do echo "#print axioms $t"; done
+          } > /tmp/axioms.lean
+          lake env lean /tmp/axioms.lean | tee /tmp/axioms.out
+          if grep -q sorryAx /tmp/axioms.out; then echo "sorry found"; exit 1; fi
+          if grep -o "axioms: \[[^]]*\]" /tmp/axioms.out | tr -d '\n' | grep -vqE '^(axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\])+$'; then echo "unexpected axioms"; exit 1; fi

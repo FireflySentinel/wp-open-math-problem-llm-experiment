@@ -1,5 +1,7 @@
 # Open math problems: results obtained with an internal agent harness
 
+[![Lean](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/actions/workflows/lean.yml/badge.svg)](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/actions/workflows/lean.yml)
+
 Results on named open problems, obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus 5.5 and Claude Fable 5.2.
 
 ## Grünbaum–Nash-Williams conjecture
