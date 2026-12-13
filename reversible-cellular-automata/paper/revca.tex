@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite,xcolor}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+
+\usepackage{aliascnt}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}\newtheorem{lemma}[lemma]{Lemma}\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}\newtheorem{proposition}[proposition]{Proposition}\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}\newtheorem{corollary}[corollary]{Corollary}\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}\newtheorem{conjecture}[conjecture]{Conjecture}\aliascntresetthe{conjecture}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}\newtheorem{definition}[definition]{Definition}\aliascntresetthe{definition}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}\newtheorem{remark}[remark]{Remark}\aliascntresetthe{remark}
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{equation}{}{}
+\crefname{equation}{}{}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Fs}{\mathcal F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\st}{\mathsf S}
+\newcommand{\Sl}{\mathcal R}
+
+\title{A three-dimensional reversible cellular automaton\\ that is not locally reversible}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Toffoli and Margolus conjectured in 1990 that every reversible cellular automaton is structurally reversible: after grouping cells into blocks, one step of the automaton is a finite composition of block permutations and partial shifts. Kari proved this in dimensions one and two. We show that it fails in dimension three. We construct an explicit bijective cellular automaton on $T^{\Z^3}$, whose inverse is again a cellular automaton, such that for every grouping of cells into rectangular blocks the grouped automaton is not a finite composition of block permutations and partial shifts. The construction rests on two two-dimensional subshifts of finite type $X$ and $Y$ such that $X\times Y$ is conjugate to a full shift, while no grouping of $X$, even after multiplying by a full shift, is conjugate to a full shift. The obstruction comes from a quaternion division algebra over $\Q$. Periodic point counts on vertical strips of $X$ are products of reduced traces in this algebra. A full shift structure would split these counts into two independent matrix traces, which a division algebra does not allow.
+\end{abstract}
+
+\section{Introduction}
+
+A $d$-dimensional cellular automaton on a finite alphabet $A$ is a map $F\colon A^{\Z^d}\to A^{\Z^d}$ that commutes with the translations of $\Z^d$ and computes the new value of each cell from the old values in a fixed finite neighbourhood. It is \emph{reversible} if it is bijective and its inverse is again a cellular automaton. Reversible cellular automata model microscopically reversible physics and reversible computing; see the surveys \cite{TM90,Kar18}.
+
+The local rule of a reversible cellular automaton is in general not injective: the new state of one cell is a many-to-one function of its neighbourhood, and reversibility is a property of the global map only. Toffoli and Margolus asked whether reversibility can always be realized by structure, namely by a uniform network of invertible finite gates that introduces no extra state variables \cite[p.~249]{TM90}. They conjectured that this is always possible.
+
+\begin{conjecture}[Toffoli--Margolus {\cite[Conjecture~8.1]{TM90}}]\label{conj:TM}
+All invertible cellular automata are structurally invertible, i.e., can be (isomorphically) expressed in spacetime as a uniform composition of finite invertible logic primitives.
+\end{conjecture}
+
+Kari \cite{Kar96} made the conjecture precise with two kinds of invertible primitives: \emph{block permutations}, which apply a fixed permutation to every block of a periodic partition of the lattice, and \emph{partial shifts}, which split the state of a cell into tracks and translate each track by its own vector. Cells may first be grouped into rectangular blocks. We call a reversible cellular automaton \emph{locally reversible} if, after some grouping, it is a finite composition of block permutations and partial shifts; see \Cref{def:local} for the precise definition. Kari proved that every reversible cellular automaton of dimension one or two is locally reversible \cite{Kar96}, and conjectured that this holds in every dimension \cite[Conjecture~5.3]{Kar96}. For dimensions $d\ge3$ the question is listed as Problem~3 in Kari's survey \cite[p.~154]{Kar18}.
+
+Durand-Lose \cite{DL01} showed that every reversible cellular automaton $F$ on $S^{\Z^d}$ is represented by block permutations whose intermediate configurations take values in the enlarged state set $S\cup S^2$, with input and output restricted to $S$. This representation uses extra state variables, so it does not decompose $F$ on $S^{\Z^d}$ itself.
+
+We show that the answer in dimension three is negative.
+
+\begin{theorem}\label{thm:main}
+There are a finite alphabet $T$ and a bijective cellular automaton $F\colon T^{\Z^3}\to T^{\Z^3}$ whose inverse is a cellular automaton, such that for all $n_1,n_2,n_3\ge1$ the automaton obtained by grouping cells into $n_1\times n_2\times n_3$ blocks is not a finite composition of block permutations and partial shifts. In particular, $F$ is not locally reversible, and \Cref{conj:TM} and \cite[Conjecture~5.3]{Kar96} are false in dimension three.
+\end{theorem}
+
+The automaton $F$ has neighbourhood $\{-1,\dots,2\}\times\{-2,\dots,3\}\times\{0,1\}$, its inverse has neighbourhood $\{-1,\dots,2\}\times\{-2,\dots,3\}\times\{-1,0\}$, and $|T|=\lambda^2$ for an explicit $112$-digit integer $\lambda$ (\Cref{sec:data}). All matrices in the construction are given explicitly, and the local rules of $F$ and $F^{-1}$ are implemented in a short exact-arithmetic script.
+
+\subsection*{Outline of the proof}
+
+Write $\Fs_E=E^{\Z^2}$ for the two-dimensional full shift over a finite set $E$. Kari related the higher-dimensional problem to factorizations of full shifts \cite[Section~5]{Kar96}. Let $X$ and $Y$ be two-dimensional subshifts and let $\Phi\colon X\times Y\to\Fs_T$ be a conjugacy. Write a configuration $w\in T^{\Z^3}$ as a sequence of horizontal layers $w_z\in\Fs_T$, decode each layer as $\Phi^{-1}(w_z)=(x_z,y_z)$, and move the $Y$-components down by one layer:
+\begin{equation}\label{eq:F-intro}
+ (Fw)_z=\Phi(x_z,y_{z+1}).
+\end{equation}
+This is a reversible cellular automaton whose inverse moves the $Y$-components up. If $F$ were locally reversible, cutting spacetime along horizontal slabs would show that $X$, after grouping and multiplication by a full shift, is conjugate to a full shift (\Cref{sec:3d}). So \Cref{thm:main} follows from the following result about two-dimensional subshifts.
+
+\begin{theorem}\label{thm:factor}
+There are two-dimensional subshifts of finite type $X$ and $Y$ and a conjugacy $\Phi\colon X\times Y\to\Fs_T$ such that for all $n_1,n_2\ge1$ and every finite nonempty set $C$, the system $X^{[n_1,n_2]}\times\Fs_C$ is not conjugate to a full shift.
+\end{theorem}
+
+Here $X^{[n_1,n_2]}$ denotes $X$ with cells grouped into $n_1\times n_2$ blocks. The construction uses the quaternion algebra $D$ over $\Q$ with $i^2=\theta$, $j^2=-1$, $ij=-ji$, where $\theta=1-2^{-50}$. It is a division algebra (\Cref{lem:division}), while $D\otimes\R\cong M_2(\R)$. In $X$, every cell carries a label $s\in I=\{-1,1\}^2$, and each pair of adjacent columns carries a vertical path. The number of possible steps of the path at height $y$ is an entry of a positive integer matrix $M_{st}$ representing the map $x\mapsto a_sxb_t$ on $D$, where $s$ and $t$ are the labels to the left and right at that height. The subshift $Y$ is defined in the same way with left and right exchanged.
+
+In $X\times Y$, the two paths between the same pair of columns can be rerouted with the help of the element $\Omega\in D\otimes D$ that interchanges the two tensor factors, so that every column carries data depending only on its own labels. Since $\sum_s a_sxb_s$ has rank one in $x$, the data of the columns form a full shift (\Cref{sec:product}).
+
+For $X$ alone, consider vertically periodic configurations on a strip whose two boundary columns carry prescribed label words $\mathbf s$ and $\mathbf t$. Their number is a fixed factor times $\tau(a_{s_0}\cdots a_{s_{l-1}})\,\tau(b_{t_{l-1}}\cdots b_{t_0})$, where $\tau$ is the reduced trace (\Cref{sec:strip-X}). If $X^{[n_1,n_2]}\times\Fs_C$ were a full shift, the same number would also be a product of two matrix traces, one depending only on $\mathbf s$ and the other only on $\mathbf t$ (\Cref{sec:strip-full}). Such a splitting produces linear maps from $D$ to matrices of sizes $d_P$ and $d_Q$ with $d_Pd_Q=4$ whose values at nonzero elements of $D$ are invertible, which forces $d_P,d_Q\ge4$ (\Cref{prop:algebra}). Over the split algebra $M_2(\Q)$ such a splitting exists (\Cref{rem:split}), so the division property of $D$ is what the proof uses.
+
+\Cref{sec:prelim} collects definitions. \Cref{sec:algebra,sec:positivity} construct the matrices and prove their positivity. \Cref{sec:product} proves that $X\times Y$ is a full shift, \Cref{sec:factor} proves the rest of \Cref{thm:factor}, and \Cref{sec:3d} proves \Cref{thm:main}. \Cref{sec:data} records the explicit numbers and the computer check.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Cellular automata and local reversibility}
+
+Let $d\ge1$ and let $A$ be a finite set. For $v\in\Z^d$ the translation $\sigma^v$ of $A^{\Z^d}$ is $(\sigma^vc)(\xi)=c(\xi+v)$. A \emph{cellular automaton} is a map $G\colon A^{\Z^d}\to A^{\Z^d}$ for which there are a finite set $\mathcal N\subset\Z^d$ and a map $f\colon A^{\mathcal N}\to A$ with $G(c)(\xi)=f\big((c(\xi+\nu))_{\nu\in\mathcal N}\big)$ for all $c$ and $\xi$. A cellular automaton is \emph{reversible} if it is bijective and its inverse is a cellular automaton.
+
+For $\mathbf n=(n_1,\dots,n_d)$ with $n_i\ge1$ let $\Pi_{\mathbf n}=\prod_i\{0,\dots,n_i-1\}$, and write $\mathbf n\odot\zeta$ for the componentwise product. The \emph{grouping} map
+\[
+ \beta_{\mathbf n}\colon A^{\Z^d}\to (A^{\Pi_{\mathbf n}})^{\Z^d},\qquad
+ \beta_{\mathbf n}(c)(\zeta)(\rho)=c(\mathbf n\odot\zeta+\rho),
+\]
+is a bijection. For a map $G$ of $A^{\Z^d}$ commuting with the translations by $\mathbf n\odot\Z^d$, put $G^{[\mathbf n]}=\beta_{\mathbf n}G\beta_{\mathbf n}^{-1}$. If $G$ is a cellular automaton, so is $G^{[\mathbf n]}$. Clearly $(G_2G_1)^{[\mathbf n]}=G_2^{[\mathbf n]}G_1^{[\mathbf n]}$, and $(G^{[\mathbf n]})^{[\mathbf m]}=G^{[\mathbf n\odot\mathbf m]}$ under the identification $(A^{\Pi_{\mathbf n}})^{\Pi_{\mathbf m}}=A^{\Pi_{\mathbf n\odot\mathbf m}}$, $(\rho',\rho)\mapsto\mathbf n\odot\rho'+\rho$.
+
+Let $B$ be a finite set.
+\begin{itemize}[leftmargin=2em]
+\item A \emph{block permutation} of $B^{\Z^d}$ is given by $\mathbf m=(m_1,\dots,m_d)$, a finite set $\Pi\subset\Z^d$ whose translates $\Pi+\mathbf m\odot\kappa$, $\kappa\in\Z^d$, partition $\Z^d$, and a permutation $\pi$ of $B^\Pi$. It maps $c$ to the configuration whose restriction to each block $\Pi+\mathbf m\odot\kappa$ is $\pi$ applied to the restriction of $c$ to that block, both identified with $B^\Pi$ by translation. It commutes with the translations by $\mathbf m\odot\Z^d$. Rectangular blocks with arbitrary offset are a special case. A block permutation with $\Pi=\{0\}$ and $\mathbf m=(1,\dots,1)$ is a \emph{cellwise permutation} $c\mapsto\pi\circ c$.
+\item A \emph{partial shift} of $B^{\Z^d}$ is given by a bijection $\chi=(\chi_1,\dots,\chi_k)\colon B\to B_1\times\dots\times B_k$ and vectors $v_1,\dots,v_k\in\Z^d$. It maps $c$ to the configuration $c'$ with $\chi_i(c'(\xi))=\chi_i(c(\xi+v_i))$ for all $i$ and $\xi$.
+\end{itemize}
+Cellwise permutations and partial shifts are reversible cellular automata.
+
+\begin{definition}\label{def:local}
+A reversible cellular automaton $F$ on $A^{\Z^d}$ is \emph{locally reversible} if there are $\mathbf n$ and finitely many maps $G_1,\dots,G_k$ of $(A^{\Pi_{\mathbf n}})^{\Z^d}$, each a block permutation or a partial shift, such that $F^{[\mathbf n]}=G_k\circ\dots\circ G_1$.
+\end{definition}
+
+\begin{remark}\label{rem:def}
+(i) Allowing block permutations and partial shifts of $A^{\Z^d}$ before grouping gives nothing new: by \Cref{lem:normal-form} their groupings are again compositions of such maps. (ii) Grouping by another fundamental domain $\Pi$ of $\mathbf n\odot\Z^d$ instead of $\Pi_{\mathbf n}$ changes $F^{[\mathbf n]}$ by conjugation with a partial shift. Indeed, every $\hat\rho\in\Pi$ is $\rho+\mathbf n\odot q$ for a unique $\rho\in\Pi_{\mathbf n}$ and $q\in\Z^d$, so the grouped value at $\zeta$ in position $\hat\rho$ is the value of $\beta_{\mathbf n}(c)$ at $\zeta+q$ in position $\rho$. So the definition does not depend on the shape of the groups.
+\end{remark}
+
+\subsection{Two-dimensional subshifts}
+
+A \emph{subshift} is a closed subset of $E^{\Z^2}$, $E$ finite, invariant under all translations, and a \emph{subshift of finite type} is one defined by finitely many forbidden patterns. A \emph{conjugacy} $\Psi\colon Z\to Z'$ of subshifts is a bijection that commutes with translations such that $\Psi$ and $\Psi^{-1}$ are given by local rules. It has \emph{radius} at most $r$ if $\Psi(z)(\zeta)$ depends only on $z$ restricted to $\zeta+[-r,r]^2$ and the same holds for $\Psi^{-1}$. We write $Z\simeq Z'$ if a conjugacy exists. The full shift is $\Fs_E=E^{\Z^2}$, and $\Fs_E\times\Fs_{E'}=\Fs_{E\times E'}$. For a subshift $Z\subset E^{\Z^2}$ and $n_1,n_2\ge1$ let $Z^{[n_1,n_2]}=\beta_{(n_1,n_2)}(Z)\subset(E^{\Pi_{(n_1,n_2)}})^{\Z^2}$. Grouping commutes with products, and a conjugacy $Z\to Z'$ induces a conjugacy $Z^{[n_1,n_2]}\to Z'^{[n_1,n_2]}$. In particular $\Fs_E^{[n_1,n_2]}=\Fs_{E^{n_1n_2}}$.
+
+We use two standard bijections for matrices $A,B$ with nonnegative integer entries. For $m\ge0$ write $[m]=\{0,\dots,m-1\}$.
+\begin{enumerate}[label=(B\arabic*),leftmargin=3em]
+\item\label{B1} If $AB$ is defined, then $[(AB)[p,q]]$ is in bijection with the set of triples $(o,i,j)$ with $i\in[A[p,o]]$ and $j\in[B[o,q]]$, by
+$\sum_{o'<o}A[p,o']B[o',q]+i\,B[o,q]+j\mapsto(o,i,j)$.
+\item\label{B2} For the Kronecker product, $[(A\otimes B)[(p,p'),(q,q')]]$ is in bijection with $[A[p,q]]\times[B[p',q']]$ by $i\,B[p',q']+j\mapsto(i,j)$.
+\end{enumerate}
+Pairs of indices are ordered lexicographically; for indices in $\{0,1,2,3\}$ we identify $(p,p')$ with $4p+p'$.
+
+\section{A quaternion division algebra and integer matrices}\label{sec:algebra}
+
+\subsection{The algebra}
+
+Let
+\[
+ h=2^{-25},\qquad \delta=h^2,\qquad \theta=1-\delta,\qquad \gamma=2^{-7},
+\]
+and let $D$ be the $\Q$-algebra with basis $1,i,j,k$ and relations
+\[
+ i^2=\theta,\quad j^2=-1,\quad k=ij=-ji .
+\]
+Then $k^2=\theta$, $jk=-kj=i$ and $ki=-ik=-\theta j$. For $x=x_0+x_1i+x_2j+x_3k$ put $\bar x=x_0-x_1i-x_2j-x_3k$ and $\tau(x)=2x_0$. Then $x\bar x=\bar xx=x_0^2+x_2^2-\theta(x_1^2+x_3^2)$.
+
+\begin{lemma}\label{lem:division}
+$D$ is a division algebra.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that $x_0^2+x_2^2=\theta(x_1^2+x_3^2)$ has no rational solution other than zero. Since $2^{50}-1\equiv3\pmod9$, the $3$-adic valuation of $\theta=(2^{50}-1)/2^{50}$ is $1$. A nonzero rational number of the form $u^2+v^2$ has even $3$-adic valuation: after dividing $u,v$ by the largest common power of $3$, one of them is a $3$-adic unit, and $u^2+v^2\not\equiv0\pmod3$ because $-1$ is not a square modulo $3$. Hence the left side has even valuation or vanishes, and the right side has odd valuation or vanishes. So both sides vanish, and $x=0$.
+\end{proof}
+
+For $a,b\in D$ let $[a,b]$ denote the $\Q$-linear map $x\mapsto axb$ of $D$, and let $\Tr$ denote the trace of linear maps.
+
+\begin{lemma}\label{lem:identities}
+For $a,b,c,x\in D$,
+\begin{equation}\label{eq:trace}
+ \Tr[a,b]=\tau(a)\tau(b).
+\end{equation}
+Let $f$ run over the basis $1,i,j,k$, let $f^*$ run over $\tfrac12,\tfrac{1}{2\theta}i,-\tfrac12j,\tfrac{1}{2\theta}k$, and put
+\[
+ \Omega=\sum_f f\otimes f^*=\tfrac12\big(1\otimes1+\theta^{-1}i\otimes i-j\otimes j+\theta^{-1}k\otimes k\big)\in D\otimes D.
+\]
+Then
+\begin{equation}\label{eq:Omega}
+ \Omega^2=1\otimes1,\qquad (b\otimes c)\,\Omega=\Omega\,(c\otimes b),\qquad \sum_f fxf^*=\tau(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The matrices $\operatorname{diag}(\sqrt\theta,-\sqrt\theta)$ and $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ satisfy the defining relations of $i$ and $j$, and together with their product and the identity they span $M_2(\R)$. This gives an isomorphism $D\otimes_\Q\R\cong M_2(\R)$ under which $\tau$ is the matrix trace. Under it, $[a,b]$ becomes $Y\mapsto aYb$ on $M_2(\R)$, whose trace is $\operatorname{tr}(a)\operatorname{tr}(b)$, which gives \eqref{eq:trace}. The elements $f^*$ form the basis dual to $f$ for the nondegenerate form $(x,y)\mapsto\tau(xy)$, so $\Omega$ does not depend on the choice of basis. For the matrix units $E_{pq}$ the dual basis is $E_{qp}$, so $\Omega=\sum_{p,q}E_{pq}\otimes E_{qp}$, which acts on $\R^2\otimes\R^2$ as the flip $u\otimes v\mapsto v\otimes u$. The first two identities in \eqref{eq:Omega} follow, and the third follows from $\sum_{p,q}E_{pq}xE_{qp}=\operatorname{tr}(x)\cdot1$.
+\end{proof}
+
+\subsection{Labels and two bases}
+
+Let $e=1+i$, and let $I=\{-1,1\}^2$, ordered lexicographically. For $s=(\varepsilon,\nu)\in I$ and $\rho\in\Q$ put
+\[
+ z_s(\rho)=e+\rho(\varepsilon i+\nu j+\varepsilon\nu k),\qquad
+ a_s=z_s(h),\qquad
+ b_s=e-\frac\delta2+\frac h2\Big(\varepsilon\big(1+\theta^{-1}i\big)-\nu j+\theta^{-1}\varepsilon\nu k\Big).
+\]
+
+\begin{lemma}\label{lem:basis}
+For $\rho\ne0$ the elements $z_s(\rho)$, $s\in I$, form a basis of $D$. If $J_\rho\colon\Q^I\to D$ is the map $c\mapsto\sum_sc_sz_s(\rho)$, then for $x=x_0+x_1i+x_2j+x_3k$ and $s=(\varepsilon,\nu)$,
+\begin{equation}\label{eq:coords}
+ (J_\rho^{-1}x)_s=\frac14\Big(x_0+\frac{\varepsilon(x_1-x_0)+\nu x_2+\varepsilon\nu x_3}{\rho}\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Denote the right side of \eqref{eq:coords} by $c_s$. Summing over $s$ kills every term containing $\varepsilon$, $\nu$ or $\varepsilon\nu$, so $\sum_sc_s=x_0$, $\sum_sc_s\varepsilon=(x_1-x_0)/\rho$, $\sum_sc_s\nu=x_2/\rho$ and $\sum_sc_s\varepsilon\nu=x_3/\rho$. Hence $\sum_sc_sz_s(\rho)=x$.
+\end{proof}
+
+\begin{lemma}\label{lem:rank-one}
+$\sum_sa_s\otimes b_s=4\sum_fefe\otimes f^*$. Consequently $(a_s)_{s\in I}$ and $(b_s)_{s\in I}$ are bases of $D$, and
+\begin{equation}\label{eq:rank-one}
+ \sum_sa_sxb_s=4e\,\tau(ex)\qquad(x\in D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Averaging over the signs, the cross terms cancel and
+\[
+ \tfrac14\sum_sa_s\otimes b_s=e\otimes\big(e-\tfrac\delta2\big)+\tfrac\delta2\big(i\otimes(1+\theta^{-1}i)-j\otimes j+\theta^{-1}k\otimes k\big).
+\]
+On the other hand $e^2=1+\theta+2i$, $eie=2\theta+(1+\theta)i$, $eje=\delta j$ and $eke=\delta k$, so
+\[
+ \sum_fefe\otimes f^*=\tfrac12(1+\theta+2i)\otimes1+\tfrac1{2\theta}\big(2\theta+(1+\theta)i\big)\otimes i-\tfrac\delta2j\otimes j+\tfrac\delta{2\theta}k\otimes k .
+\]
+Using $1+\theta=2-\delta$ and $(1+\theta)/(2\theta)=1+\delta/(2\theta)$, both sides equal
+\[
+ (1-\tfrac\delta2)\,1\otimes1+1\otimes i+i\otimes1+\big(1+\tfrac{\delta}{2\theta}\big)i\otimes i-\tfrac\delta2j\otimes j+\tfrac\delta{2\theta}k\otimes k .
+\]
+Since $e$ is invertible, the elements $efe$ form a basis, so the tensor has rank four and both families are bases. Finally, by \eqref{eq:Omega}, $\sum_sa_sxb_s=4\sum_fef(ex)f^*=4e\,\tau(ex)$.
+\end{proof}
+
+\subsection{The matrices}
+
+For $s,t\in I$ let $K_{st}$ and $N^0_{st}$ be the matrices of $[a_s,b_t]$ in the bases $(z_u(\gamma))_u$ and $(z_u(1))_u$:
+\[
+ K_{st}=J_\gamma^{-1}[a_s,b_t]J_\gamma,\qquad N^0_{st}=J_1^{-1}[a_s,b_t]J_1 .
+\]
+These are $4\times4$ rational matrices with rows and columns indexed by $I$, which we identify with $\{0,1,2,3\}$ in the lexicographic order. Let $S$ be the map $w\mapsto w\Omega$ of $D\otimes D$, and let
+\[
+ R=(J_1^{-1}\otimes J_1^{-1})\,S\,(J_\gamma\otimes J_\gamma),
+\]
+a $16\times16$ rational matrix. Kronecker products of matrices are matrices of tensor products of maps in the product bases, ordered lexicographically.
+
+\begin{lemma}\label{lem:swap}
+For all $s,t,u,v\in I$,
+\begin{equation}\label{eq:swap}
+ R\,(K_{st}\otimes K_{vu})\,R^{-1}=N^0_{su}\otimes N^0_{vt}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Omega}, $S^{-1}=S$, and for $w\in D\otimes D$,
+\[
+ S\big([a_s,b_t]\otimes[a_v,b_u]\big)S^{-1}(w)=(a_s\otimes a_v)\,w\Omega\,(b_t\otimes b_u)\,\Omega=(a_s\otimes a_v)\,w\,(b_u\otimes b_t)=\big([a_s,b_u]\otimes[a_v,b_t]\big)(w).
+\]
+Writing this in the bases $z(\gamma)\otimes z(\gamma)$ and $z(1)\otimes z(1)$ gives \eqref{eq:swap}.
+\end{proof}
+
+Let $L$ be the least common multiple of the denominators of all entries of the matrices $K_{st}$, $N^0_{st}$, $R$ and $R^{-1}$, and define
+\[
+ M_{st}=L^2K_{st},\qquad N_{st}=L^2N^0_{st},\qquad U=LR,\qquad V_{stuv}=(LK_{st}\otimes LK_{vu})(LR^{-1}).
+\]
+
+\begin{lemma}\label{lem:integer}
+The matrices $M_{st}$, $N_{st}$, $U$ and $V_{stuv}$ have integer entries, and for all $s,t,u,v\in I$,
+\begin{equation}\label{eq:UV}
+ V_{stuv}\,U=M_{st}\otimes M_{vu},\qquad U\,V_{stuv}=N_{su}\otimes N_{vt}.
+\end{equation}
+The matrices $H=\sum_sM_{ss}$ and $H'=\sum_sN_{ss}$ have rank one and trace
+\[
+ \lambda=8L^2(1+\theta),
+\]
+which is a positive integer.
+\end{lemma}
+
+\begin{proof}
+Integrality is clear from the choice of $L$. We have $V_{stuv}U=L^4(K_{st}\otimes K_{vu})=M_{st}\otimes M_{vu}$ and, by \eqref{eq:swap}, $UV_{stuv}=L^4R(K_{st}\otimes K_{vu})R^{-1}=N_{su}\otimes N_{vt}$. By \eqref{eq:rank-one}, $H$ and $H'$ are $L^2$ times the matrices of the rank-one map $x\mapsto4e\,\tau(ex)$, whose trace is $4\tau(e^2)=8(1+\theta)$. The trace of an integer matrix is an integer.
+\end{proof}
+
+\section{Positivity}\label{sec:positivity}
+
+\begin{proposition}\label{prop:positive}
+All entries of the matrices $M_{st}$, $N_{st}$, $U$ and $V_{stuv}$ are positive integers.
+\end{proposition}
+
+This is also confirmed by exact arithmetic (\Cref{sec:data}). We give a direct proof. Let $\|x\|=\sum_m|x_m|$ for $x=\sum_mx_mf_m\in D$, and similarly let $\|\cdot\|$ be the sum of the absolute values of the coefficients in the basis $f\otimes g$ of $D\otimes D$. The product of two basis elements is a basis element times a number of absolute value at most $1$, so both norms are submultiplicative. We have $\|e\|=2$ and $\|\Omega\|=1+\theta^{-1}<2.01$. For $\rho>0$ put $c_\rho=(1+1/\rho)/4$. By \eqref{eq:coords}, every coordinate of $J_\rho^{-1}x$ has absolute value at most $c_\rho\|x\|$, and $J_\rho^{-1}e=(\frac14,\frac14,\frac14,\frac14)$. Consequently every coordinate of $(J_\rho^{-1}\otimes J_\rho^{-1})w$ is bounded by $c_\rho^2\|w\|$ in absolute value, and all coordinates of $(J_\rho^{-1}\otimes J_\rho^{-1})(e\otimes e)$ equal $\frac1{16}$.
+
+\begin{lemma}\label{lem:swap-bound}
+Let $\rho>0$, $w\ge0$ and $x,y\in D$ with $\|x-e\|\le w$ and $\|y-e\|\le w$. Then every coordinate of $(J_\rho^{-1}\otimes J_\rho^{-1})S(x\otimes y)$ differs from $\frac1{16}$ by at most $c_\rho^2\big(2.01(4w+w^2)+9\delta\big)$.
+\end{lemma}
+
+\begin{proof}
+Since $ei=e-\delta$ and $ek=ej-\delta j$,
+\[
+ S(e\otimes e)-e\otimes e=\tfrac12\Big(\big[\theta^{-1}(e-\delta)^{\otimes2}-e^{\otimes2}\big]+\big[\theta^{-1}(ej-\delta j)^{\otimes2}-(ej)^{\otimes2}\big]\Big).
+\]
+Expanding, the first bracket is $\frac\delta\theta\big(e\otimes e-1\otimes e-e\otimes1\big)+\frac{\delta^2}\theta1\otimes1$, of norm at most $(8\delta+\delta^2)/\theta$; the second bracket is bounded in the same way, using $\|ej\|=\|j+k\|=2$. Hence $\|S(e\otimes e)-e\otimes e\|\le(8\delta+\delta^2)/\theta\le9\delta$. Moreover $\|x\otimes y-e\otimes e\|\le\|x-e\|\,\|y\|+\|e\|\,\|y-e\|\le w(2+w)+2w$, so $\|S(x\otimes y)-S(e\otimes e)\|\le2.01(4w+w^2)$. Apply $(J_\rho^{-1}\otimes J_\rho^{-1})$.
+\end{proof}
+
+\begin{lemma}\label{lem:middle}
+Let $\rho\in\{\gamma,1\}$, $s,t\in I$, $u=(\varepsilon,\nu)\in I$ and $m=4+2\rho\varepsilon$. Then $m\ge2$ and $\big\|a_sz_u(\rho)b_t/m-e\big\|<10^{-6}$.
+\end{lemma}
+
+\begin{proof}
+Write $z=z_u(\rho)$. From $e^3=4e-\delta(3+i)$, $eie=2e-\delta(2+i)$, $eje=\delta j$ and $eke=\delta k$,
+\[
+ eze=me-\delta(3+i)-\rho\varepsilon\delta(2+i)+\rho\delta(\nu j+\varepsilon\nu k),
+\]
+so $\|eze-me\|\le(4+5\rho)\delta\le9\delta$. Moreover $\|a_s-e\|=3h$, $\|b_t-e\|\le\delta/2+h(1+\theta^{-1})<3h$ and $\|z\|\le5$. Expanding $a_szb_t=(e+(a_s-e))z(e+(b_t-e))$ gives $\|a_szb_t-me\|\le9\delta+60h+45h^2$, and dividing by $m\ge2$ gives a bound below $31h<10^{-6}$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:positive}]
+The column of $R$ with index $(s,u)$ is $(J_1^{-1}\otimes J_1^{-1})S(z_s(\gamma)\otimes z_u(\gamma))$, and $\|z_s(\gamma)-e\|=3\gamma$. By \Cref{lem:swap-bound} with $\rho=1$ and $w=3\gamma$, its coordinates differ from $\frac1{16}$ by at most $\frac14\big(2.01(12\gamma+9\gamma^2)+9\delta\big)<0.048$. So $R$ and $U$ are positive.
+
+The column of $K_{st}$ with index $u$ is $J_\gamma^{-1}(a_sz_u(\gamma)b_t)=m\,J_\gamma^{-1}(x)$ with $m\ge2$ and $\|x-e\|<10^{-6}$ by \Cref{lem:middle}. Its coordinates are at least $m(\frac14-c_\gamma10^{-6})>0$, since $c_\gamma=\frac{129}4$. The same argument with $\rho=1$ applies to $N^0_{st}$. So $M_{st}$ and $N_{st}$ are positive.
+
+Finally, $V_{stuv}=L^3(K_{st}\otimes K_{vu})R^{-1}$. Since $R^{-1}=(J_\gamma^{-1}\otimes J_\gamma^{-1})S(J_1\otimes J_1)$ and, as in the proof of \Cref{lem:swap}, $([a_s,b_t]\otimes[a_v,b_u])S=S([a_s,b_u]\otimes[a_v,b_t])$, we get
+\[
+ (K_{st}\otimes K_{vu})R^{-1}=(J_\gamma^{-1}\otimes J_\gamma^{-1})\,S\,\big([a_s,b_u]J_1\otimes[a_v,b_t]J_1\big).
+\]
+Its column with index $(p,q)$ is $m_pm_q(J_\gamma^{-1}\otimes J_\gamma^{-1})S(x\otimes y)$, where $m_p,m_q\ge2$ and $\|x-e\|,\|y-e\|<10^{-6}$ by \Cref{lem:middle} with $\rho=1$. By \Cref{lem:swap-bound} with $\rho=\gamma$ and $w=10^{-6}$, its coordinates differ from $\frac1{16}m_pm_q$ by at most $m_pm_q\cdot(129/4)^2\cdot8.05\cdot10^{-6}<0.0084\,m_pm_q$. So $V_{stuv}$ is positive.
+\end{proof}
+
+\section{Two subshifts whose product is a full shift}\label{sec:product}
+
+Let $\mu$ be the largest entry of the matrices $M_{st}$ and let $\Sigma=I\times\{0,1,2,3\}\times[\mu]$. Write $e_1=(1,0)$ and $e_2=(0,1)$.
+
+\begin{definition}\label{def:XY}
+Let $X\subset\Sigma^{\Z^2}$ be the set of configurations $\zeta\mapsto(s(\zeta),p(\zeta),n(\zeta))$ such that
+\[
+ n(\zeta)<M_{s(\zeta)\,s(\zeta+e_1)}\big[p(\zeta),p(\zeta+e_2)\big]\qquad\text{for all }\zeta\in\Z^2,
+\]
+and let $Y\subset\Sigma^{\Z^2}$ be the set of configurations $\zeta\mapsto(u(\zeta),g(\zeta),n'(\zeta))$ such that
+\[
+ n'(\zeta)<M_{u(\zeta+e_1)\,u(\zeta)}\big[g(\zeta),g(\zeta+e_2)\big]\qquad\text{for all }\zeta\in\Z^2.
+\]
+\end{definition}
+
+Both are subshifts of finite type. In $X$, the cells $(c,y)$, $y\in\Z$, of column $c$ carry the labels of the column and a bi-infinite path in the gap between columns $c$ and $c+1$: its state at height $y$ is $p(c,y)$, and its step from height $y$ to $y+1$ is one of the $M_{st}[p(c,y),p(c,y+1)]$ parallel edges, where $s=s(c,y)$ and $t=s(c+1,y)$ are the labels to the left and to the right at height $y$.
+
+\begin{proposition}\label{prop:product}
+There is a conjugacy $\Phi\colon X\times Y\to\Fs_T$ with $|T|=\lambda^2$. The value of $\Phi$ at $\zeta$ depends only on the restriction to $\zeta+\{-1,0,1\}\times\{-2,\dots,1\}$, and the value of $\Phi^{-1}$ at $\zeta$ only on the restriction to $\zeta+\{0,1\}\times\{0,1,2\}$.
+\end{proposition}
+
+\begin{proof}
+Fix a gap between columns $c$ and $c+1$. At height $y$ let $s_y,u_y$ be the labels of $X$ and $Y$ in column $c$, let $t_y,v_y$ be those in column $c+1$, and put $V_y=V_{s_yt_yu_yv_y}$. The joint state $\pi_y=(p(c,y),g(c,y))\in\{0,1,2,3\}^2$ and, by \ref{B2}, the joint number $\nu_y=n(c,y)\,M_{v_yu_y}[g(c,y),g(c,y+1)]+n'(c,y)$ describe one of the steps from $\pi_y$ to $\pi_{y+1}$ counted by $M_{s_yt_y}\otimes M_{v_yu_y}=V_yU$. Conversely, every such step comes from exactly one pair of steps allowed in $X$ and in $Y$.
+
+\emph{Step 1 (splitting).} By \ref{B1} for the product $V_yU$, the number $\nu_y$ corresponds to a triple $(q_y,\alpha_y,\beta_y)$ with $q_y\in\{0,1,2,3\}^2$, $\alpha_y\in[V_y[\pi_y,q_y]]$ and $\beta_y\in[U[q_y,\pi_{y+1}]]$. So the path $\pi$ becomes a path that alternates between steps of $V_y$ and of $U$:
+\[
+ \pi_y\xrightarrow{\ V_y\ }q_y\xrightarrow{\ U\ }\pi_{y+1}.
+\]
+
+\emph{Step 2 (regrouping).} By \ref{B1} for the product $UV_y$ with middle index $\pi_y$, the pair $(\beta_{y-1},\alpha_y)$ corresponds to a number $\nu'_y\in[(UV_y)[q_{y-1},q_y]]$. The data $(q_y,\nu'_y)_{y\in\Z}$ together with the labels determine $(\pi_y,\nu_y)_{y\in\Z}$: each $\nu'_y$ gives back $\pi_y$, $\beta_{y-1}$ and $\alpha_y$, and then $\nu_y$ is recovered from $(q_y,\alpha_y,\beta_y)$. Conversely every bi-infinite path of the matrices $UV_y$ arises in this way, because $U$ does not depend on the labels.
+
+\emph{Step 3 (separating).} By \eqref{eq:UV}, $UV_y=N_{s_yu_y}\otimes N_{v_yt_y}$. Write $q_y=(q^1_y,q^2_y)$. By \ref{B2}, $\nu'_y$ corresponds to a pair $(\kappa_y,\kappa'_y)$ with $\kappa_y\in[N_{s_yu_y}[q^1_{y-1},q^1_y]]$ and $\kappa'_y\in[N_{v_yt_y}[q^2_{y-1},q^2_y]]$. The first component involves only the labels of column $c$, and the second only the labels of column $c+1$.
+
+\emph{Step 4 (columns).} Assign to column $c$ at height $y$: its labels $(s,u)=(s_y,u_y)$, the first component $(q^1_y,\kappa_y)$ of the gap between $c$ and $c+1$, and the second component $(q^2_y,\kappa'_y)$ of the gap between $c-1$ and $c$. For the latter gap the right labels are $(s,u)$, so this component is counted by $N_{us}$. Let $\varsigma_y=(q^1_y,q^2_y)\in\{0,1,2,3\}^2$ be the pair of these two states. Then the data of column $c$ are a bi-infinite path in the graph with adjacency matrix
+\[
+ \Gamma=\sum_{s,u\in I}N_{su}\otimes N_{us},
+\]
+whose step at height $y$ goes from $\varsigma_{y-1}$ to $\varsigma_y$ and is numbered by $\iota_y\in[\Gamma[\varsigma_{y-1},\varsigma_y]]$, ordering the steps first by $(s,u)$ and then by \ref{B2}. Steps 1--3 are bijective, so the configurations of $X\times Y$ correspond bijectively to families of bi-infinite $\Gamma$-paths, one for each column, with no condition relating different columns. Indeed, reading Steps 1--3 backwards, any such family yields at each gap and height a number $\nu_y<(M_{s_yt_y}\otimes M_{v_yu_y})[\pi_y,\pi_{y+1}]$, which is exactly a pair of steps allowed in $X$ and $Y$.
+
+\emph{Step 5 (recoding).} Summing \eqref{eq:swap} with $t=s$ and $v=u$ over $s,u\in I$ gives
+\begin{equation}\label{eq:Gamma}
+ \Gamma=L^4\sum_{s,u}R(K_{ss}\otimes K_{uu})R^{-1}=R\,(H\otimes H)\,R^{-1}.
+\end{equation}
+So $\Gamma$ is a positive integer matrix of rank one with trace $\lambda^2$. Let $r$ be its first row divided by the greatest common divisor of its entries, and let $o_\varsigma$ be the greatest common divisor of row $\varsigma$. Every row of $\Gamma$ is a positive rational multiple of the primitive integer vector $r$, hence $\Gamma[\varsigma,\varsigma']=o_\varsigma r_{\varsigma'}$. Write $\iota_y=\ell_y\,r_{\varsigma_y}+t'_y$ with $\ell_y\in[o_{\varsigma_{y-1}}]$ and $t'_y\in[r_{\varsigma_y}]$, let
+\[
+ T=\big\{(\varsigma,\ell,t'):\varsigma\in\{0,1,2,3\}^2,\ \ell\in[o_\varsigma],\ t'\in[r_\varsigma]\big\},\qquad |T|=\sum_\varsigma o_\varsigma r_\varsigma=\Tr\Gamma=\lambda^2,
+\]
+and write the symbol $(\varsigma_{y-1},\ell_y,t'_{y-1})\in T$ at height $y$ of column $c$. This defines $\Phi$. The symbols at heights $y$ and $y+1$ determine the step at height $y$, and every configuration of $\Fs_T$ arises from exactly one family of $\Gamma$-paths. All steps are local and commute with translations, and following the dependencies through Steps 1--5 gives the stated windows.
+\end{proof}
+
+\section{The factor $X$ is not stably a full shift}\label{sec:factor}
+
+\begin{theorem}\label{thm:stable}
+For all $n_1,n_2\ge1$ and every finite nonempty set $C$, the subshift $X^{[n_1,n_2]}\times\Fs_C$ is not conjugate to a full shift.
+\end{theorem}
+
+Together with \Cref{prop:product}, this proves \Cref{thm:factor}. Throughout this section assume, for a contradiction, that $\Psi\colon X^{[n_1,n_2]}\times\Fs_C\to\Fs_B$ is a conjugacy, and fix an integer $r\ge1$ such that $\Psi$ has radius at most $r$. Fix an integer $W>2r+1$. Coordinates on $X^{[n_1,n_2]}\times\Fs_C$ are coarse: the coarse cell $(\zeta_1,\zeta_2)$ contains the fine cells of $X$ in $[n_1\zeta_1,n_1\zeta_1+n_1)\times[n_2\zeta_2,n_2\zeta_2+n_2)$ and one symbol of $C$. We speak of fine and coarse columns accordingly.
+
+\subsection{Strip counts in $X$}\label{sec:strip-X}
+
+Let $s^\circ=(-1,-1)\in I$ be the first label and fix $c^\circ\in C$. The configuration $z^\circ$ that has $(s^\circ,0,0)$ in every fine cell and $c^\circ$ in every coarse cell lies in $X^{[n_1,n_2]}\times\Fs_C$, since $M_{s^\circ s^\circ}[0,0]\ge1$. It is invariant under all coarse translations.
+
+Let $N\ge1$ and $l=n_2N$. For words $\mathbf s=(s_0,\dots,s_{l-1})$ and $\mathbf t=(t_0,\dots,t_{l-1})$ in $I^l$, let $\st_N(\mathbf s,\mathbf t)$ be the set of configurations $z\in X^{[n_1,n_2]}\times\Fs_C$ such that
+\begin{enumerate}[label=(\alph*),leftmargin=2.5em]
+\item $z$ is invariant under the coarse vertical translation by $N$;
+\item $z$ agrees with $z^\circ$ on all coarse columns outside $\{0,\dots,W-1\}$, except that the label of the fine cell $(n_1W,y)$ is $t_{y\bmod l}$ for every $y$;
+\item the label of the fine cell $(0,y)$ is $s_{y\bmod l}$ for every $y$.
+\end{enumerate}
+All other data in the coarse columns $0,\dots,W-1$ are arbitrary, subject to $z\in X^{[n_1,n_2]}\times\Fs_C$. For $\mathbf u,\mathbf v\in I^l$ put
+\[
+ Z_l(\mathbf u,\mathbf v)=\Tr\big(M_{u_0v_0}M_{u_1v_1}\cdots M_{u_{l-1}v_{l-1}}\big).
+\]
+
+\begin{lemma}\label{lem:count-X}
+For all $\mathbf u,\mathbf v\in I^l$,
+\begin{equation}\label{eq:Z}
+ Z_l(\mathbf u,\mathbf v)=L^{2l}\,\tau(a_{u_0}a_{u_1}\cdots a_{u_{l-1}})\,\tau(b_{v_{l-1}}\cdots b_{v_1}b_{v_0}),\qquad \sum_{\mathbf u}Z_l(\mathbf u,\mathbf u)=\lambda^l,
+\end{equation}
+and for all $\mathbf s,\mathbf t\in I^l$,
+\begin{equation}\label{eq:count-X}
+ |\st_N(\mathbf s,\mathbf t)|=|C|^{WN}\,\lambda^{l(n_1W-1)}\,Z_l(\mathbf s,\mathbf t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The product $M_{u_0v_0}\cdots M_{u_{l-1}v_{l-1}}$ is $L^{2l}$ times the matrix of $[a_{u_0},b_{v_0}]\circ\dots\circ[a_{u_{l-1}},b_{v_{l-1}}]=[a_{u_0}\cdots a_{u_{l-1}},\,b_{v_{l-1}}\cdots b_{v_0}]$, so the first formula follows from \eqref{eq:trace}. Next, $\sum_{\mathbf u}Z_l(\mathbf u,\mathbf u)=\Tr(H^l)=\lambda^l$, since $H$ has rank one.
+
+Now count $\st_N(\mathbf s,\mathbf t)$. The symbols of $\Fs_C$ in the coarse columns $0,\dots,W-1$ are free, which gives the factor $|C|^{WN}$. The fine configuration is $l$-periodic in the vertical direction. Outside the fine columns $0,\dots,n_1W-1$, all states and numbers are $0$, and the conditions of \Cref{def:XY} hold there because all entries of the matrices $M_{st}$ are positive. For $0\le c<n_1W$, the gap between fine columns $c$ and $c+1$ carries a closed path of length $l$, and if the label words of these columns are $\mathbf u$ and $\mathbf v$, there are exactly $Z_l(\mathbf u,\mathbf v)$ such paths. The label words of the fine columns $1,\dots,n_1W-1$ are free. Hence $|\st_N(\mathbf s,\mathbf t)|=|C|^{WN}(Z^{n_1W})(\mathbf s,\mathbf t)$, where $Z$ is the matrix $(Z_l(\mathbf u,\mathbf v))_{\mathbf u,\mathbf v\in I^l}$. By \eqref{eq:Z}, $Z$ has rank one and trace $\lambda^l$, so $Z^{n_1W}=\lambda^{l(n_1W-1)}Z$.
+\end{proof}
+
+\subsection{Strip counts in the full shift}\label{sec:strip-full}
+
+\begin{lemma}\label{lem:count-full}
+There are square matrices $P_\xi$ and $Q_\xi$, $\xi\in I^{n_2}$, with nonnegative integer entries and independent of $N$, such that for all $N\ge1$ and all $\xi_0,\dots,\xi_{N-1},\eta_0,\dots,\eta_{N-1}\in I^{n_2}$, with $\mathbf s=\xi_0\xi_1\cdots\xi_{N-1}$ and $\mathbf t=\eta_0\eta_1\cdots\eta_{N-1}$,
+\begin{equation}\label{eq:count-full}
+ |\st_N(\mathbf s,\mathbf t)|=|B|^{(W-2r-1)N}\,\Tr\big(P_{\xi_0}\cdots P_{\xi_{N-1}}\big)\,\Tr\big(Q_{\eta_0}\cdots Q_{\eta_{N-1}}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $z^\circ$ is invariant under translations, so is $w^\circ=\Psi(z^\circ)$. We claim that $z\in X^{[n_1,n_2]}\times\Fs_C$ lies in $\st_N(\mathbf s,\mathbf t)$ if and only if $w=\Psi(z)$ satisfies the following conditions.
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item $w$ is invariant under the vertical translation by $N$, and $w$ agrees with $w^\circ$ on the columns $\zeta_1<-r$ and $\zeta_1>W+r$.
+\item $\Psi^{-1}(w)$ agrees with $z^\circ$ on the coarse columns $-2r,\dots,-1$, and the labels of $\Psi^{-1}(w)$ in fine column $0$ are given by $\mathbf s$.
+\item $\Psi^{-1}(w)$ agrees with $z^\circ$ on the coarse columns $W+1,\dots,W+2r$, and on coarse column $W$ except for the labels of fine column $n_1W$, which are given by $\mathbf t$.
+\end{enumerate}
+If $z\in\st_N(\mathbf s,\mathbf t)$, then (ii) and (iii) hold trivially, and (i) holds because $\Psi(z)$ on column $\zeta_1$ depends only on $z$ on the columns $\zeta_1-r,\dots,\zeta_1+r$. Conversely, assume (i)--(iii) and let $z=\Psi^{-1}(w)$. For $\zeta_1<-2r$, the value of $\Psi^{-1}(w)$ on column $\zeta_1$ depends only on $w$ on columns smaller than $-r$, where $w=w^\circ$, so it agrees with $\Psi^{-1}(w^\circ)=z^\circ$ there. The same holds for $\zeta_1>W+2r$. Together with (ii) and (iii), $z\in\st_N(\mathbf s,\mathbf t)$.
+
+Condition (ii) involves $w$ only on the columns $-3r,\dots,r$, and by (i) only on the strip of columns $-r,\dots,r$. Moreover, whether (ii) holds at the coarse cells of row $y$ depends only on the restriction of $w$ to $\{-r,\dots,r\}\times\{y-r,\dots,y+r\}$ and on the labels of fine column $0$ in coarse row $y$, which form the word $\xi_{y\bmod N}$. Similarly, condition (iii) is a condition on the strip of columns $W-r,\dots,W+r$ whose test at row $y$ involves the rows $y-r,\dots,y+r$ of the strip and the word $\eta_{y\bmod N}$. The two strips are disjoint because $W>2r$, and the $W-2r-1$ columns between them are unconstrained.
+
+Let $E_{\mathrm L}=B^{\{-r,\dots,r\}}$ be the set of rows of the left strip. Let $P_\xi$ be the matrix indexed by $E_{\mathrm L}^{2r}$ whose entry at $(\omega,\omega')$ is the number of words $\varpi\in E_{\mathrm L}^{2r+1}$ with prefix $\omega$ and suffix $\omega'$ that pass the test of (ii) with central label word $\xi$. By the usual correspondence between periodic sequences and closed walks of length $N$ in this de Bruijn-type graph, which holds for every $N\ge1$, the number of $N$-periodic fillings of the left strip satisfying (ii) equals $\Tr(P_{\xi_0}\cdots P_{\xi_{N-1}})$. Define $Q_\eta$ in the same way from (iii). Multiplying the three independent contributions gives \eqref{eq:count-full}.
+\end{proof}
+
+\subsection{The algebraic obstruction}
+
+\begin{lemma}\label{lem:powers}
+Let $A$ be a square matrix over a field of characteristic zero, and let $q\ge0$ be an integer with $\Tr(A^n)=q$ for all $n\ge1$. Then the nonzero eigenvalues of $A$, in an algebraic closure, are all equal to $1$, and their algebraic multiplicities add up to $q$.
+\end{lemma}
+
+\begin{proof}
+As formal power series, $\det(1-zA)=\exp\big(-\sum_{n\ge1}\Tr(A^n)z^n/n\big)=\exp(q\log(1-z))=(1-z)^q$. If $\mu_1,\dots,\mu_k$ are the eigenvalues of $A$ with multiplicity, the left side is $\prod_m(1-\mu_mz)$.
+\end{proof}
+
+\begin{proposition}\label{prop:algebra}
+There are no $\Q$-linear maps $P\colon D\to M_{k_1}(\Q)$ and $Q\colon D\to M_{k_2}(\Q)$ such that
+\begin{equation}\label{eq:split}
+ \Tr\big(P(x_1)\cdots P(x_n)\big)\,\Tr\big(Q(y_1)\cdots Q(y_n)\big)=\tau(x_1\cdots x_n)\,\tau(y_n\cdots y_1)
+\end{equation}
+for all $n\ge1$ and all $x_1,\dots,x_n,y_1,\dots,y_n\in D$.
+\end{proposition}
+
+\begin{proof}
+Suppose such maps exist. Taking all $x_m=y_m=1$ gives $\Tr\big((P(1)\otimes Q(1))^n\big)=\tau(1)^2=4$ for all $n\ge1$. By \Cref{lem:powers}, the nonzero eigenvalues of $P(1)\otimes Q(1)$ are all $1$, with total multiplicity $4$. The eigenvalues of a Kronecker product are the products of the eigenvalues of the factors. Hence $P(1)$ and $Q(1)$ have nonzero eigenvalues, and if $\mu,\mu'$ are nonzero eigenvalues of $P(1)$ and $\nu$ is one of $Q(1)$, then $\mu\nu=\mu'\nu=1$, so $\mu=\mu'$. Thus $P(1)$ has a single nonzero eigenvalue $\kappa$, of algebraic multiplicity $d_P$, and $Q(1)$ has the single nonzero eigenvalue $\kappa^{-1}$, of multiplicity $d_Q$, with $d_Pd_Q=4$. Since $\kappa=\Tr P(1)/d_P$ is rational, we may replace $P$ by $\kappa^{-1}P$ and $Q$ by $\kappa Q$ without affecting \eqref{eq:split}. Then both nonzero eigenvalues equal $1$, and $\Tr(P(1)^n)=d_P$, $\Tr(Q(1)^n)=d_Q$ for $n\ge1$.
+
+Taking $y_1=\dots=y_n=1$ in \eqref{eq:split} gives
+\begin{equation}\label{eq:P-only}
+ \Tr\big(P(x_1)\cdots P(x_n)\big)=\tfrac2{d_Q}\,\tau(x_1\cdots x_n)
+\end{equation}
+for all $n\ge1$. Since the right side does not change if factors $1$ are inserted among the $x_m$, the left side does not change if factors $P(1)$ are inserted among the $P(x_m)$. By the Chinese remainder theorem there is $f\in\Q[z]$ with $f\equiv0\bmod z^{k_1}$ and $f\equiv1\bmod(z-1)^{k_1}$. Then $E=f(P(1))$ is the projection onto the generalized eigenspace $V_1$ of $P(1)$ for the eigenvalue $1$ along the generalized eigenspace for $0$. It is a rational matrix of rank $d_P$, and inserting $E$ among the factors does not change the left side of \eqref{eq:P-only}, because $f(1)=1$. Let $P_E(x)$ be the restriction of $EP(x)E$ to $V_1$. Inserting $E$ between all factors and using $E^2=E$,
+\[
+ \Tr_{V_1}\big(P_E(x_1)\cdots P_E(x_n)\big)=\tfrac2{d_Q}\,\tau(x_1\cdots x_n).
+\]
+For $x\ne0$, taking $x_1,x_2,\dots,x_{2n}$ equal to $x,x^{-1},\dots,x,x^{-1}$ gives $\Tr\big((P_E(x)P_E(x^{-1}))^n\big)=\frac2{d_Q}\tau(1)=\frac4{d_Q}=d_P=\dim V_1$ for all $n\ge1$. By \Cref{lem:powers}, all eigenvalues of $P_E(x)P_E(x^{-1})$ equal $1$, so $P_E(x)$ is invertible. Choose a nonzero rational vector $w\in V_1$. The $\Q$-linear map $x\mapsto P_E(x)w$ from $D$ to $V_1\cap\Q^{k_1}$ is injective, so $d_P\ge\dim_\Q D=4$.
+
+Taking $x_1=\dots=x_n=1$ instead gives $\Tr(Q(y_1)\cdots Q(y_n))=\frac2{d_P}\tau(y_n\cdots y_1)$, and the same argument with $y_1,y_2,\dots$ equal to $y,y^{-1},\dots$ (so that $y_{2n}\cdots y_1=1$) gives $d_Q\ge4$. This contradicts $d_Pd_Q=4$.
+\end{proof}
+
+\begin{remark}\label{rem:split}
+\Cref{prop:algebra} uses that $D$ is a division algebra. For the split algebra $M_2(\Q)$ with $\tau$ the matrix trace, the maps $P(x)=x$ and $Q(y)=y^{\mathsf T}$ satisfy the analogue of \eqref{eq:split}, since $\operatorname{tr}(y_1^{\mathsf T}\cdots y_n^{\mathsf T})=\operatorname{tr}(y_n\cdots y_1)$.
+\end{remark}
+
+\begin{proof}[Proof of \Cref{thm:stable}]
+For $\xi\in I^{n_2}$ put $\hat a(\xi)=a_{\xi_0}\cdots a_{\xi_{n_2-1}}$ and $\hat b(\xi)=b_{\xi_{n_2-1}}\cdots b_{\xi_0}$. If $\mathbf s=\xi_0\cdots\xi_{N-1}$ and $\mathbf t=\eta_0\cdots\eta_{N-1}$, then $a_{s_0}\cdots a_{s_{l-1}}=\hat a(\xi_0)\cdots\hat a(\xi_{N-1})$ and $b_{t_{l-1}}\cdots b_{t_0}=\hat b(\eta_{N-1})\cdots\hat b(\eta_0)$. Comparing \Cref{lem:count-X,lem:count-full} and dividing every $P_\xi$ by the positive rational number
+\[
+ c=|C|^W\,\lambda^{n_2(n_1W-1)}\,L^{2n_2}\,|B|^{-(W-2r-1)},
+\]
+we get, for all $N\ge1$ and all $\xi_m,\eta_m\in I^{n_2}$,
+\begin{equation}\label{eq:compare}
+ \Tr\big(c^{-1}P_{\xi_0}\cdots c^{-1}P_{\xi_{N-1}}\big)\,\Tr\big(Q_{\eta_0}\cdots Q_{\eta_{N-1}}\big)=\tau\big(\hat a(\xi_0)\cdots\hat a(\xi_{N-1})\big)\,\tau\big(\hat b(\eta_{N-1})\cdots\hat b(\eta_0)\big).
+\end{equation}
+The elements $\hat a(\xi)$ with $\xi=(s,s^\circ,\dots,s^\circ)$, $s\in I$, are $a_s$ multiplied on the right by the fixed invertible element $a_{s^\circ}^{n_2-1}$, so by \Cref{lem:rank-one} they form a basis $\hat a(\xi^1),\dots,\hat a(\xi^4)$ of $D$. Likewise the elements $\hat b(\xi)$ with $\xi=(s,s^\circ,\dots,s^\circ)$ are $b_s$ multiplied on the left by $b_{s^\circ}^{n_2-1}$, so they form a basis $\hat b(\xi^1),\dots,\hat b(\xi^4)$. Define $\Q$-linear maps by
+\[
+ P\Big(\sum_m\alpha_m\hat a(\xi^m)\Big)=\sum_m\alpha_mc^{-1}P_{\xi^m},\qquad
+ Q\Big(\sum_m\beta_m\hat b(\xi^m)\Big)=\sum_m\beta_mQ_{\xi^m}.
+\]
+Both sides of \eqref{eq:split} are multilinear in $(x_1,\dots,x_n,y_1,\dots,y_n)$, and by \eqref{eq:compare} they agree when every $x_m$ and every $y_m$ is a basis element. Hence \eqref{eq:split} holds for all arguments, contradicting \Cref{prop:algebra}.
+\end{proof}
+
+\section{The three-dimensional automaton}\label{sec:3d}
+
+Write a configuration $w\in T^{\Z^3}$ as the sequence of its horizontal layers $w_z=w(\cdot,\cdot,z)\in\Fs_T$, and put $(x_z,y_z)=\Phi^{-1}(w_z)$, with $\Phi$ from \Cref{prop:product}. Define
+\begin{equation}\label{eq:F}
+ (Fw)_z=\Phi(x_z,y_{z+1}).
+\end{equation}
+
+\begin{proposition}\label{prop:F}
+$F$ is a bijective cellular automaton on $T^{\Z^3}$ with neighbourhood $\{-1,\dots,2\}\times\{-2,\dots,3\}\times\{0,1\}$, and its inverse is the cellular automaton $(F^{-1}w)_z=\Phi(x_z,y_{z-1})$ with neighbourhood $\{-1,\dots,2\}\times\{-2,\dots,3\}\times\{-1,0\}$.
+\end{proposition}
+
+\begin{proof}
+Both maps commute with all translations of $\Z^3$, and they are inverse to each other because $\Phi$ is a bijection. The neighbourhoods follow from the windows in \Cref{prop:product}: the value at the origin is $\Phi$ evaluated on $\{-1,0,1\}\times\{-2,\dots,1\}$, and each of these values of $(x_z,y_{z\pm1})$ is $\Phi^{-1}$ evaluated on a translate of $\{0,1\}\times\{0,1,2\}$ in the layers $z$ and $z\pm1$.
+\end{proof}
+
+\subsection{A normal form after grouping}
+
+\begin{lemma}\label{lem:normal-form}
+Let $G$ be a map of $B^{\Z^d}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.5em]
+\item If $G$ is a partial shift, then for every $\mathbf n$ the map $G^{[\mathbf n]}$ is a cellwise permutation composed with a partial shift.
+\item If $G$ is a block permutation with period $\mathbf m$, and $\mathbf n$ is a componentwise multiple of $\mathbf m$, then $G^{[\mathbf n]}=\Sigma^{-1}\hat\pi\Sigma$ for a partial shift $\Sigma$ and a cellwise permutation $\hat\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $G$ be given by $\chi\colon B\to\prod_iB_i$ and $v_1,\dots,v_k$. The grouped alphabet $B^{\Pi_{\mathbf n}}$ is identified with the product of the tracks $B_i$ indexed by $(i,\rho)\in\{1,\dots,k\}\times\Pi_{\mathbf n}$. Write $\rho+v_i=\mathbf n\odot q_{i,\rho}+\rho'_{i,\rho}$ with $\rho'_{i,\rho}\in\Pi_{\mathbf n}$; for fixed $i$, the map $\rho\mapsto\rho'_{i,\rho}$ is a bijection of $\Pi_{\mathbf n}$. Then track $(i,\rho)$ of $G^{[\mathbf n]}(c)$ at $\zeta$ is track $(i,\rho'_{i,\rho})$ of $c$ at $\zeta+q_{i,\rho}$. This is the partial shift that translates track $(i,\rho'_{i,\rho})$ by $q_{i,\rho}$, followed by the cellwise permutation that moves the content of track $(i,\rho'_{i,\rho})$ to track $(i,\rho)$.
+
+(b) Let $G$ be given by $\mathbf m$, $\Pi$ and $\pi$. For a fine cell $\xi$ let $\kappa(\xi)$ be the index of its block $\Pi+\mathbf m\odot\kappa(\xi)$, and call the coarse cell $\lfloor\mathbf m\odot\kappa(\xi)/\mathbf n\rfloor$ (componentwise) the \emph{anchor} of the block. Since $\mathbf n\odot\Z^d\subset\mathbf m\odot\Z^d$, the block of $\mathbf n\odot\zeta+\rho$ is the block of $\rho$ translated by $\mathbf n\odot\zeta$, so its anchor is $\zeta+q(\rho)$ for a vector $q(\rho)$ depending only on $\rho\in\Pi_{\mathbf n}$. Let $\Sigma$ be the partial shift that moves track $\rho$ of the grouped configuration by $q(\rho)$, that is, $\Sigma(c)(\zeta)(\rho)=c(\zeta-q(\rho))(\rho)$. After $\Sigma$, coarse cell $\zeta$ holds exactly the fine cells of the blocks anchored at $\zeta$, each in its own track: these blocks are the translates $\Pi+\lambda$ with $\lambda\in\mathbf m\odot\Z^d$ and $\lfloor\lambda/\mathbf n\rfloor=\zeta$, and their union is a fundamental domain of $\mathbf n\odot\Z^d$, which contains every residue $\rho$ exactly once. The arrangement of these blocks among the tracks is the same for every $\zeta$. Let $\hat\pi$ be the cellwise permutation that applies $\pi$ to each of these blocks. Then $G^{[\mathbf n]}=\Sigma^{-1}\hat\pi\Sigma$.
+\end{proof}
+
+\begin{corollary}\label{cor:normal-form}
+If $F$ is locally reversible, there is $\mathbf n$ such that $F^{[\mathbf n]}$ is a finite composition of cellwise permutations and partial shifts.
+\end{corollary}
+
+\begin{proof}
+Let $F^{[\mathbf n_0]}=G_k\circ\dots\circ G_1$ as in \Cref{def:local}, and let $\mathbf n'$ be a common multiple of the periods of the block permutations among the $G_i$. Then $F^{[\mathbf n_0\odot\mathbf n']}=G_k^{[\mathbf n']}\circ\dots\circ G_1^{[\mathbf n']}$, and \Cref{lem:normal-form} applies to each factor.
+\end{proof}
+
+\subsection{Slab spaces}
+
+Let $A$ be a finite set and $G$ a reversible cellular automaton on $A^{\Z^3}$. Write configurations as sequences $w=(w_z)_{z\in\Z}$ of layers $w_z\in A^{\Z^2}$, and for an interval $J\subset\Z$ write $w_J=(w_z)_{z\in J}$. We say that $G$ has \emph{vertical radius} at most $r$ if $(Gw)_z$ depends only on $w_{[z-r,z+r]}$ and $(G^{-1}w)_z$ depends only on $w_{[z-r,z+r]}$, for all $w$ and $z$. For such $G$ define the \emph{slab space}
+\[
+ \Sl_r(G)=\big\{\big(w_{[0,2r)},(Gw)_{[-r,r)}\big):w\in A^{\Z^3}\big\}.
+\]
+It is a two-dimensional subshift over the alphabet $A^{2r}\times A^{2r}$: it is closed as a continuous image of a compact space, and invariant under horizontal translations. Since $G$ commutes with the vertical translation, for every $c\in\Z$ the set $\{(w_{[c,c+2r)},(Gw)_{[c-r,c+r)})\}$ is the same subshift.
+
+\begin{lemma}\label{lem:slab-basic}
+Let $r\ge1$. If $G$ is a cellwise permutation, or a partial shift of vertical radius at most $r$, then $\Sl_r(G)$ is conjugate to a full shift.
+\end{lemma}
+
+\begin{proof}
+If $G$ is the cellwise permutation by $\pi$, then $(w_{[0,2r)},(Gw)_{[-r,r)})\mapsto w_{[-r,2r)}$ is a conjugacy onto $\Fs_{A^{3r}}$, with inverse $w_{[-r,2r)}\mapsto(w_{[0,2r)},\pi\circ w_{[-r,r)})$.
+
+Let $G$ be the partial shift given by $\chi\colon A\to\prod_iA_i$ and $v_i=(h_i,t_i)$ with $h_i\in\Z^2$ and $t_i\in\Z$. Write $w^{(i)}=\chi_i\circ w$. Then $(Gw)^{(i)}_z$ is $w^{(i)}_{z+t_i}$ translated horizontally by $h_i$. So the element of $\Sl_r(G)$ determined by $w$ consists of $w^{(i)}_z$ for $z$ in $J_i=[0,2r)\cup[t_i-r,t_i+r)$, the part with $z\in[t_i-r,t_i+r)$ translated by $h_i$. Undoing the translations gives a conjugacy $\Sl_r(G)\to\prod_i\Fs_{A_i^{J_i}}$, which is a full shift because the $w^{(i)}$ are independent and arbitrary.
+\end{proof}
+
+\begin{lemma}\label{lem:slab-product}
+Let $G_1,G_2$ be reversible cellular automata on $A^{\Z^3}$ of vertical radius at most $r$ and $s$, respectively. Then $G_2G_1$ has vertical radius at most $r+s$, and
+\[
+ \Sl_{r+s}(G_2G_1)\simeq\Sl_r(G_1)\times\Sl_s(G_2).
+\]
+\end{lemma}
+
+\begin{proof}
+The statement about the radius is clear. Write $u=G_1w$ and $v=G_2u$. Take the copy of $\Sl_r(G_1)$ starting at layer $2s$ and the copy of $\Sl_s(G_2)$ starting at layer $-r$, so that the right side consists of pairs
+\[
+ \big(w_{[2s,2s+2r)},\,u_{[2s-r,2s+r)}\big),\qquad\big(u_{[-r,2s-r)},\,v_{[-s-r,s-r)}\big).
+\]
+Given $(w_{[0,2r+2s)},v_{[-r-s,r+s)})\in\Sl_{r+s}(G_2G_1)$, the layers $v_{[-r-s,r+s)}$ determine $u_{[-r,r)}$ through $G_2^{-1}$, and $w_{[0,2r+2s)}$ determine $u_{[r,r+2s)}$ through $G_1$. Together they give $u_{[-r,2s+r)}$, which we cut at layer $2s-r$; together with $w_{[2s,2s+2r)}$ and $v_{[-s-r,s-r)}$ this is a pair of elements of the right side. Conversely, from a pair on the right side we obtain $u_{[-r,2s+r)}$, then $w_{[0,2s)}$ through $G_1^{-1}$ and $v_{[s-r,s+r)}$ through $G_2$, hence an element of the left side. These maps are local, commute with horizontal translations, and are inverse to each other on configurations that come from a single $w$.
+
+It remains to show that every pair on the right side comes from a single configuration. Let the first element be realized by $w^1$ with $u^1=G_1w^1$, and the second by $u^2$ with $v^2=G_2u^2$. Define $u$ by $u_z=u^2_z$ for $z<2s-r$ and $u_z=u^1_z$ for $z\ge2s-r$, and let $w=G_1^{-1}u$, $v=G_2u$. For $z\in[2s,2s+2r)$ the layer $w_z$ depends only on $u_{[z-r,z+r]}$, which lies in the part taken from $u^1$, so $w_z=w^1_z$. For $z\in[-s-r,s-r)$ the layer $v_z$ depends only on $u_{[z-s,z+s]}$, which lies in the part taken from $u^2$, so $v_z=v^2_z$. Hence $w$ realizes the given pair.
+\end{proof}
+
+\begin{lemma}\label{lem:slab-F}
+Let $\mathbf n=(n_1,n_2,n_3)$, $r\ge1$ and $p=rn_3$. Then
+\[
+ \Sl_r(F^{[\mathbf n]})\simeq X^{[n_1,n_2]}\times\Fs_{T^{n_1n_2(3p-1)}}.
+\]
+\end{lemma}
+
+\begin{proof}
+The automaton $F$ has vertical radius $1$, so $F^{[\mathbf n]}$ has vertical radius at most $1\le r$. A coarse layer of $(T^{\Pi_{\mathbf n}})^{\Z^3}$ consists of $n_3$ fine layers, each grouped horizontally into $n_1\times n_2$ blocks. Hence $\Sl_r(F^{[\mathbf n]})$ is the horizontal grouping by $(n_1,n_2)$ of the subshift
+\[
+ \big\{\big(w_{[0,2p)},(Fw)_{[-p,p)}\big):w\in T^{\Z^3}\big\}
+\]
+of fine layers. Apply $\Phi^{-1}$ to each of its $4p$ layers. By \eqref{eq:F}, the data are $(x_z,y_z)$ for $z\in[0,2p)$ and $(x_z,y_{z+1})$ for $z\in[-p,p)$, that is, the components $x_z$ for $z\in[-p,2p)$ and $y_z$ for $z\in[1-p,2p)$, with repetitions. These are $3p$ components in $X$ and $3p-1$ components in $Y$, and as $w$ ranges over $T^{\Z^3}$ they range independently over $X^{3p}\times Y^{3p-1}$. Pair $3p-1$ of the $X$-components with the $Y$-components and apply $\Phi$ to each pair. This gives a conjugacy onto $X\times\Fs_{T^{3p-1}}$, and grouping by $(n_1,n_2)$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+By \Cref{prop:F}, $F$ is a bijective cellular automaton whose inverse is a cellular automaton. Suppose $F$ is locally reversible. By \Cref{cor:normal-form} there is $\mathbf n=(n_1,n_2,n_3)$ with $F^{[\mathbf n]}=G_k\circ\dots\circ G_1$, each $G_i$ a cellwise permutation or a partial shift. Choose integers $r_i\ge1$ bounding the vertical radii of the $G_i$, and let $r=r_1+\dots+r_k$. By \Cref{lem:slab-product,lem:slab-basic},
+\[
+ \Sl_r(F^{[\mathbf n]})\simeq\Sl_{r_1}(G_1)\times\dots\times\Sl_{r_k}(G_k)
+\]
+is conjugate to a full shift. By \Cref{lem:slab-F}, so is $X^{[n_1,n_2]}\times\Fs_C$ with $C=T^{n_1n_2(3p-1)}$, contradicting \Cref{thm:stable}.
+\end{proof}
+
+\section{Explicit data and computer check}\label{sec:data}
+
+The common denominator in \Cref{lem:integer} is
+\[
+ L=24519928653854199955662069494343285281924950321772101632,
+\]
+and $\lambda=8L^2(1+\theta)$ is the $112$-digit integer
+\[
+\begin{aligned}
+ \lambda={}&96196304190415995415649533153634776146342475298038971261250690\\
+ &19992995614005998968035190022612026007588150706176.
+\end{aligned}
+\]
+The alphabet $T$ of \Cref{thm:main} has $\lambda^2$ letters, a $224$-digit number, and $X$ and $Y$ have alphabet $\Sigma$ with $|\Sigma|=16\mu$, where $\mu$ has $111$ digits.
+
+The ancillary file \texttt{verify\_revca.py} uses only the Python standard library and exact rational arithmetic. It constructs the matrices $K_{st}$, $N^0_{st}$, $R$, $R^{-1}$, computes $L$ and the integer matrices of \Cref{lem:integer}, and checks the identities \eqref{eq:UV}, the positivity of \Cref{prop:positive}, the rank-one property and trace of $H$ and $H'$, the factorization $\Gamma[\varsigma,\varsigma']=o_\varsigma r_{\varsigma'}$, and $|T|=\lambda^2$. It also implements $\Phi$, $\Phi^{-1}$ with the orderings of \Cref{prop:product}, and the local rules of $F$ and $F^{-1}$, and checks on a periodic test configuration that $F$ and $F^{-1}$ act as in \eqref{eq:F} and are mutually inverse. It runs in about one second. The proofs above do not depend on the computation.
+
+\subsection*{Use of AI tools}
+The results of this paper were obtained with an internal agent harness using GPT-6.3 Astra and Claude Opus 5.5.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{revca}
+\endgroup
+
+\end{document}
