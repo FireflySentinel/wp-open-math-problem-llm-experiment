@@ -5,7 +5,7 @@ import OneThird.Sec5
 
 /-!
 # The main theorem: every finite non-chain poset has an incomparable pair `a, b` with
-`383/1250 < Pr(a ◁ b) < 867/1250`.
+`6141/20000 < Pr(a ◁ b) < 13859/20000`.
 -/
 
 open Finset
@@ -94,7 +94,7 @@ theorem core (I : Inputs) (hHQ : P.HQ) (hmin : ∃ a b, a ≠ b ∧ P.IsMin a �
     obtain ⟨a0, -, -, ha0, -⟩ := hmin
     exact ⟨a0, ha0.1⟩
   obtain ⟨L⟩ := FP.Lab.exists_of P I hHQ hne
-  have h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000 :=
+  have h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000 :=
     fun i h1 h2 => P.displacement I hHQ L h1 h2
   obtain ⟨hn, hm⟩ := P.sec3 I hHQ L h11 hmin
   exact sec45 (I := I) (L := L) ⟨hHQ, hn, h11, hm⟩
@@ -103,11 +103,11 @@ end FP
 
 /-- Main theorem, for finite strict posets given as `FP`. -/
 theorem main_FP (I : Inputs) {α : Type} [DecidableEq α] (P : FP α) (hP : ∃ a b, P.Incomp a b) :
-    ∃ a b, P.Incomp a b ∧ (383/1250 : ℝ) < P.prec a b ∧ P.prec a b < 867/1250 := by
+    ∃ a b, P.Incomp a b ∧ (6141/20000 : ℝ) < P.prec a b ∧ P.prec a b < 13859/20000 := by
   induction hn : P.S.card using Nat.strong_induction_on generalizing P with
   | _ n ih =>
   by_contra hcon
-  have hcon' : ∀ a b, P.Incomp a b → (383/1250 : ℝ) < P.prec a b → 867/1250 ≤ P.prec a b := by
+  have hcon' : ∀ a b, P.Incomp a b → (6141/20000 : ℝ) < P.prec a b → 13859/20000 ≤ P.prec a b := by
     intro a b hab h1
     by_contra h2
     exact hcon ⟨a, b, hab, h1, lt_of_not_ge h2⟩
@@ -122,7 +122,7 @@ theorem main_FP (I : Inputs) {α : Type} [DecidableEq α] (P : FP α) (hP : ∃ 
         rw [P.prec_eq_zero_of_lt ha hb h2]
         norm_num
       · have hinc : P.Incomp a b := ⟨ha, hb, hab, h1, h2⟩
-        by_cases h3 : P.prec a b ≤ 383/1250
+        by_cases h3 : P.prec a b ≤ 6141/20000
         · left; linarith
         · have h4 := hcon' a b hinc (by linarith)
           have h5 := P.prec_add_prec ha hb hab
@@ -167,7 +167,7 @@ theorem main_FP (I : Inputs) {α : Type} [DecidableEq α] (P : FP α) (hP : ∃ 
 theorem main (I : Inputs) {β : Type} [PartialOrder β] [Fintype β] [DecidableEq β]
     (h : ∃ a b : β, ¬ a ≤ b ∧ ¬ b ≤ a) :
     ∃ a b : β, ¬ a ≤ b ∧ ¬ b ≤ a ∧
-      (383/1250 : ℝ) < (ofPO β).prec a b ∧ (ofPO β).prec a b < 867/1250 := by
+      (6141/20000 : ℝ) < (ofPO β).prec a b ∧ (ofPO β).prec a b < 13859/20000 := by
   have hP : ∃ a b, (ofPO β).Incomp a b := by
     obtain ⟨a, b, h1, h2⟩ := h
     refine ⟨a, b, Finset.mem_univ _, Finset.mem_univ _, ?_, ?_, ?_⟩

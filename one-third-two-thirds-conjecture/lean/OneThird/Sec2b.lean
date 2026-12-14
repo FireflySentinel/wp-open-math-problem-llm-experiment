@@ -1,7 +1,7 @@
 import OneThird.Sec2
 
 /-!
-# Section 2 (assembly): the displacement bound (11), `|h_i - i| < 0.836`
+# Section 2 (assembly): the displacement bound (11), `|h_i - i| < 0.784`
 -/
 
 open Finset
@@ -55,10 +55,10 @@ theorem Lab.incomp_of_lam_pos {P : FP α} (L : P.Lab) {m j : ℕ} (hmn : m ≤ P
     exact lt_irrefl _ hmono
   exact ⟨ha, hb, hne', hab, hba⟩
 
-/-- One side of (11): `i - h_i < 0.836`, from `bc82`, `eq8`, `eq9`, `eq9'`, `EB_ge`, the gap bounds and
+/-- One side of (11): `i - h_i < 0.784`, from `bc82`, `eq8`, `eq9`, `eq9'`, `EB_ge`, the gap bounds and
 `displacement_numeric`. -/
 theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 : 1 ≤ i)
-    (hin : i ≤ P.S.card) : (i : ℝ) - L.H i < 812/1000 := by
+    (hin : i ≤ P.S.card) : (i : ℝ) - L.H i < 782/1000 := by
   -- `m` maximizes `k - h_k` over `0 ≤ k ≤ n`
   obtain ⟨f, hf⟩ : ∃ f : ℕ → ℝ, ∀ k, f k = (k : ℝ) - L.H k := ⟨_, fun _ => rfl⟩
   obtain ⟨m, hmR, hmax⟩ := Finset.exists_max_image (Finset.range (P.S.card + 1)) f
@@ -66,7 +66,7 @@ theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 
   rw [Finset.mem_range] at hmR
   have hiM := hmax i (Finset.mem_range.2 (by omega))
   rw [hf, hf] at hiM
-  suffices hM : (m : ℝ) - L.H m < 812/1000 by linarith
+  suffices hM : (m : ℝ) - L.H m < 782/1000 by linarith
   rcases Nat.eq_zero_or_pos m with hm0 | hm1
   · subst hm0
     rw [L.H_zero]
@@ -107,7 +107,7 @@ theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 
       P1 j = P.Pr (fun l => P.Su (L.v (m - j)) l + 1 < rk l (L.v (m - j + 1))) :=
     ⟨_, fun _ => rfl⟩
   obtain ⟨br, hbr⟩ : ∃ br : ℕ → ℝ, ∀ j,
-      br j = 383/1250 * P.ell (L.v (m - j)) (L.v (m - j + 1)) -
+      br j = 6141/20000 * P.ell (L.v (m - j)) (L.v (m - j + 1)) -
         P.Ex (fun l => max ((rk l (L.v (m - j + 1)) : ℝ) - P.Su (L.v (m - j)) l) 0) :=
     ⟨_, fun _ => rfl⟩
   have hsum1 : ∑ j ∈ Finset.range m, P.lam Iset (L.v (m - j)) = 1 :=
@@ -116,7 +116,7 @@ theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 
     rw [ht, ht, Nat.sub_zero]
     ring
   have Xht0 : t 0 = 0 := by rw [ht, Nat.sub_zero, sub_self]
-  have Xhgap : ∀ j, 1 ≤ j → j ≤ m → 8148/10000 ≤ t j - t (j - 1) := by
+  have Xhgap : ∀ j, 1 ≤ j → j ≤ m → 8112/10000 ≤ t j - t (j - 1) := by
     intro j hj1 hjm
     rw [ht, ht, show m - (j - 1) = m - j + 1 by omega]
     have g := (L.gap I hHQ (m - j) (by omega)).1
@@ -124,13 +124,13 @@ theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 
   have Xhu0 : 1 ≤ u 0 := by
     rw [hu, Nat.sub_zero]
     exact P.w_ge_one (L.mem m hm1 hmn)
-  have XhgapL : ∀ j, j < m → 414/1000 + 1671/10000 * u j ≤ t (j + 1) - t j := by
+  have XhgapL : ∀ j, j < m → 4328/10000 + 1653/10000 * u j ≤ t (j + 1) - t j := by
     intro j hj
     rw [hu, ht, ht]
     obtain ⟨g1, -⟩ := (L.gap I hHQ (m - (j + 1)) (by omega)).2.2 (by omega)
     rw [show m - (j + 1) + 1 = m - j by omega] at g1
     linarith
-  have XhgapR : ∀ j, 1 ≤ j → j < m → 414/1000 + 1671/10000 * u j ≤ t j - t (j - 1) := by
+  have XhgapR : ∀ j, 1 ≤ j → j < m → 4328/10000 + 1653/10000 * u j ≤ t j - t (j - 1) := by
     intro j hj1 hjm
     rw [hu, ht, ht, show m - (j - 1) = m - j + 1 by omega]
     obtain ⟨g1, -⟩ := (L.gap I hHQ (m - j) (by omega)).2.1 (by omega)
@@ -171,11 +171,11 @@ theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 
     rw [e2, hsum1]
     linarith
   have Xhpair : ∀ j, 1 ≤ j → j < m → 0 < lam j →
-      1 ≤ ℓ j ∧ 48/100 + 182/1000 * ℓ j ≤ t j - t (j - 1) ∧
-      0 ≤ pp j ∧ pp j ≤ 383/1250 ∧
+      1 ≤ ℓ j ∧ 48/100 + 1807/10000 * ℓ j ≤ t j - t (j - 1) ∧
+      0 ≤ pp j ∧ pp j ≤ 6141/20000 ∧
       Γ j - lam j * (t j - t (j - 1)) ≤ pp j + lam j * br j ∧
-      0 ≤ P1 j ∧ br j ≤ 383/1250 * ℓ j - P0 j - P1 j ∧
-      (∀ k : ℕ, 383/1250 * ℓ j - P0 j ≤ (t j - t (j - 1)) + Ck k (ℓ j)) ∧
+      0 ≤ P1 j ∧ br j ≤ 6141/20000 * ℓ j - P0 j - P1 j ∧
+      (∀ k : ℕ, 6141/20000 * ℓ j - P0 j ≤ (t j - t (j - 1)) + Ck k (ℓ j)) ∧
       (∀ k : ℕ, 1 ≤ k → -P1 j ≤ (t j - t (j - 1)) + Hk k (ℓ j)) := by
     intro j hj1 hjm hpos
     rw [hlam] at hpos
@@ -228,12 +228,35 @@ theorem displacement_upper (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 
     have hla : 0 ≤ P.lam Iset (L.v m) := P.lam_nonneg _ _
     have := mul_le_mul_of_nonneg_left (hE.trans hN) hla
     linarith
+  -- (9c) on the pair `(m-1, m)`, from `eq8c`
+  have Xh9c : 2 ≤ m → 0 < lam 1 →
+      Γ 1 - lam 1 * (t 1 - t 0) ≤ pp 1 + pp 1 / ℓ 1 + lam 1 * (pp 1 * ℓ 1 - (1 - pp 1) - P1 1) := by
+    intro hm2 hpos1
+    rw [hlam] at hpos1
+    have hinc := L.incomp_of_lam_pos hmn (j := 1) le_rfl (by omega)
+      (by rw [← hIset]; exact hpos1)
+    rw [show m - 1 + 1 = m by omega] at hinc
+    have hmono := L.mono (m - 1) m (by omega) (by omega) hmn
+    have hp := P.orient I hHQ hinc hmono
+    have hc := P.eq8c I (Iset := Iset) hinc hp
+    have hb1 : P.pn (L.v (m - 1)) (L.v m) / P.ell (L.v (m - 1)) (L.v m) =
+        P.bj (L.v (m - 1)) (L.v m) 1 := by
+      have h1 := P.bj_one_pos hinc
+      have h2 := P.bj_one_le_pn hinc
+      unfold ell
+      exact div_div_cancel₀ (by linarith)
+    have hd1 : t 1 - t 0 = P.h (L.v m) - P.h (L.v (m - 1)) := by
+      rw [ht, ht, Nat.sub_zero, L.H_of_le (i := m) hm1 hmn,
+        L.H_of_le (i := m - 1) (by omega) (by omega)]
+      ring
+    rw [hd1, hΓ, hlam, hpp, hℓ, hP1, show m - 1 + 1 = m by omega, hb1]
+    exact hc
   exact displacement_numeric m hm1 ((m : ℝ) - L.H m) t u lam Γ ℓ br P0 P1 pp
-    Xht0 Xhtj Xhgap Xhu0 XhgapL XhgapR Xhlam Xhsum XhΓ1 XhΓu Xhpair Xhrev Xhzero Xh7
+    Xht0 Xhtj Xhgap Xhu0 XhgapL XhgapR Xhlam Xhsum XhΓ1 XhΓu Xhpair Xhrev Xh9c Xhzero Xh7
 
 /-- (11), using the dual poset for the other side. -/
 theorem displacement (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 : 1 ≤ i)
-    (hin : i ≤ P.S.card) : |L.H i - i| < 812/1000 := by
+    (hin : i ≤ P.S.card) : |L.H i - i| < 782/1000 := by
   rw [abs_lt]
   constructor
   · have := P.displacement_upper I hHQ L hi1 hin
@@ -247,18 +270,20 @@ theorem displacement (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {i : ℕ} (hi1 : 1 �
     linarith
 
 
-/-- Section 2, local conclusion: no label `m` satisfies `Δ = m - h_m ≥ .73` together with (9a),
-once `M < .812` is known.  Here `I = {1, …, m}`, `x = h_m - h_{m-1} - .8148`, `τ = .29 + x`. -/
+/-- Section 2, local conclusion: no label `m` satisfies `Δ = m - h_m ≥ .570 + 3ξ` (`ξ ≥ 0`) together with (9a), (9b),
+once `M < .784` is known.  Here `I = {1, …, m}`, `x = h_m - h_{m-1} - .8115`, `τ = 0`,
+and `𝒮 = Slk I` is the slack of the weighted count. -/
 theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm1 : 1 ≤ m)
     (hmn : m ≤ P.S.card)
-    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000)
-    (hΔ : 73/100 ≤ (m : ℝ) - L.H m)
-    (hx : 148/1000 ≤ L.H m - L.H (m - 1) - 8148/10000)
+    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000)
+    (ξ : ℝ) (hξ : 0 ≤ ξ) (hΔ : 555/1000 + 3 * ξ ≤ (m : ℝ) - L.H m)
+    (hx : 155/1000 ≤ L.H m - L.H (m - 1) - 8112/10000)
     (hF0 : P.Gam ((Finset.range m).image (fun j => L.v (m - j))) (L.v m) -
-        P.lam ((Finset.range m).image (fun j => L.v (m - j))) (L.v m) *
-          (29/100 + (L.H m - L.H (m - 1) - 8148/10000)) ≤
-        261/1000 * (2 + ((m : ℝ) - L.H m) - (29/100 + (L.H m - L.H (m - 1) - 8148/10000))) +
-          14/100) :
+        P.Slk ((Finset.range m).image (fun j => L.v (m - j))) ≤
+        281/1000 * (2 + ((m : ℝ) - L.H m)) + 22/1000 + 2 * ξ)
+    (h9b : 1 < m → 0 < P.lam ((Finset.range m).image (fun j => L.v (m - j))) (L.v (m - 1)) →
+      206/1000 ≤ P.Ex (fun l => max ((rk l (L.v m) : ℝ) - P.Su (L.v (m - 1)) l) 0) ∧
+      37/1000 ≤ P.Pr (fun l => P.Su (L.v (m - 1)) l + 1 < rk l (L.v m))) :
     False := by
   -- the ideal `I = {1, …, m}`
   obtain ⟨Iset, hIset⟩ : ∃ Iset : Finset α,
@@ -295,7 +320,7 @@ theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm
       P1 j = P.Pr (fun l => P.Su (L.v (m - j)) l + 1 < rk l (L.v (m - j + 1))) :=
     ⟨_, fun _ => rfl⟩
   obtain ⟨br, hbr⟩ : ∃ br : ℕ → ℝ, ∀ j,
-      br j = 383/1250 * P.ell (L.v (m - j)) (L.v (m - j + 1)) -
+      br j = 6141/20000 * P.ell (L.v (m - j)) (L.v (m - j + 1)) -
         P.Ex (fun l => max ((rk l (L.v (m - j + 1)) : ℝ) - P.Su (L.v (m - j)) l) 0) :=
     ⟨_, fun _ => rfl⟩
   have hsum1 : ∑ j ∈ Finset.range m, P.lam Iset (L.v (m - j)) = 1 :=
@@ -304,7 +329,7 @@ theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm
     rw [ht, ht, Nat.sub_zero]
     ring
   have Xht0 : t 0 = 0 := by rw [ht, Nat.sub_zero, sub_self]
-  have Xhgap : ∀ j, 1 ≤ j → j ≤ m → 8148/10000 ≤ t j - t (j - 1) := by
+  have Xhgap : ∀ j, 1 ≤ j → j ≤ m → 8112/10000 ≤ t j - t (j - 1) := by
     intro j hj1 hjm
     rw [ht, ht, show m - (j - 1) = m - j + 1 by omega]
     have g := (L.gap I hHQ (m - j) (by omega)).1
@@ -312,13 +337,13 @@ theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm
   have Xhu0 : 1 ≤ u 0 := by
     rw [hu, Nat.sub_zero]
     exact P.w_ge_one (L.mem m hm1 hmn)
-  have XhgapL : ∀ j, j < m → 414/1000 + 1671/10000 * u j ≤ t (j + 1) - t j := by
+  have XhgapL : ∀ j, j < m → 4328/10000 + 1653/10000 * u j ≤ t (j + 1) - t j := by
     intro j hj
     rw [hu, ht, ht]
     obtain ⟨g1, -⟩ := (L.gap I hHQ (m - (j + 1)) (by omega)).2.2 (by omega)
     rw [show m - (j + 1) + 1 = m - j by omega] at g1
     linarith
-  have XhgapR : ∀ j, 1 ≤ j → j < m → 414/1000 + 1671/10000 * u j ≤ t j - t (j - 1) := by
+  have XhgapR : ∀ j, 1 ≤ j → j < m → 4328/10000 + 1653/10000 * u j ≤ t j - t (j - 1) := by
     intro j hj1 hjm
     rw [hu, ht, ht, show m - (j - 1) = m - j + 1 by omega]
     obtain ⟨g1, -⟩ := (L.gap I hHQ (m - j) (by omega)).2.1 (by omega)
@@ -343,27 +368,12 @@ theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm
     rw [hlam] at h0
     rw [hΓ]
     exact P.Gam_zero h0
-  have Xh7 : (m : ℝ) - L.H m + 1 ≤ ∑ j ∈ Finset.range m, (Γ j - lam j * t j) := by
-    have hb := P.bc82 I hI hne
-    rw [hcard, hsumI (fun a => P.lam Iset a * P.h a), hsumI (P.Gam Iset)] at hb
-    have e2 : ∑ j ∈ Finset.range m, (Γ j - lam j * t j) =
-        ∑ j ∈ Finset.range m, P.Gam Iset (L.v (m - j)) -
-          L.H m * ∑ j ∈ Finset.range m, P.lam Iset (L.v (m - j)) +
-          ∑ j ∈ Finset.range m, P.lam Iset (L.v (m - j)) * P.h (L.v (m - j)) := by
-      rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro j hj
-      rw [Finset.mem_range] at hj
-      rw [hΓ, hlam, ht, L.H_of_le (i := m - j) (by omega) (by omega)]
-      ring
-    rw [e2, hsum1]
-    linarith
   have Xhpair : ∀ j, 1 ≤ j → j < m → 0 < lam j →
-      1 ≤ ℓ j ∧ 48/100 + 182/1000 * ℓ j ≤ t j - t (j - 1) ∧
-      0 ≤ pp j ∧ pp j ≤ 383/1250 ∧
+      1 ≤ ℓ j ∧ 48/100 + 1807/10000 * ℓ j ≤ t j - t (j - 1) ∧
+      0 ≤ pp j ∧ pp j ≤ 6141/20000 ∧
       Γ j - lam j * (t j - t (j - 1)) ≤ pp j + lam j * br j ∧
-      0 ≤ P1 j ∧ br j ≤ 383/1250 * ℓ j - P0 j - P1 j ∧
-      (∀ k : ℕ, 383/1250 * ℓ j - P0 j ≤ (t j - t (j - 1)) + Ck k (ℓ j)) ∧
+      0 ≤ P1 j ∧ br j ≤ 6141/20000 * ℓ j - P0 j - P1 j ∧
+      (∀ k : ℕ, 6141/20000 * ℓ j - P0 j ≤ (t j - t (j - 1)) + Ck k (ℓ j)) ∧
       (∀ k : ℕ, 1 ≤ k → -P1 j ≤ (t j - t (j - 1)) + Hk k (ℓ j)) := by
     intro j hj1 hjm hpos
     rw [hlam] at hpos
@@ -384,8 +394,9 @@ theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm
       exact g
     · have := P.EB_ge (L.v (m - j)) (L.v (m - j + 1))
       linarith
-  rw [← hIset] at hF0
-  have Xhtj : ∀ j, j ≤ m → t j ≤ j + 84/1000 := by
+  rw [← hIset] at hF0 h9b
+  have hS : 0 ≤ P.Slk Iset := P.Slk_nonneg I hI hne
+  have Xhtj : ∀ j, j ≤ m → t j ≤ j + 227/1000 := by
     intro j hj
     rw [ht]
     rcases Nat.eq_zero_or_pos (m - j) with h0 | h0
@@ -395,15 +406,62 @@ theorem displacement_local_P (I : Inputs) (hHQ : P.HQ) (L : P.Lab) {m : ℕ} (hm
     · have h := h11 (m - j) h0 (by omega)
       rw [abs_lt, Nat.cast_sub hj] at h
       linarith [h.1]
-  have Xhx : 148/1000 ≤ t 1 - t 0 - 8148/10000 := by
+  have Xhx : 155/1000 ≤ t 1 - t 0 - 8112/10000 := by
     rw [e1]
     exact hx
-  have XhF0 : Γ 0 - lam 0 * (29/100 + (t 1 - t 0 - 8148/10000)) ≤
-      261/1000 * (2 + ((m : ℝ) - L.H m) - (29/100 + (t 1 - t 0 - 8148/10000))) + 14/100 := by
-    rw [e1, hΓ, hlam, Nat.sub_zero]
+  have XhF0 : Γ 0 - P.Slk Iset ≤ 281/1000 * (2 + ((m : ℝ) - L.H m)) + 22/1000 + 2 * ξ := by
+    rw [hΓ, Nat.sub_zero]
     exact hF0
-  have hlt := displacement_local m hm1 ((m : ℝ) - L.H m) t u lam Γ ℓ br P0 P1 pp
-    Xht0 Xhtj Xhgap Xhu0 XhgapL XhgapR Xhlam Xhsum XhΓ1 XhΓu Xhpair Xhzero Xhx XhF0 Xh7
+  -- (9b) on the pair `(m-1, m)`
+  have Xh9b : 2 ≤ m → 0 < lam 1 → br 1 ≤ 6141/20000 * ℓ 1 - 206/1000 ∧ 37/1000 ≤ P1 1 := by
+    intro hm2 hpos1
+    rw [hlam] at hpos1
+    obtain ⟨hB1, hB2⟩ := h9b (by omega) hpos1
+    rw [hbr, hℓ, hP1, show m - 1 + 1 = m by omega]
+    exact ⟨by linarith, hB2⟩
+  -- (9c) on the pair `(m-1, m)`, from `eq8c`
+  have Xh9c : 2 ≤ m → 0 < lam 1 →
+      Γ 1 - lam 1 * (t 1 - t 0) ≤ pp 1 + pp 1 / ℓ 1 + lam 1 * (pp 1 * ℓ 1 - (1 - pp 1) - P1 1) := by
+    intro hm2 hpos1
+    rw [hlam] at hpos1
+    have hinc := L.incomp_of_lam_pos hmn (j := 1) le_rfl (by omega)
+      (by rw [← hIset]; exact hpos1)
+    rw [show m - 1 + 1 = m by omega] at hinc
+    have hmono := L.mono (m - 1) m (by omega) (by omega) hmn
+    have hp := P.orient I hHQ hinc hmono
+    have hc := P.eq8c I (Iset := Iset) hinc hp
+    have hb1 : P.pn (L.v (m - 1)) (L.v m) / P.ell (L.v (m - 1)) (L.v m) =
+        P.bj (L.v (m - 1)) (L.v m) 1 := by
+      have h1 := P.bj_one_pos hinc
+      have h2 := P.bj_one_le_pn hinc
+      unfold ell
+      exact div_div_cancel₀ (by linarith)
+    have hd1 : t 1 - t 0 = P.h (L.v m) - P.h (L.v (m - 1)) := by
+      rw [ht, ht, Nat.sub_zero, L.H_of_le (i := m) hm1 hmn,
+        L.H_of_le (i := m - 1) (by omega) (by omega)]
+      ring
+    rw [hd1, hΓ, hlam, hpp, hℓ, hP1, show m - 1 + 1 = m by omega, hb1]
+    exact hc
+  -- (7) with the slack kept, from `bc82_eq`
+  have Xh7 : (m : ℝ) - L.H m + 1 ≤
+      ∑ j ∈ Finset.range m, (Γ j - lam j * t j) - P.Slk Iset := by
+    have hb := P.bc82_eq hI hne
+    rw [hcard, hsumI (fun a => P.lam Iset a * P.h a), hsumI (P.Gam Iset)] at hb
+    have e2 : ∑ j ∈ Finset.range m, (Γ j - lam j * t j) =
+        ∑ j ∈ Finset.range m, P.Gam Iset (L.v (m - j)) -
+          L.H m * ∑ j ∈ Finset.range m, P.lam Iset (L.v (m - j)) +
+          ∑ j ∈ Finset.range m, P.lam Iset (L.v (m - j)) * P.h (L.v (m - j)) := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [Finset.mem_range] at hj
+      rw [hΓ, hlam, ht, L.H_of_le (i := m - j) (by omega) (by omega)]
+      ring
+    rw [e2, hsum1]
+    linarith
+  have hlt := displacement_local m hm1 ((m : ℝ) - L.H m) (P.Slk Iset) ξ t u lam Γ ℓ br P0 P1
+    pp Xht0 Xhtj Xhgap Xhu0 XhgapL XhgapR Xhlam Xhsum XhΓ1 XhΓu Xhpair Xhzero hS hξ Xhx XhF0
+    Xh9b Xh9c Xh7
   linarith
 
 end FP

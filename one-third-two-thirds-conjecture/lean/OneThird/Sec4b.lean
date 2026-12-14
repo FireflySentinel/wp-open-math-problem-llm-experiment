@@ -15,51 +15,79 @@ variable {α : Type} [DecidableEq α]
 /-! ### Numerical lemmas: (22) and the final contradiction -/
 
 lemma s4b_Q4 (z : ℝ) (h1 : 8547/10000 ≤ z) (h2 : z ≤ 8772/10000) :
-    383/1250 < (1 - z) * (1 + z + z^2 + z^3 + z^4) -
+    6141/20000 < (1 - z) * (1 + z + z^2 + z^3 + z^4) -
       (1 - z)^2 / (676/1000) * (1 + 2*z + 3*z^2 + 4*z^3) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 8547/10000),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
 
 lemma s4b_Q3 (z : ℝ) (h1 : 8130/10000 ≤ z) (h2 : z ≤ 8548/10000) :
-    383/1250 < (1 - z) * (1 + z + z^2 + z^3) -
+    6141/20000 < (1 - z) * (1 + z + z^2 + z^3) -
       (1 - z)^2 / (676/1000) * (1 + 2*z + 3*z^2) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 8130/10000),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
 
 lemma s4b_Q2 (z : ℝ) (h1 : 7662/10000 ≤ z) (h2 : z ≤ 8131/10000) :
-    383/1250 < (1 - z) * (1 + z + z^2) -
+    6141/20000 < (1 - z) * (1 + z + z^2) -
       (1 - z)^2 / (676/1000) * (1 + 2*z) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7662/10000),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
 
 lemma s4b_Q2' (z : ℝ) (h1 : 7656/10000 ≤ z) (h2 : z ≤ 8131/10000) :
-    383/1250 < (1 - z) * (1 + z + z^2) -
+    6141/20000 < (1 - z) * (1 + z + z^2) -
       (1 - z)^2 / (676/1000) * (1 + 2*z) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7656/10000),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
 
 lemma s4b_Q2'' (z : ℝ) (h1 : 7655/10000 ≤ z) (h2 : z ≤ 8131/10000) :
-    383/1250 < (1 - z) * (1 + z + z^2) -
+    6141/20000 < (1 - z) * (1 + z + z^2) -
       (1 - z)^2 / (676/1000) * (1 + 2*z) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7655/10000),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
 
 lemma s4b_Q2w (z : ℝ) (h1 : 7654/10000 ≤ z) (h2 : z ≤ 8131/10000) :
-    383/1250 < (1 - z) * (1 + z + z^2) -
+    6141/20000 < (1 - z) * (1 + z + z^2) -
       (1 - z)^2 / (676/1000) * (1 + 2*z) := by
   nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7654/10000),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
 
+lemma s4b_Q2v (z : ℝ) (h1 : 7653/10000 ≤ z) (h2 : z ≤ 8131/10000) :
+    6141/20000 < (1 - z) * (1 + z + z^2) -
+      (1 - z)^2 / (676/1000) * (1 + 2*z) := by
+  nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7653/10000),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
+
+lemma s4b_Q2u (z : ℝ) (h1 : 7652/10000 ≤ z) (h2 : z ≤ 8131/10000) :
+    6141/20000 < (1 - z) * (1 + z + z^2) -
+      (1 - z)^2 / (676/1000) * (1 + 2*z) := by
+  nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7652/10000),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
+
+lemma s4b_Q2s (z : ℝ) (h1 : 7651/10000 ≤ z) (h2 : z ≤ 8131/10000) :
+    6141/20000 < (1 - z) * (1 + z + z^2) -
+      (1 - z)^2 / (676/1000) * (1 + 2*z) := by
+  nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7651/10000),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
+
+lemma s4b_Q2r (z : ℝ) (h1 : 7650/10000 ≤ z) (h2 : z ≤ 8131/10000) :
+    6141/20000 < (1 - z) * (1 + z + z^2) -
+      (1 - z)^2 / (676/1000) * (1 + 2*z) := by
+  nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2), sq_nonneg (z - 7650/10000),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h1),
+    mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h2)) (sub_nonneg.2 h2)]
+
 /-- (22) from the finite form of (21). -/
-lemma s4b_num22 (a b z : ℝ) (ha : 0 < a) (hb1 : 14/100 ≤ b) (hb2 : b ≤ 383/1250) (hz0 : 0 < z)
+lemma s4b_num22 (a b z : ℝ) (ha : 0 < a) (hb1 : 141/1000 ≤ b) (hb2 : b ≤ 6141/20000) (hz0 : 0 < z)
     (hz : z * (1 + b) = 1)
-    (hS : ∀ M : ℕ, ∑ i ∈ Finset.range (M + 1), (1 - z) * z ^ i * (1 - i * a) ≤ 383/1250) :
+    (hS : ∀ M : ℕ, ∑ i ∈ Finset.range (M + 1), (1 - z) * z ^ i * (1 - i * a) ≤ 6141/20000) :
     b < 676/1000 * a := by
   by_contra hab
   push_neg at hab
@@ -88,9 +116,9 @@ lemma s4b_num22 (a b z : ℝ) (ha : 0 < a) (hb1 : 14/100 ≤ b) (hb2 : b ≤ 383
     simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h4
     push_cast at h4
     nlinarith
-  · have h1 : 7654/10000 ≤ z := by nlinarith
+  · have h1 : 7650/10000 ≤ z := by nlinarith
     have h2 : z ≤ 8131/10000 := by nlinarith
-    have hQ := s4b_Q2w z h1 h2
+    have hQ := s4b_Q2r z h1 h2
     have hc : 0 ≤ (1 - z) * (1 + 2*z) := by
       apply mul_nonneg (by linarith); positivity
     have key := mul_le_mul_of_nonneg_left haz hc
@@ -101,23 +129,23 @@ lemma s4b_num22 (a b z : ℝ) (ha : 0 < a) (hb1 : 14/100 ≤ b) (hb2 : b ≤ 383
 
 set_option maxHeartbeats 1000000 in
 /-- The final numerical contradiction of the case `l = 5`. -/
-lemma s4b_final (t r a b H6 : ℝ) (ht0 : 0 < t) (ht1 : 1 / t < 4672/1000) (ht2 : t ≤ 383/1250)
+lemma s4b_final (t r a b H6 : ℝ) (ht0 : 0 < t) (ht1 : 1 / t < 4672/1000) (ht2 : t ≤ 6141/20000)
     (hr1 : r ≤ t) (hr2 : (1 - t) * t ≤ r) (ha : 0 < a) (hb : 0 < b)
-    (h20 : a * (1 + r + (1 + 2 * r * (1 - t)) * b) ≤ 383/1250)
-    (h22 : 14/100 ≤ b → b < 676/1000 * a)
-    (hE : 6 ≤ 1 / b → 4 - 3 * t - 3 * r + 8148/10000 + 14665/100000 / a + 3468/10000 +
-      14665/100000 / b + 3468/10000 + 1197/10000 * (1 / b) + 45/100 ≤ H6)
-    (hF : 6 ≤ 1 / b → 1 + t + (1 + 1 / a) / 2 + 14665/100000 / b + 3468/10000 +
-      1197/10000 * (1 / b) + 45/100 ≤ H6)
-    (hG : H6 < 6812/1000) : False := by
+    (h20 : a * (1 + r + (1 + 2 * r * (1 - t)) * b) ≤ 6141/20000)
+    (h22 : 141/1000 ≤ b → b < 676/1000 * a)
+    (hE : 6 ≤ 1 / b → 4 - 3 * t - 3 * r + 8112/10000 + 14581/100000 / a + 346475/1000000 +
+      14581/100000 / b + 346475/1000000 + 11858/100000 * (1 / b) + 454/1000 ≤ H6)
+    (hF : 6 ≤ 1 / b → 1 + t + (1 + 1 / a) / 2 + 14581/100000 / b + 346475/1000000 +
+      11858/100000 * (1 / b) + 454/1000 ≤ H6)
+    (hG : H6 < 6784/1000) : False := by
   have ht1' : 1 < 4672/1000 * t := by
     rw [div_lt_iff₀ ht0] at ht1
     linarith
-  have hr14 : 14/100 < r := by nlinarith
+  have hr14 : 141/1000 < r := by nlinarith
   obtain ⟨c, hc⟩ : ∃ c, c = 1 + 2 * r * (1 - t) := ⟨_, rfl⟩
   rw [← hc] at h20
-  have hc1 : 1 + 867/625 * r ≤ c := by
-    have := mul_nonneg (show (0 : ℝ) ≤ r by linarith) (show (0 : ℝ) ≤ 383/1250 - t by linarith)
+  have hc1 : 1 + 13859/10000 * r ≤ c := by
+    have := mul_nonneg (show (0 : ℝ) ≤ r by linarith) (show (0 : ℝ) ≤ 6141/20000 - t by linarith)
     nlinarith
   have hc2 : c ≤ 2 := by nlinarith
   obtain ⟨A, hA⟩ : ∃ A, A = 1 / a := ⟨_, rfl⟩
@@ -126,16 +154,16 @@ lemma s4b_final (t r a b H6 : ℝ) (ht0 : 0 < t) (ht1 : 1 / t < 4672/1000) (ht2 
   have hBb : b * B = 1 := by rw [hB]; field_simp
   have hA0 : 0 < A := by rw [hA]; positivity
   have hB0 : 0 < B := by rw [hB]; positivity
-  have hX : 1 + r + c * b ≤ 383/1250 * A := by
-    have : a * (1 + r + c * b) ≤ a * (383/1250 * A) := by
-      calc a * (1 + r + c * b) ≤ 383/1250 := h20
-        _ = a * (383/1250 * A) := by rw [mul_left_comm, hAa, mul_one]
+  have hX : 1 + r + c * b ≤ 6141/20000 * A := by
+    have : a * (1 + r + c * b) ≤ a * (6141/20000 * A) := by
+      calc a * (1 + r + c * b) ≤ 6141/20000 := h20
+        _ = a * (6141/20000 * A) := by rw [mul_left_comm, hAa, mul_one]
     exact le_of_mul_le_mul_left this ha
   have hB6 : 6 ≤ B := by
-    rcases lt_or_ge b (14/100) with hb14 | hb14
+    rcases lt_or_ge b (141/1000) with hb14 | hb14
     · nlinarith
     · have h1 := h22 hb14
-      have h2 : a * (128/100) ≤ 383/1250 := by nlinarith
+      have h2 : a * (1282/1000) ≤ 6141/20000 := by nlinarith
       nlinarith
   have e1 : ∀ x : ℝ, x / a = x * A := fun x => by rw [hA]; ring
   have e2 : ∀ x : ℝ, x / b = x * B := fun x => by rw [hB]; ring
@@ -143,26 +171,26 @@ lemma s4b_final (t r a b H6 : ℝ) (ht0 : 0 < t) (ht1 : 1 / t < 4672/1000) (ht2 
   have hF' := hF (by rw [← hB]; exact hB6)
   rw [e1, e2, ← hB] at hE'
   rw [e2, ← hA, ← hB] at hF'
-  have hE2 : 59584/10000 - 3 * t - 3 * r + 14665/100000 * A + 26635/100000 * B ≤ H6 := by
+  have hE2 : 595815/100000 - 3 * t - 3 * r + 14581/100000 * A + 26439/100000 * B ≤ H6 := by
     linarith
-  have hF2 : 22968/10000 + t + 1/2 * A + 26635/100000 * B ≤ H6 := by
+  have hF2 : 2300475/1000000 + t + 1/2 * A + 26439/100000 * B ≤ H6 := by
     linarith
-  rcases lt_or_ge b (14/100) with hb14 | hb14
-  · -- `b < .14`
-    have hBl : 100/14 ≤ B := by nlinarith
+  rcases lt_or_ge b (141/1000) with hb14 | hb14
+  · -- `b < .141`
+    have hBl : 1000/141 ≤ B := by nlinarith
     have hp1 := mul_nonneg (sub_nonneg.2 hb14.le) (sub_nonneg.2 hBl)
-    have hcb : 0 ≤ (14/100 - b) * (1358/100 - 1/2 * c / (383/1250)) := by
+    have hcb : 0 ≤ (141/1000 - b) * (1329/100 - 1/2 * c / (6141/20000)) := by
       apply mul_nonneg (by linarith)
       rw [sub_nonneg, div_le_iff₀ (by norm_num)]
       nlinarith
-    have hcb' : 0 ≤ (14/100 - b) * (1358/100 - 14665/100000 * c / (383/1250)) := by
+    have hcb' : 0 ≤ (141/1000 - b) * (1329/100 - 14581/100000 * c / (6141/20000)) := by
       apply mul_nonneg (by linarith)
       rw [sub_nonneg, div_le_iff₀ (by norm_num)]
       nlinarith
-    rcases le_or_gt r (27/100) with hr27 | hr27
+    rcases le_or_gt r (265/1000) with hr27 | hr27
     · linarith only [hE2, hp1, hBb, hcb', hX, hc1, hr27, hG, ht2, hb14, hb]
     · linarith only [hF2, hp1, hBb, hcb, hX, hc1, hr27, hG, hr1, hb14, hb]
-  · -- `b ≥ .14`
+  · -- `b ≥ .141`
     have h1 := h22 hb14
     have hAB : A < 676/1000 * B := by
       have h2 := mul_lt_mul_of_pos_right h1 (mul_pos hA0 hB0)
@@ -170,7 +198,7 @@ lemma s4b_final (t r a b H6 : ℝ) (ht0 : 0 < t) (ht1 : 1 / t < 4672/1000) (ht2 
       have e4 : 676/1000 * a * (A * B) = 676/1000 * B := by
         rw [mul_assoc (676/1000) a, ← mul_assoc a A B, hAa, one_mul]
       linarith
-    have hcb : c * (14/100) ≤ c * b := mul_le_mul_of_nonneg_left hb14 (by linarith)
+    have hcb : c * (141/1000) ≤ c * b := mul_le_mul_of_nonneg_left hb14 (by linarith)
     rcases le_or_gt r (26/100) with hr26 | hr26
     · linarith only [hE2, hAB, hX, hcb, hc1, hr26, hG, ht2]
     · linarith only [hE2, hF2, hAB, hX, hcb, hc1, hr26, hG, hr1]
@@ -523,7 +551,7 @@ theorem sec4_three_l5 {I : Inputs} {L : P.Lab} (hS : P.S45 I L) {j k l : ℕ}
     linarith
   have h17 := (hS.eq17 hl).2.1
   have h20 : P.pf (L.v 4) * (1 + P.r12 L + (1 + 2 * P.r12 L * (1 - P.pf (L.v 2))) *
-      P.pf (L.v 5)) ≤ 383/1250 := by
+      P.pf (L.v 5)) ≤ 6141/20000 := by
     have hX : 1 + P.r12 L + (1 + 2 * P.r12 L * (1 - P.pf (L.v 2))) * P.pf (L.v 5) ≤
         P.Ex (fun l => ((min (rk l (L.v 3)) (rk l (L.v 4)) : ℕ) : ℝ) - (rk l (L.v 1) : ℝ)) := by
       linarith
@@ -532,9 +560,9 @@ theorem sec4_three_l5 {I : Inputs} {L : P.Lab} (hS : P.S45 I L) {j k l : ℕ}
           P.Ex (fun l => ((min (rk l (L.v 3)) (rk l (L.v 4)) : ℕ) : ℝ) - (rk l (L.v 1) : ℝ)) :=
           mul_le_mul_of_nonneg_left hX ha0.le
       _ ≤ P.prec (L.v 4) (L.v 3) := hB1
-      _ ≤ 383/1250 := hm34
+      _ ≤ 6141/20000 := hm34
   -- (21), (22)
-  have hb305 : P.pf (L.v 5) ≤ 383/1250 := by
+  have hb305 : P.pf (L.v 5) ≤ 6141/20000 := by
     refine le_trans ?_ hm45
     rw [hpT5]
     unfold prec
@@ -550,7 +578,7 @@ theorem sec4_three_l5 {I : Inputs} {L : P.Lab} (hS : P.S45 I L) {j k l : ℕ}
   have hzb : z * (1 + P.pf (L.v 5)) = 1 := by rw [hz]; field_simp
   have hz1 : z ≤ 1 := by nlinarith
   have hG : ∀ M : ℕ, ∑ i ∈ Finset.range (M + 1), (1 - z) * z ^ i * (1 - i * P.pf (L.v 4)) ≤
-      383/1250 := by
+      6141/20000 := by
     intro M
     have h1 := P.s4b_tail m1 m4 l14 hz0.le hz1 M
     have h2 : P.Ex (fun l => 1 - z ^ (rk l (L.v 4) - rk l (L.v 1))) =
@@ -560,10 +588,10 @@ theorem sec4_three_l5 {I : Inputs} {L : P.Lab} (hS : P.S45 I L) {j k l : ℕ}
       have hlt := P.rk_lt_rk hl m1 m4 l14
       rw [hz, ← Nat.cast_sub hlt.le, Real.rpow_neg (by linarith), Real.rpow_natCast, inv_pow]
     linarith
-  have h22 : 14/100 ≤ P.pf (L.v 5) → P.pf (L.v 5) < 676/1000 * P.pf (L.v 4) :=
+  have h22 : 141/1000 ≤ P.pf (L.v 5) → P.pf (L.v 5) < 676/1000 * P.pf (L.v 4) :=
     fun hb14 => s4b_num22 _ _ z ha0 hb14 hb305 hz0 hzb hG
   -- heights
-  have g2 : 8148/10000 ≤ L.H 3 - L.H 2 := (L.gap I hHQ 2 (by omega)).1
+  have g2 : 8112/10000 ≤ L.H 3 - L.H 2 := (L.gap I hHQ 2 (by omega)).1
   rw [hH 2 (by norm_num) (by norm_num), hH 3 (by norm_num) (by norm_num)] at g2
   obtain ⟨-, -, e15c, e15d⟩ := hS.eq15
   have hb34 := P.bc124 I hHQ m3 m4 n34 (L.mono 3 4 (by norm_num) (by norm_num) (by omega))
@@ -576,11 +604,11 @@ theorem sec4_three_l5 {I : Inputs} {L : P.Lab} (hS : P.S45 I L) {j k l : ℕ}
       (fun v => P.below (L.v 4) ⊆ P.below v)).card : ℝ) := Nat.cast_nonneg _
   have c45 : (0 : ℝ) ≤ (((P.below (L.v 4)).filter
       (fun v => P.below (L.v 5) ⊆ P.below v)).card : ℝ) := Nat.cast_nonneg _
-  have i34 : 14665/100000 / P.pf (L.v 4) ≤
-      14665/100000 / P.Pr (fun l => rk l (L.v 4) = rk l (L.v 3) + 1) :=
+  have i34 : 14581/100000 / P.pf (L.v 4) ≤
+      14581/100000 / P.Pr (fun l => rk l (L.v 4) = rk l (L.v 3) + 1) :=
     div_le_div_of_nonneg_left (by norm_num) q0 qp
-  have i45 : 14665/100000 / P.pf (L.v 5) ≤
-      14665/100000 / P.Pr (fun l => rk l (L.v 5) = rk l (L.v 4) + 1) :=
+  have i45 : 14581/100000 / P.pf (L.v 5) ≤
+      14581/100000 / P.Pr (fun l => rk l (L.v 5) = rk l (L.v 4) + 1) :=
     div_le_div_of_nonneg_left (by norm_num) s0 sp
   have g5 : GapFor (L.H 6 - L.H 5) (P.w (L.v 5)) (1 / P.pf (L.v 5)) :=
     (L.gap I hHQ 5 hn5).2.1 (by norm_num)
@@ -593,7 +621,7 @@ theorem sec4_three_l5 {I : Inputs} {L : P.Lab} (hS : P.S45 I L) {j k l : ℕ}
     simp only [Finset.sup_singleton]
     exact P.Ex_sub _ _
   have hwg4 := P.w_ge m4
-  have hG6 : L.H 6 < 6812/1000 := by
+  have hG6 : L.H 6 < 6784/1000 := by
     rcases Nat.lt_or_ge 5 P.S.card with h6 | h6
     · have h11 := hS.h11 6 (by norm_num) (by omega)
       have := (abs_lt.1 h11).2

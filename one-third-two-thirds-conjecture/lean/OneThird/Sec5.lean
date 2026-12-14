@@ -616,18 +616,18 @@ theorem s5_moment (P : FP α) {a x y : α} (hy : y ∈ P.S) {β : ℝ} (hβ : 0 
 
 /-! ### Sections 5.1 and 5.2 -/
 
-theorem s5_f2 {B : ℝ} (h0 : 0 ≤ B) (h1 : B ≤ 94/1000) :
-    0 ≤ 25505/100000 - 694/1000 * B -
-      (636/1000 - 137/100 * B) * (146689/1562500 + 383/1250 * (1 - B)) := by
+theorem s5_f2 {B : ℝ} (h0 : 0 ≤ B) (h1 : B ≤ 943/10000) :
+    0 ≤ 25311/100000 - 694/1000 * B -
+      (63/100 - 137/100 * B) * (37711881/400000000 + 6141/20000 * (1 - B)) := by
   nlinarith [mul_nonneg h0 (sub_nonneg.2 h1)]
 
 set_option maxHeartbeats 1000000 in
 /-- The numerical part of Sections 5.1–5.2. -/
 theorem s5_core_num {B p β σ s' T3 s E pfy hx' hy' ha' MOM b0n EX NEG Hn : ℝ}
-    (hB0 : 0 ≤ B) (hBE : B ≤ E) (hE : E ≤ 94/1000) (hs : 867/1250 ≤ s)
-    (hK : 366/100 + 558/1000 * B ≤ hx' - ha')
-    (hgap : 5 ≤ 1 / pfy → 1197/10000 * (1 / pfy) + 44/100 ≤ Hn - hy')
-    (hp : p ≤ 383/1250) (hp0 : 0 ≤ p)
+    (hB0 : 0 ≤ B) (hBE : B ≤ E) (hE : E ≤ 943/10000) (hs : 13859/20000 ≤ s)
+    (hK : 3648/1000 + 556/1000 * B ≤ hx' - ha')
+    (hgap : 5 ≤ 1 / pfy → 11858/100000 * (1 / pfy) + 44/100 ≤ Hn - hy')
+    (hp : p ≤ 6141/20000) (hp0 : 0 ≤ p)
     (hβpos : 0 < β) (hF1 : β ≤ (1 - σ) * pfy) (hF2 : (1 - σ) * pfy ≤ b0n)
     (h1B : 0 < 1 - B) (hbc : b0n / (1 - B) * EX ≤ p) (hEX0 : 0 ≤ EX)
     (hneg : NEG ≤ p * (p / β))
@@ -637,7 +637,7 @@ theorem s5_core_num {B p β σ s' T3 s E pfy hx' hy' ha' MOM b0n EX NEG Hn : ℝ
     (h63 : (hy' - ha') * pfy ≤ 1)
     (hfirst : s ≤ s' + pfy) (hthird : T3 ≤ (1 - s') ^ 2) (hσ3 : σ ≤ T3)
     (hs'1 : s' ≤ 1) (hσ0 : 0 ≤ σ) (hpfy : 0 < pfy) :
-    hx' + 654/1000 + 15/10 * B + (636/1000 - 137/100 * B) * (hx' - ha' + B) ≤ Hn := by
+    hx' + 654/1000 + 15/10 * B + (63/100 - 137/100 * B) * (hx' - ha' + B) ≤ Hn := by
   -- `D = (1 - σ) p_y`
   have hD : 0 < (1 - σ) * pfy := lt_of_lt_of_le hβpos hF1
   have h1σ : 0 < 1 - σ := by
@@ -674,23 +674,23 @@ theorem s5_core_num {B p β σ s' T3 s E pfy hx' hy' ha' MOM b0n EX NEG Hn : ℝ
   have hNEG : NEG ≤ p * p * z := by
     have : p * (p / β) = p * p * z := by rw [hz]; ring
     linarith
-  have hp2 : p * p ≤ 146689/1562500 := by
-    have := mul_le_mul hp hp hp0 (by norm_num : (0 : ℝ) ≤ 383/1250)
+  have hp2 : p * p ≤ 37711881/400000000 := by
+    have := mul_le_mul hp hp hp0 (by norm_num : (0 : ℝ) ≤ 6141/20000)
     linarith
-  have h25' : hx' - ha' + B ≤ 383/1250 * (1 - B) * v + 146689/1562500 * z := by
+  have h25' : hx' - ha' + B ≤ 6141/20000 * (1 - B) * v + 37711881/400000000 * z := by
     have h1 := mul_le_mul_of_nonneg_right hp (mul_nonneg h1B.le hv0.le)
-    have h2 : p * p * z ≤ 146689/1562500 * z := mul_le_mul_of_nonneg_right hp2 hz0.le
+    have h2 : p * p * z ≤ 37711881/400000000 * z := mul_le_mul_of_nonneg_right hp2 hz0.le
     linarith
   -- (26)
-  have h26' : (14665/100000 - 694/1000 * B + B ^ 2 / 2) * z + 3468/10000 + 15/10 * B ≤
+  have h26' : (14581/100000 - 694/1000 * B + B ^ 2 / 2) * z + 346475/1000000 + 15/10 * B ≤
       hy' - hx' := by
     rw [← hz] at hmom
-    have hu1 : 867/1250 - B ≤ 1 - B - p := by linarith
-    have hu2 : 0 ≤ 867/1250 - B := by linarith
-    have hsq : (867/1250 - B) ^ 2 ≤ (1 - B - p) ^ 2 := pow_le_pow_left₀ hu2 hu1 2
-    have hzsq : z / 2 * (867/1250 - B) ^ 2 ≤ z / 2 * (1 - B - p) ^ 2 :=
+    have hu1 : 13859/20000 - B ≤ 1 - B - p := by linarith
+    have hu2 : 0 ≤ 13859/20000 - B := by linarith
+    have hsq : (13859/20000 - B) ^ 2 ≤ (1 - B - p) ^ 2 := pow_le_pow_left₀ hu2 hu1 2
+    have hzsq : z / 2 * (13859/20000 - B) ^ 2 ≤ z / 2 * (1 - B - p) ^ 2 :=
       mul_le_mul_of_nonneg_left hsq (by positivity)
-    have hpz : p * p * z ≤ 146689/1562500 * z := mul_le_mul_of_nonneg_right hp2 hz0.le
+    have hpz : p * p * z ≤ 37711881/400000000 * z := mul_le_mul_of_nonneg_right hp2 hz0.le
     have hzB : 0 ≤ z * B := mul_nonneg hz0.le hB0
     linarith
   -- `μ > 5`
@@ -699,50 +699,58 @@ theorem s5_core_num {B p β σ s' T3 s E pfy hx' hy' ha' MOM b0n EX NEG Hn : ℝ
     have e : (hy' - ha') * pfy * μ = hy' - ha' := by
       rw [mul_assoc, mul_comm pfy μ, hμp, mul_one]
     linarith
-  have hzH : hx' - ha' + B ≤ 401/1000 * z := by
-    have h1 : (1 - B) * v ≤ z := by linarith [mul_nonneg hB0 hv0.le]
+  have hzH : hx' - ha' + B ≤ (6141/20000 * (1 - B) + 37711881/400000000) * z := by
+    have h1 : (1 - B) * v ≤ (1 - B) * z := mul_le_mul_of_nonneg_left hzv h1B.le
     linarith
-  have hc1 : 0 ≤ 14345/100000 - 614/1000 * B := by linarith
-  have hB2 : (14345/100000 - 614/1000 * B) * z ≤ (14665/100000 - 694/1000 * B + B ^ 2 / 2) * z := by
+  have hfac : (6141/20000 * (1 - B) + 37711881/400000000) * (1 + 76/100 * B) ≤ 4014/10000 := by
+    linarith [mul_nonneg hB0 hB0]
+  have hK' : 3648/1000 + 1556/1000 * B ≤ hx' - ha' + B := by linarith
+  have h76 : (0:ℝ) ≤ 1 + 76/100 * B := by linarith
+  have hP1 := mul_le_mul_of_nonneg_right hzH h76
+  have hP2 := mul_le_mul_of_nonneg_right hfac hz0.le
+  have hP3 := mul_le_mul_of_nonneg_right hK' h76
+  have hz4 : 3648/1000 + 4328/1000 * B ≤ 4014/10000 * z := by
+    linarith [mul_nonneg hB0 hB0]
+  have hc1 : 0 ≤ 14261/100000 - 614/1000 * B := by linarith
+  have hB2 : (14261/100000 - 614/1000 * B) * z ≤ (14581/100000 - 694/1000 * B + B ^ 2 / 2) * z := by
     have := mul_nonneg (sq_nonneg (B - 8/100)) hz0.le
     nlinarith
-  have hA1 := mul_le_mul_of_nonneg_left hzH hc1
-  have hA2 := mul_le_mul_of_nonneg_right hK (show 0 ≤ 54445/100000 - 614/1000 * B by linarith)
-  have hBB := mul_nonneg hB0 (show 0 ≤ 94/1000 - B by linarith)
+  have hA1 := mul_le_mul_of_nonneg_left hz4 hc1
+  have hBB := mul_nonneg hB0 (show 0 ≤ 943/10000 - B by linarith)
   have hμ5 : 5 < μ := by linarith
   -- Section 5.2: `σ ≤ (q + 1/μ)²`
   have hpf2 : pfy < 2/10 := by
     have := mul_pos (sub_pos.2 hμ5) hpfy
     linarith
-  have hs'b : 1 - s' ≤ 383/1250 + pfy := by linarith
+  have hs'b : 1 - s' ≤ 6141/20000 + pfy := by linarith
   have hs'0 : 0 ≤ 1 - s' := by linarith
-  have hσb : σ ≤ (383/1250 + pfy) ^ 2 := by
+  have hσb : σ ≤ (6141/20000 + pfy) ^ 2 := by
     have := pow_le_pow_left₀ hs'0 hs'b 2
     linarith
   have e1 : pfy * pfy * μ = pfy := by rw [mul_assoc, mul_comm pfy μ, hμp, mul_one]
-  have hσμ : (σ - 94/1000) * μ ≤ 8128/10000 := by
-    have := mul_le_mul_of_nonneg_right (show σ - 94/1000 ≤ (383/1250 + pfy) ^ 2 - 94/1000 by
+  have hσμ : (σ - 943/10000) * μ ≤ 8141/10000 := by
+    have := mul_le_mul_of_nonneg_right (show σ - 943/10000 ≤ (6141/20000 + pfy) ^ 2 - 943/10000 by
       linarith) hμ0.le
     linarith
-  have h1σ' : 7435/10000 ≤ 1 - σ := by
+  have h1σ' : 7429/10000 ≤ 1 - σ := by
     have := mul_le_mul_of_nonneg_left hpf2.le hpfy.le
     linarith
-  have hσv : (σ - 94/1000) * v ≤ 11/10 := by
-    by_cases hc : σ ≤ 94/1000
+  have hσv : (σ - 943/10000) * v ≤ 11/10 := by
+    by_cases hc : σ ≤ 943/10000
     · have := mul_le_mul_of_nonneg_right hc hv0.le
       linarith
     · push_neg at hc
-      have e2 : (σ - 94/1000) * v * (1 - σ) = (σ - 94/1000) * μ := by rw [← hvμ]; ring
+      have e2 : (σ - 943/10000) * v * (1 - σ) = (σ - 943/10000) * μ := by rw [← hvμ]; ring
       have h3 := mul_le_mul_of_nonneg_left h1σ'
-        (show 0 ≤ (σ - 94/1000) * v from mul_nonneg (by linarith) hv0.le)
+        (show 0 ≤ (σ - 943/10000) * v from mul_nonneg (by linarith) hv0.le)
       linarith
   -- the gap after `y`
   rw [← hμ] at hgap
   have hg := hgap hμ5.le
   -- assembly
-  have hC : 0 ≤ 636/1000 - 137/100 * B := by linarith
+  have hC : 0 ≤ 63/100 - 137/100 * B := by linarith
   have hCH := mul_le_mul_of_nonneg_left h25' hC
-  have hf1 : 0 ≤ 14665/100000 - 694/1000 * B - 146689/1562500 * (636/1000 - 137/100 * B) := by
+  have hf1 : 0 ≤ 14581/100000 - 694/1000 * B - 37711881/400000000 * (63/100 - 137/100 * B) := by
     linarith
   have hf2 := s5_f2 hB0 (hBE.trans hE)
   have hA3 := mul_nonneg hf1 (sub_nonneg.2 hzv)
@@ -755,13 +763,13 @@ theorem s5_core (I : Inputs) (P : FP α) {a x y z : α}
     (ha : P.IsMin a) (hx : x ∈ P.S) (hy : y ∈ P.S) (hz : z ∈ P.S)
     (hby : P.below y = {a}) (hxy : x ≠ y) (hxa : x ≠ a) (hay : a ≠ y)
     (hzx : P.lt z x) (hnyx : ¬ P.lt y x)
-    (hp : P.prec y x ≤ 383/1250)
-    (hE : P.Pr (fun w => 3 ≤ rk w a) ≤ 94/1000)
-    (hs : 867/1250 ≤ P.Pr (fun w => w.head? = some a))
-    (hK : 366/100 + 558/1000 * P.prec x a ≤ P.h x - P.h a)
-    {Hn : ℝ} (hgap : 5 ≤ 1 / P.pf y → 1197/10000 * (1 / P.pf y) + 44/100 ≤ Hn - P.h y) :
+    (hp : P.prec y x ≤ 6141/20000)
+    (hE : P.Pr (fun w => 3 ≤ rk w a) ≤ 943/10000)
+    (hs : 13859/20000 ≤ P.Pr (fun w => w.head? = some a))
+    (hK : 3648/1000 + 556/1000 * P.prec x a ≤ P.h x - P.h a)
+    {Hn : ℝ} (hgap : 5 ≤ 1 / P.pf y → 11858/100000 * (1 / P.pf y) + 44/100 ≤ Hn - P.h y) :
     P.h x + 654/1000 + 15/10 * P.prec x a +
-      (636/1000 - 137/100 * P.prec x a) * (P.h x - P.h a + P.prec x a) ≤ Hn := by
+      (63/100 - 137/100 * P.prec x a) * (P.h x - P.h a + P.prec x a) ≤ Hn := by
   have haS := ha.1
   have hnxy : ¬ P.lt x y := by
     intro h
@@ -954,7 +962,7 @@ variable {P : FP α} {I : Inputs} {L : P.Lab}
 theorem s5_eq20 (hS : P.S45 I L) {j k m : ℕ} (hj : j ∈ P.TL L) (hk : k ∈ P.TL L)
     (hm : m ∈ P.TL L) (hjk : j < k) (hjm : j ≠ m) (hkm : k ≠ m) :
     P.pf (L.v k) * (1 + P.r12 L + (1 + 2 * P.r12 L * (1 - P.pf (L.v 2))) * P.pf (L.v m))
-      ≤ 383/1250 := by
+      ≤ 6141/20000 := by
   obtain ⟨⟨hj1, hjn⟩, -⟩ := s5_TL hj
   obtain ⟨⟨hk1, hkn⟩, -⟩ := s5_TL hk
   obtain ⟨⟨hm1, hmn⟩, -⟩ := s5_TL hm
@@ -1004,7 +1012,7 @@ theorem s5_eq20 (hS : P.S45 I L) {j k m : ℕ} (hj : j ∈ P.TL L) (hk : k ∈ P
     exact ⟨fun h => h.2, fun h => ⟨hC w hw, h⟩⟩
   rw [hb0] at hbc
   have hp : P.Pr (fun w => (rk w (L.v 1) < rk w (L.v j) ∧ rk w (L.v 1) < rk w (L.v k)) ∧
-      rk w (L.v k) < rk w (L.v j)) ≤ 383/1250 := by
+      rk w (L.v k) < rk w (L.v j)) ≤ 6141/20000 := by
     refine le_trans (P.Pr_mono ?_) (L.minority I hS.hHQ hj1 hjk hkn)
     intro w _ h
     exact h.2
@@ -1102,15 +1110,15 @@ theorem s5_eq20 (hS : P.S45 I L) {j k m : ℕ} (hj : j ∈ P.TL L) (hk : k ∈ P
 theorem s5_W (hS : P.S45 I L) {j k m : ℕ} (hj : j ∈ P.TL L) (hk : k ∈ P.TL L)
     (hm : m ∈ P.TL L) (hjk : j < k) (hjm : j ≠ m) (hkm : k ≠ m) {b0 : ℝ} (hb00 : 0 ≤ b0)
     (hb0 : b0 ≤ P.pf (L.v m)) :
-    (1 + P.r12 L + b0 * (1 + 13872/10000 * P.r12 L)) / (383/1250) ≤ 1 / P.pf (L.v k) := by
+    (1 + P.r12 L + b0 * (1 + 13859/10000 * P.r12 L)) / (6141/20000) ≤ 1 / P.pf (L.v k) := by
   have h20 := s5_eq20 hS hj hk hm hjk hjm hkm
   have ht := hS.t_le
   have hr0 : 0 ≤ P.r12 L := P.Pr_nonneg _
   obtain ⟨⟨hk1, hkn⟩, -⟩ := s5_TL hk
   have hpk := P.pf_pos (L.mem k hk1 hkn)
-  have e1 : 0 ≤ 2 * P.r12 L * (1 - P.pf (L.v 2)) - 13872/10000 * P.r12 L := by
-    nlinarith [mul_nonneg hr0 (show 0 ≤ 6128/10000 - 2 * P.pf (L.v 2) by linarith)]
-  have h1 : (1 + 13872/10000 * P.r12 L) * b0 ≤
+  have e1 : 0 ≤ 2 * P.r12 L * (1 - P.pf (L.v 2)) - 13859/10000 * P.r12 L := by
+    nlinarith [mul_nonneg hr0 (show 0 ≤ 6141/10000 - 2 * P.pf (L.v 2) by linarith)]
+  have h1 : (1 + 13859/10000 * P.r12 L) * b0 ≤
       (1 + 2 * P.r12 L * (1 - P.pf (L.v 2))) * P.pf (L.v m) := by
     have e2 := mul_le_mul_of_nonneg_left hb0
       (show 0 ≤ 1 + 2 * P.r12 L * (1 - P.pf (L.v 2)) by linarith)
@@ -1138,16 +1146,16 @@ theorem s5_gapTop (hS : P.S45 I L) {i : ℕ} (hi1 : 1 ≤ i) (hi : i ≤ P.S.car
   rwa [L.H_of_le hi1 hi] at this
 
 theorem s5_Hsub (hS : P.S45 I L) {i j : ℕ} (hi1 : 1 ≤ i) (hij : i ≤ j) (hj : j ≤ P.S.card) :
-    8148/10000 * ((j : ℝ) - i) ≤ P.h (L.v j) - P.h (L.v i) := by
+    8112/10000 * ((j : ℝ) - i) ≤ P.h (L.v j) - P.h (L.v i) := by
   have := L.H_sub_ge I hS.hHQ hij (by omega)
   rwa [L.H_of_le (by omega) hj, L.H_of_le hi1 (by omega)] at this
 
 /-- Display (24) in terms of labels: `x = l - 1`, `y = l`. -/
 theorem s5_lab (hS : P.S45 I L) {m : ℕ} (hm : m ∈ P.TL L) (hm6 : 6 ≤ m)
-    (hK : 366/100 + 558/1000 * (P.pf (L.v 2) - P.r12 L) ≤ P.h (L.v (m - 1)) - P.h (L.v 1)) :
+    (hK : 3648/1000 + 556/1000 * (P.pf (L.v 2) - P.r12 L) ≤ P.h (L.v (m - 1)) - P.h (L.v 1)) :
     ∃ B : ℝ, 0 ≤ B ∧ B ≤ P.pf (L.v 2) - P.r12 L ∧
       P.h (L.v (m - 1)) + 654/1000 + 15/10 * B +
-        (636/1000 - 137/100 * B) * (P.h (L.v (m - 1)) - P.h (L.v 1) + B) ≤ L.H (m + 1) := by
+        (63/100 - 137/100 * B) * (P.h (L.v (m - 1)) - P.h (L.v 1) + B) ≤ L.H (m + 1) := by
   obtain ⟨⟨hm1, hmn⟩, hby⟩ := s5_TL hm
   have hn := hS.hn
   have ha : L.v 1 ∈ P.S := L.mem 1 le_rfl (by omega)
@@ -1176,10 +1184,10 @@ theorem s5_lab (hS : P.S45 I L) {m : ℕ} (hm : m ∈ P.TL L) (hm6 : 6 ≤ m)
   have ht := hS.t_le
   have hrge := hS.r_ge
   have ht0 : 0 ≤ P.pf (L.v 2) := P.Pr_nonneg _
-  have hE : P.Pr (fun w => 3 ≤ rk w (L.v 1)) ≤ 94/1000 := by
+  have hE : P.Pr (fun w => 3 ≤ rk w (L.v 1)) ≤ 943/10000 := by
     rw [hE3]
     nlinarith
-  have hs : 867/1250 ≤ P.Pr (fun w => w.head? = some (L.v 1)) := by
+  have hs : 13859/20000 ≤ P.Pr (fun w => w.head? = some (L.v 1)) := by
     rw [← P.pf_of_min hamin, hS.pf1_eq]
     linarith
   have hBE : P.prec (L.v (m - 1)) (L.v 1) ≤ P.Pr (fun w => 3 ≤ rk w (L.v 1)) := by
@@ -1195,36 +1203,36 @@ theorem s5_lab (hS : P.S45 I L) {m : ℕ} (hm : m ∈ P.TL L) (hm6 : 6 ≤ m)
     (by linarith) hgap
 
 /-- The final numerical step of Section 5.3. -/
-theorem s5_fin {hx ha B E X Hn : ℝ} (hB0 : 0 ≤ B) (hBE : B ≤ E) (hE : E ≤ 94/1000)
-    (hX : X ≤ hx) (hha : ha ≤ 13064/10000 + 1442/1000 * E)
-    (hK : 366/100 ≤ X - 13064/10000 - 1442/1000 * E)
-    (hG : hx + 654/1000 + 15/10 * B + (636/1000 - 137/100 * B) * (hx - ha + B) ≤ Hn) :
-    X + 654/1000 + 15/10 * E + (636/1000 - 137/100 * E) * (X - 13064/10000 - 442/1000 * E) ≤
+theorem s5_fin {hx ha B E X Hn : ℝ} (hB0 : 0 ≤ B) (hBE : B ≤ E) (hE : E ≤ 943/10000)
+    (hX : X ≤ hx) (hha : ha ≤ 130705/100000 + 1444/1000 * E)
+    (hK : 3648/1000 ≤ X - 130705/100000 - 1444/1000 * E)
+    (hG : hx + 654/1000 + 15/10 * B + (63/100 - 137/100 * B) * (hx - ha + B) ≤ Hn) :
+    X + 654/1000 + 15/10 * E + (63/100 - 137/100 * E) * (X - 130705/100000 - 444/1000 * E) ≤
       Hn := by
-  have hC : 0 ≤ 636/1000 - 137/100 * B := by linarith
-  have h1 := mul_nonneg hC (show 0 ≤ (hx - ha) - (X - 13064/10000 - 1442/1000 * E) by linarith)
+  have hC : 0 ≤ 63/100 - 137/100 * B := by linarith
+  have h1 := mul_nonneg hC (show 0 ≤ (hx - ha) - (X - 130705/100000 - 1444/1000 * E) by linarith)
   have h2 := mul_nonneg (show 0 ≤ E - B by linarith)
-    (show 0 ≤ 137/100 * ((X - 13064/10000 - 1442/1000 * E) + B + E) - 2136/1000 by linarith)
+    (show 0 ≤ 137/100 * ((X - 130705/100000 - 1444/1000 * E) + B + E) - 213/100 by linarith)
   nlinarith
 
 
-theorem s5_numB {E Hn : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 94/1000)
-    (h : (4975/1000 + 2 * E) + 654/1000 + 15/10 * E +
-      (636/1000 - 137/100 * E) * ((4975/1000 + 2 * E) - 13064/10000 - 442/1000 * E) ≤ Hn) :
-    6 + 1812/1000 ≤ Hn := by
+theorem s5_numB {E Hn : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 943/10000)
+    (h : (4956/1000 + 2 * E) + 654/1000 + 15/10 * E +
+      (63/100 - 137/100 * E) * ((4956/1000 + 2 * E) - 130705/100000 - 444/1000 * E) ≤ Hn) :
+    6 + 1782/1000 ≤ Hn := by
   nlinarith [mul_nonneg hE0 (sub_nonneg.2 hE)]
 
-theorem s5_numC {E Hn : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 94/1000)
-    (h : (556/100 + 254/100 * E) + 654/1000 + 15/10 * E +
-      (636/1000 - 137/100 * E) * ((556/100 + 254/100 * E) - 13064/10000 - 442/1000 * E) ≤ Hn) :
-    7 + 1812/1000 ≤ Hn := by
+theorem s5_numC {E Hn : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 943/10000)
+    (h : (5539/1000 + 254/100 * E) + 654/1000 + 15/10 * E +
+      (63/100 - 137/100 * E) * ((5539/1000 + 254/100 * E) - 130705/100000 - 444/1000 * E) ≤ Hn) :
+    7 + 1782/1000 ≤ Hn := by
   nlinarith [mul_nonneg hE0 (sub_nonneg.2 hE)]
 
-theorem s5_numD {E Hn l : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 94/1000) (hl : 8 ≤ l)
-    (h : (62356/10000 + 3 * E + 8148/10000 * (l - 8)) + 654/1000 + 15/10 * E +
-      (636/1000 - 137/100 * E) *
-        ((62356/10000 + 3 * E + 8148/10000 * (l - 8)) - 13064/10000 - 442/1000 * E) ≤ Hn) :
-    l + 1812/1000 ≤ Hn := by
+theorem s5_numD {E Hn l : ℝ} (hE0 : 0 ≤ E) (hE : E ≤ 943/10000) (hl : 8 ≤ l)
+    (h : (62137/10000 + 3 * E + 8112/10000 * (l - 8)) + 654/1000 + 15/10 * E +
+      (63/100 - 137/100 * E) *
+        ((62137/10000 + 3 * E + 8112/10000 * (l - 8)) - 130705/100000 - 444/1000 * E) ≤ Hn) :
+    l + 1782/1000 ≤ Hn := by
   nlinarith [mul_nonneg hE0 (sub_nonneg.2 hE), mul_nonneg (sub_nonneg.2 hE) (sub_nonneg.2 hl),
     mul_nonneg hE0 (sub_nonneg.2 hl)]
 
@@ -1239,13 +1247,13 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
   have hj3 := (hS.TL_ge3 hj).1
   have hHQ := hS.hHQ
   have h11 : ∀ i, 1 ≤ i → i ≤ P.S.card →
-      P.h (L.v i) < i + 812/1000 ∧ (i : ℝ) - 812/1000 < P.h (L.v i) := by
+      P.h (L.v i) < i + 782/1000 ∧ (i : ℝ) - 782/1000 < P.h (L.v i) := by
     intro i h1 h2
     have := hS.h11 i h1 h2
     rw [L.H_of_le h1 h2] at this
     obtain ⟨h3, h4⟩ := abs_lt.1 this
     exact ⟨by linarith, by linarith⟩
-  have hcontra : ∀ i, i ≤ P.S.card → (i : ℝ) + 1812/1000 ≤ L.H (i + 1) → False := by
+  have hcontra : ∀ i, i ≤ P.S.card → (i : ℝ) + 1782/1000 ≤ L.H (i + 1) → False := by
     intro i hi h
     rcases lt_or_eq_of_le hi with hlt | heq
     · have := (h11 (i + 1) (by omega) hlt).1
@@ -1273,16 +1281,16 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
     nlinarith [mul_pos (show (0:ℝ) < P.pf (L.v 2) - 2/10 by linarith)
       (show (0:ℝ) < 8/10 - P.pf (L.v 2) by linarith)]
   have hE0 : 0 ≤ P.pf (L.v 2) - P.r12 L := by linarith
-  have hE94 : P.pf (L.v 2) - P.r12 L ≤ 94/1000 := by
-    nlinarith [mul_le_mul ht ht ht0.le (by norm_num : (0:ℝ) ≤ 383/1250)]
-  have hh1 : P.h (L.v 1) ≤ 13064/10000 + 1442/1000 * (P.pf (L.v 2) - P.r12 L) := by
+  have hE94 : P.pf (L.v 2) - P.r12 L ≤ 943/10000 := by
+    nlinarith [mul_le_mul ht ht ht0.le (by norm_num : (0:ℝ) ≤ 6141/20000)]
+  have hh1 : P.h (L.v 1) ≤ 130705/100000 + 1444/1000 * (P.pf (L.v 2) - P.r12 L) := by
     have hs : 0 < 1 - P.pf (L.v 2) := by linarith
     have : (P.pf (L.v 2) - P.r12 L) / (1 - P.pf (L.v 2)) ≤
-        1442/1000 * (P.pf (L.v 2) - P.r12 L) := by
+        1444/1000 * (P.pf (L.v 2) - P.r12 L) := by
       rw [div_le_iff₀ hs]
-      nlinarith [mul_nonneg hE0 (show (0:ℝ) ≤ 1442/1000 * (1 - P.pf (L.v 2)) - 1 by linarith)]
+      nlinarith [mul_nonneg hE0 (show (0:ℝ) ≤ 1444/1000 * (1 - P.pf (L.v 2)) - 1 by linarith)]
     linarith
-  have hh2 : 21616/10000 + 3 * (383/1250 - P.r12 L) ≤ P.h (L.v 2) := by linarith
+  have hh2 : 21577/10000 + 3 * (6141/20000 - P.r12 L) ≤ P.h (L.v 2) := by linarith
   have hbl_bound : 1 / P.pf (L.v l) < 2 * l - 137/100 := by
     have hw := P.w_ge (L.mem l hl1 hln)
     rw [s5_w_single hbl] at hw
@@ -1298,14 +1306,14 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
     have hpl : 94/1000 ≤ P.pf (L.v 6) := by linarith
     have hW := s5_W hS hj hk hl hjk (by omega) (by omega) (b0 := 94/1000) (by norm_num) hpl
     have hμ5 : 4 ≤ 1 / P.pf (L.v 5) := by
-      have : (4:ℝ) ≤ (1 + P.r12 L + 94/1000 * (1 + 13872/10000 * P.r12 L)) / (383/1250) := by
+      have : (4:ℝ) ≤ (1 + P.r12 L + 94/1000 * (1 + 13859/10000 * P.r12 L)) / (6141/20000) := by
         rw [le_div_iff₀ (by norm_num)]
         linarith
       linarith
     have g45 := (s5_gapR hS (i := 4) (j := 5) rfl (by norm_num) (by omega)).2.1 hμ5
     have hs24 := s5_Hsub hS (i := 2) (j := 4) (by norm_num) (by norm_num) (by omega)
     push_cast at hs24
-    have hx5 : 4753/1000 + 254/100 * (383/1250 - P.r12 L) ≤ P.h (L.v 5) := by linarith
+    have hx5 : 4736/1000 + 254/100 * (6141/20000 - P.r12 L) ≤ P.h (L.v 5) := by linarith
     have m5 := L.mem 5 (by norm_num) (by omega)
     have m6 := L.mem 6 (by norm_num) hln
     have hne56 : L.v 5 ≠ L.v 6 := fun he => by
@@ -1317,10 +1325,10 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
     have hb4' := le_trans (le_add_of_nonneg_right (by positivity)) hb4
     have hb6' := le_trans (le_add_of_nonneg_right (by positivity)) hb6
     have hib := one_div_le_one_div_of_le hbpos hble
-    have e1 : (383/1250 : ℝ) ^ 2 / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1) =
-        146689/1562500 * (1 / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1)) := by ring
-    have e2 : (14665/100000 : ℝ) / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1) =
-        14665/100000 * (1 / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1)) := by ring
+    have e1 : (6141/20000 : ℝ) ^ 2 / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1) =
+        37711881/400000000 * (1 / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1)) := by ring
+    have e2 : (14581/100000 : ℝ) / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1) =
+        14581/100000 * (1 / P.Pr (fun w => rk w (L.v 6) = rk w (L.v 5) + 1)) := by ring
     rw [e1] at hb4' hb5
     rw [e2] at hb6'
     have hμ6 : 6 ≤ 1 / P.pf (L.v 6) := by linarith
@@ -1335,7 +1343,7 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
     have hpl : 94/1000 ≤ P.pf (L.v 6) := by linarith
     have hW := s5_W hS hj hk hl hjk (by omega) (by omega) (b0 := 94/1000) (by norm_num) hpl
     have hμ4 : 4 ≤ 1 / P.pf (L.v 4) := by
-      have : (4:ℝ) ≤ (1 + P.r12 L + 94/1000 * (1 + 13872/10000 * P.r12 L)) / (383/1250) := by
+      have : (4:ℝ) ≤ (1 + P.r12 L + 94/1000 * (1 + 13859/10000 * P.r12 L)) / (6141/20000) := by
         rw [le_div_iff₀ (by norm_num)]
         linarith
       linarith
@@ -1348,13 +1356,13 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
       (L.mono 3 4 (by norm_num) (by norm_num) (by omega)) (hbk.trans hbj.symm).subset
     have hb6' := le_trans (le_add_of_nonneg_right (by positivity)) hb6
     have hib := one_div_le_one_div_of_le hbpos hble
-    have e2 : (14665/100000 : ℝ) / P.Pr (fun w => rk w (L.v 4) = rk w (L.v 3) + 1) =
-        14665/100000 * (1 / P.Pr (fun w => rk w (L.v 4) = rk w (L.v 3) + 1)) := by ring
+    have e2 : (14581/100000 : ℝ) / P.Pr (fun w => rk w (L.v 4) = rk w (L.v 3) + 1) =
+        14581/100000 * (1 / P.Pr (fun w => rk w (L.v 4) = rk w (L.v 3) + 1)) := by ring
     rw [e2] at hb6'
     have g45 := (s5_gapL hS (i := 4) (j := 5) rfl (by norm_num) (by omega)).2.1 hμ4
     have hs23 := s5_Hsub hS (i := 2) (j := 3) (by norm_num) (by norm_num) (by omega)
     push_cast at hs23
-    have hX : 4975/1000 + 2 * (P.pf (L.v 2) - P.r12 L) ≤ P.h (L.v 5) := by linarith
+    have hX : 4956/1000 + 2 * (P.pf (L.v 2) - P.r12 L) ≤ P.h (L.v 5) := by linarith
     obtain ⟨B, hB0, hBE, hG⟩ := s5_lab hS hl (by norm_num)
       (by show _ ≤ P.h (L.v 5) - _; linarith)
     rw [show (6:ℕ) - 1 = 5 from rfl] at hG
@@ -1368,7 +1376,7 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
     have hk4 : 4 ≤ k := by omega
     have hW := s5_W hS hj hk hl hjk (by omega) (by omega) (b0 := 79/1000) (by norm_num) hpl
     have hμk : 4 ≤ 1 / P.pf (L.v k) := by
-      have : (4:ℝ) ≤ (1 + P.r12 L + 79/1000 * (1 + 13872/10000 * P.r12 L)) / (383/1250) := by
+      have : (4:ℝ) ≤ (1 + P.r12 L + 79/1000 * (1 + 13859/10000 * P.r12 L)) / (6141/20000) := by
         rw [le_div_iff₀ (by norm_num)]
         linarith
       linarith
@@ -1381,7 +1389,7 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
       ring
     rw [ek] at hsA
     push_cast at hsA hsB
-    have hX : 556/100 + 254/100 * (P.pf (L.v 2) - P.r12 L) ≤ P.h (L.v 6) := by linarith
+    have hX : 5539/1000 + 254/100 * (P.pf (L.v 2) - P.r12 L) ≤ P.h (L.v 6) := by linarith
     obtain ⟨B, hB0, hBE, hG⟩ := s5_lab hS hl (by norm_num)
       (by show _ ≤ P.h (L.v 6) - _; linarith)
     rw [show (7:ℕ) - 1 = 6 from rfl] at hG
@@ -1398,7 +1406,7 @@ theorem s5_proof (hS : P.S45 I L) {j k l : ℕ}
       ring
     rw [el] at hsA
     push_cast at hsA
-    have hX : 62356/10000 + 3 * (P.pf (L.v 2) - P.r12 L) + 8148/10000 * ((l : ℝ) - 8) ≤
+    have hX : 62137/10000 + 3 * (P.pf (L.v 2) - P.r12 L) + 8112/10000 * ((l : ℝ) - 8) ≤
         P.h (L.v (l - 1)) := by linarith
     obtain ⟨B, hB0, hBE, hG⟩ := s5_lab hS hl (by omega) (by linarith)
     have hfin := s5_fin hB0 hBE hE94 hX hh1 (by linarith) hG

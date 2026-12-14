@@ -3,7 +3,7 @@ import OneThird.Prefix
 import OneThird.NumC
 
 /-!
-# Section 2: the displacement bound (11), `|h_i - i| < 0.836`
+# Section 2: the displacement bound (11), `|h_i - i| < 0.814`
 
 Weighted count on an ideal (Bai–Chan Lemma 8.2, from Lemma 8.1), the stopping count (8)
 and the estimate (9); the numerical part is `displacement_numeric`.
@@ -740,6 +740,147 @@ theorem bc82 (I : Inputs) {Iset : Finset α} (hI : P.IsIdeal Iset) (hne : Iset.N
   rw [e1, hsum, hcard] at hmain
   linarith
 
+/-- The slack `s_J` of Bai–Chan (8.1) at a cut `J`, for the ideal `I`:
+`ρ_J(P \ I) - Σ_{a ∈ I} (λ_a 1_{a ∈ J} - ρ_J(a))_+`. -/
+noncomputable def slack (Iset J : Finset α) : ℝ :=
+  P.rho J (P.S \ Iset) -
+    ∑ a ∈ Iset, max ((if a ∈ J then P.lam Iset a else 0) - P.rho J {a}) 0
+
+/-- `𝒮 = Σ_{k=1}^n E s_{J_k}`. -/
+noncomputable def Slk (Iset : Finset α) : ℝ :=
+  ∑ k ∈ Finset.range P.S.card, P.Ex (fun l => P.slack Iset (l.take (k + 1)).toFinset)
+
+/-- One term of the slack, rewritten. -/
+private theorem slack_term (Iset J : Finset α) (a : α) :
+    max ((if a ∈ J then P.lam Iset a else 0) - P.rho J {a}) 0 =
+      P.lam Iset a * (if a ∈ J then 1 else 0) - min (P.lam Iset a) (P.rho J {a}) := by
+  have hla := P.lam_nonneg Iset a
+  have hr := P.rho_nonneg J {a}
+  by_cases haJ : a ∈ J
+  · simp only [haJ, if_true, mul_one]
+    rcases le_total (P.lam Iset a) (P.rho J {a}) with h | h
+    · rw [min_eq_left h, max_eq_right (by linarith)]
+      ring
+    · rw [min_eq_right h, max_eq_left (by linarith)]
+  · have h0 : P.rho J {a} = 0 := by
+      rcases lt_or_eq_of_le hr with hpos | h0
+      · exact absurd (P.max_of_rho_pos hpos).1 haJ
+      · exact h0.symm
+    simp only [haJ, if_false, h0, mul_zero, min_eq_right hla]
+    norm_num
+
+private theorem slack_eq (Iset J : Finset α) :
+    P.slack Iset J = P.rho J (P.S \ Iset) -
+      (∑ a ∈ Iset, P.lam Iset a * (if a ∈ J then 1 else 0) -
+        ∑ a ∈ Iset, min (P.lam Iset a) (P.rho J {a})) := by
+  unfold slack
+  rw [Finset.sum_congr rfl (fun a _ => P.slack_term Iset J a), Finset.sum_sub_distrib]
+
+/-- Bai–Chan (8.1): the slack is nonnegative at every ideal. -/
+theorem slack_nonneg (I : Inputs) {Iset J : Finset α} (hI : P.IsIdeal Iset)
+    (hne : Iset.Nonempty) (hJ : P.IsIdeal J) : 0 ≤ P.slack Iset J := by
+  rw [P.slack_eq]
+  have := P.weighted_ineq I hI hJ
+  linarith
+
+theorem Slk_nonneg (I : Inputs) {Iset : Finset α} (hI : P.IsIdeal Iset) (hne : Iset.Nonempty) :
+    0 ≤ P.Slk Iset := by
+  unfold Slk
+  apply Finset.sum_nonneg
+  intro k _
+  apply P.Ex_nonneg
+  intro l hl
+  exact P.slack_nonneg I hI hne (P.take_ideal hl (k + 1))
+
+/-- Bai–Chan Lemma 8.2 with the slack kept: an identity. -/
+theorem bc82_eq {Iset : Finset α} (hI : P.IsIdeal Iset) (hne : Iset.Nonempty) :
+    (Iset.card + 1 : ℝ) - ∑ a ∈ Iset, P.lam Iset a * P.h a + P.Slk Iset =
+      ∑ a ∈ Iset, P.Gam Iset a := by
+  have hpt : ∀ l ∈ P.ext,
+      ∑ a ∈ Iset, P.lam Iset a * ∑ k ∈ range P.S.card,
+          (if a ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) -
+        ∑ u ∈ P.S \ Iset, ∑ k ∈ range P.S.card, P.rho (l.take (k + 1)).toFinset {u} +
+        ∑ k ∈ range P.S.card, P.slack Iset (l.take (k + 1)).toFinset =
+      ∑ a ∈ Iset, ∑ k ∈ range P.S.card,
+          min (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a}) := by
+    intro l hl
+    have hk : ∀ k ∈ range P.S.card,
+        ∑ a ∈ Iset, P.lam Iset a * (if a ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) -
+          ∑ u ∈ P.S \ Iset, P.rho (l.take (k + 1)).toFinset {u} +
+          P.slack Iset (l.take (k + 1)).toFinset =
+        ∑ a ∈ Iset, min (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a}) := by
+      intro k _
+      rw [P.slack_eq, P.rho_eq_sum (l.take (k + 1)).toFinset (P.S \ Iset)]
+      ring
+    have hs := Finset.sum_congr rfl hk
+    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib] at hs
+    have eA : ∑ a ∈ Iset, P.lam Iset a * ∑ k ∈ range P.S.card,
+          (if a ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) =
+        ∑ k ∈ range P.S.card, ∑ a ∈ Iset,
+          P.lam Iset a * (if a ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.mul_sum]
+    have eB : ∑ a ∈ Iset, ∑ k ∈ range P.S.card,
+          min (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a}) =
+        ∑ k ∈ range P.S.card, ∑ a ∈ Iset,
+          min (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a}) := Finset.sum_comm
+    have eC : ∑ u ∈ P.S \ Iset, ∑ k ∈ range P.S.card, P.rho (l.take (k + 1)).toFinset {u} =
+        ∑ k ∈ range P.S.card, ∑ u ∈ P.S \ Iset, P.rho (l.take (k + 1)).toFinset {u} :=
+      Finset.sum_comm
+    rw [eA, eB, eC]
+    linarith
+  have hmain := P.Ex_congr hpt
+  rw [P.Ex_add, P.Ex_sub] at hmain
+  have eA : P.Ex (fun l => ∑ a ∈ Iset, P.lam Iset a * ∑ k ∈ range P.S.card,
+      (if a ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0)) =
+      ∑ a ∈ Iset, P.lam Iset a * (P.S.card + 1 - P.h a) := by
+    rw [P.Ex_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    rw [P.Ex_const_mul]
+    congr 1
+    have haS := hI.1 ha
+    have : P.Ex (fun l => (P.S.card : ℝ) + 1 - rk l a) = P.S.card + 1 - P.h a := by
+      rw [P.Ex_sub, P.Ex_const]
+      rfl
+    rw [← this]
+    exact P.Ex_congr (fun l hl => P.count_mem_take hl haS)
+  have eC : P.Ex (fun l => ∑ u ∈ P.S \ Iset, ∑ k ∈ range P.S.card,
+      P.rho (l.take (k + 1)).toFinset {u}) = ((P.S \ Iset).card : ℝ) := by
+    rw [P.Ex_sum]
+    rw [Finset.sum_congr rfl (g := fun _ => (1:ℝ))]
+    · simp
+    intro u hu
+    have huS := (Finset.mem_sdiff.1 hu).1
+    rw [P.Ex_sum, Finset.sum_congr rfl (fun k _ => P.Ex_rho (k + 1) u), ← P.Ex_sum]
+    exact (P.Ex_congr (fun l hl => P.count_last hl huS)).trans (P.Ex_const 1)
+  have eB : P.Ex (fun l => ∑ a ∈ Iset, ∑ k ∈ range P.S.card,
+      min (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a})) =
+      ∑ a ∈ Iset, P.Gam Iset a := by
+    rw [P.Ex_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [P.Ex_sum]
+    rfl
+  have eD : P.Ex (fun l => ∑ k ∈ range P.S.card, P.slack Iset (l.take (k + 1)).toFinset) =
+      P.Slk Iset := by
+    rw [P.Ex_sum]
+    rfl
+  rw [eA, eB, eC, eD] at hmain
+  have hsum := P.lam_sum hI hne
+  have e1 : ∑ a ∈ Iset, P.lam Iset a * (P.S.card + 1 - P.h a) =
+      (P.S.card + 1) * ∑ a ∈ Iset, P.lam Iset a - ∑ a ∈ Iset, P.lam Iset a * P.h a := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro a _
+    ring
+  have hcard : (((P.S \ Iset).card : ℕ) : ℝ) = P.S.card - Iset.card := by
+    rw [Finset.card_sdiff_of_subset hI.1, Nat.cast_sub (Finset.card_le_card hI.1)]
+  rw [e1, hsum, hcard] at hmain
+  linarith
+
 /-- The stopping count: Bai–Chan (9.1) with `i = 0`. -/
 theorem stop_count {Iset : Finset α} {a b : α} (ha : a ∈ P.S) (hb : b ∈ P.S) (hab : a ≠ b) :
     P.Gam Iset a ≤ P.prec b a +
@@ -856,10 +997,10 @@ theorem B_count {a b : α} (h : P.Incomp a b) (k : ℕ) :
 
 /-- (8). -/
 theorem eq8 (I : Inputs) {Iset : Finset α} {a b : α} (h : P.Incomp a b)
-    (hp : P.pn a b ≤ 383/1250) :
+    (hp : P.pn a b ≤ 6141/20000) :
     P.Gam Iset a - P.lam Iset a * (P.h b - P.h a) ≤
-      383/1250 + P.lam Iset a *
-        (383/1250 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by
+      6141/20000 + P.lam Iset a *
+        (6141/20000 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by
   have ha := h.1
   have hb := h.2.1
   have hab := h.2.2.1
@@ -882,22 +1023,22 @@ theorem eq8 (I : Inputs) {Iset : Finset α} {a b : α} (h : P.Incomp a b)
   rw [← P.pn_eq_prec] at hsc
   have h2 : P.lam Iset a * P.Ex (fun l => max (((min (P.Su a l) (rk l b) : ℕ) : ℝ) - rk l a) 0)
       ≤ P.lam Iset a * ((P.h b - P.h a) - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0) +
-        383/1250 * P.ell a b) := by
+        6141/20000 * P.ell a b) := by
     apply mul_le_mul_of_nonneg_left _ hla
-    have : P.pn a b * P.ell a b ≤ 383/1250 * P.ell a b :=
+    have : P.pn a b * P.ell a b ≤ 6141/20000 * P.ell a b :=
       mul_le_mul_of_nonneg_right hp (by linarith)
     linarith
   have key : P.lam Iset a * ((P.h b - P.h a) - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0) +
-        383/1250 * P.ell a b) = P.lam Iset a * (P.h b - P.h a) + P.lam Iset a *
-        (383/1250 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by ring
+        6141/20000 * P.ell a b) = P.lam Iset a * (P.h b - P.h a) + P.lam Iset a *
+        (6141/20000 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by ring
   linarith
 
 /-- (8) with `p = Pr(b ◁ a)` kept in the first term. -/
 theorem eq8p (I : Inputs) {Iset : Finset α} {a b : α} (h : P.Incomp a b)
-    (hp : P.pn a b ≤ 383/1250) :
+    (hp : P.pn a b ≤ 6141/20000) :
     P.Gam Iset a - P.lam Iset a * (P.h b - P.h a) ≤
       P.pn a b + P.lam Iset a *
-        (383/1250 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by
+        (6141/20000 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by
   have ha := h.1
   have hb := h.2.1
   have hab := h.2.2.1
@@ -920,14 +1061,229 @@ theorem eq8p (I : Inputs) {Iset : Finset α} {a b : α} (h : P.Incomp a b)
   rw [← P.pn_eq_prec] at hsc
   have h2 : P.lam Iset a * P.Ex (fun l => max (((min (P.Su a l) (rk l b) : ℕ) : ℝ) - rk l a) 0)
       ≤ P.lam Iset a * ((P.h b - P.h a) - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0) +
-        383/1250 * P.ell a b) := by
+        6141/20000 * P.ell a b) := by
     apply mul_le_mul_of_nonneg_left _ hla
-    have : P.pn a b * P.ell a b ≤ 383/1250 * P.ell a b :=
+    have : P.pn a b * P.ell a b ≤ 6141/20000 * P.ell a b :=
       mul_le_mul_of_nonneg_right hp (by linarith)
     linarith
   have key : P.lam Iset a * ((P.h b - P.h a) - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0) +
-        383/1250 * P.ell a b) = P.lam Iset a * (P.h b - P.h a) + P.lam Iset a *
-        (383/1250 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by ring
+        6141/20000 * P.ell a b) = P.lam Iset a * (P.h b - P.h a) + P.lam Iset a *
+        (6141/20000 * P.ell a b - P.Ex (fun l => max ((rk l b : ℝ) - P.Su a l) 0)) := by ring
+  linarith
+
+/-- `b` is the entry right after the first `n` entries iff `f(b) = n + 1`. -/
+private theorem head_drop_iff {l : List α} (hl : l ∈ P.ext) {b : α} (hb : b ∈ P.S) (n : ℕ) :
+    (l.drop n).head? = some b ↔ rk l b = n + 1 := by
+  have hm := P.mem_ext.1 hl
+  have hbl : b ∈ l := (hm.2.1 b).2 hb
+  rw [List.head?_drop]
+  constructor
+  · intro h
+    obtain ⟨hn, hget⟩ := List.getElem?_eq_some_iff.1 h
+    unfold rk
+    rw [← hget, List.Nodup.idxOf_getElem hm.1 n hn]
+  · intro h
+    have hi : l.idxOf b = n := by unfold rk at h; omega
+    have hlt : l.idxOf b < l.length := List.idxOf_lt_length_of_mem hbl
+    rw [← hi]
+    exact List.getElem?_eq_some_iff.2 ⟨hlt, List.getElem_idxOf hlt⟩
+
+/-- The cut count of (9c): `#{k : f(a) ≤ k < min(S_a, f(b) - 1)} ≤ D + (-D)₊ - 1[D>0] - 1[B>1]`. -/
+private theorem count_c (x y s : ℕ) (hxs : x < s) (hy : 1 ≤ y) (hxy : y ≠ x) :
+    max (((min s (y - 1) : ℕ) : ℝ) - x) 0 ≤ ((y : ℝ) - x) + max (-((y : ℝ) - x)) 0 -
+      (if x < y then 1 else 0) - (if s + 1 < y then 1 else 0) := by
+  rcases lt_or_gt_of_ne hxy with h | h
+  · have hmin : min s (y - 1) ≤ x := by omega
+    have h1 : ((min s (y - 1) : ℕ) : ℝ) ≤ x := by exact_mod_cast hmin
+    have h2 : (y : ℝ) < x := by exact_mod_cast h
+    rw [if_neg (by omega), if_neg (by omega),
+      max_eq_right (show ((min s (y - 1) : ℕ) : ℝ) - x ≤ 0 by linarith),
+      max_eq_left (show (0 : ℝ) ≤ -((y : ℝ) - x) by linarith)]
+    linarith
+  · have h2 : (x : ℝ) < y := by exact_mod_cast h
+    rw [if_pos h, max_eq_right (show -((y : ℝ) - x) ≤ 0 by linarith)]
+    by_cases hs : s + 1 < y
+    · rw [if_pos hs]
+      have hmin : min s (y - 1) = s := by omega
+      have h3 : (x : ℝ) < s := by exact_mod_cast hxs
+      have h4 : (s : ℝ) + 2 ≤ y := by exact_mod_cast (show s + 2 ≤ y by omega)
+      rw [hmin, max_eq_left (show (0 : ℝ) ≤ (s : ℝ) - x by linarith)]
+      linarith
+    · rw [if_neg hs]
+      have hmin : min s (y - 1) = y - 1 := by omega
+      have h4 : (x : ℝ) + 1 ≤ y := by exact_mod_cast (show x + 1 ≤ y by omega)
+      rw [hmin, Nat.cast_sub hy, Nat.cast_one,
+        max_eq_left (show (0 : ℝ) ≤ (y : ℝ) - 1 - x by linarith)]
+      linarith
+
+/-- (9c) of the proof: (8) with the cut `k = f(b) - 1` counted separately
+(at most `b₁`), the remaining cuts counted by `(D - 1)₊ - (B - 1)₊`. -/
+theorem eq8c (I : Inputs) {Iset : Finset α} {a b : α} (h : P.Incomp a b)
+    (hp : P.pn a b ≤ 6141/20000) :
+    P.Gam Iset a - P.lam Iset a * (P.h b - P.h a) ≤
+      P.pn a b + P.bj a b 1 + P.lam Iset a *
+        (P.pn a b * P.ell a b - (1 - P.pn a b) - P.Pr (fun l => P.Su a l + 1 < rk l b)) := by
+  have ha := h.1
+  have hb := h.2.1
+  have hab := h.2.2.1
+  have hla : 0 ≤ P.lam Iset a := P.lam_nonneg Iset a
+  -- the stopping count with the cut `k = f(b) - 1` separated
+  have hstop : P.Gam Iset a ≤ P.prec b a + P.bj a b 1 +
+      P.lam Iset a * P.Ex (fun l => max (((min (P.Su a l) (rk l b - 1) : ℕ) : ℝ) - rk l a) 0) := by
+    unfold Gam
+    have key : ∀ k ∈ range P.S.card,
+        P.Ex (fun l => min (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a})) ≤
+          P.Ex (fun l => (if b ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) *
+            P.rho (l.take (k + 1)).toFinset {a}) +
+          P.Ex (fun l => (if (l.drop (k + 1)).head? = some b then (1:ℝ) else 0) *
+            P.rho (l.take (k + 1)).toFinset {a}) +
+          P.lam Iset a * P.Ex (fun l =>
+            if rk l a ≤ k + 1 ∧ k + 1 < min (P.Su a l) (rk l b - 1) then (1:ℝ) else 0) := by
+      intro k hk
+      have hkn : k + 1 ≤ P.S.card := Finset.mem_range.1 hk
+      rw [← P.Ex_const_mul, ← P.Ex_add, ← P.Ex_add]
+      apply P.Ex_mono
+      intro l hl
+      have hρ := P.rho_nonneg (l.take (k + 1)).toFinset {a}
+      have hmin := min_le_right (P.lam Iset a) (P.rho (l.take (k + 1)).toFinset {a})
+      have hind : 0 ≤ P.lam Iset a *
+          (if rk l a ≤ k + 1 ∧ k + 1 < min (P.Su a l) (rk l b - 1) then (1:ℝ) else 0) :=
+        mul_nonneg hla (by split_ifs <;> norm_num)
+      have hnext : 0 ≤ (if (l.drop (k + 1)).head? = some b then (1:ℝ) else 0) *
+          P.rho (l.take (k + 1)).toFinset {a} := mul_nonneg (by split_ifs <;> norm_num) hρ
+      by_cases hbJ : b ∈ (l.take (k + 1)).toFinset
+      · rw [if_pos hbJ, one_mul]
+        linarith
+      · by_cases hbn : (l.drop (k + 1)).head? = some b
+        · rw [if_pos hbn, one_mul]
+          have hfirst : 0 ≤ (if b ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) *
+              P.rho (l.take (k + 1)).toFinset {a} := mul_nonneg (by split_ifs <;> norm_num) hρ
+          linarith
+        · rw [if_neg hbJ, zero_mul, if_neg hbn, zero_mul, zero_add, zero_add]
+          rcases lt_or_ge 0 (P.rho (l.take (k + 1)).toFinset {a}) with hpos | hnp
+          · obtain ⟨h1, h2⟩ := P.rho_take_pos hl ha hkn hpos
+            rw [P.mem_take_iff_rk hl hb] at hbJ
+            have hb2 : rk l b ≠ k + 2 := fun hr =>
+              hbn ((P.head_drop_iff hl hb (k + 1)).2 (by omega))
+            rw [if_pos ⟨h1, lt_min h2 (by omega)⟩, mul_one]
+            exact min_le_left _ _
+          · linarith
+    have hA : ∑ k ∈ range P.S.card,
+        P.Ex (fun l => (if b ∈ (l.take (k + 1)).toFinset then (1:ℝ) else 0) *
+          P.rho (l.take (k + 1)).toFinset {a}) = P.prec b a := by
+      rw [Finset.sum_congr rfl
+        (fun k _ => P.Ex_rho_mul (k + 1) a (fun s => if b ∈ s then (1:ℝ) else 0)), ← P.Ex_sum]
+      unfold prec
+      rw [← P.Ex_indicator]
+      apply P.Ex_congr
+      intro l hl
+      have h1 := rk_pos l a
+      have h2 := P.rk_le hl ha
+      rw [Finset.sum_eq_single (rk l a - 1)]
+      · rw [if_pos ((P.getLast_take_iff hl (by omega) ha).2 (by omega)), mul_one,
+          show rk l a - 1 + 1 = rk l a by omega]
+        by_cases hlt : rk l b < rk l a
+        · rw [if_pos ((P.mem_take_iff_rk hl hb _).2 hlt.le), if_pos hlt]
+        · rw [if_neg hlt, if_neg]
+          rw [P.mem_take_iff_rk hl hb]
+          intro hle
+          have : rk l b ≠ rk l a := fun h => hab (P.rk_inj hl ha hb h.symm)
+          omega
+      · intro k hk hne
+        apply mul_eq_zero_of_right
+        rw [if_neg]
+        rw [P.getLast_take_iff hl (Finset.mem_range.1 hk) ha]
+        omega
+      · intro h
+        exact absurd (Finset.mem_range.2 (by omega)) h
+    have hC : ∑ k ∈ range P.S.card,
+        P.Ex (fun l => (if (l.drop (k + 1)).head? = some b then (1:ℝ) else 0) *
+          P.rho (l.take (k + 1)).toFinset {a}) = P.bj a b 1 := by
+      have e : ∀ k : ℕ, P.Ex (fun l => (if (l.drop (k + 1)).head? = some b then (1:ℝ) else 0) *
+          P.rho (l.take (k + 1)).toFinset {a}) =
+          P.Ex (fun l => (if (l.drop (k + 1)).head? = some b then (1:ℝ) else 0) *
+            if (l.take (k + 1)).getLast? = some a then 1 else 0) := by
+        intro k
+        have hs := P.sum_rho (k + 1) a (fun _ suf => if suf.head? = some b then (1:ℝ) else 0)
+        unfold Ex
+        rw [hs]
+      rw [Finset.sum_congr rfl (fun k _ => e k), ← P.Ex_sum]
+      unfold bj
+      rw [← P.Ex_indicator]
+      apply P.Ex_congr
+      intro l hl
+      have h1 := rk_pos l a
+      have h2 := P.rk_le hl ha
+      rw [Finset.sum_eq_single (rk l a - 1)]
+      · rw [if_pos ((P.getLast_take_iff hl (by omega) ha).2 (by omega)), mul_one]
+        have hiff : (l.drop (rk l a - 1 + 1)).head? = some b ↔ dif a b l = 1 := by
+          rw [P.head_drop_iff hl hb, show rk l a - 1 + 1 = rk l a by omega]
+          unfold dif
+          omega
+        by_cases hd : dif a b l = 1
+        · rw [if_pos (hiff.2 hd), if_pos hd]
+        · rw [if_neg (fun h' => hd (hiff.1 h')), if_neg hd]
+      · intro k hk hne
+        apply mul_eq_zero_of_right
+        rw [if_neg]
+        rw [P.getLast_take_iff hl (Finset.mem_range.1 hk) ha]
+        omega
+      · intro h
+        exact absurd (Finset.mem_range.2 (by omega)) h
+    have hB : ∑ k ∈ range P.S.card, P.Ex (fun l =>
+          if rk l a ≤ k + 1 ∧ k + 1 < min (P.Su a l) (rk l b - 1) then (1:ℝ) else 0) ≤
+        P.Ex (fun l => max (((min (P.Su a l) (rk l b - 1) : ℕ) : ℝ) - rk l a) 0) := by
+      rw [← P.Ex_sum]
+      apply P.Ex_mono
+      intro l _
+      exact count_window _ _ _
+    refine (Finset.sum_le_sum key).trans ?_
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hA, hC]
+    linarith [mul_le_mul_of_nonneg_left hB hla]
+  -- the cut count in terms of `D` and `B`
+  have hpt : P.Ex (fun l => max (((min (P.Su a l) (rk l b - 1) : ℕ) : ℝ) - rk l a) 0) ≤
+      (P.h b - P.h a) + P.Ex (fun l => max (-(dif a b l : ℝ)) 0) -
+        P.Pr (fun l => 0 < dif a b l) - P.Pr (fun l => P.Su a l + 1 < rk l b) := by
+    rw [P.h_sub_h ha hb, ← P.Ex_indicator, ← P.Ex_indicator, ← P.Ex_add, ← P.Ex_sub,
+      ← P.Ex_sub]
+    apply P.Ex_mono
+    intro l hl
+    have h1 := P.rk_lt_Su hl ha
+    have hne : rk l b ≠ rk l a := fun h' => hab (P.rk_inj hl ha hb h'.symm)
+    have hc := count_c (rk l a) (rk l b) (P.Su a l) h1 (rk_pos l b) hne
+    have e1 : ((dif a b l : ℤ) : ℝ) = (rk l b : ℝ) - rk l a := by
+      unfold dif
+      push_cast
+      ring
+    have e2 : (0 < dif a b l) ↔ rk l a < rk l b := by
+      unfold dif
+      omega
+    rw [e1]
+    by_cases c : rk l a < rk l b <;> by_cases c2 : P.Su a l + 1 < rk l b <;>
+      simp only [e2, c, c2, ↓reduceIte] at hc ⊢ <;> linarith
+  have hN := P.negpart_bound I h
+  have hpos : P.Pr (fun l => 0 < dif a b l) = 1 - P.pn a b := by
+    unfold pn
+    rw [← P.Pr_compl]
+    apply P.Pr_congr
+    intro l hl
+    have := P.dif_ne_zero hl ha hb hab
+    constructor
+    · intro h1
+      omega
+    · intro h1
+      omega
+  rw [← P.pn_eq_prec] at hstop
+  have h2 : P.lam Iset a *
+      P.Ex (fun l => max (((min (P.Su a l) (rk l b - 1) : ℕ) : ℝ) - rk l a) 0) ≤
+      P.lam Iset a * ((P.h b - P.h a) + (P.pn a b * P.ell a b - (1 - P.pn a b) -
+        P.Pr (fun l => P.Su a l + 1 < rk l b))) := by
+    apply mul_le_mul_of_nonneg_left _ hla
+    linarith
+  have key : P.lam Iset a * ((P.h b - P.h a) + (P.pn a b * P.ell a b - (1 - P.pn a b) -
+        P.Pr (fun l => P.Su a l + 1 < rk l b))) = P.lam Iset a * (P.h b - P.h a) +
+      P.lam Iset a * (P.pn a b * P.ell a b - (1 - P.pn a b) -
+        P.Pr (fun l => P.Su a l + 1 < rk l b)) := by ring
   linarith
 
 /-- If `b` is at most one place after the first successor of `a`, the positive values of
@@ -1016,8 +1372,8 @@ theorem EB_ge (a b : α) :
     exact le_max_right _ _
 
 /-- (9), with `Pr(B > 0)`. -/
-theorem eq9 (I : Inputs) {a b : α} (h : P.Incomp a b) (hp : P.pn a b ≤ 383/1250) (k : ℕ) :
-    383/1250 * P.ell a b - P.Pr (fun l => P.Su a l < rk l b) ≤
+theorem eq9 (I : Inputs) {a b : α} (h : P.Incomp a b) (hp : P.pn a b ≤ 6141/20000) (k : ℕ) :
+    6141/20000 * P.ell a b - P.Pr (fun l => P.Su a l < rk l b) ≤
       (P.h b - P.h a) + Ck k (P.ell a b) := by
   have ha := h.1
   have hb := h.2.1
@@ -1059,7 +1415,7 @@ theorem eq9 (I : Inputs) {a b : α} (h : P.Incomp a b) (hp : P.pn a b ≤ 383/12
   linarith
 
 /-- (9'), the contribution of `B > 1`. -/
-theorem eq9' (I : Inputs) {a b : α} (h : P.Incomp a b) (hp : P.pn a b ≤ 383/1250) (k : ℕ)
+theorem eq9' (I : Inputs) {a b : α} (h : P.Incomp a b) (hp : P.pn a b ≤ 6141/20000) (k : ℕ)
     (hk : 1 ≤ k) :
     -P.Pr (fun l => P.Su a l + 1 < rk l b) ≤ (P.h b - P.h a) + Hk k (P.ell a b) := by
   have ha := h.1

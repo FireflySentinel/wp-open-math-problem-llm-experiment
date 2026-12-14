@@ -26,8 +26,8 @@ end FP
 
 /-- The second inequality of (3) and the three inequalities of (5), for one end of a gap. -/
 def GapFor (d w μ : ℝ) : Prop :=
-  414/1000 + 1671/10000 * w ≤ d ∧ (4 ≤ μ → 1197/10000 * μ + 40/100 ≤ d) ∧
-    (5 ≤ μ → 1197/10000 * μ + 44/100 ≤ d) ∧ (6 ≤ μ → 1197/10000 * μ + 45/100 ≤ d)
+  4328/10000 + 1653/10000 * w ≤ d ∧ (4 ≤ μ → 11858/100000 * μ + 40/100 ≤ d) ∧
+    (5 ≤ μ → 11858/100000 * μ + 44/100 ≤ d) ∧ (6 ≤ μ → 11858/100000 * μ + 454/1000 ≤ d)
 
 theorem GapFor_of_ge {d w μ : ℝ} (hw1 : 1 ≤ w) (hwμ : (1 + μ) / 2 ≤ w) (hd : w ≤ d) :
     GapFor d w μ :=
@@ -35,20 +35,20 @@ theorem GapFor_of_ge {d w μ : ℝ} (hw1 : 1 ≤ w) (hwμ : (1 + μ) / 2 ≤ w) 
 
 namespace GapAux
 
-/-- Antiderivative of `Φ(t) = θ t₊ + η (-t)₊` (`θ = .83`, `η = .17`). -/
-noncomputable def F (t : ℝ) : ℝ := 8329/10000 * (max t 0) ^ 2 / 2 - 1671/10000 * (max (-t) 0) ^ 2 / 2
+/-- Antiderivative of `Φ(t) = θ t₊ + η (-t)₊` (`θ = .8338`, `η = .1662`). -/
+noncomputable def F (t : ℝ) : ℝ := 8347/10000 * (max t 0) ^ 2 / 2 - 1653/10000 * (max (-t) 0) ^ 2 / 2
 
 /-- `ψ(t) = E Φ(t + N)` for `N` uniform on `[-1/2, 1/2]`. -/
 noncomputable def ψ (t : ℝ) : ℝ := F (t + 1/2) - F (t - 1/2)
 
-lemma F_of_nonneg {t : ℝ} (ht : 0 ≤ t) : F t = 8329/10000 * t ^ 2 / 2 := by
+lemma F_of_nonneg {t : ℝ} (ht : 0 ≤ t) : F t = 8347/10000 * t ^ 2 / 2 := by
   unfold F; rw [max_eq_left ht, max_eq_right (by linarith)]; ring
 
-lemma F_of_nonpos {t : ℝ} (ht : t ≤ 0) : F t = -(1671/10000 * t ^ 2 / 2) := by
+lemma F_of_nonpos {t : ℝ} (ht : t ≤ 0) : F t = -(1653/10000 * t ^ 2 / 2) := by
   unfold F; rw [max_eq_right ht, max_eq_left (by linarith)]; ring
 
 /-- The mean of `Φ` over an interval of length `J` is at least `θηJ/2`. -/
-lemma F_gap (s J : ℝ) (hJ : 0 ≤ J) : 8329/10000 * (1671/10000) / 2 * J ^ 2 ≤ F (s + J) - F s := by
+lemma F_gap (s J : ℝ) (hJ : 0 ≤ J) : 8347/10000 * (1653/10000) / 2 * J ^ 2 ≤ F (s + J) - F s := by
   rcases le_total 0 s with hs | hs
   · rw [F_of_nonneg (by linarith), F_of_nonneg hs]
     nlinarith [mul_nonneg hs hJ, sq_nonneg J]
@@ -56,16 +56,16 @@ lemma F_gap (s J : ℝ) (hJ : 0 ≤ J) : 8329/10000 * (1671/10000) / 2 * J ^ 2 �
   · rw [F_of_nonpos hsJ, F_of_nonpos hs]
     nlinarith [mul_nonneg hJ (show 0 ≤ -s - J by linarith), sq_nonneg J]
   · rw [F_of_nonneg hsJ, F_of_nonpos hs]
-    nlinarith [sq_nonneg (s + 8329/10000 * J)]
+    nlinarith [sq_nonneg (s + 8347/10000 * J)]
 
-lemma psi_of_ge {t : ℝ} (ht : 1/2 ≤ t) : ψ t = 8329/10000 * t := by
+lemma psi_of_ge {t : ℝ} (ht : 1/2 ≤ t) : ψ t = 8347/10000 * t := by
   unfold ψ; rw [F_of_nonneg (by linarith), F_of_nonneg (by linarith)]; ring
 
-lemma psi_of_le {t : ℝ} (ht : t ≤ -1/2) : ψ t = -(1671/10000 * t) := by
+lemma psi_of_le {t : ℝ} (ht : t ≤ -1/2) : ψ t = -(1653/10000 * t) := by
   unfold ψ; rw [F_of_nonpos (by linarith), F_of_nonpos (by linarith)]; ring
 
 lemma psi_mid {t : ℝ} (h1 : -1/2 ≤ t) (h2 : t ≤ 1/2) :
-    ψ t = 8329/10000 * (t + 1/2) ^ 2 / 2 + 1671/10000 * (t - 1/2) ^ 2 / 2 := by
+    ψ t = 8347/10000 * (t + 1/2) ^ 2 / 2 + 1653/10000 * (t - 1/2) ^ 2 / 2 := by
   unfold ψ; rw [F_of_nonneg (by linarith), F_of_nonpos (by linarith)]; ring
 
 lemma sum_psi_up (lo : ℕ) (s : ℝ) (n : ℕ) :
@@ -103,7 +103,7 @@ lemma sum_psi_down (lo : ℕ) (s : ℝ) (n : ℕ) :
     ring
 
 lemma sum_psi_up_ge (lo n : ℕ) (s : ℝ) :
-    8329/10000 * (1671/10000) / 2 * ((n : ℝ) + 1) ^ 2 ≤ ∑ k ∈ Icc lo (lo + n), ψ ((k : ℝ) + s) := by
+    8347/10000 * (1653/10000) / 2 * ((n : ℝ) + 1) ^ 2 ≤ ∑ k ∈ Icc lo (lo + n), ψ ((k : ℝ) + s) := by
   rw [sum_psi_up]
   have h := F_gap ((lo : ℝ) + s - 1/2) ((n : ℝ) + 1) (by positivity)
   have e : (lo : ℝ) + n + s + 1/2 = ((lo : ℝ) + s - 1/2) + ((n : ℝ) + 1) := by ring
@@ -111,7 +111,7 @@ lemma sum_psi_up_ge (lo n : ℕ) (s : ℝ) :
   exact h
 
 lemma sum_psi_down_ge (lo n : ℕ) (s : ℝ) :
-    8329/10000 * (1671/10000) / 2 * ((n : ℝ) + 1) ^ 2 ≤ ∑ k ∈ Icc lo (lo + n), ψ (s - (k : ℝ)) := by
+    8347/10000 * (1653/10000) / 2 * ((n : ℝ) + 1) ^ 2 ≤ ∑ k ∈ Icc lo (lo + n), ψ (s - (k : ℝ)) := by
   rw [sum_psi_down]
   have h := F_gap (s - lo - n - 1/2) ((n : ℝ) + 1) (by positivity)
   have e : s - (lo : ℝ) + 1/2 = (s - lo - n - 1/2) + ((n : ℝ) + 1) := by ring
@@ -121,8 +121,8 @@ lemma sum_psi_down_ge (lo n : ℕ) (s : ℝ) :
 /-- `Φ(D - h)` shifted to `V = D - 1_{D>0}`, smoothed by `N`. -/
 lemma psi_eq (D : ℤ) (hD : D ≠ 0) (j : ℕ) (hj : 2 ≤ j) (v : ℝ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
     ψ (((D - if 0 < D then 1 else 0 : ℤ) : ℝ) - ((j : ℝ) - 1/2 - v)) =
-      8329/10000 * ((D : ℝ) - (j + 1/2 - v)) + max (((j : ℝ) + 1/2 - v) - (D : ℝ)) 0
-        - 1671/10000 * (if D < 0 then 1 else 0)
+      8347/10000 * ((D : ℝ) - (j + 1/2 - v)) + max (((j : ℝ) + 1/2 - v) - (D : ℝ)) 0
+        - 1653/10000 * (if D < 0 then 1 else 0)
         + (min v (1 - v)) ^ 2 / 2 * (if D = (j : ℤ) then 1 else 0) := by
   have hjr : (2 : ℝ) ≤ j := by exact_mod_cast hj
   rcases lt_or_gt_of_ne hD with hneg | hpos
@@ -260,9 +260,9 @@ lemma gap_Ex_ite (E : List α → Prop) [DecidablePred E] :
 
 /-- Step A of (4): the smoothed loss is at least `θη E J / 2`, inserting `x`. -/
 lemma smooth_A_x {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : x ≠ y) (c : ℝ) :
-    8329/10000 * (1671/10000) * (2 * P.w x - 1) / 2 ≤
+    8347/10000 * (1653/10000) * (2 * P.w x - 1) / 2 ≤
       P.Ex (fun l => ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ) - c)) := by
-  have key : 8329/10000 * (1671/10000) / 2 * ∑ l ∈ P.ext, (P.Jl x l : ℝ) ≤
+  have key : 8347/10000 * (1653/10000) / 2 * ∑ l ∈ P.ext, (P.Jl x l : ℝ) ≤
       ∑ l ∈ P.ext, ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ) - c) := by
     rw [P.sum_Jl_eq hx, P.sum_ext_insert hx, Finset.mul_sum]
     apply Finset.sum_le_sum
@@ -288,18 +288,18 @@ lemma smooth_A_x {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : x ≠ y) (c
       push_cast
       ring
   have he := P.e_pos_real
-  calc 8329/10000 * (1671/10000) * (2 * P.w x - 1) / 2
-      = 8329/10000 * (1671/10000) / 2 * P.Ex (fun l => (P.Jl x l : ℝ)) := by rw [P.Ex_Jl hx]; ring
-    _ = (8329/10000 * (1671/10000) / 2 * ∑ l ∈ P.ext, (P.Jl x l : ℝ)) / P.e := by unfold Ex; ring
+  calc 8347/10000 * (1653/10000) * (2 * P.w x - 1) / 2
+      = 8347/10000 * (1653/10000) / 2 * P.Ex (fun l => (P.Jl x l : ℝ)) := by rw [P.Ex_Jl hx]; ring
+    _ = (8347/10000 * (1653/10000) / 2 * ∑ l ∈ P.ext, (P.Jl x l : ℝ)) / P.e := by unfold Ex; ring
     _ ≤ (∑ l ∈ P.ext, ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ) - c)) / P.e :=
         div_le_div_of_nonneg_right key he.le
     _ = _ := rfl
 
 /-- Step A of (4), inserting `y`. -/
 lemma smooth_A_y {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : x ≠ y) (c : ℝ) :
-    8329/10000 * (1671/10000) * (2 * P.w y - 1) / 2 ≤
+    8347/10000 * (1653/10000) * (2 * P.w y - 1) / 2 ≤
       P.Ex (fun l => ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ) - c)) := by
-  have key : 8329/10000 * (1671/10000) / 2 * ∑ l ∈ P.ext, (P.Jl y l : ℝ) ≤
+  have key : 8347/10000 * (1653/10000) / 2 * ∑ l ∈ P.ext, (P.Jl y l : ℝ) ≤
       ∑ l ∈ P.ext, ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ) - c) := by
     rw [P.sum_Jl_eq hy, P.sum_ext_insert hy, Finset.mul_sum]
     apply Finset.sum_le_sum
@@ -325,9 +325,9 @@ lemma smooth_A_y {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : x ≠ y) (c
       push_cast
       ring
   have he := P.e_pos_real
-  calc 8329/10000 * (1671/10000) * (2 * P.w y - 1) / 2
-      = 8329/10000 * (1671/10000) / 2 * P.Ex (fun l => (P.Jl y l : ℝ)) := by rw [P.Ex_Jl hy]; ring
-    _ = (8329/10000 * (1671/10000) / 2 * ∑ l ∈ P.ext, (P.Jl y l : ℝ)) / P.e := by unfold Ex; ring
+  calc 8347/10000 * (1653/10000) * (2 * P.w y - 1) / 2
+      = 8347/10000 * (1653/10000) / 2 * P.Ex (fun l => (P.Jl y l : ℝ)) := by rw [P.Ex_Jl hy]; ring
+    _ = (8347/10000 * (1653/10000) / 2 * ∑ l ∈ P.ext, (P.Jl y l : ℝ)) / P.e := by unfold Ex; ring
     _ ≤ (∑ l ∈ P.ext, ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ) - c)) / P.e :=
         div_le_div_of_nonneg_right key he.le
     _ = _ := rfl
@@ -337,9 +337,9 @@ lemma smooth_B {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : x ≠ y) (j :
     (v : ℝ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
     P.Ex (fun l => ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ)
         - ((j : ℝ) - 1/2 - v))) =
-      8329/10000 * ((P.h y - P.h x) - (j + 1/2 - v))
+      8347/10000 * ((P.h y - P.h x) - (j + 1/2 - v))
         + P.Ex (fun l => max (((j : ℝ) + 1/2 - v) - (dif x y l : ℝ)) 0)
-        - 1671/10000 * P.pn x y + (min v (1 - v)) ^ 2 / 2 * P.bj x y j := by
+        - 1653/10000 * P.pn x y + (min v (1 - v)) ^ 2 / 2 * P.bj x y j := by
   rw [P.Ex_congr (fun l hl => psi_eq (dif x y l) (P.dif_ne_zero hl hx hy hxy) j hj v hv0 hv1)]
   rw [P.h_sub_h hx hy]
   simp only [P.Ex_add, P.Ex_sub, P.Ex_const_mul, P.gap_Ex_ite, P.Ex_const]
@@ -400,14 +400,14 @@ lemma smooth_C (I : Inputs) {x y : α} (h : P.Incomp x y) (j : ℕ) (hj : 2 ≤ 
 /-- The smoothing inequality behind (4), for either end `z` of an incomparable pair. -/
 theorem smooth_ineq (I : Inputs) {x y z : α} (h : P.Incomp x y) (hz : z = x ∨ z = y)
     (j : ℕ) (hj : 2 ≤ j) (v : ℝ) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
-    8329/10000 * (1671/10000) * (2 * P.w z - 1) / 2 ≤
-      8329/10000 * ((P.h y - P.h x) - (j + 1/2 - v))
+    8347/10000 * (1653/10000) * (2 * P.w z - 1) / 2 ≤
+      8347/10000 * ((P.h y - P.h x) - (j + 1/2 - v))
         + P.pn x y * ((1 + 1 / P.ell x y) ^ j *
-            (P.ell x y + 1/2 - v + v ^ 2 / (2 * (P.ell x y + 1)))) - 1671/10000 * P.pn x y := by
+            (P.ell x y + 1/2 - v + v ^ 2 / (2 * (P.ell x y + 1)))) - 1653/10000 * P.pn x y := by
   have hx := h.1
   have hy := h.2.1
   have hxy := h.2.2.1
-  have hA : 8329/10000 * (1671/10000) * (2 * P.w z - 1) / 2 ≤
+  have hA : 8347/10000 * (1653/10000) * (2 * P.w z - 1) / 2 ≤
       P.Ex (fun l => ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ)
         - ((j : ℝ) - 1/2 - v))) := by
     rcases hz with rfl | rfl
@@ -430,8 +430,8 @@ lemma gap_ge_sub_lowpart {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (i : ℕ) 
   linarith
 
 /-- The bound `d ≥ 2.5 - q(ℓ + 2.5 + 2/ℓ)` (from `b₂ ≤ (1-p)/2`). -/
-lemma gap_h0 (I : Inputs) {x y : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 383/1250) :
-    5/2 - 383/1250 * (P.ell x y + 5/2 + 2 / P.ell x y) ≤ P.h y - P.h x := by
+lemma gap_h0 (I : Inputs) {x y : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 6141/20000) :
+    5/2 - 6141/20000 * (P.ell x y + 5/2 + 2 / P.ell x y) ≤ P.h y - P.h x := by
   have hx := h.1
   have hy := h.2.1
   have hxy := h.2.2.1
@@ -474,13 +474,13 @@ lemma gap_h0 (I : Inputs) {x y : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 383/1
   have hb1 : P.bj x y 1 = P.pn x y / P.ell x y := by
     unfold ell
     field_simp
-  have hpd : P.pn x y / P.ell x y ≤ 383/1250 / P.ell x y :=
+  have hpd : P.pn x y / P.ell x y ≤ 6141/20000 / P.ell x y :=
     div_le_div_of_nonneg_right hp hℓ0.le
-  have hpl : P.pn x y * P.ell x y ≤ 383/1250 * P.ell x y :=
+  have hpl : P.pn x y * P.ell x y ≤ 6141/20000 * P.ell x y :=
     mul_le_mul_of_nonneg_right hp hℓ0.le
   unfold bj at hb1 hb2
   unfold pn at hp hpd hpl hneg hb1
-  have e2 : (383/1250 : ℝ) * (2 / P.ell x y) = 2 * (383/1250 / P.ell x y) := by ring
+  have e2 : (6141/20000 : ℝ) * (2 / P.ell x y) = 2 * (6141/20000 / P.ell x y) := by ring
   linarith
 
 /-- `d ≥ j + Σ_{i<N} Pr(D > j + i) - E(j - D)_+`. -/
@@ -533,8 +533,83 @@ lemma Pr_gt_ge (I : Inputs) {x y z : α} (h : P.Incomp x y) (hz : z = x ∨ z = 
       _ = i * P.pf z := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   linarith
 
+/-- `b₂ ≤ (1 - p)/2` (from the proof of Bai–Chan Lemma 6.6). -/
+lemma b2_half {x y : α} (h : P.Incomp x y) : P.bj x y 2 ≤ (1 - P.pn x y) / 2 := by
+  have hcov : ∀ l ∈ P.ext, (if dif x y l = 1 then (1:ℝ) else 0)
+      + (if dif x y l = 2 then (1:ℝ) else 0) + (if dif x y l = 3 then (1:ℝ) else 0)
+      + (if dif x y l < 0 then (1:ℝ) else 0) ≤ 1 := by
+    intro l _
+    split_ifs <;> first | (exfalso; omega) | norm_num
+  have hcov' := P.Ex_mono hcov
+  simp only [P.Ex_add, P.gap_Ex_ite, P.Ex_const] at hcov'
+  have hb2 := P.b2_le h
+  unfold bj at hb2 ⊢
+  unfold pn
+  linarith
+
+/-- The smoothing inequality behind (4) at `j = 2`, `h = 2.45`: the increase from `h = 2` to
+`h = 2.45` is `.45 (p + p/ℓ + b₂)`, smoothing adds `.05² b₂ / 2`, and `b₂ ≤ (1 - p)/2`
+(first case of §1.1 of the proof, Section 3 of the paper). -/
+theorem smooth_ineq2 (I : Inputs) {x y z : α} (h : P.Incomp x y) (hz : z = x ∨ z = y) :
+    8347/10000 * (1653/10000) * (2 * P.w z - 1) / 2 ≤
+      8347/10000 * ((P.h y - P.h x) - 245/100)
+        + (P.pn x y * (P.ell x y + 2 + 1 / P.ell x y) + 45/100 * P.pn x y * (1 + 1 / P.ell x y)
+            + (1 - P.pn x y) * (95/100) ^ 2 / 4)
+        - 1653/10000 * P.pn x y := by
+  have hx := h.1
+  have hy := h.2.1
+  have hxy := h.2.2.1
+  have hA : 8347/10000 * (1653/10000) * (2 * P.w z - 1) / 2 ≤
+      P.Ex (fun l => ψ (((dif x y l - if 0 < dif x y l then 1 else 0 : ℤ) : ℝ)
+        - (((2 : ℕ) : ℝ) - 1/2 - 1/20))) := by
+    rcases hz with rfl | rfl
+    · exact P.smooth_A_x hx hy hxy _
+    · exact P.smooth_A_y hx hy hxy _
+  have hB := P.smooth_B hx hy hxy 2 le_rfl (1/20) (by norm_num) (by norm_num)
+  have hmin : (min (1/20 : ℝ) (1 - 1/20)) ^ 2 / 2 = 1/800 := by norm_num
+  have hbj : P.bj x y ((2 : ℕ) : ℤ) = P.bj x y 2 := by norm_num
+  rw [hmin, hbj] at hB
+  -- `(2.45 - D)₊ = (2 - D)₊ + .45·1[D ≤ 1] + .45·1[D = 2]`
+  have hpt : ∀ l ∈ P.ext, max ((((2 : ℕ) : ℝ) + 1/2 - 1/20) - (dif x y l : ℝ)) 0 ≤
+      max (((2 : ℕ) : ℝ) - dif x y l) 0
+        + 9/20 * (if dif x y l ≤ ((1 : ℕ) : ℤ) then (1 : ℝ) else 0)
+        + 9/20 * (if dif x y l = 2 then (1 : ℝ) else 0) := by
+    intro l _
+    simp only [Nat.cast_ofNat, Nat.cast_one]
+    rcases (show dif x y l ≤ 1 ∨ dif x y l = 2 ∨ 3 ≤ dif x y l by omega) with h1 | h1 | h1
+    · have h1' : (dif x y l : ℝ) ≤ 1 := by exact_mod_cast h1
+      rw [ite_eq_left h1, ite_eq_right (show ¬ (dif x y l = 2) by omega),
+        max_eq_left (by linarith), max_eq_left (by linarith)]
+      linarith
+    · rw [h1]
+      norm_num
+    · have h1' : (3 : ℝ) ≤ dif x y l := by exact_mod_cast h1
+      rw [ite_eq_right (show ¬ (dif x y l ≤ 1) by omega),
+        ite_eq_right (show ¬ (dif x y l = 2) by omega),
+        max_eq_right (by linarith), max_eq_right (by linarith)]
+      norm_num
+  have hE := P.Ex_mono hpt
+  simp only [P.Ex_add, P.Ex_const_mul, P.gap_Ex_ite] at hE
+  have hL := P.lowpart_bound I h 2
+  have hcdf := P.cdf_bound I h 1
+  rw [pow_one] at hcdf
+  have hb2 := P.b2_half h
+  have hbj2 : P.Pr (fun l => dif x y l = 2) = P.bj x y 2 := rfl
+  have hℓ := P.one_le_ell h
+  have hℓ0 : 0 < P.ell x y := by linarith
+  have hR : P.ell x y * (1 + 1 / P.ell x y) ^ 2 = P.ell x y + 2 + 1 / P.ell x y := by
+    field_simp
+    ring
+  have e1 : P.pn x y * P.ell x y * (1 + 1 / P.ell x y) ^ 2 =
+      P.pn x y * (P.ell x y + 2 + 1 / P.ell x y) := by
+    rw [mul_assoc, hR]
+  have h2c : ((2 : ℕ) : ℝ) = 2 := by norm_num
+  have e95 : ((95 : ℝ) / 100) ^ 2 = 9025/10000 := by norm_num
+  rw [e95]
+  linarith
+
 /-- (3) second inequality and (5), at the end `z` of an incomparable pair. -/
-lemma gapFor_end (I : Inputs) {x y z : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 383/1250)
+lemma gapFor_end (I : Inputs) {x y z : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 6141/20000)
     (hz : z = x ∨ z = y) : GapFor (P.h y - P.h x) (P.w z) (1 / P.pf z) := by
   have ha : z ∈ P.S := by rcases hz with rfl | rfl; exacts [h.1, h.2.1]
   have hℓ := P.one_le_ell h
@@ -547,32 +622,32 @@ lemma gapFor_end (I : Inputs) {x y z : α} (h : P.Incomp x y) (hp : P.pn x y ≤
   have hμ0 : 0 < 1 / P.pf z := by positivity
   have hdiv : ∀ t : ℝ, t / (1 / P.pf z) = t * P.pf z := fun t => by field_simp
   refine ⟨gap_from_smoothing hℓ hp0 hp (P.w_ge_one ha)
-    (fun j hj v hv0 hv1 => P.smooth_ineq I h hz j hj v hv0 hv1), ?_⟩
+    (fun j hj v hv0 hv1 => P.smooth_ineq I h hz j hj v hv0 hv1) (P.smooth_ineq2 I h hz), ?_⟩
   -- bounds on `Pr(D > j + i)`
-  have hG : ∀ j i : ℕ, 1 - 383/1250 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z) ≤
+  have hG : ∀ j i : ℕ, 1 - 6141/20000 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z) ≤
       P.Pr (fun l => (j : ℤ) + i < dif x y l) := by
     intro j i
     have h1 := P.Pr_gt_ge I h hz j i
-    have h2 : P.pn x y * (1 + 1 / P.ell x y) ^ j ≤ 383/1250 * (1 + 1 / P.ell x y) ^ j :=
+    have h2 : P.pn x y * (1 + 1 / P.ell x y) ^ j ≤ 6141/20000 * (1 + 1 / P.ell x y) ^ j :=
       mul_le_mul_of_nonneg_right hp (pow_nonneg hR j)
     rw [hdiv]
     linarith
   have hL : ∀ j : ℕ, P.Ex (fun l => max ((j : ℝ) - dif x y l) 0) ≤
-      P.ell x y * (383/1250 * (1 + 1 / P.ell x y) ^ j) := by
+      P.ell x y * (6141/20000 * (1 + 1 / P.ell x y) ^ j) := by
     intro j
     have h1 := P.lowpart_bound I h j
     have h2 : P.pn x y * P.ell x y * (1 + 1 / P.ell x y) ^ j ≤
-        383/1250 * P.ell x y * (1 + 1 / P.ell x y) ^ j :=
+        6141/20000 * P.ell x y * (1 + 1 / P.ell x y) ^ j :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hp hℓ0.le) (pow_nonneg hR j)
     linarith
   apply gap_from_atoms hℓ hμ1
   · intro j k
     have hT := P.tail_sum_le h.1 h.2.1 j k
-    have hS : ∑ i ∈ Finset.range k, (1 - 383/1250 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z))
+    have hS : ∑ i ∈ Finset.range k, (1 - 6141/20000 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z))
         ≤ ∑ i ∈ Finset.range k, P.Pr (fun l => (j : ℤ) + i < dif x y l) :=
       Finset.sum_le_sum (fun i _ => hG j i)
-    have hc : ∑ i ∈ Finset.range k, (1 - 383/1250 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z))
-        = k * (1 - 383/1250 * (1 + 1 / P.ell x y) ^ j) - k * (k - 1) / (2 * (1 / P.pf z)) := by
+    have hc : ∑ i ∈ Finset.range k, (1 - 6141/20000 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z))
+        = k * (1 - 6141/20000 * (1 + 1 / P.ell x y) ^ j) - k * (k - 1) / (2 * (1 / P.pf z)) := by
       rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
         ← Finset.sum_div, sum_range_cast_id]
       ring
@@ -580,33 +655,33 @@ lemma gapFor_end (I : Inputs) {x y z : α} (h : P.Incomp x y) (hp : P.pn x y ≤
     nlinarith
   · intro j
     have hT := P.tail_sum_le h.1 h.2.1 j ⌈1 / P.pf z⌉₊
-    have hN : (1 - 383/1250 * (1 + 1 / P.ell x y) ^ j) * (1 / P.pf z) ≤ ⌈1 / P.pf z⌉₊ := by
+    have hN : (1 - 6141/20000 * (1 + 1 / P.ell x y) ^ j) * (1 / P.pf z) ≤ ⌈1 / P.pf z⌉₊ := by
       have h1 := Nat.le_ceil (1 / P.pf z)
-      have h2 : 0 ≤ 383/1250 * (1 + 1 / P.ell x y) ^ j * (1 / P.pf z) := by positivity
+      have h2 : 0 ≤ 6141/20000 * (1 + 1 / P.ell x y) ^ j * (1 / P.pf z) := by positivity
       nlinarith
     have htr := trapezoid hμ0 _ hN
     have hS : ∑ i ∈ Finset.range ⌈1 / P.pf z⌉₊,
-          max (1 - 383/1250 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z)) 0
+          max (1 - 6141/20000 * (1 + 1 / P.ell x y) ^ j - i / (1 / P.pf z)) 0
         ≤ ∑ i ∈ Finset.range ⌈1 / P.pf z⌉₊, P.Pr (fun l => (j : ℤ) + i < dif x y l) :=
       Finset.sum_le_sum (fun i _ => max_le (hG j i) (P.Pr_nonneg _))
     have := hL j
     linarith
 
 /-- (3) and (5) for an incomparable pair in the minority orientation. -/
-theorem gap_incomp (I : Inputs) {x y : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 383/1250) :
-    8148/10000 ≤ P.h y - P.h x ∧ 48/100 + 182/1000 * P.ell x y ≤ P.h y - P.h x ∧
+theorem gap_incomp (I : Inputs) {x y : α} (h : P.Incomp x y) (hp : P.pn x y ≤ 6141/20000) :
+    8112/10000 ≤ P.h y - P.h x ∧ 48/100 + 1807/10000 * P.ell x y ≤ P.h y - P.h x ∧
       GapFor (P.h y - P.h x) (P.w x) (1 / P.pf x) ∧
       GapFor (P.h y - P.h x) (P.w y) (1 / P.pf y) := by
   have hℓ := P.one_le_ell h
   have hℓ0 : 0 < P.ell x y := by linarith
   have hR : 0 ≤ 1 + 1 / P.ell x y := by positivity
   have hj : ∀ j : ℕ, 1 ≤ j →
-      (j : ℝ) - 383/1250 * P.ell x y * (1 + 1 / P.ell x y) ^ j ≤ P.h y - P.h x := by
+      (j : ℝ) - 6141/20000 * P.ell x y * (1 + 1 / P.ell x y) ^ j ≤ P.h y - P.h x := by
     intro j _
     have h1 := P.gap_ge_sub_lowpart h.1 h.2.1 j
     have h2 := P.lowpart_bound I h j
     have h3 : P.pn x y * P.ell x y * (1 + 1 / P.ell x y) ^ j ≤
-        383/1250 * P.ell x y * (1 + 1 / P.ell x y) ^ j :=
+        6141/20000 * P.ell x y * (1 + 1 / P.ell x y) ^ j :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hp hℓ0.le) (pow_nonneg hR j)
     linarith
   obtain ⟨g1, g2⟩ := gap_from_tails hℓ hj (P.gap_h0 I h hp)

@@ -23,7 +23,7 @@ variable (P : FP α)
 structure S45 (I : Inputs) (L : P.Lab) : Prop where
   hHQ : P.HQ
   hn : 2 ≤ P.S.card
-  h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000
+  h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000
   hmin : ∀ a, P.IsMin a ↔ (a = L.v 1 ∨ a = L.v 2)
 
 /-- Labels whose only predecessor is label 1. -/
@@ -385,7 +385,7 @@ theorem S45.pf2_eq : P.pf (L.v 2) = P.prec (L.v 2) (L.v 1) := by
   · simp only [List.head?_cons, ite_eq_right hne.symm, true_iff]
     split_ifs <;> omega
 
-theorem S45.t_le : P.pf (L.v 2) ≤ 383/1250 := by
+theorem S45.t_le : P.pf (L.v 2) ≤ 6141/20000 := by
   rw [hS.pf2_eq]
   exact L.minority I hS.hHQ le_rfl (by norm_num) hS.hn
 
@@ -690,7 +690,7 @@ theorem S45.sum_a : ∑ i ∈ P.TL L, P.a1 L (L.v i) = 1 - P.pf (L.v 2) - P.r12 
 
 /-- (16), second part. -/
 theorem S45.a_le {i : ℕ} (hi : i ∈ P.TL L) :
-    P.a1 L (L.v i) ≤ P.prec (L.v i) (L.v 2) ∧ P.a1 L (L.v i) ≤ 383/1250 := by
+    P.a1 L (L.v i) ≤ P.prec (L.v i) (L.v 2) ∧ P.a1 L (L.v i) ≤ 6141/20000 := by
   have h3 := hS.TL_ge3 hi
   have h1 : P.a1 L (L.v i) ≤ P.prec (L.v i) (L.v 2) := by
     unfold a1 prec
@@ -888,8 +888,8 @@ theorem S45.pair_jk {j k : ℕ} (hj : j ∈ P.TL L) (hk : k ∈ P.TL L) (hjk : j
 theorem S45.TL_card : 2 ≤ (P.TL L).card := by
   by_contra hlt
   have hsum := hS.sum_a
-  have hle : ∑ i ∈ P.TL L, P.a1 L (L.v i) ≤ (P.TL L).card * (383/1250 : ℝ) := by
-    have := Finset.sum_le_card_nsmul (P.TL L) (fun i => P.a1 L (L.v i)) (383/1250)
+  have hle : ∑ i ∈ P.TL L, P.a1 L (L.v i) ≤ (P.TL L).card * (6141/20000 : ℝ) := by
+    have := Finset.sum_le_card_nsmul (P.TL L) (fun i => P.a1 L (L.v i)) (6141/20000)
       (fun i hi => (hS.a_le hi).2)
     simpa using this
   have hc : ((P.TL L).card : ℝ) ≤ 1 := by exact_mod_cast (by omega : (P.TL L).card ≤ 1)

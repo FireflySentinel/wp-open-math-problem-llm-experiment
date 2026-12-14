@@ -2,7 +2,7 @@ import OneThird.Labels
 import OneThird.Prefix
 
 /-!
-# Bai–Chan Lemma 12.4 with `t = q = 383/1250` (display (12))
+# Bai–Chan Lemma 12.4 with `t = q = 6141/20000` (display (12))
 
 Proved from Bai–Chan Lemmas 12.2, 12.3 and the Kahn–Saks inequality (in `Inputs`).
 -/
@@ -270,16 +270,16 @@ theorem sum_ge_of_bj (a : ℕ → ℝ) (b : ℝ) (m n : ℕ) (hn : 1 ≤ n) (hnn
   linarith [hnn 0]
 
 theorem final_alg (b p pf m H Sneg Spos gap : ℝ) (hb : 0 < b)
-    (hp : p ≤ 383 / 1250) (hpf : 0 < pf) (hm : 0 ≤ m)
+    (hp : p ≤ 6141 / 20000) (hpf : 0 < pf) (hm : 0 ≤ m)
     (F1 : pf * (H - Sneg) ≤ p) (F2 : Sneg ≤ p ^ 2 / b - p * m + m * (m + 1) * b / 2)
     (F3 : (1 - p) ^ 2 + b * (1 - p) ≤ 2 * b * Spos) (F4 : (1 + m) * b ≤ p)
     (F5 : pf * (1 - p) ≤ b) (F6 : gap = Spos - Sneg) :
-    H + 153 / 1000 * m ≤ 383 / 1250 * (1 / pf) + (383 / 1250) ^ 2 / b ∧
-    383 / 1250 * (1 / pf) + (383 / 1250) ^ 2 / b ≤ 383 / 1250 * (1 / pf) / (867 / 1250) ∧
-    14665 / 100000 / b + 3468 / 10000 + 153 / 1000 * m ≤ gap := by
+    H + 153 / 1000 * m ≤ 6141 / 20000 * (1 / pf) + (6141 / 20000) ^ 2 / b ∧
+    6141 / 20000 * (1 / pf) + (6141 / 20000) ^ 2 / b ≤ 6141 / 20000 * (1 / pf) / (13859 / 20000) ∧
+    14581 / 100000 / b + 346475 / 1000000 + 153 / 1000 * m ≤ gap := by
   have hmb : 0 ≤ m * b := mul_nonneg hm hb.le
   have hmbp : m * b ≤ p := by nlinarith
-  have hq : 0 ≤ 383 / 1250 - p := by linarith
+  have hq : 0 ≤ 6141 / 20000 - p := by linarith
   have hbSneg : b * Sneg ≤ p ^ 2 - p * m * b + m * (m + 1) * b ^ 2 / 2 := by
     have := mul_le_mul_of_nonneg_left F2 hb.le
     have e : b * (p ^ 2 / b - p * m + m * (m + 1) * b / 2) =
@@ -291,31 +291,31 @@ theorem final_alg (b p pf m H Sneg Spos gap : ℝ) (hb : 0 < b)
   · have h1 : H - Sneg ≤ p / pf := by
       rw [le_div_iff₀ hpf]
       linarith
-    have h2 : p / pf ≤ 383 / 1250 * (1 / pf) := by
+    have h2 : p / pf ≤ 6141 / 20000 * (1 / pf) := by
       rw [mul_one_div]
       exact div_le_div_of_nonneg_right hp hpf.le
-    have h3 : b * (Sneg + 153 / 1000 * m) ≤ b * ((383 / 1250) ^ 2 / b) := by
-      have e : b * ((383 / 1250 : ℝ) ^ 2 / b) = (383 / 1250) ^ 2 := by field_simp
+    have h3 : b * (Sneg + 153 / 1000 * m) ≤ b * ((6141 / 20000) ^ 2 / b) := by
+      have e : b * ((6141 / 20000 : ℝ) ^ 2 / b) = (6141 / 20000) ^ 2 := by field_simp
       rw [e]
       nlinarith [mul_le_mul_of_nonneg_right hmbp hq,
-        mul_nonneg hq (by linarith : (0 : ℝ) ≤ 383 / 1250 + p / 2)]
+        mul_nonneg hq (by linarith : (0 : ℝ) ≤ 6141 / 20000 + p / 2)]
     have h4 := le_of_mul_le_mul_left h3 hb
     linarith
-  · have hF5 : 867 / 1250 * pf ≤ b := by nlinarith
-    calc 383 / 1250 * (1 / pf) + (383 / 1250) ^ 2 / b
-        ≤ 383 / 1250 * (1 / pf) + (383 / 1250) ^ 2 / (867 / 1250 * pf) := by
+  · have hF5 : 13859 / 20000 * pf ≤ b := by nlinarith
+    calc 6141 / 20000 * (1 / pf) + (6141 / 20000) ^ 2 / b
+        ≤ 6141 / 20000 * (1 / pf) + (6141 / 20000) ^ 2 / (13859 / 20000 * pf) := by
           gcongr
-      _ = 383 / 1250 * (1 / pf) / (867 / 1250) := by
+      _ = 6141 / 20000 * (1 / pf) / (13859 / 20000) := by
           field_simp
           ring
   · rw [F6]
-    have e : b * (14665 / 100000 / b + 3468 / 10000 + 153 / 1000 * m) =
-        14665 / 100000 + 3468 / 10000 * b + 153 / 1000 * m * b := by
+    have e : b * (14581 / 100000 / b + 346475 / 1000000 + 153 / 1000 * m) =
+        14581 / 100000 + 346475 / 1000000 * b + 153 / 1000 * m * b := by
       field_simp
-    have key : b * (14665 / 100000 / b + 3468 / 10000 + 153 / 1000 * m) ≤
+    have key : b * (14581 / 100000 / b + 346475 / 1000000 + 153 / 1000 * m) ≤
         b * (Spos - Sneg) := by
       rw [e]
-      nlinarith [mul_nonneg hq (by nlinarith : (0 : ℝ) ≤ 2883 / 1250 + p + b - m * b)]
+      nlinarith [mul_nonneg hq (by nlinarith : (0 : ℝ) ≤ 46141 / 20000 + p + b - m * b)]
     exact le_of_mul_le_mul_left key hb
 
 theorem sum_ind_le (s : Finset ℕ) (E F : ℕ → Prop)
@@ -663,7 +663,7 @@ theorem b4_no_gap {u v : α} (hu : u ∈ P.S) (hv : v ∈ P.S) (huv : u ≠ v) (
     unfold rk
     split_ifs at hrv ⊢ <;> omega
 
-/-- (12): Bai–Chan Lemma 12.4 with `t = q = 383/1250`, for `h_x < h_y` and `D_y ⊆ D_x`.
+/-- (12): Bai–Chan Lemma 12.4 with `t = q = 6141/20000`, for `h_x < h_y` and `D_y ⊆ D_x`.
 Here `H = h_x - E T_y`, `r = #{v ∈ D_x : D_y ⊆ D_v}`, `b = Pr(f(y) = f(x) + 1)`,
 `μ = μ_y`. -/
 theorem bc124 (I : Inputs) (hHQ : P.HQ) {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : x ≠ y)
@@ -674,17 +674,17 @@ theorem bc124 (I : Inputs) (hHQ : P.HQ) {x y : α} (hx : x ∈ P.S) (hy : y ∈ 
         P.Pr (fun l => rk l y = rk l x + 1) ≤ P.prec y x ∧
     (P.h x - P.Ex (fun l => (P.T y l : ℝ))) +
         153/1000 * ((P.below x).filter (fun v => P.below y ⊆ P.below v)).card ≤
-      383/1250 * (1 / P.pf y) + (383/1250) ^ 2 / P.Pr (fun l => rk l y = rk l x + 1) ∧
-    383/1250 * (1 / P.pf y) + (383/1250) ^ 2 / P.Pr (fun l => rk l y = rk l x + 1) ≤
-      383/1250 * (1 / P.pf y) / (867/1250) ∧
-    14665/100000 / P.Pr (fun l => rk l y = rk l x + 1) + 3468/10000 +
+      6141/20000 * (1 / P.pf y) + (6141/20000) ^ 2 / P.Pr (fun l => rk l y = rk l x + 1) ∧
+    6141/20000 * (1 / P.pf y) + (6141/20000) ^ 2 / P.Pr (fun l => rk l y = rk l x + 1) ≤
+      6141/20000 * (1 / P.pf y) / (13859/20000) ∧
+    14581/100000 / P.Pr (fun l => rk l y = rk l x + 1) + 346475/1000000 +
         153/1000 * ((P.below x).filter (fun v => P.below y ⊆ P.below v)).card ≤
       P.h y - P.h x := by
   have hxy_nlt : ¬ P.lt x y := fun h =>
     P.irrefl x ((P.mem_below).1 (hD ((P.mem_below).2 ⟨hx, h⟩))).2
   have hyx_nlt : ¬ P.lt y x := fun h => absurd (P.h_lt_of_lt hy hx h) (not_lt.2 hh.le)
   have hinc : P.Incomp x y := ⟨hx, hy, hxy, hxy_nlt, hyx_nlt⟩
-  have hp : P.prec y x ≤ 383 / 1250 := by
+  have hp : P.prec y x ≤ 6141 / 20000 := by
     have h1 := P.orient I hHQ hinc hh
     have h2 : P.pn x y = P.prec y x := by
       unfold FP.pn FP.prec

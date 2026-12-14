@@ -201,9 +201,9 @@ theorem s3_bc124_min (I : Inputs) (hHQ : P.HQ) {x y : α} (hx : x ∈ P.S) (hy :
     ∃ B : ℝ, 0 < B ∧ 1 / P.pf y ≤ B ∧
       1 + ((P.below x).card : ℝ) ≤ P.prec y x * B ∧
       P.h x + 153/1000 * ((P.below x).card : ℝ) ≤
-        383/1250 * (1 / P.pf y) + (383/1250) ^ 2 * B ∧
-      867/1250 * B ≤ 1 / P.pf y ∧
-      14665/100000 * B + 3468/10000 + 153/1000 * ((P.below x).card : ℝ) ≤
+        6141/20000 * (1 / P.pf y) + (6141/20000) ^ 2 * B ∧
+      13859/20000 * B ≤ 1 / P.pf y ∧
+      14581/100000 * B + 346475/1000000 + 153/1000 * ((P.below x).card : ℝ) ≤
         P.h y - P.h x := by
   have hbe := P.s3_below_eq_empty_of_min hy
   obtain ⟨h0, h1, h2, h3, h4, h5⟩ :=
@@ -226,8 +226,8 @@ theorem s3_bc124_min (I : Inputs) (hHQ : P.HQ) {x y : α} (hx : x ∈ P.S) (hy :
   have hB : ∀ c : ℝ, c / P.Pr (fun l => rk l y = rk l x + 1) =
       c * (1 / P.Pr (fun l => rk l y = rk l x + 1)) := fun c => (mul_one_div _ _).symm
   rw [hB] at h3 h4 h5
-  have e2 : 383/1250 * (1 / P.pf y) / (867/1250) =
-      383/1250 * (1 / P.pf y) * (1250/867) := by
+  have e2 : 6141/20000 * (1 / P.pf y) / (13859/20000) =
+      6141/20000 * (1 / P.pf y) * (20000/13859) := by
     ring
   rw [e2] at h4
   refine ⟨1 / P.Pr (fun l => rk l y = rk l x + 1), by positivity,
@@ -236,8 +236,8 @@ theorem s3_bc124_min (I : Inputs) (hHQ : P.HQ) {x y : α} (hx : x ∈ P.S) (hy :
   exact h2
 
 /-- `h_i < i + 0.836` for every label `i`, including the artificial endpoint `n + 1`. -/
-theorem s3_H_lt (L : P.Lab) (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000)
-    (i : ℕ) (hi1 : 1 ≤ i) (hi : i ≤ P.S.card + 1) : L.H i < (i : ℝ) + 812/1000 := by
+theorem s3_H_lt (L : P.Lab) (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000)
+    (i : ℕ) (hi1 : 1 ≤ i) (hi : i ≤ P.S.card + 1) : L.H i < (i : ℝ) + 782/1000 := by
   rcases Nat.lt_or_ge i (P.S.card + 1) with h | h
   · have := h11 i hi1 (by omega)
     rw [abs_lt] at this
@@ -270,7 +270,7 @@ theorem s3_lt12 (L : P.Lab) (hn : 2 ≤ P.S.card) (h2 : ¬ P.IsMin (L.v 2)) :
 
 /-- Section 3, first case: `3` is minimal and `1 ≺ 2`. -/
 theorem s3_caseA (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
-    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000)
+    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000)
     (hn3 : 3 ≤ P.S.card) (h3 : P.IsMin (L.v 3)) (h12 : P.lt (L.v 1) (L.v 2)) : False := by
   have hv1 := L.mem 1 le_rfl (by omega)
   have hv2 := L.mem 2 (by norm_num) (by omega)
@@ -290,18 +290,18 @@ theorem s3_caseA (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
     by_contra hc
     push_neg at hc
     nlinarith [mul_le_mul_of_nonneg_right hc hB0.le]
-  have hkey : 125/100 ≤ P.prec (L.v 3) (L.v 2) + 14665/100000 * B := by
+  have hkey : 125/100 ≤ P.prec (L.v 3) (L.v 2) + 14581/100000 * B := by
     have h1 : 0 ≤ P.prec (L.v 3) (L.v 2) *
-        (P.prec (L.v 3) (L.v 2) + 14665/100000 * B - 125/100) := by
+        (P.prec (L.v 3) (L.v 2) + 14581/100000 * B - 125/100) := by
       nlinarith [mul_nonneg (show (0 : ℝ) ≤ 31/100 - P.prec (L.v 3) (L.v 2) by linarith)
         (show (0 : ℝ) ≤ 94/100 - P.prec (L.v 3) (L.v 2) by linarith)]
     by_contra hc
     push_neg at hc
     have : P.prec (L.v 3) (L.v 2) *
-        (P.prec (L.v 3) (L.v 2) + 14665/100000 * B - 125/100) < 0 :=
+        (P.prec (L.v 3) (L.v 2) + 14581/100000 * B - 125/100) < 0 :=
       mul_neg_of_pos_of_neg hp0 (by linarith)
     linarith
-  have hH3 : 37498/10000 ≤ P.h (L.v 3) := by linarith
+  have hH3 : 3749475/1000000 ≤ P.h (L.v 3) := by linarith
   -- `2 ◁ 3` forces `3` out of the first two places: `c ≤ (1 - p₃)²`
   have hA : P.Pr (fun l => ∃ a, l.head? = some a ∧ a ≠ L.v 3) *
       P.Pr (fun l => l.head? = some (L.v 3)) ≤
@@ -342,7 +342,7 @@ theorem s3_caseA (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
   have hA0 := P.Pr_nonneg (fun l => ∃ a, l.head? = some a ∧ a ≠ L.v 3)
   have hA1 : P.Pr (fun l => ∃ a, l.head? = some a ∧ a ≠ L.v 3) ≤ 1 - P.pf (L.v 3) := by
     linarith
-  have hsq : 867/1250 ≤ (1 - P.pf (L.v 3)) ^ 2 := by
+  have hsq : 13859/20000 ≤ (1 - P.pf (L.v 3)) ^ 2 := by
     nlinarith [mul_le_mul_of_nonneg_right hA1 (show 0 ≤ 1 - P.pf (L.v 3) by linarith)]
   have hp3 : P.pf (L.v 3) < 10/59 := by
     by_contra hc
@@ -352,7 +352,7 @@ theorem s3_caseA (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
   have hmu : 59/10 ≤ 1 / P.pf (L.v 3) := by
     rw [le_div_iff₀ hp3pos]
     linarith
-  have g : 1197/10000 * (1 / P.pf (L.v 3)) + 44/100 ≤ L.H (3 + 1) - P.h (L.v 3) := by
+  have g : 11858/100000 * (1 / P.pf (L.v 3)) + 44/100 ≤ L.H (3 + 1) - P.h (L.v 3) := by
     have := ((L.gap I hHQ 3 hn3).2.1 (by norm_num)).2.2.1 (by linarith)
     rwa [L.H_of_le (by norm_num) hn3] at this
   have hup := P.s3_H_lt L h11 (3 + 1) (by norm_num) (by omega)
@@ -361,7 +361,7 @@ theorem s3_caseA (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
 
 /-- Section 3, second case: `1, 2, 3` are all minimal. -/
 theorem s3_caseB (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
-    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000)
+    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000)
     (hn3 : 3 ≤ P.S.card) (h2 : P.IsMin (L.v 2)) (h3 : P.IsMin (L.v 3)) : False := by
   have hv1 := L.mem 1 le_rfl (by omega)
   have hv2 := h2.1
@@ -406,7 +406,7 @@ theorem s3_caseB (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
       omega
   rw [hor, ← P.pf_of_min h2] at hmono
   rw [hAeq, ← P.pf_of_min h2] at hsec
-  have haz : P.pf (L.v 2) + P.pf (L.v 3) * P.pf (L.v 2) ≤ 383/1250 := by linarith
+  have haz : P.pf (L.v 2) + P.pf (L.v 3) * P.pf (L.v 2) ≤ 6141/20000 := by linarith
   have ha0 := P.pf_pos hv2
   have hz0 := P.pf_pos hv3
   have h2ge := P.s3_h_ge_four h2
@@ -418,19 +418,19 @@ theorem s3_caseB (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
   have hup := P.s3_H_lt L h11 (3 + 1) (by norm_num) (by omega)
   have e4 : ((3 + 1 : ℕ) : ℝ) = 4 := by norm_num
   have hzZ : P.pf (L.v 3) * (1 / P.pf (L.v 3)) = 1 := by field_simp
-  rcases le_or_gt (P.pf (L.v 3)) (25/152) with hz1 | hz1
-  · -- `z ≤ 1/6.08`: first form of (12)
-    have hZ61 : 152/25 ≤ 1 / P.pf (L.v 3) := by
+  rcases le_or_gt (P.pf (L.v 3)) (200/1213) with hz1 | hz1
+  · -- `z ≤ 1/6.065`: first form of (12)
+    have hZ61 : 1213/200 ≤ 1 / P.pf (L.v 3) := by
       rw [le_div_iff₀ hz0]
       linarith
     have g := g4 (by linarith)
-    have hX : 0 < 26635/100000 * (1 / P.pf (L.v 3)) - 6 * P.pf (L.v 2) - 152/10000 := by
-      have e : (26635/100000 * (1 / P.pf (L.v 3)) - 6 * P.pf (L.v 2) - 152/10000) *
+    have hX : 0 < 26439/100000 * (1 / P.pf (L.v 3)) - 6 * P.pf (L.v 2) - 1/1000 := by
+      have e : (26439/100000 * (1 / P.pf (L.v 3)) - 6 * P.pf (L.v 2) - 1/1000) *
           (1 + P.pf (L.v 3)) =
-          26635/100000 * (1 / P.pf (L.v 3)) + 26635/100000 * (P.pf (L.v 3) * (1 / P.pf (L.v 3)))
-            - 6 * (P.pf (L.v 2) + P.pf (L.v 3) * P.pf (L.v 2)) - 152/10000
-            - 152/10000 * P.pf (L.v 3) := by ring
-      have hpos : 0 < (26635/100000 * (1 / P.pf (L.v 3)) - 6 * P.pf (L.v 2) - 152/10000) *
+          26439/100000 * (1 / P.pf (L.v 3)) + 26439/100000 * (P.pf (L.v 3) * (1 / P.pf (L.v 3)))
+            - 6 * (P.pf (L.v 2) + P.pf (L.v 3) * P.pf (L.v 2)) - 1/1000
+            - 1/1000 * P.pf (L.v 3) := by ring
+      have hpos : 0 < (26439/100000 * (1 / P.pf (L.v 3)) - 6 * P.pf (L.v 2) - 1/1000) *
           (1 + P.pf (L.v 3)) := by
         rw [e, hzZ]
         linarith
@@ -439,20 +439,20 @@ theorem s3_caseB (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
       nlinarith [mul_le_mul_of_nonneg_right hc (show (0 : ℝ) ≤ 1 + P.pf (L.v 3) by linarith)]
     linarith
   rcases le_or_gt (P.pf (L.v 3)) (1/6) with hz2 | hz2
-  · -- `1/6.08 < z ≤ 1/6`
+  · -- `1/6.065 < z ≤ 1/6`
     have hZ6 : 6 ≤ 1 / P.pf (L.v 3) := by
       rw [le_div_iff₀ hz0]
       linarith
-    have hZ61 : 1 / P.pf (L.v 3) ≤ 152/25 := by
+    have hZ61 : 1 / P.pf (L.v 3) ≤ 1213/200 := by
       rw [div_le_iff₀ hz0]
       linarith
     have g := g4 hZ6
-    have ha1 : P.pf (L.v 2) * (25/152) ≤ P.pf (L.v 2) * P.pf (L.v 3) :=
+    have ha1 : P.pf (L.v 2) * (200/1213) ≤ P.pf (L.v 2) * P.pf (L.v 3) :=
       mul_le_mul_of_nonneg_left hz1.le ha0.le
     linarith
-  rcases le_or_gt (P.pf (L.v 3)) (171/1000) with hz3 | hz3
-  · -- `1/6 < z ≤ .171`
-    have hZ5 : 1000/171 ≤ 1 / P.pf (L.v 3) := by
+  rcases le_or_gt (P.pf (L.v 3)) (343/2000) with hz3 | hz3
+  · -- `1/6 < z ≤ .1715`
+    have hZ5 : 2000/343 ≤ 1 / P.pf (L.v 3) := by
       rw [le_div_iff₀ hz0]
       linarith
     have hZ6 : 1 / P.pf (L.v 3) ≤ 6 := by
@@ -462,17 +462,17 @@ theorem s3_caseB (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
     have ha1 : P.pf (L.v 2) * (1/6) ≤ P.pf (L.v 2) * P.pf (L.v 3) :=
       mul_le_mul_of_nonneg_left hz2.le ha0.le
     linarith
-  · -- `z > .171`
-    have hZ : 1 / P.pf (L.v 3) ≤ 1000/171 := by
+  · -- `z > .1715`
+    have hZ : 1 / P.pf (L.v 3) ≤ 2000/343 := by
       rw [div_le_iff₀ hz0]
       linarith
-    have ha1 : P.pf (L.v 2) * (171/1000) ≤ P.pf (L.v 2) * P.pf (L.v 3) :=
+    have ha1 : P.pf (L.v 2) * (343/2000) ≤ P.pf (L.v 2) * P.pf (L.v 3) :=
       mul_le_mul_of_nonneg_left hz3.le ha0.le
     linarith
 
 /-- Section 3, third case: the earliest minimal element after `2` is `y = k + 1 ≥ 4`. -/
 theorem s3_caseC (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
-    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000)
+    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000)
     {k : ℕ} (hk3 : 3 ≤ k) (hkn : k + 1 ≤ P.S.card) (hy : P.IsMin (L.v (k + 1)))
     (hx : ¬ P.IsMin (L.v k)) : False := by
   have hn2 : 2 ≤ P.S.card := by omega
@@ -493,7 +493,7 @@ theorem s3_caseC (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
   have hy1 : L.v (k + 1) ≠ L.v 1 := (P.s3_v_ne L (i := 1) (j := k + 1) le_rfl (by omega) hkn).symm
   have hy2 : L.v (k + 1) ≠ L.v 2 :=
     (P.s3_v_ne L (i := 2) (j := k + 1) (by norm_num) (by omega) hkn).symm
-  -- for `k = 3`: `p_y > 1/8.624` from (1) and (11)
+  -- for `k = 3`: `p_y > 1/8.564` from (1) and (11)
   have hpfy : k = 3 → 11/100 < P.pf (L.v (k + 1)) := by
     intro hk
     have hk' : (k : ℝ) = 3 := by exact_mod_cast hk
@@ -502,12 +502,12 @@ theorem s3_caseC (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
     have h4 := h11 (k + 1) (by omega) hkn
     rw [L.H_of_le (by omega) hkn, abs_lt] at h4
     push_cast at h4
-    have hlt : 1 / P.pf (L.v (k + 1)) < 8624/1000 := by linarith [h4.2]
+    have hlt : 1 / P.pf (L.v (k + 1)) < 8564/1000 := by linarith [h4.2]
     rw [div_lt_iff₀ hpfy0] at hlt
     linarith
   have hh2 : 2 ≤ P.h (L.v 2) ∧ (k = 3 → 211/100 ≤ P.h (L.v 2)) := by
     by_cases h2m : P.IsMin (L.v 2)
-    · have hle : P.pf (L.v 2) ≤ 383/1250 := by
+    · have hle : P.pf (L.v 2) ≤ 6141/20000 := by
         have := L.minority I hHQ (i := 1) (j := 2) le_rfl (by norm_num) hn2
         refine le_trans ?_ this
         rw [P.pf_of_min h2m]
@@ -536,7 +536,7 @@ theorem s3_caseC (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
   have hsub := L.H_sub_ge I hHQ (i := 2) (j := k) (by omega) (by omega)
   rw [L.H_of_le (i := 2) (by norm_num) (by omega), L.H_of_le (i := k) (by omega) (by omega)] at hsub
   push_cast at hsub
-  have hHx : 29248/10000 ≤ P.h (L.v k) := by
+  have hHx : 29212/10000 ≤ P.h (L.v k) := by
     rcases (show k = 3 ∨ 4 ≤ k by omega) with hk | hk
     · have := hh2.2 hk
       have hk' : (k : ℝ) = 3 := by exact_mod_cast hk
@@ -545,7 +545,7 @@ theorem s3_caseC (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
     · have : (4 : ℝ) ≤ k := by exact_mod_cast hk
       nlinarith [hh2.1]
   have hZ6 : 6 ≤ 1 / P.pf (L.v (k + 1)) := by linarith
-  have g : 1197/10000 * (1 / P.pf (L.v (k + 1))) + 45/100 ≤
+  have g : 11858/100000 * (1 / P.pf (L.v (k + 1))) + 454/1000 ≤
       L.H (k + 1 + 1) - P.h (L.v (k + 1)) := by
     have := ((L.gap I hHQ (k + 1) hkn).2.1 (by omega)).2.2.2 hZ6
     rwa [L.H_of_le (by omega) hkn] at this
@@ -559,7 +559,7 @@ theorem s3_caseC (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
 
 /-- Section 3. -/
 theorem sec3 (I : Inputs) (hHQ : P.HQ) (L : P.Lab)
-    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 812/1000)
+    (h11 : ∀ i, 1 ≤ i → i ≤ P.S.card → |L.H i - i| < 782/1000)
     (hmin : ∃ a b, a ≠ b ∧ P.IsMin a ∧ P.IsMin b) :
     2 ≤ P.S.card ∧ ∀ a, P.IsMin a ↔ (a = L.v 1 ∨ a = L.v 2) := by
   obtain ⟨a0, b0, hab, ha0, hb0⟩ := hmin

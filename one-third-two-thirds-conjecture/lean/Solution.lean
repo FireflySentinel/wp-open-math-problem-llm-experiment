@@ -10,7 +10,7 @@ duplicate-free lists of the elements of `β` in which no element appears after o
 successors (`OneThird/Basic.lean`, `OneThird/Ext.lean`).
 
 * `OneThird.main`: if `β` is a finite poset that is not a chain, there are incomparable `a, b` with
-  `383/1250 < (ofPO β).prec a b < 867/1250`.
+  `6141/20000 < (ofPO β).prec a b < 13859/20000`.
 * `OneThird.main_FP`: the same statement for a finite strict partial order given as a ground set
   `S : Finset α` with a strict order (`FP α`).
 * `OneThird.prec_eq_ratio`: `(ofPO β).prec x y` equals the ratio

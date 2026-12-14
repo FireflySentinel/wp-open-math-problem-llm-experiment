@@ -38,7 +38,7 @@ Let P be a finite poset that is not a chain and let f be a uniformly random line
 
 - Paper: [one-third-two-thirds-conjecture/paper/balance-constant-383-1250.pdf](one-third-two-thirds-conjecture/paper/balance-constant-383-1250.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25206194](https://doi.org/10.5281/zenodo.25206194)
-- Lean 4 formalization: [one-third-two-thirds-conjecture/lean](one-third-two-thirds-conjecture/lean) — every finite poset that is not a chain has two incomparable elements x, y with 383/1250 < Pr[f(x) < f(y)] < 867/1250 (`OneThird.main`, also for finite strict orders given as a ground set, `OneThird.main_FP`), and the probability agrees with the ratio of order-preserving maps used for the conjecture in Formal Conjectures (`OneThird.prec_eq_ratio`); the Kahn–Saks inequality and six statements of Bai and Chan resting on continuous convex-geometric or correlation inequalities are the hypotheses `OneThird.Inputs`; no `sorry`, axioms propext, Classical.choice, Quot.sound.
+- Lean 4 formalization: [one-third-two-thirds-conjecture/lean](one-third-two-thirds-conjecture/lean) — every finite poset that is not a chain has two incomparable elements x, y with 6141/20000 < Pr[f(x) < f(y)] < 13859/20000 (`OneThird.main`, also for finite strict orders given as a ground set, `OneThird.main_FP`), and the probability agrees with the ratio of order-preserving maps used for the conjecture in Formal Conjectures (`OneThird.prec_eq_ratio`); the Kahn–Saks inequality and six statements of Bai and Chan resting on continuous convex-geometric or correlation inequalities are the hypotheses `OneThird.Inputs`; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128
 

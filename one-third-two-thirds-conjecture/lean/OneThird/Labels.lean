@@ -4,7 +4,7 @@ import OneThird.Gap
 # The contradiction hypothesis and the labelling by height
 
 `HQ`: in every pair of distinct elements one of the two orders has probability at most
-`q = 383/1250`.  Under `HQ` the heights are distinct and their order is a linear extension.
+`q = 6141/20000`.  Under `HQ` the heights are distinct and their order is a linear extension.
 -/
 
 open Finset
@@ -19,9 +19,9 @@ namespace FP
 
 variable (P : FP α)
 
-/-- The contradiction hypothesis with `q = 383/1250`. -/
+/-- The contradiction hypothesis with `q = 6141/20000`. -/
 def HQ : Prop :=
-  ∀ a ∈ P.S, ∀ b ∈ P.S, a ≠ b → P.prec a b ≤ 383/1250 ∨ P.prec b a ≤ 383/1250
+  ∀ a ∈ P.S, ∀ b ∈ P.S, a ≠ b → P.prec a b ≤ 6141/20000 ∨ P.prec b a ≤ 6141/20000
 
 theorem h_lt_of_lt {x y : α} (hx : x ∈ P.S) (hy : y ∈ P.S) (hxy : P.lt x y) : P.h x < P.h y := by
   unfold h Ex
@@ -35,9 +35,9 @@ theorem lab_incomp_symm {x y : α} (h : P.Incomp x y) : P.Incomp y x :=
 
 /-- The minority order of an incomparable pair is the one against the heights. -/
 theorem orient (I : Inputs) (hHQ : P.HQ) {x y : α} (h : P.Incomp x y) (hh : P.h x < P.h y) :
-    P.pn x y ≤ 383/1250 := by
+    P.pn x y ≤ 6141/20000 := by
   rcases hHQ x h.1 y h.2.1 h.2.2.1 with h1 | h1
-  · have h2 : P.pn y x ≤ 383/1250 := by rw [P.pn_eq_prec]; exact h1
+  · have h2 : P.pn y x ≤ 6141/20000 := by rw [P.pn_eq_prec]; exact h1
     have := (P.gap_incomp I (P.lab_incomp_symm h) h2).1
     linarith
   · rw [P.pn_eq_prec]; exact h1
@@ -50,10 +50,10 @@ theorem h_ne (I : Inputs) (hHQ : P.HQ) {x y : α} (hx : x ∈ P.S) (hy : y ∈ P
   · exact ne_of_gt (P.h_lt_of_lt hy hx h2)
   have hinc : P.Incomp x y := ⟨hx, hy, hxy, h1, h2⟩
   rcases hHQ x hx y hy hxy with h3 | h3
-  · have h4 : P.pn y x ≤ 383/1250 := by rw [P.pn_eq_prec]; exact h3
+  · have h4 : P.pn y x ≤ 6141/20000 := by rw [P.pn_eq_prec]; exact h3
     have := (P.gap_incomp I (P.lab_incomp_symm hinc) h4).1
     intro he; linarith
-  · have h4 : P.pn x y ≤ 383/1250 := by rw [P.pn_eq_prec]; exact h3
+  · have h4 : P.pn x y ≤ 6141/20000 := by rw [P.pn_eq_prec]; exact h3
     have := (P.gap_incomp I hinc h4).1
     intro he; linarith
 
@@ -142,7 +142,7 @@ theorem lt_of_lt {i j : ℕ} (hi : 1 ≤ i) (hi' : i ≤ P.S.card) (hj : 1 ≤ j
     exact lt_irrefl _ h1
 
 theorem minority (I : Inputs) (hHQ : P.HQ) {i j : ℕ} (hi : 1 ≤ i) (hij : i < j)
-    (hj : j ≤ P.S.card) : P.prec (L.v j) (L.v i) ≤ 383/1250 := by
+    (hj : j ≤ P.S.card) : P.prec (L.v j) (L.v i) ≤ 6141/20000 := by
   have hvi := L.mem i hi (by omega)
   have hvj := L.mem j (by omega) hj
   have hm := L.mono i j hi hij hj
@@ -172,11 +172,11 @@ theorem v_last_max (hn : 1 ≤ P.S.card) : ∀ z ∈ P.S, ¬ P.lt (L.v P.S.card)
 
 /-- The gap bounds (3), (5) between consecutive labels, including the artificial endpoints. -/
 theorem gap (I : Inputs) (hHQ : P.HQ) (i : ℕ) (hi : i ≤ P.S.card) :
-    8148/10000 ≤ L.H (i + 1) - L.H i ∧
+    8112/10000 ≤ L.H (i + 1) - L.H i ∧
     (1 ≤ i → GapFor (L.H (i + 1) - L.H i) (P.w (L.v i)) (1 / P.pf (L.v i))) ∧
     (i + 1 ≤ P.S.card →
       GapFor (L.H (i + 1) - L.H i) (P.w (L.v (i + 1))) (1 / P.pf (L.v (i + 1)))) := by
-  have gf : ∀ a ∈ P.S, ∀ d : ℝ, P.w a ≤ d → 8148/10000 ≤ d ∧ GapFor d (P.w a) (1 / P.pf a) :=
+  have gf : ∀ a ∈ P.S, ∀ d : ℝ, P.w a ≤ d → 8112/10000 ≤ d ∧ GapFor d (P.w a) (1 / P.pf a) :=
     fun a ha d hd => ⟨by linarith [P.w_ge_one ha], GapFor_of_ge (P.w_ge_one ha) (P.w_ge ha) hd⟩
   rcases Nat.eq_zero_or_pos i with hi0 | hi0
   · subst hi0
@@ -222,13 +222,13 @@ theorem gap (I : Inputs) (hHQ : P.HQ) (i : ℕ) (hi : i ≤ P.S.card) :
 /-- The third inequality of (3) between consecutive labels when they are incomparable. -/
 theorem gap_ell (I : Inputs) (hHQ : P.HQ) {i : ℕ} (hi : 1 ≤ i) (hi' : i + 1 ≤ P.S.card)
     (hinc : P.Incomp (L.v i) (L.v (i + 1))) :
-    48/100 + 182/1000 * P.ell (L.v i) (L.v (i + 1)) ≤ L.H (i + 1) - L.H i := by
+    48/100 + 1807/10000 * P.ell (L.v i) (L.v (i + 1)) ≤ L.H (i + 1) - L.H i := by
   rw [L.H_of_le hi (by omega), L.H_of_le (by omega) hi']
   have hm := L.mono i (i + 1) hi (by omega) hi'
   exact (P.gap_incomp I hinc (P.orient I hHQ hinc hm)).2.1
 
 theorem H_sub_ge (I : Inputs) (hHQ : P.HQ) {i j : ℕ} (hij : i ≤ j) (hj : j ≤ P.S.card + 1) :
-    8148/10000 * ((j : ℝ) - i) ≤ L.H j - L.H i := by
+    8112/10000 * ((j : ℝ) - i) ≤ L.H j - L.H i := by
   induction j, hij using Nat.le_induction with
   | base => simp
   | succ k hik ih =>
