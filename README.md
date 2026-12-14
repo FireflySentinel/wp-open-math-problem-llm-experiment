@@ -49,6 +49,12 @@ The weak Collatz conjecture asks whether the Collatz map has any cycle on the po
 - Paper: [collatz-m-cycles/paper/collatz_m170.pdf](collatz-m-cycles/paper/collatz_m170.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25187308](https://doi.org/10.5281/zenodo.25187308)
 
+## Erdős minimum overlap problem
+
+Split {1, …, 2n} into two sets A and B of n elements each and count, for each integer d, the pairs (a, b) ∈ A × B with a − b = d. Erdős's minimum overlap problem asks for the limit, divided by n, of the smallest possible maximum count; this is the constant C₁b of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/1b.html), where the smallest recorded upper bound was 0.380854886984288583. We prove C₁b ≤ 13224609047328062227366477217684175/34723485241451659765797694201659392 < 0.380854886984126670, with an explicit step function on 54,784 equal cells and heights in multiples of 2⁻⁵⁰ whose overlap is computed exactly at every shift. The step function changes 240 cells of the previous record profile ([E. N. Lee, v1.2.0](https://doi.org/10.5281/zenodo.25143416)) by paired jumps in mirror-image cells: the even part of the profile then cancels from the change in autocorrelation, and the four shifts k, −k, N−k, k−N of each pair are balanced through a single prefix sum.
+
+- Proof: [erdos-minimum-overlap/PROOF.md](erdos-minimum-overlap/PROOF.md). The certificate `witness.json`, the exact checkers `verify.py` (Python standard library) and `direct.cpp`, and `construct.py`, which rebuilds the certificate from `lee-v1.2.0.json`, are alongside.
+
 ## Leinster groups
 
 A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. Leinster asked whether there are infinitely many. We construct Leinster groups of unbounded order, so there are infinitely many; all of them are nonabelian, which also confirms Leinster's conjecture that there are infinitely many nonabelian perfect groups in his original sense.
