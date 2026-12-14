@@ -19,6 +19,13 @@ The diagonal Ramsey number R(k,k) is the least n such that every red/blue colour
 - Paper: [diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf](diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117)
 
+## Reset thresholds of synchronizing automata
+
+An automaton is synchronizing if some word, called a reset word, sends every state to one and the same state. The Černý conjecture (1964) asserts that every synchronizing automaton with n states has a reset word of length at most (n−1)²; see [Wikipedia](https://en.wikipedia.org/wiki/Synchronizing_word). The best previous general upper bounds were cubic: Frankl (1982) and Pin (1983) proved (n³−n)/6, and the leading constant was later lowered to about 0.1664 by Szykuła (2018) and to about 0.1654 by Shitov (2019). We prove that there is an absolute constant δ > 0 such that, for all sufficiently large n, every synchronizing automaton with n states over any finite alphabet has a reset word of length at most (1/8−δ)n³. The proof studies the return maps p ↦ puv on the image R of a short word v of linear defect, and combines Hajnal's inequality for intersections of maximum cliques with a rank count for a family of linear functionals.
+
+- Paper: [cerny-conjecture/paper/cerny-below-one-eighth.pdf](cerny-conjecture/paper/cerny-below-one-eighth.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25196201](https://doi.org/10.5281/zenodo.25196201)
+
 ## Graham's pebbling conjecture
 
 Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π(H) for all connected graphs G and H, where π is the pebbling number. We give a counterexample with G = K₂: a connected graph H and an integer D with π(H) = 2^D and π(K₂□H) > 2^(D+1).
