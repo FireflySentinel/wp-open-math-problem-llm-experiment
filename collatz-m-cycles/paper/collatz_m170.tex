@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite,xcolor}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+
+\numberwithin{equation}{section}
+
+\newcommand{\U}{\mathcal U}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\fa}{\mathfrak a}
+
+\title{There are no Collatz $m$-cycles with $m\le 169$}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T$ be the Collatz map in its accelerated form, $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. We prove that every cycle of $T$ on the positive integers other than $(1,2)$ has at least $170$ local minima in its minimal period; equivalently, there is no Collatz $m$-cycle with $m\le169$. The previous bound, due to Hercher, was $m\ge92$. The new ingredient is an auxiliary polynomial argument that treats peaks of the cycle at widely separated heights simultaneously. Each peak gives a rational number that is $3$-adically close to $0$ and $2$-adically close to $-1$, to an extent governed by the lengths of the adjacent ascents. An integer polynomial in two or three variables vanishing to high weighted order at $(0,\dots,0)$ and at $(-1,\dots,-1)$, together with a nonvanishing argument based on resultants and a generalized Wronskian, shows that the ascents next to peaks at very different heights cannot all be long. Integrated over the logarithmic height, this bounds the number of odd steps on an arc of the cycle in terms of its number of local minima. Combined with linear forms in logarithms and published verified computations, it confines a cycle with $m\le169$ to two possible pairs of step counts, which an existing integer computation excludes.
+\end{abstract}
+
+\section{Introduction}
+
+For a positive integer $x$ let
+\[
+T(x)=\begin{cases}x/2, & x\text{ even},\\ (3x+1)/2, & x\text{ odd}.\end{cases}
+\]
+This is the Collatz map in which the division by $2$ that follows every application of $x\mapsto3x+1$ is merged into the odd step. The Collatz conjecture asserts that every positive integer eventually reaches $1$ under iteration of $T$. Part of the conjecture is the statement that the only cycle of $T$ on the positive integers is $(1,2)$, which corresponds to the cycle $1\to4\to2\to1$ of the unaccelerated map.
+
+In a cycle of $T$, call an element a \emph{valley} if it is odd and its predecessor in the cycle is even. Valleys are exactly the local minima of the cycle: an odd $x$ satisfies $T(x)>x$, and an even predecessor $y$ of $x$ satisfies $x=y/2<y$, while an odd predecessor would satisfy $x=(3y+1)/2>y$. Following Simons and de Weger~\cite{SdW05}, a cycle with $m$ valleys in its minimal period is called an \emph{$m$-cycle}; equivalently, $m$ is the number of maximal blocks of consecutive odd steps in the parity sequence of the cycle. Building on~\cite{SdW05}, Hercher~\cite{Her23} proved that every cycle other than $(1,2)$ satisfies $m\ge92$. We prove the following.
+
+\begin{theorem}\label{thm:main}
+Every cycle of $T$ on the positive integers other than $(1,2)$ has at least $170$ local minima in its minimal period. Equivalently, there are no Collatz $m$-cycles with $m\le169$.
+\end{theorem}
+
+\paragraph{Outline.}
+Write the valleys of a hypothetical cycle as $x_0,\dots,x_{m-1}$, let $k_i$ and $\ell_i$ be the numbers of odd and even steps from $x_i$ to $x_{i+1}$, and let $K=\sum_ik_i$ and $N=\sum_i(k_i+\ell_i)$. The classical identity $\prod_i(1+1/x_i)/(1+1/Y_i)=2^N/3^K$, where $Y_i$ is the peak between $x_i$ and $x_{i+1}$, shows that $\Lambda=N\ln2-K\ln3$ is positive and smaller than $\sum_i1/x_i$. Together with the verification of convergence below $2^{71}$~\cite{Bar25} and lower bounds for linear forms in two logarithms~\cite{BBM12}, this gives $4\cdot10^{18}<K<10^{40}$ and a valley below $2^{144}$ (\Cref{sec:parameters}).
+
+The main part of the paper (\Cref{sec:peaks,sec:poly,sec:four,sec:integration}) bounds how fast the valleys can grow along an arc of the cycle. With $h_i=\log_2(x_i+1)$ one has $h_{i+1}<h_i\log_23$, so a priori $\ln h_i$ can increase by $\ln\log_23\approx0.46$ per segment. Each peak $Y_i$ gives a rational number $w_i=(Y_i+1)/(2^{\ell_i}-1)$ that is $3$-adically close to $0$, since the numerator is divisible by $3^{k_i}$, and $2$-adically close to $-1$, since the numerator of $w_i+1$ is divisible by $2^{\ell_i+k_{i+1}}$. We take two or three peaks at very different heights and construct an integer polynomial vanishing to high weighted order at $(0,\dots,0)$ and at $(-1,\dots,-1)$. A nonvanishing argument based on resultants and a generalized Wronskian (Proposition~\ref{prop:poly}) then shows that the ascents next to these peaks cannot all be long. Combining four such peaks (Proposition~\ref{prop:four}) and integrating over the logarithmic height (Proposition~\ref{prop:integration}) shows that above $9283000$ bits, $\ln h_i$ increases on average by at most about $0.32$ per segment.
+
+Below $9283000$ bits we use published verified bounds for the total length of a few consecutive ascents of integers below $2^B$ (\Cref{sec:short}). Together these results bound the number of odd steps on any arc in terms of its number of segments. In \Cref{sec:two} this is combined with the continued fraction expansion of $\log_23$ to show that a cycle with $m\le169$ must have $167\le m\le169$ and $(N,K)=a(p,q)$ with $a\in\{1,2\}$, where $p/q$ is a fixed convergent of $\log_23$, and that its valleys below $2^{86}$ are clustered. In \Cref{sec:final} we show that an existing integer computation for $m=137$~\cite{Rei26} applies to these parameters without change, which completes the proof.
+
+The proof uses the following published integer computations: the verification of convergence below $2^{71}$~\cite{Bar25}; the bounds for short arcs listed in \Cref{tab:short}~\cite{Rei26,Dal26,Mar26}; and six branch computations of~\cite{Rei26}. It does not use the exclusion of shorter cycles as an inductive hypothesis.
+
+\section{Parameters of a cycle}\label{sec:parameters}
+
+Suppose, for contradiction, that $T$ has a cycle on the positive integers other than $(1,2)$ with $m\le169$ valleys. Indices are taken modulo $m$. The valley $x_i$ is followed by $k_i\ge1$ odd steps, which reach the peak $Y_i$, and then by $\ell_i\ge1$ even steps, which reach $x_{i+1}$. Since $x+1\mapsto\frac32(x+1)$ under an odd step, we may write
+\begin{equation}\label{eq:valley-peak}
+x_i+1=2^{k_i}a_i,\qquad U_i:=Y_i+1=3^{k_i}a_i,\qquad Y_i=2^{\ell_i}x_{i+1},\qquad b_i:=2^{\ell_i}-1,
+\end{equation}
+with $a_i$ a positive odd integer. Let
+\[
+K=\sum_ik_i,\qquad N=\sum_i(k_i+\ell_i),\qquad \delta=\log_23,\qquad \alpha=\delta-1,\qquad h_i=\log_2(x_i+1).
+\]
+By~\cite[Section~6]{Bar25} every positive integer below $2^{71}$ reaches $1$, so $x_i\ge2^{71}$ for all $i$.
+
+\begin{lemma}\label{lem:basic}
+We have
+\begin{equation}\label{eq:basic}
+\begin{aligned}
+0<\Lambda&:=N\ln2-K\ln3=\sum_i\bigl(\ln(1+1/x_i)-\ln(1+1/Y_i)\bigr)<\sum_i\frac1{x_i},\\
+h_{i+1}&=h_i+\alpha k_i-\ell_i+\epsilon_i,\qquad \epsilon_i:=\log_2(1+b_i/U_i)\in(0,2^{-70}),\qquad h_{i+1}<\delta h_i.
+\end{aligned}
+\end{equation}
+In particular $k_i\le h_i$ and $\sum_i\epsilon_i=\Lambda/\ln2$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:valley-peak}, $(Y_i+1)/(x_i+1)=(3/2)^{k_i}$ and $Y_i/x_{i+1}=2^{\ell_i}$, so
+\[
+\prod_i\frac{1+1/x_i}{1+1/Y_i}=\prod_i\frac{x_i+1}{Y_i+1}\cdot\prod_i\frac{Y_i}{x_{i+1}}=\Bigl(\frac23\Bigr)^K2^{N-K}=\frac{2^N}{3^K}.
+\]
+Taking logarithms gives the identity for $\Lambda$; each term is positive since $Y_i>x_i$, and smaller than $\ln(1+1/x_i)<1/x_i$. Next, $x_{i+1}+1=(U_i+b_i)/2^{\ell_i}$, so $h_{i+1}=\log_2U_i+\epsilon_i-\ell_i=\delta k_i+\log_2a_i+\epsilon_i-\ell_i$, which is the stated recursion since $h_i=k_i+\log_2a_i$. As $b_i/U_i<2^{\ell_i}/Y_i=1/x_{i+1}\le2^{-71}$, we get $0<\epsilon_i<2^{-71}/\ln2<2^{-70}$. Further $U_i=3^{k_i}a_i\le(2^{k_i}a_i)^\delta=(x_i+1)^\delta$ and $x_{i+1}+1<U_i$, because $(2^{\ell_i}-1)(U_i-1)>0$; hence $h_{i+1}<\delta h_i$. Clearly $k_i\le h_i$, and summing the recursion over a period gives $\sum_i\epsilon_i=N-\delta K=\Lambda/\ln2$.
+\end{proof}
+
+\begin{lemma}\label{lem:params}
+We have
+\begin{equation}\label{eq:params}
+4\cdot10^{18}<K<10^{40},\qquad \min_ix_i<2^{144},\qquad\text{and}\quad x_{i+1}<2^{247}\ \Longrightarrow\ k_i<10^9.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use two results of Bennett, Bugeaud and Mignotte~\cite[Theorems~4 and~6]{BBM12}. For a nonzero rational $r$ in lowest terms let $h(r)=\max\{\log|\text{numerator}|,\log|\text{denominator}|,1\}$.
+
+By~\cite[Theorem~4]{BBM12}, if $\alpha_1,\alpha_2$ are multiplicatively independent positive rationals and $b_1,b_2$ positive integers, then $\log|b_2\log\alpha_2-b_1\log\alpha_1|\ge-25.2\max\{\log b'+0.38,10\}^2h(\alpha_1)h(\alpha_2)$ with $b'=b_1/h(\alpha_2)+b_2/h(\alpha_1)$. We apply this to $\alpha_1=2$, $b_1=N$, $\alpha_2=3$, $b_2=K$, so that $h(\alpha_1)=1$, $h(\alpha_2)=\ln3$ and $b'=N/\ln3+K<3K$. This gives
+\[
+\ln\Lambda\ge-25.2\ln3\,\max\{10,\ln(3K)+0.38\}^2.
+\]
+Since $\Lambda<169/\min_ix_i$ by~\eqref{eq:basic}, the smallest height satisfies $h_{\min}<11+41\max\{10,\ln K+2\}^2$. Starting from the smallest valley and using $k_i\le h_i$ and $h_{i+1}<\delta h_i$, we get $K\le\sum_ih_i<h_{\min}\delta^{169}/\alpha$. At $K=10^{40}$ the resulting upper bound is less than $4\cdot10^{39}$, and its ratio to $K$ decreases for larger $K$; hence $K<10^{40}$.
+
+Let $\epsilon=N-\delta K=\Lambda/\ln2$. Then $0<\epsilon<169/(2^{71}\ln2)<1.033\cdot10^{-19}$, and for all integers $p',q'$,
+\[
+q'N-p'K=q'\epsilon+K(q'\delta-p').
+\]
+Take the coprime integers $p'=7354673373747273033$ and $q'=4640282259296926456$, for which $|q'\delta-p'|<4\cdot10^{-20}$. If $K\le4\cdot10^{18}$, the right-hand side has absolute value less than $1$, so $q'N=p'K$ and $q'\mid K$, which contradicts $0<K<q'$. Next take
+\begin{align*}
+p''&=54844755627853548987519429956992030212501,\\
+q''&=34603188152968443072312089205701737714106,
+\end{align*}
+for which $6\cdot10^{-42}<q''\delta-p''<7\cdot10^{-42}$. Then $q''N-p''K$ is a positive integer, so $q''\epsilon\ge1-K(q''\delta-p'')>0.93$, and~\eqref{eq:basic} gives $\min_ix_i<169q''/(0.93\ln2)<2^{144}$.
+
+Finally let $x=x_{i+1}<2^{247}$. Since $2^{\ell_i}x+1=3^{k_i}a_i$, we have $3\nmid x$ and $k_i\le\nu_3(x^{-2}-4^{\ell_i})$. By~\cite[Theorem~6]{BBM12}, for multiplicatively independent positive rationals $\alpha_1,\alpha_2$, positive integers $b_1,b_2$ and an odd prime $p$, one has
+\[
+\nu_p(\alpha_2^{b_2}-\alpha_1^{b_1})\le\frac{36.1\,g}{E^3(\log p)^4}\max\{\log b'+\log(E\log p)+0.4,\,6E\log p,\,5\}^2\log A_1\log A_2,
+\]
+where $g$ is the least positive integer with $\nu_p(\alpha_1^g-1)>0$ and $\nu_p(\alpha_2^g-1)>0$, $E$ satisfies $\nu_p(\alpha_i^g-1)\ge E>1/(p-1)$, $\log A_i\ge\max\{h(\alpha_i),E\log p\}$ and $b'=b_1/\log A_2+b_2/\log A_1$. Take $p=3$, $\alpha_1=4$, $\alpha_2=x^{-2}$, $b_1=\ell_i$, $b_2=1$. The two numbers are multiplicatively independent because $x>1$ is odd, and both are $\equiv1\pmod3$, so $g=E=1$. We may take $\log A_1=2$ and $\log A_2=494$. Since $\ell_i<N=\delta K+\epsilon<2K$, we have $b'=\ell_i/494+1/2<2\cdot10^{40}/494+1$, and the bound
+\[
+\frac{36.1\cdot988}{(\ln3)^4}\max\{\ln b'+\ln\ln3+0.4,\,6\ln3,\,5\}^2
+\]
+is less than $10^9$. This proves~\eqref{eq:params}.
+\end{proof}
+
+\section{Two weights of a peak and its height interval}\label{sec:peaks}
+
+Fix $\beta=0.2308$ and define
+\[
+Q_i=\frac{k_i}{h_i},\quad A_i=\frac{\delta Q_i}{1+\alpha Q_i},\quad B_i=Q_{i+1},\quad z_i=\ln h_i+\beta Q_i,\quad T_i=h_{i+1},\quad G_i=\ln\frac{h_i+\alpha k_i}{T_i}.
+\]
+Then $0<A_i,B_i\le1$, and $G_i>0$ because $\ell_i\ge1>\epsilon_i$.
+
+\begin{lemma}\label{lem:beta}
+For $0\le Q\le1$,
+\[
+\ln(1+\alpha Q)\le\beta\Bigl(Q+\frac{\delta Q}{1+\alpha Q}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $x=1+\alpha Q\in[1,\delta]$. The derivative in $x$ of the right-hand side minus the left-hand side has the sign of $\beta x^2-\alpha x+\beta\delta$. The difference vanishes at $x=1$, and at the larger root $x=1.41202380\ldots$ of this quadratic it exceeds $0.000018$. Hence it is nonnegative on $[1,\delta]$.
+\end{proof}
+
+\begin{lemma}\label{lem:upcross}
+If $z_i<s\le z_{i+1}$, then with $S_i^0=A_i+B_i$ and $S_i=S_i^0-G_i/\beta$,
+\begin{equation}\label{eq:upcross}
+0<z_{i+1}-z_i\le\beta S_i,\qquad |\ln T_i-s|\le\beta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $z_{i+1}-z_i=\ln(1+\alpha Q_i)-G_i+\beta B_i-\beta Q_i\le\beta S_i$ by Lemma~\ref{lem:beta}. The lower bound $\ln T_i\ge s-\beta$ follows from $s\le z_{i+1}=\ln T_i+\beta Q_{i+1}$, and the upper bound from $\ln T_i-z_i=\ln(1+\alpha Q_i)-G_i-\beta Q_i\le\beta A_i-G_i\le\beta$.
+\end{proof}
+
+In this situation we say that $i$ is an \emph{upcrossing} of the level $s$. From now on peaks are only taken at upcrossings. Put
+\[
+v_i=\frac1{S_i},\qquad u_i=\frac{A_i-B_i}{S_i^0},\qquad L_i=\max\{S_i^0-1,\,0.05\},\qquad E_i=e^{G_i}L_i.
+\]
+Then $v_i\ge1/S_i^0\ge\max\{A_i,B_i\}/S_i^0=(1+|u_i|)/2$. Since $S_i>0$ we have $G_i<\beta S_i^0\le2\beta$, so $0.05\le E_i\le e^{G_i}<e^{2\beta}<1.588$. Moreover
+\begin{equation}\label{eq:v-lower}
+\frac{e^{2G_i}}{S_i^0}\le v_i,\qquad\text{because}\qquad 1-\frac{G_i}{\beta S_i^0}\le e^{-G_i/(\beta S_i^0)}\le e^{-2G_i}.
+\end{equation}
+
+The peak gives the rational number $w_i=U_i/b_i$. Let $a_i^*=e^{G_i}A_i$ and $c_i^*=e^{G_i}B_i$. Using $U_i+b_i=2^{\ell_i+k_{i+1}}a_{i+1}$, we have
+\begin{equation}\label{eq:weights}
+\log_2U_i=e^{G_i}T_i,\qquad\delta k_i=a_i^*T_i,\qquad \ell_i+k_{i+1}\ge c_i^*T_i.
+\end{equation}
+Indeed $\log_2U_i=h_i+\alpha k_i$; the second identity is a direct computation; and the last inequality follows from $e^{G_i}T_i=T_i+\ell_i-\epsilon_i$ and $B_i\le1$. Moreover $x_{i+1}<w_i\le2(x_{i+1}+1)$, so $T_i-2^{-70}\le\log_2w_i\le T_i+1$. In lowest terms, the binary logarithm of the larger of the numerator and the denominator of $w_i$ is also at least $T_i-2^{-70}$.
+
+\section{Separated peaks cannot all have large weights}\label{sec:poly}
+
+Throughout this section we fix $n\in\{2,3\}$ upcrossings and renumber them temporarily as $1,\dots,n$ in increasing order of $T_i$. Let
+\[
+H_*=9283000,\quad T_1\ge H_*,\quad \frac{T_i}{T_{i+1}}\le r\le0.002386,\quad 0.003\le\sigma\le0.014,\quad V=\frac{0.5/\sigma+6}{T_1},
+\]
+and
+\[
+M=\Bigl(\bigl(\textstyle\prod_ia_i^*\bigr)^{1/(n-1)}+\bigl(\prod_ic_i^*\bigr)^{1/(n-1)}\Bigr)^{(n-1)/n}.
+\]
+
+\begin{proposition}\label{prop:poly}
+Under these assumptions,
+\begin{equation}\label{eq:poly}
+(1-\sigma)^{1/n}M\le1+\sum_i(e^{G_i}-1)+V+\frac1{T_1}+I^*,
+\end{equation}
+where for $n=2$ one may take
+\begin{equation}\label{eq:I2}
+I^*=rE_1+\sqrt{2VE_1E_2}+V(E_1+E_2),
+\end{equation}
+and for $n=3$, provided $1.588(1.5r+\sqrt{2V}+3V)<0.025$, one may take
+\begin{equation}\label{eq:I3}
+I^*=\sqrt{2(1.5r+\sqrt{2V}+35V)}\;\sqrt{\max_{i<j}E_iE_j}.
+\end{equation}
+\end{proposition}
+
+\subsection{The auxiliary polynomial}
+
+Let $D\to\infty$ be an integer. We use multi-indices $j\in\mathbb Z_{\ge0}^n$, and consider polynomials supported on $\sum_iT_ij_i\le D$. Choose $s,t>0$ with
+\[
+s+t=(1-\sigma)^{1/n}M,\qquad s:t=\bigl(\textstyle\prod_ia_i^*\bigr)^{1/(n-1)}:\bigl(\prod_ic_i^*\bigr)^{1/(n-1)}.
+\]
+We require that in the expansion of the polynomial $P$ at the origin all coefficients with $\sum_ia_i^*T_ij_i<sD$ vanish, and that in its expansion at $(-1,\dots,-1)$ all coefficients with $\sum_ic_i^*T_ij_i<tD$ vanish.
+
+Translation preserves the support condition. Let $\mathcal N$ be the number of lattice points in the support. The total number of conditions is at most
+\[
+\mathcal N\Bigl(\frac{s^n}{\prod_ia_i^*}+\frac{t^n}{\prod_ic_i^*}+o(1)\Bigr)=\mathcal N(1-\sigma+o(1)),
+\]
+as one sees by dividing the lattice point counts by $D^n$ and comparing volumes of simplices; each region of conditions may be enlarged to the whole corresponding simplex. Take the center with more conditions as the origin of coordinates and impose its conditions by deleting the corresponding coefficients. There remain $\mathcal N'$ unknowns and $l$ conditions with $\mathcal N'-l\ge(\sigma-o(1))\mathcal N$ and $l\le\mathcal N/2$. The coefficients of these linear conditions are products of signed binomial coefficients and have absolute value at most $2^{D/T_1}$. If the unknowns range over $0,\dots,\mathcal J$, the number of possible images is at most $(1+2\mathcal N'\mathcal J2^{D/T_1})^l$. Taking $\log_2\mathcal J$ slightly larger than $l(D/T_1+\log_2(3\mathcal N'))/(\mathcal N'-l)$, two vectors have the same image, and their difference is a nonzero integer solution. Translating back to the usual coordinates costs at most $D/T_1$ further bits. Hence, with $\|\cdot\|_1$ the sum of the absolute values of the coefficients,
+\begin{equation}\label{eq:siegel}
+\log_2\|P\|_1\le(V_0+o(1))D,\qquad V_0=\frac{0.5/\sigma+1}{T_1}.
+\end{equation}
+
+For a multi-index $\nu$ let $P_\nu$ denote the partial derivative divided by the corresponding product of factorials, that is, the coefficient of $Z^\nu$ in $P(X+Z)$. Let
+\[
+I_D(P)=\min\Bigl\{\sum_iE_iT_i\nu_i/D:\ P_\nu(w)\ne0\Bigr\},\qquad w=(w_1,\dots,w_n).
+\]
+Let $D_i=\lfloor D/T_i\rfloor$, and let $\nu$ attain the minimum. Then $P_\nu(w)\prod_ib_i^{D_i-\nu_i}$ is a nonzero integer. Expanding at the origin, every term is divisible by $\prod_i3^{k_i(j_i-\nu_i)}$ with $\sum_ia_i^*T_ij_i\ge sD$, because $3^{k_i}\mid U_i$; by~\eqref{eq:weights} the factor $3$ contributes at least $sD-\sum_ia_i^*T_i\nu_i$ to the binary logarithm of its absolute value. Expanding at the other center and using $U_i+b_i$ in place of $U_i$, the factor $2$ contributes at least $tD-\sum_ic_i^*T_i\nu_i$. Here divisibility is applied directly to the individual terms after clearing denominators, so $3\mid b_i$ is allowed. The two lower bounds can be added.
+
+On the other hand, differentiating a monomial costs at most $D/T_1$ bits. After clearing denominators, the size of a term is controlled by
+\[
+\sum_iD_i\log_2b_i+\sum_ij_i\log_2w_i-\sum_i\nu_i\log_2U_i.
+\]
+The first two sums are at most $D\sum_i(e^{G_i}-1)+3\cdot2^{-70}D/T_1$ and $D+D/T_1$ respectively, because $\log_2b_i\le\ell_i$. Combining with~\eqref{eq:weights} and~\eqref{eq:siegel}, and using $a_i^*+c_i^*-e^{G_i}\le E_i$, we obtain
+\[
+s+t\le1+\sum_i(e^{G_i}-1)+V+\frac1{T_1}+I_D(P)+o(1).
+\]
+It remains to show that $\limsup_{D\to\infty}I_D(P)$ is at most~\eqref{eq:I2}, respectively~\eqref{eq:I3}.
+
+\subsection{Vanishing order in two variables}\label{sec:two-var}
+
+More generally, at a scale $D'$, let $F$ be a nonzero integer polynomial in two variables with $\deg_{X_i}F\le D'/T_i$ and $\log_2\|F\|_1\le(V_0+1/T_1+o(1))D'$. Give the variables the weights $\omega_i=E_iT_i/D'$, and let $I(F)$ be the least weighted order of $F$ at $(w_1,w_2)$. The least order of a product is the sum of the least orders, since the product of the lowest-weight parts is nonzero.
+
+Factor $F$ into irreducible integer factors, counted with multiplicity. We need two facts about heights. The first is
+\begin{equation}\label{eq:gelfond}
+\sum_{f\mid F}\log_2\|f\|_1\le\log_2\|F\|_1+\deg_{X_1}F+\deg_{X_2}F,
+\end{equation}
+where the sum runs over the factors. The second is that the multiplicity of a reduced rational root $a/b$ of a nonzero integer polynomial in one variable, multiplied by $\log_2\max(|a|,|b|)$, is at most the binary logarithm of the norm of the polynomial. To see both, let $\mathfrak m(f)$ be the average of $\log_2|f|$ over the unit torus. In one variable, factoring into linear factors shows that the average of $\log_2|z-\rho|$ is $\log_2\max(1,|\rho|)$; hence a nonzero integer polynomial has nonnegative average, and its $j$th coefficient has absolute value at most $\binom{\deg f}{j}2^{\mathfrak m(f)}$. Applying this coefficient bound one variable at a time, and averaging the logarithm over the other variable, gives $\|f\|_1\le2^{\sum_i\deg_{X_i}f+\mathfrak m(f)}$. The additivity of $\mathfrak m$ and $\mathfrak m(F)\le\log_2\|F\|_1$ give~\eqref{eq:gelfond}. The same formula applied to the factor $bz-a$ gives the second fact.
+
+Let $\eta=10^{-16}$. Each $w_i$ has binary logarithmic height at least $(1-\eta)T_i$. By the rational root estimate and~\eqref{eq:gelfond}, the factors in only one variable contribute at most $V(E_1+E_2)+o(1)$ in total. Let $f(X_1,X_2)$ be an irreducible factor involving both variables, let $\fa=\deg_{X_1}f$ and $I=I(f)$. Since $f(X_1,w_2)$ is not identically zero, $I\le\fa\omega_1$. The resultant $\mathcal R(X_2)=\Res_{X_1}(f,\partial f/\partial X_1)$ is nonzero, and
+\begin{equation}\label{eq:resultant}
+\ord_{w_2}\mathcal R\ge\frac{I(I-\omega_1)}{\omega_1\omega_2},\qquad \log_2\|\mathcal R\|_1\le2\fa(\log_2\|f\|_1+2\fa).
+\end{equation}
+
+\begin{proof}[Proof of~\eqref{eq:resultant}]
+For the second inequality, expand the Sylvester determinant: it has at most $(2\fa-1)!$ terms, in each of which at most $\fa$ coefficients of $\partial f/\partial X_1$ introduce a factor at most $\fa$, and $\log_2((2\fa-1)!\,\fa^{\fa})\le4\fa^2$. For the first inequality, translate $X_1$ so that $w_1$ becomes the origin; the resultant is unchanged. Order the columns of the Sylvester matrix by the exponent $j=0,\dots,2\fa-2$ of $X_1-w_1$. Give the row $(X_1-w_1)^if$ the shift $i$, and the row $(X_1-w_1)^i\,\partial f/\partial X_1$ the shift $i-1$. The entry of a row with shift $d$ in column $j$ has order at least $(I-(j-d)\omega_1)/\omega_2$ at $w_2$. The shifts are $-1,0,0,1,1,\dots,\fa-2,\fa-2$; for $\fa=1$ there is only $-1$. Let $\lambda=\lfloor I/\omega_1\rfloor$. If $\lambda<\fa$, count in every nonzero product of the determinant only the first $2\lambda$ columns; summing over the $2\lambda$ smallest shifts gives the lower bound $(2\lambda I-\lambda(\lambda+1)\omega_1)/\omega_2$. This is at least the right-hand side of~\eqref{eq:resultant}: the difference multiplied by $\omega_2/\omega_1$ equals the fractional part of $I/\omega_1$ times one minus it. If $\lambda=\fa$, then $I=\fa\omega_1$, and all $2\fa-1$ columns give $\fa(\fa-1)\omega_1/\omega_2$, which is the right-hand side.
+\end{proof}
+
+By~\eqref{eq:resultant} and the rational root estimate,
+\[
+I(f)\le\omega_1+\sqrt{\frac{2\fa\,\omega_1\omega_2(\log_2\|f\|_1+2\fa)}{(1-\eta)T_2}}.
+\]
+There are at most $D'/T_2$ factors involving both variables, and their values of $\fa$ add up to at most $D'/T_1$. Summing with the Cauchy--Schwarz inequality and~\eqref{eq:gelfond}, and noting that
+\[
+\frac{V_0+1/T_1+1/T_1+1/T_2+2/T_1}{1-\eta}<V,
+\]
+we obtain $I(F)\le rE_1+\sqrt{2VE_1E_2}+V(E_1+E_2)+o(1)$. Applied to $F=P$ with $D'=D$, this proves~\eqref{eq:I2}.
+
+\subsection{Vanishing order in three variables}\label{sec:three-var}
+
+Separate the coefficient matrix of $P$ according to the first two variables and the third. If its rank is $l$, write $P=\sum_{a=1}^lf_a(X_1,X_2)g_a(X_3)$, where both families are linearly independent over $\mathbb Q$. We can choose partial derivative indices $\rho_i$ in the first two variables, $0\le i<l$, with $|\rho_i|\le i$, such that the $l\times l$ determinant of these derivatives of the $f_a$ is nonzero. Indeed, consider the span over the field of rational functions of all rows of derivatives of order at most $j$. If at some step the dimension does not increase, the span is closed under both differentiations. Bring a basis into reduced row echelon form; the derivatives of the basis rows vanish in the pivot columns and lie in the span, so they are zero. Hence such a basis consists of constant rows, and if the dimension were smaller than $l$, this would give a linear relation with constant coefficients among the $f_a$. For the third variable the ordinary orders $0,\dots,l-1$ can be used in the same way. Dividing the derivatives by the corresponding factorials does not affect nonvanishing.
+
+Let
+\[
+W=\det\bigl(P_{(\rho_i,j)}\bigr)_{0\le i,j<l}.
+\]
+It is the product of the two determinants above, one in two variables and one in one variable, and is therefore nonzero. By Gauss's lemma it can be written as a nonzero integer times two integer polynomials, one in the first two variables and one in the last. As the variables are separated, the product of the norms of these two factors is at most $\|W\|_1$. The degree of $W$ in $X_i$ is at most $lD/T_i$. Each partial derivative introduces binomial multipliers at most $2^{D/T_1}$, and $l\le D/T_3+1$, so $\log_2\|W\|_1\le lD(V_0+1/T_1+o(1))$. Applying \Cref{sec:two-var} with $D'=lD$ to the factor in two variables and the rational root estimate to the factor in one variable, we obtain
+\[
+I_{lD}(W)\le rE_1+\sqrt{2VE_1E_2}+V(E_1+E_2+E_3)+o(1).
+\]
+
+On the other hand, let $I=I_D(P)$. In each product of the determinant, subtract column by column the weight of differentiation in the third direction, and then row by row the weights in the first two directions. This gives
+\[
+I_{lD}(W)\ge\frac1l\sum_{j=0}^{l-1}\Bigl(I-\frac{jE_3T_3}D\Bigr)_+-\frac{(l-1)\max(E_1T_1,E_2T_2)}{2D}.
+\]
+The last term has absolute value at most $r\max(E_1,E_2)/2$. The average is at least $\int_0^1(I-tE_3)_+\,dt$, since $jT_3/D\le j/(l-1)$ and the average of a convex function over equally spaced points including the endpoints dominates its integral; for $l=1$ this is immediate. Let
+\[
+\mathcal C=rE_1+\frac r2\max(E_1,E_2)+\sqrt{2VE_1E_2}+V(E_1+E_2+E_3).
+\]
+By assumption $\mathcal C<0.025\le E_3/2$, so $\limsup I<E_3$, and the integral gives $\limsup I^2\le2\mathcal CE_3$. Divide by $\max_{i<j}E_iE_j$. The cross terms are controlled by the product of the two largest $E_i$, and for the square term the ratio of $E_3^2$ to it is at most $1.588/0.05$. Since $2+1.588/0.05<35$, this proves~\eqref{eq:I3} and completes the proof of Proposition~\ref{prop:poly}.
+
+\section{Four upcrossings}\label{sec:four}
+
+\begin{proposition}\label{prop:four}
+Let $(\Delta_0,t_0,R,d,\theta,\sigma,c)$ be a row of \Cref{tab:tiers}. Suppose four upcrossings, numbered in increasing order of height, satisfy $T_1\ge H_*e^{t_0}$ and $T_i/T_{i+1}\le r=\exp(2\beta-\Delta_0/4)$. Then
+\begin{equation}\label{eq:four}
+\sum_{i=1}^4v_i\ge\frac4R.
+\end{equation}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$\Delta_0$ & $t_0$ & $R$ & $d$ & $\theta$ & $\sigma$ & $c$\\
+\midrule
+28 & 3.5 & 1.385 & 1.009 & 0.077 & 0.006 & 0.34\\
+28 & 2 & 1.392 & 1.011 & 0.084 & 0.010 & 0.34\\
+26 & 2 & 1.405 & 1.013 & 0.099 & 0.010 & 0.30\\
+28 & 0 & 1.413 & 1.020 & 0.104 & 0.014 & 0.30\\
+26 & 0 & 1.422 & 1.025 & 0.117 & 0.014 & 0.30\\
+\bottomrule
+\end{tabular}
+\caption{Parameters for Proposition~\ref{prop:four}. The columns $d,\theta,\sigma,c$ are auxiliary constants used in the proof.}\label{tab:tiers}
+\end{table}
+
+\subsection{Constraints on pairs and triples}
+
+Divide~\eqref{eq:poly} by $\prod_ie^{G_i}$ and use $1+\sum_i(e^{G_i}-1)\le\prod_ie^{G_i}$. For any two of the peaks take $\sigma_2=0.003$ and $V_2=(0.5/\sigma_2+6)/(H_*e^{t_0})$. Then~\eqref{eq:I2} and $E_i\le e^{G_i}$ give
+\begin{equation}\label{eq:pairs}
+A_iA_j+B_iB_j\le d\,e^{G_i+G_j},\qquad 1+u_iu_j\le2d\,v_iv_j.
+\end{equation}
+For the first inequality it suffices that $d\ge(1+r+\sqrt{2V_2}+3V_2+1/(H_*e^{t_0}))^2/0.997$; the second follows from the first, the identity $A_iA_j+B_iB_j=\frac12S_i^0S_j^0(1+u_iu_j)$ and~\eqref{eq:v-lower}. For any three of the peaks let
+\[
+\Psi(u_i,u_j,u_k)=\frac{1+u_iu_j+u_ju_k+u_ku_i+\sqrt{(1-u_i^2)(1-u_j^2)(1-u_k^2)}}2.
+\]
+Since $(\sqrt{\prod A_i}+\sqrt{\prod B_i})^2=(\Psi/2)\prod S_i^0$, \eqref{eq:poly} and~\eqref{eq:I3} give
+\begin{equation}\label{eq:triples}
+\Bigl(\frac\Psi2\Bigr)^{1/3}\le\frac{1.00002}{(1-\sigma)^{1/3}}\Bigl(\prod_i\frac{e^{2G_i}}{S_i^0}\Bigr)^{1/3}\Bigl(1+\theta\sqrt{L_{(1)}L_{(2)}}\Bigr),
+\end{equation}
+where $L_{(1)},L_{(2)}$ are the two largest of the three values $L_i$. Here we used $\sqrt{E_iE_j}/\prod e^{G_i}\le\sqrt{L_iL_j}$. With $V=(0.5/\sigma+6)/(H_*e^{t_0})$ we have $V+1/(H_*e^{t_0})<0.00002$, and the hypothesis of~\eqref{eq:I3} holds. In the order of \Cref{tab:tiers}, the values of $d$ required in~\eqref{eq:pairs} are less than $1.0081$, $1.0105$, $1.0124$, $1.0184$, $1.0203$, and the coefficients of the square root in~\eqref{eq:I3} are less than $0.0768$, $0.0834$, $0.0989$, $0.1033$, $0.1161$.
+
+\subsection{A function of the mean of three peaks}
+
+Let $\mu=(v_i+v_j+v_k)/3$ and $\bar\theta=1-\theta$, and define
+\[
+f_A(y)=y\bigl(\bar\theta+\theta/y\bigr)^{3/2},\qquad f_B(y)=\tfrac12e^{2\beta(2-1/y)}(1+\theta)^{3/2},\qquad f(y)=\max\{f_A(y),f_B(y)\}.
+\]
+Then $\Psi\le\HH(\mu)$, where
+\begin{equation}\label{eq:H}
+\HH(\mu)=\frac{2(1.00002)^3}{1-\sigma}\max\Bigl\{\mu^3\bigl(1+\theta\sqrt{0.05}\bigr)^3,\ \sup_{y,z\ge1/2}(3\mu-y-z)f(y)f(z)\Bigr\}.
+\end{equation}
+If $L_{(2)}=0.05$, the first term follows from~\eqref{eq:v-lower} and the inequality of arithmetic and geometric means. Otherwise use $1+\theta\sqrt{L_{(1)}L_{(2)}}\le\sqrt{(1+\theta L_{(1)})(1+\theta L_{(2)})}$. For each of these two peaks fix $y=v_i$ and let $s=S_i^0$, so that $G_i=\beta(s-1/y)$. For $1/y\le s\le2$, the function
+\[
+\frac{e^{2\beta(s-1/y)}}s\bigl(\bar\theta+\theta s\bigr)^{3/2}
+\]
+has second logarithmic derivative $1/s^2-3\theta^2/(2(\bar\theta+\theta s)^2)>0$, so its maximum is attained at an endpoint and is exactly bounded by $f(y)$. For the remaining peak use~\eqref{eq:v-lower}; this gives~\eqref{eq:H}. In particular $\HH$ is increasing and convex in $\mu$, because the supremum is taken over affine functions.
+
+We record explicit formulas for checking the values of~\eqref{eq:H}; only $\mu\in[0.63,0.80]$ is needed. For the products $f_Af_A$ and $f_Bf_B$ one may take $y=z$ for fixed $y+z$, since $f_A$ and $f_B$ are each log-concave on $[1/2,\infty)$; for example $(\ln f_A)''=1/(2y^2)-3\bar\theta^2/(2(\bar\theta y+\theta)^2)<0$. Maximizing $(3\mu-2x)f_\bullet(x)^2$ gives respectively
+\[
+x_A=\max\Bigl\{\frac12,\frac{\mu+\sqrt{\mu^2-2\mu\theta/\bar\theta}}2\Bigr\},\qquad x_B=\max\Bigl\{\frac12,-2\beta+\sqrt{4\beta^2+6\beta\mu}\Bigr\}.
+\]
+For the mixed product let $\kappa=1/(3\mu-x_A-x_B)>0$. From $w\le e^{\kappa w-1}/\kappa$ one has the upper bound
+\[
+\frac{\exp(\kappa(3\mu-x-y)-1)}\kappa f_A(x)f_B(y),
+\]
+where $x$ and $y$ maximize $f_A(x)e^{-\kappa x}$ and $f_B(y)e^{-\kappa y}$ respectively. Take $y=\max\{1/2,\sqrt{2\beta/\kappa}\}$, and take $x$ to be the larger of $1/2$ and the real roots of
+\[
+2\kappa\bar\theta x^2-2(\bar\theta-\kappa\theta)x+\theta=0
+\]
+(only $1/2$ if there is no real root). These numerical upper bounds are used only at the listed points; convexity is always applied to the original function~\eqref{eq:H}.
+
+\subsection{Comparison of angles}
+
+Suppose that $\sum_iv_i<4v_0$, where $v_0=1/R$. Leaving out the term with $|u_i|=X$, the remaining three satisfy
+\[
+\Psi\le\GG(X):=\HH\Bigl(\frac{4v_0-(1+X)/2}3\Bigr).
+\]
+This function is decreasing and convex. Moreover, at least one of the four triples has mean at most $v_0$. Below we use that $\Psi$ is concave in each variable separately and is invariant under simultaneous change of sign. Let
+\begin{gather*}
+P_0=4d^2v_0^4-1,\\ J(X)=\frac{1-P_0+\sqrt{(1-X^2)(1-P_0^2/X^2)}}2,\\ \Phi(A,Z)=\frac{1-AZ+\sqrt{(1-A^2)(1-Z^2)}}2.
+\end{gather*}
+The numerical comparisons needed are listed in \Cref{tab:angles}, in the same order as \Cref{tab:tiers}. The columns for $\HH$ and $\GG$ are upper bounds and the columns for $J$ are lower bounds. The last column is a common lower bound for $1+\Phi(A,Z)-\GG(A)-\GG(Z)$ at the five points $(0.56,0)$, $(0.8,0)$, $(0.8,0.17)$, $(0.485,0.485)$, $(0.28,0.28)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$R$ & $\HH(v_0)$ & $\GG(0.30)$ & $\GG(0.56)$ & $\GG(c)$ & $J(c)$ & $\GG(0.72)$ & $J(0.72)$ & five points\\
+\midrule
+1.385 & .837 & .911 & .781 & .890 & .893 & .709 & .789 & .041\\
+1.392 & .844 & .911 & .786 & .891 & .909 & .713 & .799 & .044\\
+1.405 & .859 & .921 & .793 & .921 & .942 & .718 & .819 & .039\\
+1.413 & .863 & .921 & .792 & .921 & .949 & .716 & .824 & .040\\
+1.422 & .880 & .935 & .802 & .935 & .961 & .725 & .832 & .014\\
+\bottomrule
+\end{tabular}
+\caption{Numerical comparisons for the proof of Proposition~\ref{prop:four}.}\label{tab:angles}
+\end{table}
+
+\paragraph{Two positive and two negative.}
+Allowing zero to take either sign, write the four values $u_i$ as $A,B,-C,-D$ with $A\ge B\ge0$, $C\ge D\ge0$ and $A\ge C$. Applying~\eqref{eq:pairs} to the two pairs of equal sign and then the inequality of arithmetic and geometric means to the four values $v_i$, we get
+\[
+(1+AB)(1+CD)\le4d^2v_0^4,\qquad AB+CD\le P_0,\qquad 0<P_0<0.107.
+\]
+Since $BC,BD\le AB$, adding the lower bounds~\eqref{eq:pairs} for the three pairs among $B,-C,-D$ gives $v_B+v_C+v_D\ge(1+2\sqrt{1-P_0})/\sqrt{2d}$, where $v_B$ denotes the $v$ at the position of $B$, and so on. Hence
+\[
+A\le8v_0-1-\frac{2(1+2\sqrt{1-P_0})}{\sqrt{2d}}<0.72.
+\]
+If $A\ge c$, then $\Psi(B,-C,-D)\ge J(A)$. Indeed $BC+BD-CD\le AB$ (if $B\le C$ use $BC\le AB$; if $B>C$ use $2BC-C^2\le B^2$), and removing the factor $1-D^2$ under the square root costs at most $D^2\le CD$; then use $B\le P_0/A$ and $C\le A$. The expression under the square root in $J$ equals $1+P_0^2-X^2-P_0^2/X^2$, so $J$ is concave on $[c,0.72]$. At both endpoints $J>\GG$, a contradiction. Hence $A<c$. Checking the eight vertices of $[-c,c]^3$, every triple satisfies
+\[
+\Psi\ge\frac{(1-c^2)(1+\sqrt{1-c^2})}2>\HH(v_0),
+\]
+again a contradiction.
+
+\paragraph{All of the same sign, or three positive and one negative.}
+If all four values have the same sign, leave out the one of largest absolute value. By~\eqref{eq:pairs} the other three have $\sum v\ge3/\sqrt{2d}$, so the largest absolute value is at most $8v_0-1-6/\sqrt{2d}<0.56$. For three values of the same sign and absolute value at most $t$, comparison at the vertices of the cube gives $\Psi\ge(1+\sqrt{1-t^2})/2$, which exceeds $0.91$ already for $t=0.56$.
+
+Now write the values as $A\ge B\ge C\ge0$ and $-Z$ with $Z\ge0$. If $Z\ge A$, then likewise $Z<0.56$. On $[0.30,0.56]$ the concave function $(1+\sqrt{1-Z^2})/2$ lies above $\GG(Z)$ at both endpoints, so $\Psi(A,B,C)$ forces $Z<0.30$, and we are back in the cube comparison above.
+
+If $A\ge Z$, then $v_B+v_C\ge2/\sqrt{2d}$ gives $A+Z<8v_0-2-4/\sqrt{2d}<0.97$. If $A\ge0.8$, then $AZ\le A(0.97-A)\le0.136$, and adding the lower bounds for the three pairs among $B,C,-Z$ gives $\sum_iv_i\ge0.9+(1+2\sqrt{0.864})/\sqrt{2.05}>4/1.385$, a contradiction. Hence $A<0.8$.
+
+Taking each of $B,C$ at the endpoints of $[0,A]$, we have
+\begin{equation}\label{eq:angle-sum}
+\Psi(A,B,C)+\Psi(B,C,-Z)\ge1+\Phi(A,Z).
+\end{equation}
+When $B$ and $C$ are at different endpoints, equality holds. When both are zero, use $AZ\ge(1-\sqrt{1-A^2})(1-\sqrt{1-Z^2})$. When both equal $A$, put $a=\sqrt{1-A^2}$ and $z=\sqrt{1-Z^2}$; twice the difference is $4A^2-AZ-(1-a^3)-a(1-a)z\ge0$, since $AZ\le A^2$, $1-a^3\le3A^2/2$ and $a(1-a)\le A^2/2$. Concavity in each variable gives~\eqref{eq:angle-sum} in general.
+
+The function $\Phi(A,Z)$ is jointly concave: both diagonal entries of its Hessian are negative, and its determinant is $(1-(AZ-az)^2)/(4a^2z^2)\ge0$. If $A+Z\ge0.56$, the feasible polygon $0\le Z\le A\le0.8$, $0.56\le A+Z\le0.97$ has exactly the five points of \Cref{tab:angles} as vertices. Hence $1+\Phi(A,Z)>\GG(A)+\GG(Z)$, which contradicts~\eqref{eq:angle-sum}, because $\Psi(A,B,C)\le\GG(Z)$ and $\Psi(B,C,-Z)\le\GG(A)$.
+
+Therefore $A+Z<0.56$ and $Z<0.28$. For a triple containing the negative value, it suffices to check the other two values at $0$ and $A$. If both are zero, $\Psi$ is clearly larger than $0.90$. If exactly one equals $A$, let $\xi=\arcsin A$ and $\zeta=\arcsin Z$; then
+\[
+1-\Phi(A,Z)=\sin^2\frac{\xi+\zeta}2=\frac{(A+Z)^2}{4\cos^2((\xi-\zeta)/2)}\le\frac{(A+Z)^2}{2(1+\sqrt{1-A^2})}<0.09.
+\]
+If both equal $A$, then
+\[
+\Psi(A,A,-Z)=\frac{1+z}2-AZ+\frac{A^2(1-z)}2\ge\frac{1+\sqrt{1-0.28^2}}2-0.0784>0.90.
+\]
+Triples of three values of the same sign also have $\Psi>0.90$. This contradicts the existence of a triple with $\Psi\le\HH(v_0)$, and proves~\eqref{eq:four}.
+
+\section{Integration over the height}\label{sec:integration}
+
+Start at any valley with $h_0\le H_*$ and renumber the following valleys accordingly. Let $y_j=z_j-\ln H_*-\beta$, so that $y_0\le0$. Suppose $\Delta=y_j>0$. For $0<t\le\Delta$, take the first segment $i<j$ that upcrosses the level $\ln H_*+\beta+t$, that is, $z_i<\ln H_*+\beta+t\le z_{i+1}$, and let $v(t)=v_i$. By~\eqref{eq:upcross},
+\begin{equation}\label{eq:integral}
+\int_0^\Delta v(t)\,dt\le\sum_{i<j:\ z_{i+1}>z_i}v_i(z_{i+1}-z_i)\le\beta j.
+\end{equation}
+The trajectory may fall back arbitrarily in between. The upcrossing of level $\ln H_*+\beta+t$ has $T_i\ge H_*e^t$, and for two upcrossed levels at distance $s>2\beta$ the ratio of the corresponding heights is at most $e^{2\beta-s}$.
+
+If $\Delta\ge28$, apply~\eqref{eq:four} for $0<t\le\Delta/4$ to the four levels $t$, $t+\Delta/4$, $t+\Delta/2$, $t+3\Delta/4$, and integrate. For $t<2$ use $R=1.413$, for $2\le t<3.5$ use $R=1.392$, and afterwards $R=1.385$. If $\Delta\ge26$, proceed in the same way with $R=1.422$ for $t<2$ and $R=1.405$ afterwards. Therefore
+\begin{equation}\label{eq:int-four}
+\begin{aligned}
+\Delta\ge28&\ \Longrightarrow\ \Delta\le1.385\beta j+0.19,\\
+\Delta\ge26&\ \Longrightarrow\ \Delta\le1.405\beta j+0.096.
+\end{aligned}
+\end{equation}
+The two constants are upper bounds for $8(1-1.385/1.413)+6(1-1.385/1.392)$ and $8(1-1.405/1.422)$.
+
+If $\Delta\ge16$, take two levels at distance $\Delta/2$. Then $r\le e^{2\beta-8}$, and in~\eqref{eq:pairs} one may take $d=1.02$. Multiply the second inequality of~\eqref{eq:pairs} by $S_1S_2/2$ and let $\widetilde A_i=A_iS_i/S_i^0$ and $\widetilde B_i=B_iS_i/S_i^0$. Then $\widetilde A_1\widetilde A_2+\widetilde B_1\widetilde B_2\le d$. All four numbers lie in $[0,1]$, so applying $x+y\le1+xy$ to each pair gives $S_1+S_2\le2+d$. Hence $v_1+v_2\ge4/3.02$, and integration gives
+\begin{equation}\label{eq:int-two}
+\Delta\ge16\ \Longrightarrow\ \Delta\le1.51\beta j.
+\end{equation}
+
+Since $Qe^{\beta(1-Q)}\le1$ for $0\le Q\le1$, we have $k_j\le H_*e^{y_j}$. Using~\eqref{eq:int-four} and~\eqref{eq:int-two} to determine in which interval $y_j$ can lie, we obtain the following.
+
+\begin{proposition}\label{prop:integration}
+For every valley with $h_0\le H_*$ and every $n\ge0$, the next $n$ segments satisfy
+\begin{equation}\label{eq:U}
+\sum_{j=0}^{n-1}k_j\le\U(n):=H_*\sum_{j=0}^{n-1}e^{F(j)},\qquad
+F(j)=\begin{cases}
+16, & 0\le j\le45,\\
+1.51\beta j, & 46\le j\le74,\\
+26, & 75\le j\le79,\\
+1.405\beta j+0.096, & 80\le j\le86,\\
+1.385\beta j+0.19, & 87\le j.
+\end{cases}
+\end{equation}
+\end{proposition}
+
+For example $1.405\beta\cdot79+0.096<26$ and $1.385\beta\cdot86+0.19<28$, while the right-hand side of the latter exceeds $28$ at $j=87$. The upper bounds needed below follow directly by summing geometric series; they are listed in \Cref{tab:U}.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$n$ & 22 & 72 & 81 & 88 & 92 & 93 & 95 & 101\\
+\midrule
+$\U(n)<$ & $1.82\cdot10^{15}$ & $1.77\cdot10^{18}$ & $1.60\cdot10^{19}$ & $7.03\cdot10^{19}$ & $1.98\cdot10^{20}$ & $2.64\cdot10^{20}$ & $4.82\cdot10^{20}$ & $3.16\cdot10^{21}$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for $\U(n)$.}\label{tab:U}
+\end{table}
+
+\begin{remark}\label{rem:numerics}
+All decimal inequalities in this paper can be rechecked with rational bounds as follows. For logarithms use $\ln x=2\sum_{i\ge0}t^{2i+1}/(2i+1)$ with $t=(x-1)/(x+1)$, after extracting an integer power of $2$ so that $1\le x\le2$, keeping $220$ terms; the remainder is at most $2t^{441}/(441(1-t^2))$. For exponentials with $|x|\le40$ use the Taylor series up to degree $500$, with absolute error at most $3^{40}40^{501}/501!$. Square roots can be bounded above and below to $100$ decimal places. The tables only involve substitution at given points.
+\end{remark}
+
+\section{Short arcs}\label{sec:short}
+
+Each triple $(r,B,W)$ in \Cref{tab:short} means the following: on the hypothetical cycle, if $x_i<2^B$, then the $r$ segments starting at $x_i$ satisfy $\sum_{t=i}^{i+r-1}k_t\le W$. The table is read down the left half and then down the right half.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$r$ & $B$ & $W$ & $r$ & $B$ & $W$\\
+\midrule
+6 & 86 & 108 & 3 & 28575 & 28602\\
+5 & 144 & 183 & 3 & 56800 & 56828\\
+5 & 247 & 293 & 3 & 90000 & 90031\\
+4 & 414 & 455 & 2 & 142591 & 142606\\
+4 & 677 & 720 & 2 & 227256 & 227273\\
+4 & 1095 & 1142 & 2 & 360191 & 360209\\
+3 & 1760 & 1797 & 2 & 579108 & 579125\\
+3 & 2809 & 2848 & 2 & 908122 & 908142\\
+3 & 4472 & 4515 & 2 & 1478908 & 1478927\\
+3 & 7111 & 7155 & 2 & 2344024 & 2344044\\
+3 & 11294 & 11341 & 2 & 3715201 & 3715221\\
+3 & 17925 & 17956 & 2 & 5888465 & 5888484\\
+\bottomrule
+\end{tabular}
+\caption{Bounds for short arcs.}\label{tab:short}
+\end{table}
+
+The published integer computations used for the table, and what they say, are as follows.
+\begin{itemize}[leftmargin=*]
+\item The first row comes from the six-segment computation in Sections~1--2 of the file \path{cycle_next/cycle136_proof.txt} of~\cite{Rei26}. For an odd starting value in the stated range whose first $M$ parity bits form at most $2r-1$ runs of equal parity, it shows that the orbit falls below $2^{71}$. Hence on the cycle the first $r$ ascents and the $r-1$ descents between them have total length at most $M-1$, and one may take $W=M-r$. Here $(r,B,M)=(6,86,114)$.
+\item The rows with $144\le B\le11294$ come from rows 2--11 of the array \texttt{lad81} in the file \path{src/audit_m130_arb.c} of~\cite{Dal26}, recomputed in the directory \path{collatz_followup} of~\cite{Rei26} (records for rows 2--11). In these ranges there is no prefix of length $M$ as above, and again $W=M-r$.
+\item The remaining rows are the quantities $B_r(B)$ defined in Section~2 of the file \path{METHOD.md} of~\cite{Mar26}, which are the maxima, over all positive odd integers below $2^B$, of the sum of the first $r$ ascents. The values are taken from the files \path{computed/target7b_push/b3_new_g0.json} ($B=17925,28575$), \path{computed/target13_m128/b3_new_g13.json} ($B=56800,90000$), \path{computed/target7b_push/b2_new_g3.json} ($B=908122$), and \path{computed/target13_m128/b2_new_g13.json} (the other rows with $r=2$).
+\end{itemize}
+
+If a valley satisfies $x<2^B$, then $h\le B$. Starting from one of the first three rows, add $\alpha W-r+r2^{-70}$ to the upper bound for $h$ given by~\eqref{eq:basic} for each row in turn, without rounding $h$ up to the next value of $B$ along the way. Of the three starting points the tightest is $247$: after each row the margin to the value of $B$ in the next row exceeds $0.59$ bits, and the final values are all less than $9282203$. The corresponding total numbers of segments are
+\[
+\ell^*(86)=73,\qquad\ell^*(144)=67,\qquad\ell^*(247)=62.
+\]
+In all three cases the total number of odd steps is less than $2\cdot10^7$. A shorter arc can be extended along the cycle to the corresponding number of segments before the bound is applied.
+
+\begin{lemma}\label{lem:back}
+If $x_{i+r}\ge2^{144}$ with $1\le r\le6$, then $x_i\ge2^{\underline B_r}$, where
+\begin{equation}\label{eq:back}
+(\underline B_1,\underline B_2,\underline B_3,\underline B_4,\underline B_5,\underline B_6)=(98,92,92,90,89,86).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $r=2,\dots,6$ use the computation in Section~1 of \path{cycle_next/cycle136_proof.txt} of~\cite{Rei26} with $(B,M)=(92,94)$, $(92,97)$, $(90,103)$, $(89,107)$, $(86,114)$ respectively; in each case $B+\alpha(M-r)-r+r2^{-70}<144$. For $r=1$ use the one-segment computation \path{collatz_research_135/one_run_gate.py} of~\cite{Rei26} and its output \path{collatz_research_135/one_run_gate.log}. If $x_i<2^{98}$, then by~\eqref{eq:basic} reaching the final value requires $k_i\ge81$, and all such starting values that reach the final range fall below $2^{71}$.
+\end{proof}
+
+\begin{lemma}\label{lem:arc}
+Let $B\in\{86,144,247\}$. An arc of $s\ge1$ segments from a valley $x<2^B$ to a valley $x'<2^{247}$ contains at most
+\begin{equation}\label{eq:arc}
+1.02\cdot10^9+\U\bigl((s-\ell^*(B)-1)_+\bigr)
+\end{equation}
+odd steps.
+\end{lemma}
+
+\begin{proof}
+The last segment is controlled by~\eqref{eq:params}, the first $\ell^*(B)$ segments by the bounds above, which end at a valley with $h<H_*$, and the segments in between by Proposition~\ref{prop:integration}. If $s\le\ell^*(B)$, the bounds above apply directly.
+\end{proof}
+
+\section{Only two pairs of step counts remain}\label{sec:two}
+
+Let
+\[
+q=205632218873398596256,\qquad p=325919355854421968365,\qquad \lambda_0=p\ln2-q\ln3,
+\]
+so that $8.9007\cdot10^{-23}<\lambda_0<8.9008\cdot10^{-23}$.
+Apply Lemma~\ref{lem:arc} with both endpoints at the smallest valley, which is below $2^{144}$ by~\eqref{eq:params}. Since $K>4\cdot10^{18}$, we get $m>67$, and $K\le1.02\cdot10^9+\U(101)<3.17\cdot10^{21}$. The integer
+\begin{equation}\label{eq:J}
+J=qN-pK\qquad\text{satisfies}\qquad J\ln2=q\Lambda-K\lambda_0,
+\end{equation}
+and $J\ge0$ because $K\lambda_0<\ln2$. If $J=0$, then $(N,K)$ is a positive integer multiple of $(p,q)$ (the modular inverse below shows $\gcd(p,q)=1$), and $\Lambda\ge\lambda_0$. If $J\ge1$, then $\Lambda\ge\ln2/q>\lambda_0$. Hence some valley satisfies $x_i<2^{86}$, for otherwise~\eqref{eq:basic} would give $\Lambda<169/2^{86}<\lambda_0$. We call such valleys \emph{small}.
+
+Any two small valleys are at cyclic distance at most $22$. Otherwise the two arcs between them have lengths at most $84$ and $146$, and Lemma~\ref{lem:arc} gives $K\le2.04\cdot10^9+\U(22)+\U(72)<4\cdot10^{18}$. If a set of points has pairwise cyclic distances at most $D_c$ and $m>3D_c$, then all of them lie in one arc of length at most $D_c$. Indeed, placing one of them at $0$, all lie in $[-D_c,D_c]$, and the other arc between the two extreme points has length at least $m-2D_c>D_c$. Hence the number $s_0$ of small valleys satisfies $s_0\le23$. By~\eqref{eq:basic} and~\eqref{eq:J},
+\[
+7.95J<s_0+169/2^{15}\quad(J\ge1),\qquad\text{since}\quad 2^{71}\ln2/q>7.95.
+\]
+Thus if $J\ne0$, then $J\in\{1,2\}$ and there are at least eight small valleys. The two extreme small valleys of the arc containing all of them are at distance at least $7$ and at most $22$, so Lemma~\ref{lem:arc} gives $K\le2.04\cdot10^9+\U(22)+\U(88)<7.04\cdot10^{19}$. But
+\[
+-p\cdot77692117359936589403\equiv1\pmod q,\qquad\text{so}\qquad K\equiv77692117359936589403\,J\pmod q,
+\]
+and both possible residues exceed this bound. Hence $J=0$. Going once around the cycle from a small valley, Lemma~\ref{lem:arc} gives $K\le1.02\cdot10^9+\U(95)<3q$. If $m\le166$, one may use $\U(92)$ instead and obtain $K<q$. Therefore
+\begin{equation}\label{eq:two-pairs}
+167\le m\le169,\qquad (N,K)=a(p,q),\qquad \Lambda=a\lambda_0,\qquad a\in\{1,2\}.
+\end{equation}
+
+Let $x_0$ be any small valley. If another valley satisfies $x_t<2^B$ with $B\in\{86,144,247\}$, then applying Lemma~\ref{lem:arc} to the two arcs gives
+\begin{equation}\label{eq:two-arcs}
+K\le2.04\cdot10^9+\U\bigl((t-74)_+\bigr)+\U\bigl((m-t-\ell^*(B)-1)_+\bigr).
+\end{equation}
+At least one of the two arguments is at most $22$, since one of the arcs has length at most $84$. If both arguments are at most $92$, the right-hand side is less than $q$; if both are at most $93$, it is less than $2q$. Substituting the three values of $B$, we obtain for \emph{every} small valley $x_0$
+\begin{equation}\label{eq:positions}
+\begin{array}{ll}
+x_t<2^{86}\ \Longrightarrow\ \min(t,m-t)\le3-a,\\
+x_t\ge2^{144} & (10-a\le t\le m-4+a),\\
+x_t\ge2^{247} & (25\le t\le m-25).
+\end{array}
+\end{equation}
+For example, for $B=144$ both arguments are at most $92$ when $a=1$ and $9\le t\le m-3$, and at most $93$ when $a=2$ and $8\le t\le m-2$. In the last line both arguments are at most $81$.
+
+\section{The final computation}\label{sec:final}
+
+Here we use only Sections~3--4 of the file \path{cycle_global/cycle137_proof.txt} of~\cite{Rei26} and the first six rows of the \texttt{branches} part of its integer results \path{cycle_global/verified_137.json}. We explain which quantities these computations actually constrain, and why all the longer periods in~\eqref{eq:two-pairs} fall within their scope.
+
+By~\eqref{eq:positions} and the argument of \Cref{sec:two}, all small valleys lie in an arc of length $\varrho\le3-a$ from the first small valley to the last one. Rotate the indices so that the last small valley is $y=x_0$ and the first is $x_{m-\varrho}$ (which is $y$ if $\varrho=0$). If $a=1$ and $\varrho=1$, we further distinguish whether $x_{m-2}<2^{92}$; in this case certainly $x_{m-2}\ge2^{86}$. Merge the last $e$ segments leading into $y$, and let $n=m-1-e$. \Cref{tab:rows} lists lower bounds for $x_1,\dots,x_n$ by exponents: an exponent $b$ means $x_i\ge2^b$. Let $d_m=m-137$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llllllr}
+\toprule
+Row of~\cite{Rei26} & $a,\varrho$ & Condition & $e$ & Initial exponents & Number of $144$ & Final\\
+\midrule
+\texttt{one\_alone} & 1,0 & & 0 & 86,86,86,89,90,92,92,98 & $126+d_m$ & 86,86\\
+\texttt{one\_adjacent\_high} & 1,1 & $x_{m-2}\ge2^{92}$ & 1 & 86,86,89,90,92,92,98 & $127+d_m$ & 92\\
+\texttt{one\_adjacent\_medium} & 1,1 & $x_{m-2}<2^{92}$ & 2 & 86,86,89,90,92,92,98 & $127+d_m$ & \\
+\texttt{one\_span\_two} & 1,2 & & 2 & 86,89,90,92,92,98 & $128+d_m$ & \\
+\texttt{two\_alone} & 2,0 & & 0 & 86,86,89,90,92,92,98 & $128+d_m$ & 86\\
+\texttt{two\_adjacent} & 2,1 & & 1 & 86,89,90,92,92,98 & $129+d_m$ & \\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $x_1,\dots,x_n$: the initial exponents, followed by a run of exponents $144$ of the given length, followed by the final exponents.}\label{tab:rows}
+\end{table}
+
+Indeed, taking the union of~\eqref{eq:positions} applied at the first and at the last small valley, the run of exponents $144$ extends from position $10-a-\varrho$ to position $m-4+a$. The six positions before it are given by Lemma~\ref{lem:back}, and the other unmerged valleys are not small. For $\varrho=2$ the middle valley may or may not be small. Moreover, by~\eqref{eq:positions}, in each row at least $118$ entries of the run, at positions $25$ to $m-25$, can be raised from $144$ to $247$.
+
+\subsection{The bounds used by the computation}
+
+Write the last $e$ segments, from $w=x_{n+1}$ to $y$, as $2^ty=3^kw+A$. Start with $t=k=A=0$, and for each appended segment $(k',\ell')$ update
+\[
+A\gets3^{k'}A+(3^{k'}-2^{k'})2^t,\qquad (t,k)\gets(t+k'+\ell',\,k+k').
+\]
+Then $\gamma=A/2^t$ gives the contribution $\ln(y/(y-\gamma))$ of this part to $\Lambda$, and $y\equiv2^{-t}A\pmod{3^k}$. For $e=0$ put $\gamma=0$. These quantities involve only the merged segments.
+
+For a prefix of the orbit of $y$ consisting of $t'$ steps, $s'$ of them odd, let $u=2^{t'}/3^{s'}$ and define $\mathcal D$ by $u\,x_{\rm cur}=y+\mathcal D$, where $x_{\rm cur}$ is the current iterate. Initially $\mathcal D=0$ and $u=1$. An odd step increases $\mathcal D$ by $u/3$ and multiplies $u$ by $2/3$; an even step leaves $\mathcal D$ unchanged and doubles $u$. Hence $\mathcal D+u$ is constant during each ascent. Let $\lambda_-\le a\lambda_0\le\lambda_+$, $R_{j+1}\ge\sum_{i=j+1}^n1/x_i$ and $\tau\ge1/Y_n$. During the ascent of the $j$th segment, or right after its last odd step, multiplying~\eqref{eq:basic} over the segments gives
+\begin{equation}\label{eq:prefix}
+\Lambda=\ln\frac{y+\mathcal D+u}{y-\gamma}+\sum_{i=j+1}^n\bigl(\ln(1+1/x_i)-\ln(1+1/Y_{i-1})\bigr)-\ln(1+1/Y_n).
+\end{equation}
+Each bracket is nonnegative and at most $1/x_i$. Hence the computation uses the necessary bounds
+\begin{equation}\label{eq:prune}
+y\ge\frac{\mathcal D+u+\gamma}{\lambda_++\tau}-(\mathcal D+u),\qquad y\le\gamma+\frac{\Xi+\gamma}{\lambda_--R_{j+1}},
+\end{equation}
+where $\Xi=\mathcal D+u$ during an ascent, and the upper bound is used only when the denominator is positive. Here we use $x/(1+x)\le\ln(1+x)\le x$. If the last step was even, the lower bound remains valid, because $\mathcal D+u$ can only increase until the next valley and the lower bound increases with it. In the upper bound one may then take $\Xi=\mathcal D$, because at the end of the descent $u\,x_{j+1}=y+\mathcal D$, and the remaining complete segments from $x_{j+1}$ on contribute at most $R_{j+1}$. The indices $j$ used here lie far before the merged segments.
+
+\subsection{The computational inputs remain valid}
+
+The parameter file \path{cycle_global/prepare137.py} of~\cite{Rei26} uses directed upper and lower bounds for $a\lambda_0$ from~\eqref{eq:two-pairs}. Removing $d_m$ from each row of \Cref{tab:rows} gives the original exponent sequence $(g_1,\dots,g_{136-e})$. The original parameters take $\tau=2^{-g_{136-e}}$ and, for each $j+1$ up to the first position of an exponent $144$, $R_{j+1}=\sum_{i=j+1}^{136-e}2^{-g_i}$. The final exponents are unchanged and $Y_n>x_n$, so the original $\tau$ applies. For these $j$, the actual sum of reciprocals minus the original $R_{j+1}$ is at most
+\[
+d_m2^{-144}-118\bigl(2^{-144}-2^{-247}\bigr)<0,
+\]
+because $d_m\le32$. Hence the original bounds~\eqref{eq:prune} remain valid. The lower bounds for the first $12$ valleys, which are checked directly, are also unchanged.
+
+Next consider the parameters of the merged segments. For $e=0$ there are only $2^{71}\le y<2^{86}$ and the initial bounds~\eqref{eq:prune}. For $e=1$, both $w$ and $y$ are small valleys, $k\le86$, $\ell\le70$, $\gamma=(3^k-2^k)/2^{k+\ell}$ and $y\equiv-2^{-\ell}\pmod{3^k}$; these are exactly the single-segment conditions of the parameter file. For $e=2$, the two-segment parameters in \path{cycle_global/two_step.py} of~\cite{Rei26} are of the following two kinds.
+\begin{itemize}[leftmargin=*]
+\item In the fourth row of \Cref{tab:rows}, the first and last valleys are small and the middle valley satisfies $z\ge2^{71}$. Then $k_1\le86$, $\ell_1\le70$ and $k_2\le137$, because $2^{\ell_1}z+1\le3^{86}<2^{137}$.
+\item In the third row, $2^{86}\le w<2^{92}$ and $z,y$ are small. Then $k_1\le92$, $\ell_1\le77$ and $k_2\le86$, using $3^{92}<2^{149}$.
+\end{itemize}
+In both cases $0<\ln(y/(3^k2^{-t}w))<1/w+1/z\le2^{-70}$. Hence $3^k2^{-t}$ lies between $2^{-16}$ and $2^{15}$ in the fourth row, and between $2^{-22}$ and $2^{15}$ in the third row. If $\mathfrak b$ is the number of binary digits of $3^k$, the ranges $\max(k+2,\mathfrak b-16)\le t\le\mathfrak b+16$, respectively $\mathfrak b+22$, used in the original table cover these values. The initial ranges use in addition only the intervals for $w$ and $y$, the congruence above, and~\eqref{eq:prune}. Thus increasing $m$ produces no new parameters for the merged segments.
+
+Finally, the interval pruning in the prefix check \path{collatz_research_135/cluster_check.cpp} of~\cite{Rei26} uses exactly~\eqref{eq:prune}, the starting residue classes, and the lower bounds for the first few valleys in the table. Its fixed-point ranges remain valid. Specifically, for $e=0$ the initial upper bound is $y<2^{74}$, and in the other rows $y<2^{86}$. Starting from $x_j$, the odd steps of a segment increase $\mathcal D$ by at most $(y+\mathcal D)/x_j$ in total, with $\mathcal D$ taken at the start of the segment. In the first segment the increase is less than $1$. In the rows with merged segments, before the first position of an exponent $144$ there are at most two further valleys with exponent only $86$ and at most five with exponent at least $89$; by induction
+\[
+\mathcal D\le1+2(2^{86}+8)2^{-86}+5(2^{86}+8)2^{-89}<4.
+\]
+In the rows without merged segments, $\mathcal D\le1+8(2^{74}+8)2^{-86}<2$. Since all iterates in this range are at least $y$, we have $u<2$. These ranges and the initial bounds are unchanged. The checks that switch to direct integer iteration use at most $x_{12}$ and do not reach any modified position.
+
+Consequently, the hypothetical cycle must pass the original integer check of the corresponding row. The published numbers of passing candidates for these six rows are all zero, a contradiction. This excludes all possibilities in~\eqref{eq:two-pairs} and proves Theorem~\ref{thm:main}.\qed
+
+\begingroup
+\small
+\raggedright
+\bibliographystyle{alpha}
+\bibliography{collatz_m170}
+\endgroup
+
+\end{document}

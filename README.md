@@ -33,6 +33,13 @@ Are the nim-sequences of all finite octal games ultimately periodic? The questio
 - Paper: [octal-games/paper/octal_nonperiodic.pdf](octal-games/paper/octal_nonperiodic.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25185173](https://doi.org/10.5281/zenodo.25185173)
 
+## Collatz m-cycles
+
+The weak Collatz conjecture asks whether the Collatz map has any cycle on the positive integers other than 1 → 4 → 2 → 1; see [Wikipedia](https://en.wikipedia.org/wiki/Collatz_conjecture#Cycles). The best previous bound on the number m of local minima of such a cycle was m ≥ 92 (Hercher, 2023). We prove that every nontrivial cycle has at least 170 local minima, that is, there is no Collatz m-cycle with m ≤ 169. The new ingredient is an auxiliary polynomial argument that treats peaks of the cycle at widely separated heights simultaneously.
+
+- Paper: [collatz-m-cycles/paper/collatz_m170.pdf](collatz-m-cycles/paper/collatz_m170.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25187308](https://doi.org/10.5281/zenodo.25187308)
+
 ## Grünbaum–Nash-Williams conjecture
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
