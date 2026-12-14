@@ -38,6 +38,8 @@ jobs:
             theorems: Cerny.cerny_main Cerny.cerny_sc Cerny.Rmax_bound Cerny.limsup_Rmax_lt
           - project: one-third-two-thirds-conjecture
             theorems: OneThird.main OneThird.main_FP OneThird.prec_eq_ratio
+          - project: lattice-sphere-packing
+            theorems: SpherePack.main SpherePack.main_general SpherePack.latticeDensity_le_packingDensity
     defaults:
       run:
         working-directory: ${{ matrix.project }}/lean

@@ -30,6 +30,7 @@ A sphere packing in ℝᵈ is a family of equal balls with disjoint interiors; l
 
 - Paper: [lattice-sphere-packing/paper/lattice-packing-d3-explicit.pdf](lattice-sphere-packing/paper/lattice-packing-d3-explicit.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25206915](https://doi.org/10.5281/zenodo.25206915)
+- Lean 4 formalization: [lattice-sphere-packing/lean](lattice-sphere-packing/lean) — there are C > 0 and d₀ such that Δ_d^L ≥ 2^(−d)·d³·exp(−C(log d)^(2/3)(log log d)^(1/3)) for all d ≥ d₀, where Δ_d^L is the supremum of vol(B(1/2))/covol(L) over lattices L ⊂ ℝᵈ whose non-zero vectors have norm at least 1, and Δ_d^L ≤ Δ_d, where Δ_d is the supremum of the upper densities of packings of balls of radius 1/2 (`SpherePack.main`, `SpherePack.main_general`); no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## The 1/3–2/3 conjecture
 
