@@ -12,6 +12,13 @@ Scholz conjectured in 1937 that the shortest addition chain length satisfies ℓ
 - Zenodo: [doi:10.5281/zenodo.25153604](https://doi.org/10.5281/zenodo.25153604)
 - Lean 4 formalization: [scholz-conjecture/lean](scholz-conjecture/lean) — there is a positive integer n with ℓ(2ⁿ − 1) > n − 1 + ℓ(n), so the Scholz conjecture is false; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
+## Diagonal Ramsey numbers
+
+The diagonal Ramsey number R(k,k) is the least n such that every red/blue colouring of the edges of the complete graph Kₙ contains a monochromatic Kₖ; see [Wikipedia](https://en.wikipedia.org/wiki/Ramsey%27s_theorem). Spencer (1975) applied the Lovász local lemma to obtain R(k,k) ≥ (1+o(1))·(√2/e)·k·2^(k/2), and his argument gives R(k,k) > (√2/e)·2^(k/2)·(k − (3/2) ln k + O(1)). We prove that for every fixed ε > 0 and all sufficiently large k, R(k,k) > (√2/e)·2^(k/2)·(k + ½ ln k + ½ ln(2π) − 3 − ε); in particular R(k,k) − (√2/e)·k·2^(k/2) → ∞. The proof adapts the random recolouring method of Kozik and Shabanov to the hypergraph of k-cliques, which is far from simple.
+
+- Paper: [diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf](diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117)
+
 ## Graham's pebbling conjecture
 
 Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π(H) for all connected graphs G and H, where π is the pebbling number. We give a counterexample with G = K₂: a connected graph H and an integer D with π(H) = 2^D and π(K₂□H) > 2^(D+1).
