@@ -25,6 +25,7 @@ An automaton is synchronizing if some word, called a reset word, sends every sta
 
 - Paper: [cerny-conjecture/paper/cerny-below-one-eighth.pdf](cerny-conjecture/paper/cerny-below-one-eighth.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25196201](https://doi.org/10.5281/zenodo.25196201)
+- Lean 4 formalization: [cerny-conjecture/lean](cerny-conjecture/lean) — there is ρ < 1/8 such that, for all sufficiently large n, every synchronizing automaton with n states over any alphabet has a reset word of length at most ρn³ (`Cerny.cerny_main`, with the strongly connected case `Cerny.cerny_sc`); for the largest reset threshold R_n of an n-state synchronizing automaton, R_n ≤ (1/8−δ)n³ for all large n and limsup R_n/n³ < 1/8 (`Cerny.Rmax_bound`, `Cerny.limsup_Rmax_lt`); no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Kissing numbers in dimensions 19, 23 and 42
 
