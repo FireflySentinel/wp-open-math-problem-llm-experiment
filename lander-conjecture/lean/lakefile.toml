@@ -1,0 +1,20 @@
+name = "Lander"
+defaultTargets = ["Lander", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "1f414401f69059aa7eead47b53ee40bd38455eeb"
+
+[[lean_lib]]
+name = "Lander"
+globs = ["Lander", "Lander.+"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

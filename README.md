@@ -17,6 +17,7 @@ If an abelian group G of order v contains a difference set of order n, and a pri
 
 - Paper: [lander-conjecture/paper/lander_counterexample.pdf](lander-conjecture/paper/lander_counterexample.pdf) (LaTeX source alongside). The list of elements and two checking scripts are in [lander-conjecture/paper/anc](lander-conjecture/paper/anc).
 - Zenodo: [doi:10.5281/zenodo.25184585](https://doi.org/10.5281/zenodo.25184585)
+- Lean 4 formalization: [lander-conjecture/lean](lander-conjecture/lean) — Lander's conjecture is false, via the explicit difference set in C₉ × C₈³ × C₂⁵, and Question 6.8 of Feng, Leung, Schmidt and Smith has a positive answer; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Grünbaum–Nash-Williams conjecture
 

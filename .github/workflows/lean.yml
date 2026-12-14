@@ -28,6 +28,8 @@ jobs:
             theorems: ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca
           - project: colouring-game
             theorems: GameColor.not_monotoneInColours GameColor.counterexample
+          - project: lander-conjecture
+            theorems: Lander.not_lander_conjecture Lander.lander_counterexample Lander.flss_question_6_8
     defaults:
       run:
         working-directory: ${{ matrix.project }}/lean
