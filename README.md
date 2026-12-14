@@ -11,6 +11,13 @@ The intersection of all powers of the Jacobson radical of a left and right Noeth
 - Paper: [jacobson-conjecture/paper/jacobson-counterexample.pdf](jacobson-conjecture/paper/jacobson-counterexample.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25165511](https://doi.org/10.5281/zenodo.25165511)
 
+## Lander's conjecture
+
+If an abelian group G of order v contains a difference set of order n, and a prime p divides both v and n, then the Sylow p-subgroup of G is not cyclic. Posed by Lander (1983); see [Wikipedia](https://en.wikipedia.org/wiki/Difference_set#Ryser_and_Lander_conjectures). We disprove the conjecture: we construct a (147456, 73536, 36672) Hadamard difference set in the abelian group C₉ × C₈³ × C₂⁵. Here 3 divides both v and n = 36864, while the Sylow 3-subgroup C₉ is cyclic. This also answers a question of Feng, Leung, Schmidt and Smith (2014) on Hadamard difference sets in C₉ × H.
+
+- Paper: [lander-conjecture/paper/lander_counterexample.pdf](lander-conjecture/paper/lander_counterexample.pdf) (LaTeX source alongside). The list of elements and two checking scripts are in [lander-conjecture/paper/anc](lander-conjecture/paper/anc).
+- Zenodo: [doi:10.5281/zenodo.25184585](https://doi.org/10.5281/zenodo.25184585)
+
 ## Grünbaum–Nash-Williams conjecture
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
