@@ -72,6 +72,7 @@ For which finite sets C of graphs does the class of countable C-free graphs (no 
 
 - Paper: [cfree-universality/paper/cfree-universal.pdf](cfree-universality/paper/cfree-universal.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25185070](https://doi.org/10.5281/zenodo.25185070)
+- Lean 4 formalization: [cfree-universality/lean](cfree-universality/lean) — the criterion (a strongly universal C-free graph exists iff the computable tree `criterionTree C` is well-founded), the realisation of every computable tree by a finite set of finite connected forbidden graphs with the resulting Π¹₁-completeness and undecidability, and the case of forbidden sets containing countably infinite graphs; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Jacobson's conjecture
 
