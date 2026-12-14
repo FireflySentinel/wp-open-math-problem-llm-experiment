@@ -76,6 +76,12 @@ A cap set in 𝔽₃ⁿ is a set containing no line, that is, no three distinct 
 
 - Proof: [cap-set-constant/PROOF.md](cap-set-constant/PROOF.md). The exact checker `verify.py` (Python standard library) is alongside.
 
+## Real Grothendieck constant
+
+The real Grothendieck constant K_G^ℝ is the smallest constant K such that Σ a_ij⟨u_i, v_j⟩ ≤ K · max Σ a_ij ε_i δ_j for every real matrix (a_ij) and all unit vectors u_i, v_j of a real Hilbert space, the maximum being over signs ε_i, δ_j = ±1; see [Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_inequality). It is the constant 10a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/10a.html), where the smallest recorded upper bound was 1.77966891. We prove K_G^ℝ < 1.77966856. A randomized sign rounding whose correlation kernel is an odd power series F gives K_G^ℝ ≤ π/(2W(F)), where W(F) is the linear coefficient of F minus the absolute values of all higher coefficients. Starting from the kernel D of the previous record (G. Du), each round, with probability p = 834·10⁻⁹, projects every remaining input onto a fresh common Gaussian vector; an input with projection X outputs sgn(X) with probability |2Φ(3X) − 1| and otherwise continues to the next round, and with probability 1 − p the remaining inputs are rounded by a fresh copy of D. The new kernel satisfies R = (1−p)D + p(arcsin(0.9t) + C·R), where C is the probability that both inputs continue. The even coefficients of C spread the linear correlation of the next round over degrees 3 to 13, where they cancel negative coefficients of D, and W(R) > 0.8826341959.
+
+- Proof: [real-grothendieck-constant/PROOF.md](real-grothendieck-constant/PROOF.md). The exact checker `verify.py` (Python standard library) and `verify_tail.py` (python-flint), which bisects each of the 2048 tail panels of Du's certificate, are alongside.
+
 ## Leinster groups
 
 A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. Leinster asked whether there are infinitely many. We construct Leinster groups of unbounded order, so there are infinitely many; all of them are nonabelian, which also confirms Leinster's conjecture that there are infinitely many nonabelian perfect groups in his original sense.
