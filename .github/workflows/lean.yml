@@ -39,7 +39,7 @@ jobs:
           - project: one-third-two-thirds-conjecture
             theorems: OneThird.main OneThird.main_FP OneThird.prec_eq_ratio
           - project: lattice-sphere-packing
-            theorems: SpherePack.main SpherePack.main_general SpherePack.latticeDensity_le_packingDensity
+            theorems: SpherePack.main SpherePack.main_general SpherePack.latticeDensity_le_packingDensity SpherePack.X.main_explicit SpherePack.X.main_explicit_clean
     defaults:
       run:
         working-directory: ${{ matrix.project }}/lean
