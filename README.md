@@ -26,6 +26,13 @@ For which finite sets C of graphs does the class of countable C-free graphs (no 
 - Paper: [cfree-universality/paper/cfree-universal.pdf](cfree-universality/paper/cfree-universal.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25185070](https://doi.org/10.5281/zenodo.25185070)
 
+## Ultimate periodicity of finite octal games
+
+Are the nim-sequences of all finite octal games ultimately periodic? The question goes back to Guy and is Problem A2 in the list of unsolved problems in combinatorial games; see [Wikipedia](https://en.wikipedia.org/wiki/Octal_game). We answer it in the negative: we give an explicit finite octal code and determine the nim-value of every heap. Along the arithmetic progression of heap sizes 1 + 2²⁴·10³ + n·2²⁴·10¹²⁰ the nim-value equals 2²⁴(n+1), so the nim-sequence is unbounded.
+
+- Paper: [octal-games/paper/octal_nonperiodic.pdf](octal-games/paper/octal_nonperiodic.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25185173](https://doi.org/10.5281/zenodo.25185173)
+
 ## Grünbaum–Nash-Williams conjecture
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
