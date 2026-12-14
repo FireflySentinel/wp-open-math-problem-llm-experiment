@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{thm-restate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathsf T}
+\DeclareMathOperator{\diag}{diag}
+
+\title{Upper bounds for the kissing numbers\\ in dimensions 19, 23 and 42}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The kissing number $K_n$ is the largest number of non-overlapping unit balls in $\R^n$ that touch a common unit ball. We prove that
+\[
+K_{19}\le 24\,366,\qquad K_{23}\le 122\,084,\qquad K_{42}\le 106\,531\,936,
+\]
+improving the previous upper bounds $24\,368$, $122\,092$ and $106\,919\,591$. We start from the three-point semidefinite programming bound of Bachoc and Vallentin with the kernel coefficients published by Kremer for these dimensions, and keep terms that the usual argument discards. For a configuration of a fixed size $N$, the scalar part of the kernel contributes an explicit quadratic polynomial in $N-1$, which we evaluate exactly, and the two-point and three-point polynomials of the identity are bounded below by explicit constants instead of $0$, which are counted with the multiplicities $N-1$ and $(N-1)(N-2)$. In dimension $42$ we moreover colour each pair of points according to whether $|x\cdot y|\le 1/16$, use a larger lower bound on monochromatic triples, whose number is bounded below by an elementary count, and bound the zeroth-order part of the three-point kernel from below by a convexity argument in the averaged two-point moments. All polynomial inequalities are proved in exact integer and rational arithmetic by Bernstein expansion and subdivision; the programs are included as ancillary files.
+\end{abstract}
+
+\section{Introduction}
+
+For $n\ge1$, the kissing number $K_n$ is the maximum number of non-overlapping unit balls in $\R^n$ that touch a fixed unit ball. The centres of the touching balls lie on the sphere of radius $2$ around the centre of the fixed ball, and two of them are at distance at least $2$ exactly when the angle between them, seen from the centre, is at least $60^\circ$. Hence $K_n$ is the largest size of a set $X$ of unit vectors in $\R^n$ such that
+\[
+x\cdot y\le\tfrac12\qquad\text{for all distinct }x,y\in X .
+\]
+
+Cohn's table of kissing numbers~\cite{CohnTable} records the best known bounds. In dimensions $19$, $23$ and $42$ the upper bounds listed there are $24\,368$, $122\,092$ and $106\,919\,591$, due to Kremer~\cite{Kremer}, who obtained them from the three-point semidefinite programming bound of Bachoc and Vallentin~\cite{BV08}. We prove the following.
+
+\begin{theorem}\label{thm:main}
+The kissing numbers satisfy
+\[
+K_{19}\le 24\,366,\qquad K_{23}\le 122\,084,\qquad K_{42}\le 106\,531\,936.
+\]
+\end{theorem}
+
+The three-point bound rests on an identity, recalled in \Cref{sec:identity}, which writes a number $R$ that depends only on the coefficients of the kernel as $N=|X|$ plus several terms, each of which is shown to be nonnegative. This gives $K_n\le\lfloor R\rfloor$, and with Kremer's coefficients $\lfloor R\rfloor$ equals the bounds listed in~\cite{CohnTable}. We use the same coefficients, fix $N$ to be one more than the bound claimed in \Cref{thm:main}, put $m=N-1$, and keep the following contributions.
+\begin{itemize}
+\item The scalar part of the kernel contributes a quadratic polynomial $B$ in $m$, which we evaluate exactly at $m=N-1$.
+\item The two-point polynomial $p$ and the three-point polynomial $q$ of the identity are bounded below by explicit constants $\alpha>0$ and $\beta\ge0$ instead of $0$. These constants enter with the multiplicities $m$ and $m(m-1)$, which for a given point $x$ are the numbers of points $y\ne x$ and of ordered pairs $(y,z)$ such that $x,y,z$ are pairwise distinct.
+\item In dimension $42$ we colour a pair of points red if $|x\cdot y|\le1/16$ and blue otherwise. On monochromatic triples the polynomial $q$ exceeds $\beta$ by a further $\eta>0$, and an elementary count shows that, on average, at least $m(m-1)-3\lfloor m^2/4\rfloor$ of the ordered pairs of further points form a monochromatic triangle with a given point.
+\item Also in dimension $42$, the zeroth-order part of the three-point kernel is a convex quadratic form in the averaged two-point moments of $X$, which we bound below by a tangent-plane argument.
+\end{itemize}
+Together these terms exceed $R-N$, which is a contradiction. The polynomial inequalities are proved in exact integer arithmetic by Bernstein expansion and subdivision, described in \Cref{sec:verify}. The programs \texttt{anc/verify\_upper.py} and \texttt{anc/gram\_bound.cpp} carry out all computations of the proof.
+
+\section{The identity}\label{sec:identity}
+
+Let $n\ge4$, let $X\subset S^{n-1}$ be a finite set with $x\cdot y\le\frac12$ for all distinct $x,y\in X$, and put $N=|X|$ and $m=N-1$. For an ordered triple $(x,y,z)$ of points of $X$ we write
+\[
+u=x\cdot y,\qquad v=x\cdot z,\qquad t=y\cdot z,\qquad \Delta=1+2uvt-u^2-v^2-t^2 .
+\]
+Since $\Delta$ is the Gram determinant of $x,y,z$, a triple of pairwise distinct points gives a point $(u,v,t)$ of
+\[
+D=\bigl\{(u,v,t)\in[-1,\tfrac12]^3:\ \Delta\ge0\bigr\}.
+\]
+
+For $\mu>0$ the Gegenbauer polynomials $C_i^\mu$ are defined by $(1-2us+s^2)^{-\mu}=\sum_{i\ge0}C_i^\mu(u)s^i$. Let $\lambda=(n-2)/2$ and
+\[
+P_i^{(n)}(u)=\frac{C_i^\lambda(u)}{C_i^\lambda(1)} .
+\]
+Fix an integer $d\ge1$. For $0\le k\le d$ let $c_k(u)$ be the column vector $\bigl(C_i^{\lambda+k}(u)\bigr)_{i=0}^{d-k}$, put $r=(1-u^2)(1-v^2)$, and let $H_0=1$ and
+\[
+H_k(u,v,t)=r^{k/2}\,P_k^{(n-1)}\!\Bigl(\frac{t-uv}{\sqrt r}\Bigr)\qquad(1\le k\le d).
+\]
+Since $P_k^{(n-1)}$ has the parity of $k$, $H_k$ is a polynomial in $u,v,t$, each of whose terms contains a factor $t-uv$ or $r$ when $k\ge1$; for $r=0$ we take the value of this polynomial.
+
+Let $G_k$ ($0\le k\le d$) be real symmetric positive definite matrices of order $d-k+1$, let $a_1,\dots,a_{2d}\ge0$, and let $b_{00},b_{01},b_{11}$ be real numbers. Define
+\[
+W(u,v,t)=\sum_{k=0}^dH_k(u,v,t)\,c_k(u)^\T G_k\,c_k(v),\qquad
+S(u,v,t)=\frac{W(u,v,t)+W(u,t,v)+W(v,t,u)}3,
+\]
+and $A(u)=\sum_{i=1}^{2d}a_iP_i^{(n)}(u)$. Since $H_k(u,v,t)=H_k(v,u,t)$ and $G_k$ is symmetric, $W(u,v,t)=W(v,u,t)$, so $S$ is symmetric in its three arguments. Put
+\begin{align*}
+R&=1+b_{00}+\sum_{i=1}^{2d}a_i+S(1,1,1),\\
+B&=b_{00}+2mb_{01}+m^2b_{11},\\
+p(u)&=-1-2b_{01}-b_{11}-A(u)-3S(u,u,1),\\
+q(u,v,t)&=-b_{11}-S(u,v,t),\\
+E&=\frac1N\Bigl(\sum_{x,y\in X}A(x\cdot y)+\sum_{x,y,z\in X}S(u,v,t)\Bigr).
+\end{align*}
+All sums are over ordered tuples, and $(u,v,t)$ is always formed from $(x,y,z)$ as above. A starred sum $\sum^*_{x,y,z}$ runs over ordered triples of pairwise distinct points of $X$.
+
+\begin{lemma}\label{lem:identity}
+\begin{equation}\label{eq:identity}
+R=N+B+E+\frac1N\sum_{x\ne y}p(x\cdot y)+\frac1N\sum_{x,y,z}^{*}q(u,v,t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the two sums in $E$ according to coincidences. Since $P_i^{(n)}(1)=1$, the terms with $x=y$ of the first sum give $NA(1)=N\sum_ia_i$. In the second sum, the triples with $x=y=z$ give $NS(1,1,1)$. The triples with exactly two equal points form three families, $x=y\ne z$, $x=z\ne y$ and $y=z\ne x$, at which $(u,v,t)$ equals $(1,v,v)$, $(u,1,u)$ and $(u,u,1)$ respectively. Each family is in bijection with the ordered pairs of distinct points, and by the symmetry of $S$ the three families together contribute $3\sum_{x\ne y}S(x\cdot y,x\cdot y,1)$. Hence
+\[
+E=\sum_ia_i+S(1,1,1)+\frac1N\sum_{x\ne y}\bigl(A(x\cdot y)+3S(x\cdot y,x\cdot y,1)\bigr)+\frac1N\sum^*_{x,y,z}S(u,v,t).
+\]
+There are $Nm$ ordered pairs and $Nm(m-1)$ ordered triples of distinct points. Therefore
+\begin{align*}
+\frac1N\sum_{x\ne y}p(x\cdot y)&=-m(1+2b_{01}+b_{11})-\frac1N\sum_{x\ne y}\bigl(A(x\cdot y)+3S(x\cdot y,x\cdot y,1)\bigr),\\
+\frac1N\sum^*_{x,y,z}q(u,v,t)&=-m(m-1)b_{11}-\frac1N\sum^*_{x,y,z}S(u,v,t).
+\end{align*}
+Adding $N$, $B$, $E$ and these two expressions, the sums over $X$ cancel, the terms in $b_{01}$ cancel, and the coefficient of $b_{11}$ is $m^2-m-m(m-1)=0$. What remains is $N-m+b_{00}+\sum_ia_i+S(1,1,1)=R$.
+\end{proof}
+
+The identity holds for all real $b_{00},b_{01},b_{11}$, and $B$ is used below with its exact value at $m=N-1$.
+
+\section{Positivity of the kernel and the zeroth-order term}\label{sec:positivity}
+
+By the addition formula for spherical harmonics (see~\cite{BV08}), for every $i\ge0$ and every finite set $Y\subset S^{n-1}$ the matrix $\bigl(P_i^{(n)}(x\cdot y)\bigr)_{x,y\in Y}$ is positive semidefinite.
+
+\begin{lemma}\label{lem:Tk}
+For $0\le k\le d$ put $T_k=\frac1N\sum_{x,y,z\in X}H_k(u,v,t)\,c_k(u)^\T G_kc_k(v)$. Then
+\[
+E=\frac1N\sum_{x,y\in X}A(x\cdot y)+\sum_{k=0}^dT_k,
+\]
+and $T_k\ge0$ for every $k$. In particular $E\ge0$.
+\end{lemma}
+
+\begin{proof}
+The bijection $(x,y,z)\mapsto(y,x,z)$ of ordered triples sends $(u,v,t)$ to $(u,t,v)$, and $(x,y,z)\mapsto(z,x,y)$ sends $(u,v,t)$ to $(v,t,u)$. Hence the three terms in the definition of $S$ have the same sum over all ordered triples, and $\sum_{x,y,z}S=\sum_{x,y,z}W$, which gives the formula for $E$.
+
+Fix $x\in X$ and $k$. For $y\in X$ let $y'=y-(x\cdot y)x$ be the orthogonal projection of $y$ to $x^\perp$. Then $|y'|^2=1-u^2$, $|z'|^2=1-v^2$, $y'\cdot z'=t-uv$ and $\sqrt r=|y'||z'|$. If $y',z'\ne0$, then $H_k(u,v,t)=|y'|^k|z'|^kP_k^{(n-1)}(\hat y\cdot\hat z)$ with $\hat y=y'/|y'|$, $\hat z=z'/|z'|$. If $y'=0$ or $z'=0$ and $k\ge1$, then $r=0$ and $t-uv=y'\cdot z'=0$, so $H_k(u,v,t)=0$. Applying the addition formula on the unit sphere of $x^\perp$ to the points $\hat y$, the matrix $(H_k(u,v,t))_{y,z\in X}$ is obtained from a positive semidefinite matrix by multiplying rows and columns by $|y'|^k$, so it is positive semidefinite; for $k=0$ it is the all-ones matrix. The matrix $\bigl(c_k(x\cdot y)^\T G_kc_k(x\cdot z)\bigr)_{y,z}$ is the Gram matrix of the vectors $G_k^{1/2}c_k(x\cdot y)$. By the Schur product theorem the entrywise product of the two matrices is positive semidefinite, so the sum of its entries is nonnegative. Summing over $x$ gives $T_k\ge0$. The two-point sum is $\sum_ia_i\sum_{x,y}P_i^{(n)}(x\cdot y)\ge0$ because $a_i\ge0$.
+\end{proof}
+
+In dimension $42$ we keep the term $T_0$. For $0\le i,j\le d$ let $D_i=C_i^\lambda(1)=\binom{n+i-3}{i}$ and $M_{ij}=D_i\,(G_0)_{ij}\,D_j$, and put
+\[
+z_i(x)=\sum_{y\in X}P_i^{(n)}(x\cdot y),\qquad \bar z=\frac1N\sum_{x\in X}z(x)\in\R^{d+1}.
+\]
+Then $\bar z_0=N$, and $\bar z_i=\frac1N\sum_{x,y}P_i^{(n)}(x\cdot y)\ge0$ for every $i$.
+
+\begin{lemma}\label{lem:convex}
+With $f(w)=w^\T Mw+\sum_{i=1}^da_iw_i$ for $w\in\R^{d+1}$, we have $E\ge f(\bar z)$.
+\end{lemma}
+
+\begin{proof}
+Since $c_0(u)=\diag(D_i)\bigl(P_i^{(n)}(u)\bigr)_{i=0}^d$ and $H_0=1$, we have $T_0=\frac1N\sum_xz(x)^\T Mz(x)$. As $M$ is positive definite, $w\mapsto w^\T Mw$ is convex, so $T_0\ge\bar z^\T M\bar z$. The two-point term equals $\sum_{i=1}^{2d}a_i\bar z_i\ge\sum_{i=1}^da_i\bar z_i$, because $a_i\ge0$ and $\bar z_i\ge0$. The terms $T_k$ with $k\ge1$ are nonnegative by \Cref{lem:Tk}.
+\end{proof}
+
+For $n=42$ we have $d=24$. Let $h\in\R^{d+1}$ be given by $h_0=N$, $h_1=\dots=h_{13}=0$, and let $(h_{14},\dots,h_{24})$ be the unique solution of
+\[
+2(Mh)_i=-a_i\qquad(14\le i\le24);
+\]
+it is unique because the principal submatrix of $M$ on these indices is positive definite. For the value of $N$ in \Cref{tab:param}, exact rational elimination shows
+\begin{equation}\label{eq:tangent}
+g_i:=2(Mh)_i+a_i\ge0\quad(1\le i\le13)\qquad\text{and}\qquad f(h)>404 .
+\end{equation}
+The partial derivatives of $f$ are $\partial_if(w)=2(Mw)_i+a_i$ for $i\ge1$. By convexity,
+\[
+f(\bar z)\ge f(h)+\sum_{i=0}^d\partial_if(h)(\bar z_i-h_i)=f(h)+\sum_{i=1}^{13}g_i\bar z_i\ge f(h),
+\]
+since $\bar z_0=h_0$, $g_i=0$ for $14\le i\le24$, and $h_i=0$, $g_i\ge0$, $\bar z_i\ge0$ for $1\le i\le13$. We put $e=f(h)$ for $n=42$, and $e=0$ for $n=19,23$. In all three cases \Cref{lem:Tk,lem:convex} give
+\begin{equation}\label{eq:E}
+E\ge e .
+\end{equation}
+
+\section{Two colours and the proof of the theorem}\label{sec:proof}
+
+Colour a pair $\{x,y\}$ of distinct points of $X$ red if $|x\cdot y|\le1/16$ and blue otherwise. For $(u,v,t)\in D$ let $J(u,v,t)=1$ if $|u|,|v|,|t|\le1/16$ or $|u|,|v|,|t|>1/16$, and $J(u,v,t)=0$ otherwise. For pairwise distinct $x,y,z$, $J(u,v,t)=1$ exactly when the triangle $xyz$ is monochromatic.
+
+We take the coefficients $a_i$, $G_k$, $b_{00}$, $b_{01}$, $b_{11}$ and the degree $d$ from the coefficient files of Kremer~\cite{Kremer} for the dimensions $19$, $23$ and $42$ (see \Cref{sec:verify}), and the constants $\alpha,\beta,\eta$ from \Cref{tab:param}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrlll}
+\toprule
+$n$ & $d$ & $N$ & $\alpha$ & $\beta$ & $\eta$\\
+\midrule
+$19$ & $26$ & $24\,367$ & $6.04\cdot10^{-5}$ & $0$ & $0$\\
+$23$ & $24$ & $122\,085$ & $10^{-8}$ & $4.71\cdot10^{-10}$ & $0$\\
+$42$ & $24$ & $106\,531\,937$ & $1.25856\cdot10^{-5}$ & $3.2\cdot10^{-11}$ & $8\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\caption{The degree $d$, the excluded size $N$ and the constants of \eqref{eq:ineq}.}\label{tab:param}
+\end{table}
+
+\begin{proposition}\label{prop:ineq}
+For each row of \Cref{tab:param},
+\begin{equation}\label{eq:ineq}
+p(u)\ge\alpha\quad(-1\le u\le\tfrac12),\qquad q(u,v,t)\ge\beta+\eta J(u,v,t)\quad((u,v,t)\in D).
+\end{equation}
+\end{proposition}
+
+The proof is the exact computation described in \Cref{sec:verify}.
+
+\begin{lemma}\label{lem:count}
+$\displaystyle\frac1N\sum^*_{x,y,z}J(u,v,t)\ge m(m-1)-3\Bigl\lfloor\frac{m^2}4\Bigr\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Let $d_x$ be the number of red pairs containing $x$. At the vertex $x$ there are $d_x(m-d_x)$ unordered pairs of edges $xy,xz$ of different colours. A triangle that is not monochromatic has exactly two vertices at which its two edges have different colours, and a monochromatic triangle has none. Hence the number of non-monochromatic ordered triples of distinct points is $3\sum_xd_x(m-d_x)\le3N\lfloor m^2/4\rfloor$, since $d_x$ is an integer. The number of all ordered triples of distinct points is $Nm(m-1)$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Let $n\in\{19,23,42\}$, and suppose that $K_n\ge N$ for the value of $N$ in \Cref{tab:param}. Then there is a set $X\subset S^{n-1}$ with $|X|=N$ and $x\cdot y\le\frac12$ for distinct $x,y\in X$, since any subset of an admissible set is admissible. By \eqref{eq:ineq}, $\frac1N\sum_{x\ne y}p(x\cdot y)\ge m\alpha$, and by \eqref{eq:ineq}, $\eta\ge0$ and \Cref{lem:count},
+\[
+\frac1N\sum^*_{x,y,z}q(u,v,t)\ge m(m-1)\beta+\eta\Bigl(m(m-1)-3\Bigl\lfloor\frac{m^2}4\Bigr\rfloor\Bigr).
+\]
+Together with \eqref{eq:E}, the identity~\eqref{eq:identity} gives $R\ge L$, where
+\begin{equation}\label{eq:L}
+L=N+B+e+m\alpha+m(m-1)\beta+\eta\Bigl(m(m-1)-3\Bigl\lfloor\frac{m^2}4\Bigr\rfloor\Bigr).
+\end{equation}
+Evaluating $R$ and $L$ in exact rational arithmetic gives the values in \Cref{tab:RL}. In each row $R<L$, a contradiction. Hence $K_n\le N-1$, which is the statement of \Cref{thm:main}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$n$ & $\lfloor10^6R\rfloor$ & $\lfloor10^6L\rfloor$\\
+\midrule
+$19$ & $24\,368\,035\,034$ & $24\,368\,471\,717$\\
+$23$ & $122\,092\,010\,623$ & $122\,092\,021\,184$\\
+$42$ & $106\,919\,591\,099\,557$ & $106\,919\,591\,724\,661$\\
+\bottomrule
+\end{tabular}
+\caption{The numbers $R$ and $L$ of \eqref{eq:identity} and \eqref{eq:L}.}\label{tab:RL}
+\end{table}
+
+For orientation, the approximate sizes of the individual terms of $L-N$ are as follows. In dimension $19$, $B\approx1.1\cdot10^{-5}$ and $m\alpha\approx1.47$. In dimension $23$, $B\approx4.8\cdot10^{-7}$, $m\alpha\approx0.0012$ and $m(m-1)\beta\approx7.02$. In dimension $42$, $B\approx41.95$, $m\alpha\approx1340.77$, $m(m-1)\beta\approx363\,169.71$, the $\eta$-term is about $22\,698.11$ and $e\approx404.19$.
+
+\section{Exact verification of the inequalities}\label{sec:verify}
+
+All computations are carried out by \texttt{anc/verify\_upper.py}, which calls \texttt{anc/gram\_bound.cpp} for the three-variable inequalities.
+
+\paragraph{Input.} The coefficients are read from the repository~\cite{Kremer} at commit
+\begin{center}
+\texttt{81edfc84dfdf82e794148a087cc53072f03b4689},
+\end{center}
+from the files \nolinkurl{wave4/certs/kissing_d19.cert.json}, \nolinkurl{certs/kissing_d23.cert.json} and \nolinkurl{wave4/certs/kissing_d42.cert.json} in the directory \texttt{kissing-upper-bounds}. The number $a_i$ is the $i$-th entry of \texttt{a} (counting from $1$), $G_k$ is the field \texttt{entries} of the block with index $k$ in \texttt{G}, and $b_{00},b_{01},b_{11}$ are the entries of \texttt{b} with these names. Each number is read as the exact rational sum of two hexadecimal floating-point numbers. The program checks the sizes and the symmetry of the matrices and $a_i\ge0$, and it proves that each $G_k$ is positive definite by Gaussian elimination without row exchanges, checking that all pivots are strictly positive. The linear system and the inequalities~\eqref{eq:tangent} of \Cref{sec:positivity}, and the comparison of $R$ and $L$, are computed with rational numbers.
+
+\paragraph{Polynomials.} Write $(a)_k=a(a+1)\cdots(a+k-1)$. Let $Z_i=i!\,C_i^\mu$. Then $Z_0=1$, $Z_1=2\mu u$ and
+\[
+Z_{i+1}=(2\mu+2i)\,uZ_i-i(2\mu+i-1)\,Z_{i-1}.
+\]
+Put $U_k=(n-3)_kH_k$. Since $C_k^{\mu}(1)=(2\mu)_k/k!$, applying this recurrence with $\mu=(n-3)/2$ and multiplying by $r^{(k+1)/2}$ gives $U_0=1$, $U_1=(n-3)(t-uv)$ and
+\[
+U_{k+1}=(n-3+2k)(t-uv)\,U_k-k(n-4+k)\,r\,U_{k-1}.
+\]
+The function \texttt{threevar} evaluates $\sum_kH_k\,c_k(u)^\T G_kc_k(v)$ with this recurrence in backward (Clenshaw) order, symmetrizes, and obtains the exact coefficients of $q$, a polynomial of degree at most $d$ in each variable. At $(u,u,1)$ we have $t-uv=1-u^2$ and $\sqrt r=1-u^2$, so $H_k(u,u,1)=(1-u^2)^k$; at $(u,1,u)$ we have $t-uv=r=0$, so $H_k(u,1,u)=0$ for $k\ge1$. Hence
+\[
+3S(u,u,1)=\sum_{k=0}^d(1-u^2)^k\,c_k(u)^\T G_kc_k(u)+2\,c_0(u)^\T G_0c_0(1),
+\]
+and the function \texttt{onevar} uses this formula to compute $R$ and the polynomial $p$, of degree at most $2d$. As a consistency check, the program confirms that the value $S(1,1,1)$ obtained from the coefficients of $q$ agrees with the one used in $R$.
+
+\paragraph{One variable.} On $[-1,\frac12]$ substitute $u=-1+\frac32s$ with $s\in[0,1]$. The Bernstein basis of degree $l$ consists of the polynomials $\binom lis^i(1-s)^{l-i}$, which are nonnegative on $[0,1]$ and sum to $1$. The $i$-th control value (Bernstein coefficient) of the monomial $u^k$ is
+\[
+\sum_{j=0}^{\min(i,k)}(-1)^{k-j}\binom kj\Bigl(\frac32\Bigr)^j\binom ij\Big/\binom lj ,
+\]
+as follows from the binomial expansions of $(-1+\frac32s)^k$ and of $s^j=s^j(s+1-s)^{l-j}$. In several variables the same formula is applied to each variable. If all control values are nonnegative, the polynomial is nonnegative on the whole box. To bisect, the de Casteljau recurrence replaces the control values repeatedly by the averages of neighbours; the first and the last entries of the successive rows are the control values on the left and the right half. The function \texttt{check\_poly} clears the denominators of $p-\alpha$ and runs this procedure in integer arithmetic, multiplying by the positive factor $2^{2d}$ at each bisection. It checks that the values at the endpoints of every interval with a negative control value are nonnegative, and bisects such intervals until all control values are nonnegative.
+
+\paragraph{Three variables.} The program \texttt{gram\_bound.cpp} proves $q-\beta\ge0$ on all of $D$, and in dimension $42$ also $q-\beta-\eta\ge0$ on the monochromatic part $\{(u,v,t)\in D:J(u,v,t)=1\}$. Since $q$ and $J$ are symmetric, it suffices to consider $u\le v\le t$. The tensor control values on $[-1,\frac12]^3$, computed exactly, are multiplied by $2^{72}$ and rounded down; at every bisection the averages are again rounded down, so the stored numbers are always lower bounds for the exact control values. The box endpoints are integer multiples of $1/F$ with $F=2^{33}$, and each step bisects one coordinate, the three coordinates being used in turn. A box is discarded in the following cases.
+\begin{enumerate}
+\item It contains no point with $u\le v\le t$.
+\item In the monochromatic check, its three intervals cannot all contain a red value ($|\cdot|\le1/16$), and cannot all contain a blue value ($|\cdot|>1/16$).
+\item $\Delta<0$ on the box, which is certified by control values of $\Delta$ of degree $l=2$ (see below) that are all negative.
+\item All stored control values are nonnegative.
+\item Some control value of $\Delta$ of degree $2$ is negative, and the multiplier test below succeeds.
+\end{enumerate}
+Every other box is bisected. The program stops with an error if a midpoint is not an integer multiple of $1/F$, or if all stored control values of a box are negative while all control values of $\Delta$ of degree $2$ are nonnegative.
+
+For the control values of $\Delta$, let one coordinate range over $[a,b]/F$ and put $s_i=(l-i)a+ib$ for $0\le i\le l$. The control values of degree $l$ of this coordinate and of its square are
+\[
+X_i=\frac{s_i}{lF},\qquad Y_i=\frac{s_i^2-(l-i)a^2-ib^2}{l(l-1)F^2},
+\]
+and the tensor control values of $\Delta$ are $1+2X_iX'_jX''_k-Y_i-Y'_j-Y''_k$, where primes refer to the second and third coordinates. The program first uses $l=2$. On boxes on which some of these values are negative it also uses $l=d$, multiplies the control values of $\Delta$ by $d^3(d-1)F^3/2^{60}$ and rounds up, obtaining integers $V_{ijk}$. Let $Q_{ijk}$ be the stored lower bounds for the scaled control values of the polynomial being tested. If there is $c\ge0$ with
+\[
+Q_{ijk}\ge c\,V_{ijk}\qquad(0\le i,j,k\le d),
+\]
+then the polynomial minus $c$ times the correspondingly scaled $\Delta$ has nonnegative control values, so the polynomial is nonnegative at every point of the box where $\Delta\ge0$. The program obtains the upper bounds $c\le Q_{ijk}/V_{ijk}$ from $V_{ijk}>0$ and the lower bounds $c\ge Q_{ijk}/V_{ijk}$ from $V_{ijk}<0$, requires $Q_{ijk}\ge0$ when $V_{ijk}=0$, and decides whether these constraints, together with $c\ge0$, have a common solution by integer cross multiplication.
+
+\paragraph{Integer ranges.} The input control values are checked to have absolute value less than $2^{123}$, so the additions before halving stay within signed $128$-bit integers. The values of a box are converted to signed $64$-bit integers, and the multiplier test is used, only after all of them have absolute value less than $2^{62}$. Since $|X_i|\le1$ and $|Y_i|\le1$ ($Y_i$ is the average of the products of two values drawn without replacement from $l-i$ copies of $a/F$ and $i$ copies of $b/F$), the cleared control values of $\Delta$ have absolute value at most $6l^3(l-1)F^3<2^{121}$, so $|V_{ijk}|<2^{61}$ and all cross products fit in $128$ bits.
+
+For all three dimensions the program completes, which proves \Cref{prop:ineq}, and all values in \eqref{eq:tangent} and \Cref{tab:RL} are confirmed.
+
+\paragraph{Running the verification.} In the directory \texttt{anc}, run \texttt{python3 -B verify\_upper.py}. This requires Python 3.10 or later, \texttt{curl}, and a C++20 compiler with signed \texttt{\_\_int128}. The script downloads the three coefficient files from the commit given above, compiles \texttt{gram\_bound.cpp}, and prints for each dimension the bound and the two numbers of \Cref{tab:RL}; on a laptop this takes well under a minute.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{kissing-19-23-42}
+\endgroup
+
+\end{document}

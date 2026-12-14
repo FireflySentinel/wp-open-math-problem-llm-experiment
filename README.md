@@ -26,6 +26,13 @@ An automaton is synchronizing if some word, called a reset word, sends every sta
 - Paper: [cerny-conjecture/paper/cerny-below-one-eighth.pdf](cerny-conjecture/paper/cerny-below-one-eighth.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25196201](https://doi.org/10.5281/zenodo.25196201)
 
+## Kissing numbers in dimensions 19, 23 and 42
+
+The kissing number Kₙ is the largest number of non-overlapping unit spheres in ℝⁿ that touch a common unit sphere; see [Wikipedia](https://en.wikipedia.org/wiki/Kissing_number). The best previous upper bounds in dimensions 19, 23 and 42, listed in [Cohn's table of kissing numbers](https://cohn.mit.edu/kissing-numbers/), were 24368, 122092 and 106919591, obtained by Kremer (2026) from the three-point semidefinite programming bound of Bachoc and Vallentin. We prove K₁₉ ≤ 24366, K₂₃ ≤ 122084 and K₄₂ ≤ 106531936. With the same kernel coefficients, the proof fixes the size N of a putative configuration, evaluates the scalar part of the kernel exactly at N, and counts explicit lower bounds for the two-point and three-point polynomials with the multiplicities N−1 and (N−1)(N−2). In dimension 42 it also colours each pair of points according to whether |x·y| ≤ 1/16, gains on monochromatic triples, and bounds the zeroth-order part of the kernel from below by a convexity argument.
+
+- Paper: [kissing-numbers/paper/kissing-19-23-42.pdf](kissing-numbers/paper/kissing-19-23-42.pdf) (LaTeX source alongside; `anc/verify_upper.py` and `anc/gram_bound.cpp` prove all polynomial inequalities in exact integer arithmetic).
+- Zenodo: [doi:10.5281/zenodo.25199928](https://doi.org/10.5281/zenodo.25199928)
+
 ## Graham's pebbling conjecture
 
 Graham's conjecture (recorded by Chung, 1989) asserts that π(G□H) ≤ π(G)π(H) for all connected graphs G and H, where π is the pebbling number. We give a counterexample with G = K₂: a connected graph H and an integer D with π(H) = 2^D and π(K₂□H) > 2^(D+1).
