@@ -14,10 +14,7 @@ Scholz conjectured in 1937 that the shortest addition chain length satisfies ℓ
 
 ## Diagonal Ramsey numbers
 
-The diagonal Ramsey number R(k,k) is the least n such that every red/blue colouring of the edges of the complete graph Kₙ contains a monochromatic Kₖ; see [Wikipedia](https://en.wikipedia.org/wiki/Ramsey%27s_theorem). Spencer (1975) applied the Lovász local lemma to obtain R(k,k) ≥ (1+o(1))·(√2/e)·k·2^(k/2), and his argument gives R(k,k) > (√2/e)·2^(k/2)·(k − (3/2) ln k + O(1)). We prove that for every fixed ε > 0 and all sufficiently large k, R(k,k) > (√2/e)·2^(k/2)·(k + ½ ln k + ½ ln(2π) − 3 − ε); in particular R(k,k) − (√2/e)·k·2^(k/2) → ∞. The proof adapts the random recolouring method of Kozik and Shabanov to the hypergraph of k-cliques, which is far from simple.
-
-- Paper: [diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf](diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf) (LaTeX source alongside).
-- Zenodo: [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117)
+Moved to [FireflySentinel/optimization-constants-llm-experiment](https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/main/diagonal-ramsey).
 
 ## Reset thresholds of synchronizing automata
 
@@ -43,12 +40,7 @@ Let P be a finite poset that is not a chain and let f be a uniformly random line
 
 ## Kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128
 
-The kissing number Kₙ is the largest number of non-overlapping unit spheres in ℝⁿ that touch a common unit sphere; see [Wikipedia](https://en.wikipedia.org/wiki/Kissing_number). We prove the upper bounds K₁₁ ≤ 865, K₁₂ ≤ 1347, K₁₈ ≤ 16368, K₁₉ ≤ 24366, K₂₃ ≤ 122084 and K₄₂ ≤ 106531936, and the lower bounds K₃₄ ≥ 401628, K₃₅ ≥ 446844 and K₁₂₈ ≥ 9038737368832. The previous bounds were 866 and 1352 (Kremer's four-point certificates, 2026), 16369, 24368, 122092 and 106919591 (Kremer, 2026, from the three-point bound of Bachoc and Vallentin, as listed in [Cohn's table of kissing numbers](https://cohn.mit.edu/kissing-numbers/)), 391018 and 415388 (Carder, 2026), and 8863556495104 (Edel, Rains and Sloane, 1998).
-
-In dimensions 18, 19, 23 and 42 the proof keeps Kremer's three-point kernel coefficients, fixes the size N of a putative configuration, evaluates the scalar part of the kernel exactly at N, and counts explicit positive lower bounds for the two-point and three-point polynomials with the multiplicities N−1 and (N−1)(N−2); in dimension 42 it also counts monochromatic triangles in a two-colouring of the pairs and bounds the zeroth-order part of the kernel by convexity. In dimensions 11 and 12 it starts from Kremer's four-point sum-of-squares certificates and keeps terms that the cardinality bound discards: in dimension 11 the two-point sum-of-squares term, bounded below with the addition formula, and in dimension 12 the trivial block of the ordinary kernel and four degree-zero blocks of the two-pole kernel, which depend on the other points only through moments shared by the four blocks. In dimensions 34 and 35 new families of dense vectors, built from shifted length-24 codes made of the same eight-bit words as the Cheng–Sloane [32,17,8] code, are added to a selection of the sparse vectors of Carder's configurations. In dimension 128 the 32-coordinate layer of the Edel–Rains–Sloane construction is replaced by three families in which support and signs are chosen together.
-
-- Paper: [kissing-numbers/paper/kissing-numbers-v2.pdf](kissing-numbers/paper/kissing-numbers-v2.pdf) (LaTeX source alongside; the programs in `kissing-numbers/paper/anc/` prove all inequalities and code properties in exact arithmetic).
-- Zenodo: [doi:10.5281/zenodo.25202749](https://doi.org/10.5281/zenodo.25202749)
+Moved to [FireflySentinel/optimization-constants-llm-experiment](https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/main/kissing-numbers).
 
 ## Graham's pebbling conjecture
 
@@ -75,26 +67,15 @@ The weak Collatz conjecture asks whether the Collatz map has any cycle on the po
 
 ## Erdős minimum overlap problem
 
-Split {1, …, 2n} into two sets A and B of n elements each and count, for each integer d, the pairs (a, b) ∈ A × B with a − b = d. Erdős's minimum overlap problem asks for the limit, divided by n, of the smallest possible maximum count; this is the constant C₁b of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/1b.html), where the smallest recorded upper bound was 0.380854886984288583. We prove C₁b ≤ 13224609047328062227366477217684175/34723485241451659765797694201659392 < 0.380854886984126670, with an explicit step function on 54,784 equal cells and heights in multiples of 2⁻⁵⁰ whose overlap is computed exactly at every shift. The step function changes 240 cells of the previous record profile ([E. N. Lee, v1.2.0](https://doi.org/10.5281/zenodo.25143416)) by paired jumps in mirror-image cells: the even part of the profile then cancels from the change in autocorrelation, and the four shifts k, −k, N−k, k−N of each pair are balanced through a single prefix sum.
-
-- Proof: [erdos-minimum-overlap/PROOF.md](erdos-minimum-overlap/PROOF.md). The certificate `witness.json`, the exact checkers `verify.py` (Python standard library) and `direct.cpp`, and `construct.py`, which rebuilds the certificate from `lee-v1.2.0.json`, are alongside.
+Moved to [FireflySentinel/optimization-constants-llm-experiment](https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/main/erdos-minimum-overlap).
 
 ## Cap set growth constant
 
-A cap set in 𝔽₃ⁿ is a set containing no line, that is, no three distinct points summing to zero; see [Wikipedia](https://en.wikipedia.org/wiki/Cap_set). With r(n) the largest size of a cap set in 𝔽₃ⁿ, the growth constant C₄ = lim r(n)^(1/n) is the constant 4a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/4a.html), where the largest recorded lower bound was 2.22967738323; version 4 of [deletfsi/cap-set-growth-constant](https://github.com/deletfsi/cap-set-growth-constant/tree/39a732e2b70092dc748e480d9ffdb79ef74fb9a7) gives 2.22969266. We prove C₄ > 2.229710563. In each block of the recursive construction, words with no zero are admitted together with words with exactly one zero. On a line mixing the two kinds, the two words with one zero are edges of the Boolean lattice with a common endpoint; each such word is coloured by the XOR of a bit read at its lower end and a bit read at its upper end, both defined locally even when an endpoint has two allowed extensions, so the two edges receive opposite colours. This gives the weighted recursion F(x)^b ≥ (C₄/3)·η·b·x·F(B/(ηbx)) with η = 10661655/33554432 and B = 0.320731, which closes after two applications; fed into Lu's seven-dimensional alphabets and Wu's 28-step closed walks, it yields three exact 2×2 spectral certificates that take the bound from 2 to 2.229710563.
-
-- Proof: [cap-set-constant/PROOF.md](cap-set-constant/PROOF.md). The exact checker `verify.py` (Python standard library) is alongside.
+Moved to [FireflySentinel/optimization-constants-llm-experiment](https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/main/cap-set-constant).
 
 ## Real Grothendieck constant
 
-The real Grothendieck constant K_G^ℝ is the smallest constant K such that Σ a_ij⟨u_i, v_j⟩ ≤ K · max Σ a_ij ε_i δ_j for every real matrix (a_ij) and all unit vectors u_i, v_j of a real Hilbert space, the maximum being over signs ε_i, δ_j = ±1; see [Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_inequality). It is the constant 10a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/10a.html), where the recorded bounds were 1.773 < K_G^ℝ < 1.77966891; [A. Uyar](https://github.com/aliuyar1234/verified-math-bounds/tree/fdac19b5a0b88162229bec97a29f58040c76c9d6/145-real-grothendieck) gives the lower bound 10¹⁴/56394851756937 ≈ 1.773212. We prove 10¹⁵/563936180230925 < K_G^ℝ < 1.77966856, so 1.77325029862512 < K_G^ℝ < 1.77966856.
-
-Upper bound. A randomized sign rounding whose correlation kernel is an odd power series F gives K_G^ℝ ≤ π/(2W(F)), where W(F) is the linear coefficient of F minus the absolute values of all higher coefficients. Starting from the kernel D of the previous record (G. Du), each round, with probability p = 834·10⁻⁹, projects every remaining input onto a fresh common Gaussian vector; an input with projection X outputs sgn(X) with probability |2Φ(3X) − 1| and otherwise continues to the next round, and with probability 1 − p the remaining inputs are rounded by a fresh copy of D. The new kernel satisfies R = (1−p)D + p(arcsin(0.9t) + C·R), where C is the probability that both inputs continue. The even coefficients of C spread the linear correlation of the next round over degrees 3 to 13, where they cancel negative coefficients of D, and W(R) > 0.8826341959.
-
-Lower bound. Any odd sign game bounded uniformly in the dimension gives a lower bound. We use the operator Σ q_m Π_m + βΠ₁ − αΠ₃ + ξΠ₇ on Hermite projections of odd degree up to 21, with the one-variable fibre inequalities of Heilman, Jones and Malavolta and Uyar's refined integer bounds. Writing h = (f+g)/2 and k = (f−g)/2 for the two signs, two new constraints tie all fibres to one partition: running the transverse coordinates along a Brownian motion, the concavity of erf(√(−log x))² + (2/(3π))x² bounds the transverse degree-three part of E_S k and the degree-seven component S·A₆(Y) of h, where A = E_S[S h], together; and the odd Hermite coefficients of E_Y h are common to all rows, so changing them between adjacent rows costs an explicit square. A second proof replaces the Brownian motion by four-point moments of intersecting rotation planes and gives K_G^ℝ > 10¹⁵/563937180486648 > 1.77324715340998.
-
-- Upper bound: [real-grothendieck-constant/PROOF.md](real-grothendieck-constant/PROOF.md). The exact checker `verify.py` (Python standard library) and `verify_tail.py` (python-flint), which bisects each of the 2048 tail panels of Du's certificate, are alongside.
-- Lower bounds: [real-grothendieck-constant/PROOF_lower.md](real-grothendieck-constant/PROOF_lower.md). The checkers `verify_lower.py` and `verify_fibres.py` (python-flint) are alongside.
+Moved to [FireflySentinel/optimization-constants-llm-experiment](https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/main/real-grothendieck-constant).
 
 ## Leinster groups
 
