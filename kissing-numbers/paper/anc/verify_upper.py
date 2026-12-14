@@ -1,6 +1,4 @@
-"""Verify the inequalities behind K_19 <= 24366, K_23 <= 122084, K_42 <= 106531936.
-
-See Section 5 of the accompanying paper. Run as: python3 -B verify_upper.py
+"""Verify the three-point upper bounds for K_18, K_19, K_23, K_42 (Sections 2-5 of the paper).
 
 Requires Python 3.10+, curl, and a C++20 compiler with signed __int128.
 The only external inputs are the pinned, public coefficient files.
@@ -22,6 +20,7 @@ BASE = (
 
 # Excluded N, alpha, beta, eta, floor(10^6 R), floor(10^6 L).
 TARGETS = {
+    18: (16369, F("6.05e-5"), F(0), F(0), 16369987576, 16369990264),
     19: (24367, F("6.04e-5"), F(0), F(0), 24368035034, 24368471717),
     23: (122085, F("1e-8"), F("4.71e-10"), F(0), 122092010623, 122092021184),
     42: (
@@ -39,7 +38,7 @@ def read_data(n):
     rel = ("" if n == 23 else "wave4/") + f"certs/kissing_d{n}.cert.json"
     raw = subprocess.check_output(["curl", "-fsSL", BASE + rel])
     c = json.loads(raw)
-    check(c["dim"] == n and c["d_bv"] == (26 if n == 19 else 24))
+    check(c["dim"] == n and c["d_bv"] == (26 if n in (18, 19) else 24))
     return parse(c)
 
 

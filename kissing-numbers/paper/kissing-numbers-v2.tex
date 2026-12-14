@@ -1,0 +1,894 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{thm-restate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sgn}{\operatorname{sg}}
+\DeclareMathOperator{\diag}{diag}
+
+\title{New bounds for the kissing numbers in dimensions\\ 11, 12, 18, 19, 23, 34, 35, 42 and 128}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The kissing number $K_n$ is the largest number of non-overlapping unit balls in $\R^n$ that touch a common unit ball. We prove the upper bounds
+\[
+\begin{gathered}
+K_{11}\le 865,\qquad K_{12}\le 1347,\qquad K_{18}\le 16\,368,\\
+K_{19}\le 24\,366,\qquad K_{23}\le 122\,084,\qquad K_{42}\le 106\,531\,936
+\end{gathered}
+\]
+and the lower bounds
+\[
+K_{34}\ge 401\,628,\qquad K_{35}\ge 446\,844,\qquad K_{128}\ge 9\,038\,737\,368\,832 .
+\]
+In dimensions $18$, $19$, $23$ and $42$ we start from the three-point semidefinite programming bound of Bachoc and Vallentin with the kernel coefficients published by Kremer. For a configuration of fixed size $N$ we evaluate the scalar part of the kernel exactly as a quadratic polynomial in $N-1$, and we bound the two-point and three-point polynomials of the identity below by explicit positive constants, which enter with the multiplicities $N-1$ and $(N-1)(N-2)$. In dimension $42$ we also use a two-colour count of monochromatic triangles and a convexity bound for the zeroth-order part of the kernel. In dimensions $11$ and $12$ we start from Kremer's four-point sum-of-squares certificates and keep terms that the cardinality bound discards. In dimension $11$ we bound the two-point sum-of-squares term below with the addition formula. In dimension $12$ we keep the trivial block of the ordinary kernel and four degree-zero blocks of the two-pole kernel. For each pair of poles the latter depend on $N-2$ further points only through moments that are shared by four blocks, which gives a lower bound by a polynomial in the inner product of the poles, and a tangent-plane bound in the averaged pair moments finishes the proof. The lower bounds in dimensions $34$ and $35$ add new families of dense vectors, built from shifted length-$24$ codes made of the same eight-bit words as the Cheng--Sloane $[32,17,8]$ code, to a selection of the sparse vectors of a configuration of Carder. In dimension $128$ we replace the $32$-coordinate layer of the construction of Edel, Rains and Sloane by three families in which support and signs are chosen together. All inequalities and code properties are proved in exact arithmetic, and the programs are included as ancillary files.
+\end{abstract}
+
+\section{Introduction}
+
+For $n\ge1$, the kissing number $K_n$ is the maximum number of non-overlapping unit balls in $\R^n$ that touch a fixed unit ball. The centres of the touching balls lie on the sphere of radius $2$ around the centre of the fixed ball, and two of them are at distance at least $2$ exactly when the angle between them, seen from the centre, is at least $60^\circ$. Hence $K_n$ is the largest size of a set $X$ of unit vectors in $\R^n$ such that
+\[
+x\cdot y\le\tfrac12\qquad\text{for all distinct }x,y\in X ,
+\]
+and we call such a set a \emph{kissing configuration}. Equivalently, $K_n$ is the largest size of a set of nonzero vectors of a common squared norm $\nu$ whose pairwise inner products are at most $\nu/2$.
+
+Cohn's table~\cite{CohnTable} records the best known bounds in dimensions up to $48$. \Cref{tab:results} lists the bounds proved here together with the previous ones. In dimensions $11$ and $12$ the table lists the upper bounds $867$ and $1354$, and Kremer's four-point certificates~\cite{KremerPre} give $866$ and $1352$. In dimensions $18$, $19$, $23$ and $42$ the upper bounds listed in~\cite{CohnTable} are due to Kremer~\cite{KremerRepo}, who obtained them from the three-point bound of Bachoc and Vallentin~\cite{BV08}. In dimensions $34$ and $35$ the lower bounds listed in~\cite{CohnTable} are those of Carder~\cite{Carder}. In dimension $128$ the previous lower bound is the one of Edel, Rains and Sloane~\cite{ERS98}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrl}
+\toprule
+$n$ & previous bound & new bound & \\
+\midrule
+$11$ & $K_{11}\le 866$ & $K_{11}\le 865$ & \Cref{thm:11}\\
+$12$ & $K_{12}\le 1352$ & $K_{12}\le 1347$ & \Cref{thm:12}\\
+$18$ & $K_{18}\le 16\,369$ & $K_{18}\le 16\,368$ & \Cref{thm:three}\\
+$19$ & $K_{19}\le 24\,368$ & $K_{19}\le 24\,366$ & \Cref{thm:three}\\
+$23$ & $K_{23}\le 122\,092$ & $K_{23}\le 122\,084$ & \Cref{thm:three}\\
+$42$ & $K_{42}\le 106\,919\,591$ & $K_{42}\le 106\,531\,936$ & \Cref{thm:three}\\
+\midrule
+$34$ & $K_{34}\ge 391\,018$ & $K_{34}\ge 401\,628$ & \Cref{thm:34}\\
+$35$ & $K_{35}\ge 415\,388$ & $K_{35}\ge 446\,844$ & \Cref{thm:35}\\
+$128$ & $K_{128}\ge 8\,863\,556\,495\,104$ & $K_{128}\ge 9\,038\,737\,368\,832$ & \Cref{thm:128}\\
+\bottomrule
+\end{tabular}
+\caption{The bounds of \Cref{thm:upper,thm:lower} and the previous ones~\cite{CohnTable,KremerPre,ERS98}.}\label{tab:results}
+\end{table}
+
+\begin{theorem}\label{thm:upper}
+$K_{11}\le 865$, $K_{12}\le 1347$, $K_{18}\le 16\,368$, $K_{19}\le 24\,366$, $K_{23}\le 122\,084$ and $K_{42}\le 106\,531\,936$.
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+$K_{34}\ge 401\,628$, $K_{35}\ge 446\,844$ and $K_{128}\ge 9\,038\,737\,368\,832$.
+\end{theorem}
+
+The paper has three parts. \Cref{sec:identity,sec:positivity,sec:proof,sec:verify} treat the three-point bounds in dimensions $18$, $19$, $23$ and $42$. The three-point bound rests on an identity, recalled in \Cref{sec:identity}, which writes a number $R$ that depends only on the coefficients of the kernel as $N=|X|$ plus several terms, each of which is shown to be nonnegative. This gives $K_n\le\lfloor R\rfloor$, and with Kremer's coefficients $\lfloor R\rfloor$ equals the bounds listed in~\cite{CohnTable}. We use the same coefficients, fix $N$ to be one more than the bound claimed, put $m=N-1$, and keep the following contributions.
+\begin{itemize}
+\item The scalar part of the kernel contributes a quadratic polynomial $B$ in $m$, which we evaluate exactly at $m=N-1$.
+\item The two-point polynomial $p$ and the three-point polynomial $q$ of the identity are bounded below by explicit constants $\alpha>0$ and $\beta\ge0$ instead of $0$. These constants enter with the multiplicities $m$ and $m(m-1)$, which for a given point $x$ are the numbers of points $y\ne x$ and of ordered pairs $(y,z)$ such that $x,y,z$ are pairwise distinct.
+\item In dimension $42$ we colour a pair of points red if $|x\cdot y|\le1/16$ and blue otherwise. On monochromatic triples the polynomial $q$ exceeds $\beta$ by a further $\eta>0$, and an elementary count shows that, on average, at least $m(m-1)-3\lfloor m^2/4\rfloor$ of the ordered pairs of further points form a monochromatic triangle with a given point.
+\item Also in dimension $42$, the zeroth-order part of the three-point kernel is a convex quadratic form in the averaged two-point moments of $X$, which we bound below by a tangent-plane argument.
+\end{itemize}
+Together these terms exceed $R-N$, which is a contradiction.
+
+\Cref{sec:fourpoint,sec:11,sec:12} treat dimensions $11$ and $12$. Kremer's four-point certificates give an inequality of the form $N+(\text{nonnegative terms})\le\Omega$, where $\Omega$ depends only on $N$ and on the certificate; \Cref{prop:fourpoint} states it. When $N$ is the new bound plus one, $\Omega-N$ is positive, and we show that the kept terms exceed it. In dimension $11$ we bound the two-point sum-of-squares term from below by a polynomial whose expansion in Gegenbauer polynomials has nonnegative non-constant coefficients. In dimension $12$ we bound the trivial block of the ordinary kernel and the degree-zero blocks of the two-pole kernel from below. For a fixed pair of poles the four degree-zero two-pole blocks depend on the remaining $N-2$ points only through $36$ common moments, one of which equals $1$; a determinant computation then gives a lower bound by a polynomial in the inner product of the poles. The averaged pair moments of $X$ enter both kept terms, and a tangent-plane bound finishes the proof.
+
+\Cref{sec:lowerprelim,sec:codes,sec:34,sec:35,sec:128} contain the constructions. In dimensions $34$ and $35$ the coordinates are split into a short head and four blocks of eight. The first family consists of the sign vectors of the Cheng--Sloane $[32,17,8]$ code~\cite{CS89} on the four blocks. The second family consists of sign vectors of length-$24$ codes on three of the blocks, shifted so that they keep distance at least $4$ from the first family and from each other, combined with nonzero heads. To these we add the sparse vectors of Carder's configurations~\cite{Carder} whose supports are compatible with the new dense vectors. In dimension $128$ the construction of Edel, Rains and Sloane~\cite{ERS98} consists of four layers of vectors with $128$, $32$, $8$ and $2$ nonzero coordinates, and in its $32$-coordinate layer distinct supports meet in at most $16$ coordinates. We replace this layer by three families of vectors in which supports may coincide and the inner products are controlled by the choice of signs and positions together.
+
+All polynomial inequalities are proved in exact integer and rational arithmetic, and all finite facts about codes are checked by exact computation. The programs are described in \Cref{sec:verify,sec:anc} and included in the directory \texttt{anc}.
+
+\section{The three-point identity}\label{sec:identity}
+
+Let $n\ge4$, let $X\subset S^{n-1}$ be a finite set with $x\cdot y\le\frac12$ for all distinct $x,y\in X$, and put $N=|X|$ and $m=N-1$. For an ordered triple $(x,y,z)$ of points of $X$ we write
+\[
+u=x\cdot y,\qquad v=x\cdot z,\qquad t=y\cdot z,\qquad \Delta=1+2uvt-u^2-v^2-t^2 .
+\]
+Since $\Delta$ is the Gram determinant of $x,y,z$, a triple of pairwise distinct points gives a point $(u,v,t)$ of
+\[
+D=\bigl\{(u,v,t)\in[-1,\tfrac12]^3:\ \Delta\ge0\bigr\}.
+\]
+
+For $\mu>0$ the Gegenbauer polynomials $C_i^\mu$ are defined by $(1-2us+s^2)^{-\mu}=\sum_{i\ge0}C_i^\mu(u)s^i$. Let $\lambda=(n-2)/2$ and
+\[
+P_i^{(n)}(u)=\frac{C_i^\lambda(u)}{C_i^\lambda(1)} .
+\]
+Fix an integer $d\ge1$. For $0\le k\le d$ let $c_k(u)$ be the column vector $\bigl(C_i^{\lambda+k}(u)\bigr)_{i=0}^{d-k}$, put $r=(1-u^2)(1-v^2)$, and let $H_0=1$ and
+\[
+H_k(u,v,t)=r^{k/2}\,P_k^{(n-1)}\!\Bigl(\frac{t-uv}{\sqrt r}\Bigr)\qquad(1\le k\le d).
+\]
+Since $P_k^{(n-1)}$ has the parity of $k$, $H_k$ is a polynomial in $u,v,t$, each of whose terms contains a factor $t-uv$ or $r$ when $k\ge1$; for $r=0$ we take the value of this polynomial.
+
+Let $G_k$ ($0\le k\le d$) be real symmetric positive definite matrices of order $d-k+1$, let $a_1,\dots,a_{2d}\ge0$, and let $b_{00},b_{01},b_{11}$ be real numbers. Define
+\[
+W(u,v,t)=\sum_{k=0}^dH_k(u,v,t)\,c_k(u)^\T G_k\,c_k(v),\qquad
+S(u,v,t)=\frac{W(u,v,t)+W(u,t,v)+W(v,t,u)}3,
+\]
+and $A(u)=\sum_{i=1}^{2d}a_iP_i^{(n)}(u)$. Since $H_k(u,v,t)=H_k(v,u,t)$ and $G_k$ is symmetric, $W(u,v,t)=W(v,u,t)$, so $S$ is symmetric in its three arguments. Put
+\begin{align*}
+R&=1+b_{00}+\sum_{i=1}^{2d}a_i+S(1,1,1),\\
+B&=b_{00}+2mb_{01}+m^2b_{11},\\
+p(u)&=-1-2b_{01}-b_{11}-A(u)-3S(u,u,1),\\
+q(u,v,t)&=-b_{11}-S(u,v,t),\\
+E&=\frac1N\Bigl(\sum_{x,y\in X}A(x\cdot y)+\sum_{x,y,z\in X}S(u,v,t)\Bigr).
+\end{align*}
+All sums are over ordered tuples, and $(u,v,t)$ is always formed from $(x,y,z)$ as above. A starred sum $\sum^*_{x,y,z}$ runs over ordered triples of pairwise distinct points of $X$.
+
+\begin{lemma}\label{lem:identity}
+\begin{equation}\label{eq:identity}
+R=N+B+E+\frac1N\sum_{x\ne y}p(x\cdot y)+\frac1N\sum_{x,y,z}^{*}q(u,v,t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the two sums in $E$ according to coincidences. Since $P_i^{(n)}(1)=1$, the terms with $x=y$ of the first sum give $NA(1)=N\sum_ia_i$. In the second sum, the triples with $x=y=z$ give $NS(1,1,1)$. The triples with exactly two equal points form three families, $x=y\ne z$, $x=z\ne y$ and $y=z\ne x$, at which $(u,v,t)$ equals $(1,v,v)$, $(u,1,u)$ and $(u,u,1)$ respectively. Each family is in bijection with the ordered pairs of distinct points, and by the symmetry of $S$ the three families together contribute $3\sum_{x\ne y}S(x\cdot y,x\cdot y,1)$. Hence
+\[
+E=\sum_ia_i+S(1,1,1)+\frac1N\sum_{x\ne y}\bigl(A(x\cdot y)+3S(x\cdot y,x\cdot y,1)\bigr)+\frac1N\sum^*_{x,y,z}S(u,v,t).
+\]
+There are $Nm$ ordered pairs and $Nm(m-1)$ ordered triples of distinct points. Therefore
+\begin{align*}
+\frac1N\sum_{x\ne y}p(x\cdot y)&=-m(1+2b_{01}+b_{11})-\frac1N\sum_{x\ne y}\bigl(A(x\cdot y)+3S(x\cdot y,x\cdot y,1)\bigr),\\
+\frac1N\sum^*_{x,y,z}q(u,v,t)&=-m(m-1)b_{11}-\frac1N\sum^*_{x,y,z}S(u,v,t).
+\end{align*}
+Adding $N$, $B$, $E$ and these two expressions, the sums over $X$ cancel, the terms in $b_{01}$ cancel, and the coefficient of $b_{11}$ is $m^2-m-m(m-1)=0$. What remains is $N-m+b_{00}+\sum_ia_i+S(1,1,1)=R$.
+\end{proof}
+
+The identity holds for all real $b_{00},b_{01},b_{11}$, and $B$ is used below with its exact value at $m=N-1$.
+
+\section{Positivity of the kernel and the zeroth-order term}\label{sec:positivity}
+
+By the addition formula for spherical harmonics (see~\cite{BV08}), for every $i\ge0$ and every finite set $Y_0\subset S^{n-1}$ the matrix $\bigl(P_i^{(n)}(x\cdot y)\bigr)_{x,y\in Y_0}$ is positive semidefinite.
+
+\begin{lemma}\label{lem:Tk}
+For $0\le k\le d$ put $T_k=\frac1N\sum_{x,y,z\in X}H_k(u,v,t)\,c_k(u)^\T G_kc_k(v)$. Then
+\[
+E=\frac1N\sum_{x,y\in X}A(x\cdot y)+\sum_{k=0}^dT_k,
+\]
+and $T_k\ge0$ for every $k$. In particular $E\ge0$.
+\end{lemma}
+
+\begin{proof}
+The bijection $(x,y,z)\mapsto(y,x,z)$ of ordered triples sends $(u,v,t)$ to $(u,t,v)$, and $(x,y,z)\mapsto(z,x,y)$ sends $(u,v,t)$ to $(v,t,u)$. Hence the three terms in the definition of $S$ have the same sum over all ordered triples, and $\sum_{x,y,z}S=\sum_{x,y,z}W$, which gives the formula for $E$.
+
+Fix $x\in X$ and $k$. For $y\in X$ let $y'=y-(x\cdot y)x$ be the orthogonal projection of $y$ to $x^\perp$. Then $|y'|^2=1-u^2$, $|z'|^2=1-v^2$, $y'\cdot z'=t-uv$ and $\sqrt r=|y'||z'|$. If $y',z'\ne0$, then $H_k(u,v,t)=|y'|^k|z'|^kP_k^{(n-1)}(\hat y\cdot\hat z)$ with $\hat y=y'/|y'|$, $\hat z=z'/|z'|$. If $y'=0$ or $z'=0$ and $k\ge1$, then $r=0$ and $t-uv=y'\cdot z'=0$, so $H_k(u,v,t)=0$. Applying the addition formula on the unit sphere of $x^\perp$ to the points $\hat y$, the matrix $(H_k(u,v,t))_{y,z\in X}$ is obtained from a positive semidefinite matrix by multiplying rows and columns by $|y'|^k$, so it is positive semidefinite; for $k=0$ it is the all-ones matrix. The matrix $\bigl(c_k(x\cdot y)^\T G_kc_k(x\cdot z)\bigr)_{y,z}$ is the Gram matrix of the vectors $G_k^{1/2}c_k(x\cdot y)$. By the Schur product theorem the entrywise product of the two matrices is positive semidefinite, so the sum of its entries is nonnegative. Summing over $x$ gives $T_k\ge0$. The two-point sum is $\sum_ia_i\sum_{x,y}P_i^{(n)}(x\cdot y)\ge0$ because $a_i\ge0$.
+\end{proof}
+
+In dimension $42$ we keep the term $T_0$. For $0\le i,j\le d$ let $D_i=C_i^\lambda(1)=\binom{n+i-3}{i}$ and $M_{ij}=D_i\,(G_0)_{ij}\,D_j$, and put
+\[
+z_i(x)=\sum_{y\in X}P_i^{(n)}(x\cdot y),\qquad \bar z=\frac1N\sum_{x\in X}z(x)\in\R^{d+1}.
+\]
+Then $\bar z_0=N$, and $\bar z_i=\frac1N\sum_{x,y}P_i^{(n)}(x\cdot y)\ge0$ for every $i$.
+
+\begin{lemma}\label{lem:convex}
+With $f(w)=w^\T Mw+\sum_{i=1}^da_iw_i$ for $w\in\R^{d+1}$, we have $E\ge f(\bar z)$.
+\end{lemma}
+
+\begin{proof}
+Since $c_0(u)=\diag(D_i)\bigl(P_i^{(n)}(u)\bigr)_{i=0}^d$ and $H_0=1$, we have $T_0=\frac1N\sum_xz(x)^\T Mz(x)$. As $M$ is positive definite, $w\mapsto w^\T Mw$ is convex, so $T_0\ge\bar z^\T M\bar z$. The two-point term equals $\sum_{i=1}^{2d}a_i\bar z_i\ge\sum_{i=1}^da_i\bar z_i$, because $a_i\ge0$ and $\bar z_i\ge0$. The terms $T_k$ with $k\ge1$ are nonnegative by \Cref{lem:Tk}.
+\end{proof}
+
+For $n=42$ we have $d=24$. Let $h\in\R^{d+1}$ be given by $h_0=N$, $h_1=\dots=h_{13}=0$, and let $(h_{14},\dots,h_{24})$ be the unique solution of
+\[
+2(Mh)_i=-a_i\qquad(14\le i\le24);
+\]
+it is unique because the principal submatrix of $M$ on these indices is positive definite. For the value of $N$ in \Cref{tab:param}, exact rational elimination shows
+\begin{equation}\label{eq:tangent}
+g_i:=2(Mh)_i+a_i\ge0\quad(1\le i\le13)\qquad\text{and}\qquad f(h)>404 .
+\end{equation}
+The partial derivatives of $f$ are $\partial_if(w)=2(Mw)_i+a_i$ for $i\ge1$. By convexity,
+\[
+f(\bar z)\ge f(h)+\sum_{i=0}^d\partial_if(h)(\bar z_i-h_i)=f(h)+\sum_{i=1}^{13}g_i\bar z_i\ge f(h),
+\]
+since $\bar z_0=h_0$, $g_i=0$ for $14\le i\le24$, and $h_i=0$, $g_i\ge0$, $\bar z_i\ge0$ for $1\le i\le13$. We put $e=f(h)$ for $n=42$, and $e=0$ for $n=18,19,23$. In all four cases \Cref{lem:Tk,lem:convex} give
+\begin{equation}\label{eq:E}
+E\ge e .
+\end{equation}
+
+\section{Two colours and the proof of the three-point bounds}\label{sec:proof}
+
+Colour a pair $\{x,y\}$ of distinct points of $X$ red if $|x\cdot y|\le1/16$ and blue otherwise. For $(u,v,t)\in D$ let $J(u,v,t)=1$ if $|u|,|v|,|t|\le1/16$ or $|u|,|v|,|t|>1/16$, and $J(u,v,t)=0$ otherwise. For pairwise distinct $x,y,z$, $J(u,v,t)=1$ exactly when the triangle $xyz$ is monochromatic.
+
+We take the coefficients $a_i$, $G_k$, $b_{00}$, $b_{01}$, $b_{11}$ and the degree $d$ from the coefficient files of Kremer~\cite{KremerRepo} for the dimensions $18$, $19$, $23$ and $42$ (see \Cref{sec:verify}), and the constants $\alpha,\beta,\eta$ from \Cref{tab:param}.
+
+\begin{theorem}\label{thm:three}
+The kissing numbers satisfy
+\[
+K_{18}\le 16\,368,\qquad K_{19}\le 24\,366,\qquad K_{23}\le 122\,084,\qquad K_{42}\le 106\,531\,936.
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrlll}
+\toprule
+$n$ & $d$ & $N$ & $\alpha$ & $\beta$ & $\eta$\\
+\midrule
+$18$ & $26$ & $16\,369$ & $6.05\cdot10^{-5}$ & $0$ & $0$\\
+$19$ & $26$ & $24\,367$ & $6.04\cdot10^{-5}$ & $0$ & $0$\\
+$23$ & $24$ & $122\,085$ & $10^{-8}$ & $4.71\cdot10^{-10}$ & $0$\\
+$42$ & $24$ & $106\,531\,937$ & $1.25856\cdot10^{-5}$ & $3.2\cdot10^{-11}$ & $8\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\caption{The degree $d$, the excluded size $N$ and the constants of \eqref{eq:ineq}.}\label{tab:param}
+\end{table}
+
+\begin{proposition}\label{prop:ineq}
+For each row of \Cref{tab:param},
+\begin{equation}\label{eq:ineq}
+p(u)\ge\alpha\quad(-1\le u\le\tfrac12),\qquad q(u,v,t)\ge\beta+\eta J(u,v,t)\quad((u,v,t)\in D).
+\end{equation}
+\end{proposition}
+
+The proof is the exact computation described in \Cref{sec:verify}.
+
+\begin{lemma}\label{lem:count}
+$\displaystyle\frac1N\sum^*_{x,y,z}J(u,v,t)\ge m(m-1)-3\Bigl\lfloor\frac{m^2}4\Bigr\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Let $d_x$ be the number of red pairs containing $x$. At the vertex $x$ there are $d_x(m-d_x)$ unordered pairs of edges $xy,xz$ of different colours. A triangle that is not monochromatic has exactly two vertices at which its two edges have different colours, and a monochromatic triangle has none. Hence the number of non-monochromatic ordered triples of distinct points is $3\sum_xd_x(m-d_x)\le3N\lfloor m^2/4\rfloor$, since $d_x$ is an integer. The number of all ordered triples of distinct points is $Nm(m-1)$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:three}]
+Let $n\in\{18,19,23,42\}$, and suppose that $K_n\ge N$ for the value of $N$ in \Cref{tab:param}. Then there is a set $X\subset S^{n-1}$ with $|X|=N$ and $x\cdot y\le\frac12$ for distinct $x,y\in X$, since any subset of an admissible set is admissible. By \eqref{eq:ineq}, $\frac1N\sum_{x\ne y}p(x\cdot y)\ge m\alpha$, and by \eqref{eq:ineq}, $\eta\ge0$ and \Cref{lem:count},
+\[
+\frac1N\sum^*_{x,y,z}q(u,v,t)\ge m(m-1)\beta+\eta\Bigl(m(m-1)-3\Bigl\lfloor\frac{m^2}4\Bigr\rfloor\Bigr).
+\]
+Together with \eqref{eq:E}, the identity~\eqref{eq:identity} gives $R\ge L$, where
+\begin{equation}\label{eq:L}
+L=N+B+e+m\alpha+m(m-1)\beta+\eta\Bigl(m(m-1)-3\Bigl\lfloor\frac{m^2}4\Bigr\rfloor\Bigr).
+\end{equation}
+Evaluating $R$ and $L$ in exact rational arithmetic gives the values in \Cref{tab:RL}. In each row $R<L$, a contradiction. Hence $K_n\le N-1$, which is the statement of \Cref{thm:three}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$n$ & $\lfloor10^6R\rfloor$ & $\lfloor10^6L\rfloor$\\
+\midrule
+$18$ & $16\,369\,987\,576$ & $16\,369\,990\,264$\\
+$19$ & $24\,368\,035\,034$ & $24\,368\,471\,717$\\
+$23$ & $122\,092\,010\,623$ & $122\,092\,021\,184$\\
+$42$ & $106\,919\,591\,099\,557$ & $106\,919\,591\,724\,661$\\
+\bottomrule
+\end{tabular}
+\caption{The numbers $R$ and $L$ of \eqref{eq:identity} and \eqref{eq:L}.}\label{tab:RL}
+\end{table}
+
+For orientation, the approximate sizes of the individual terms of $L-N$ are as follows. In dimension $18$, $B\approx5.9\cdot10^{-7}$ and $m\alpha\approx0.990$. In dimension $19$, $B\approx1.1\cdot10^{-5}$ and $m\alpha\approx1.47$. In dimension $23$, $B\approx4.8\cdot10^{-7}$, $m\alpha\approx0.0012$ and $m(m-1)\beta\approx7.02$. In dimension $42$, $B\approx41.95$, $m\alpha\approx1340.77$, $m(m-1)\beta\approx363\,169.71$, the $\eta$-term is about $22\,698.11$ and $e\approx404.19$.
+
+\section{Exact verification of the three-point inequalities}\label{sec:verify}
+
+All computations are carried out by \texttt{anc/verify\_upper.py}, which calls \texttt{anc/gram\_bound.cpp} for the three-variable inequalities.
+
+\paragraph{Input.} The coefficients are read from the repository~\cite{KremerRepo} at commit
+\begin{center}
+\texttt{81edfc84dfdf82e794148a087cc53072f03b4689},
+\end{center}
+from the files \nolinkurl{wave4/certs/kissing_d18.cert.json}, \nolinkurl{wave4/certs/kissing_d19.cert.json}, \nolinkurl{certs/kissing_d23.cert.json} and \nolinkurl{wave4/certs/kissing_d42.cert.json} in the directory \texttt{kissing-upper-bounds}. The number $a_i$ is the $i$-th entry of \texttt{a} (counting from $1$), $G_k$ is the field \texttt{entries} of the block with index $k$ in \texttt{G}, and $b_{00},b_{01},b_{11}$ are the entries of \texttt{b} with these names. Each number is read as the exact rational sum of two hexadecimal floating-point numbers. The program checks the sizes and the symmetry of the matrices and $a_i\ge0$, and it proves that each $G_k$ is positive definite by Gaussian elimination without row exchanges, checking that all pivots are strictly positive. The linear system and the inequalities~\eqref{eq:tangent} of \Cref{sec:positivity}, and the comparison of $R$ and $L$, are computed with rational numbers.
+
+\paragraph{Polynomials.} Write $(a)_k=a(a+1)\cdots(a+k-1)$. Let $Z_i=i!\,C_i^\mu$. Then $Z_0=1$, $Z_1=2\mu u$ and
+\[
+Z_{i+1}=(2\mu+2i)\,uZ_i-i(2\mu+i-1)\,Z_{i-1}.
+\]
+Put $U_k=(n-3)_kH_k$. Since $C_k^{\mu}(1)=(2\mu)_k/k!$, applying this recurrence with $\mu=(n-3)/2$ and multiplying by $r^{(k+1)/2}$ gives $U_0=1$, $U_1=(n-3)(t-uv)$ and
+\[
+U_{k+1}=(n-3+2k)(t-uv)\,U_k-k(n-4+k)\,r\,U_{k-1}.
+\]
+The function \texttt{threevar} evaluates $\sum_kH_k\,c_k(u)^\T G_kc_k(v)$ with this recurrence in backward (Clenshaw) order, symmetrizes, and obtains the exact coefficients of $q$, a polynomial of degree at most $d$ in each variable. At $(u,u,1)$ we have $t-uv=1-u^2$ and $\sqrt r=1-u^2$, so $H_k(u,u,1)=(1-u^2)^k$; at $(u,1,u)$ we have $t-uv=r=0$, so $H_k(u,1,u)=0$ for $k\ge1$. Hence
+\[
+3S(u,u,1)=\sum_{k=0}^d(1-u^2)^k\,c_k(u)^\T G_kc_k(u)+2\,c_0(u)^\T G_0c_0(1),
+\]
+and the function \texttt{onevar} uses this formula to compute $R$ and the polynomial $p$, of degree at most $2d$. As a consistency check, the program confirms that the value $S(1,1,1)$ obtained from the coefficients of $q$ agrees with the one used in $R$.
+
+\paragraph{One variable.} On $[-1,\frac12]$ substitute $u=-1+\frac32s$ with $s\in[0,1]$. The Bernstein basis of degree $l$ consists of the polynomials $\binom lis^i(1-s)^{l-i}$, which are nonnegative on $[0,1]$ and sum to $1$. The $i$-th control value (Bernstein coefficient) of the monomial $u^k$ is
+\[
+\sum_{j=0}^{\min(i,k)}(-1)^{k-j}\binom kj\Bigl(\frac32\Bigr)^j\binom ij\Big/\binom lj ,
+\]
+as follows from the binomial expansions of $(-1+\frac32s)^k$ and of $s^j=s^j(s+1-s)^{l-j}$. In several variables the same formula is applied to each variable. If all control values are nonnegative, the polynomial is nonnegative on the whole box. To bisect, the de Casteljau recurrence replaces the control values repeatedly by the averages of neighbours; the first and the last entries of the successive rows are the control values on the left and the right half. The function \texttt{check\_poly} clears the denominators of $p-\alpha$ and runs this procedure in integer arithmetic, multiplying by the positive factor $2^{2d}$ at each bisection. It checks that the values at the endpoints of every interval with a negative control value are nonnegative, and bisects such intervals until all control values are nonnegative.
+
+\paragraph{Three variables.} The program \texttt{gram\_bound.cpp} proves $q-\beta\ge0$ on all of $D$, and in dimension $42$ also $q-\beta-\eta\ge0$ on the monochromatic part $\{(u,v,t)\in D:J(u,v,t)=1\}$. Since $q$ and $J$ are symmetric, it suffices to consider $u\le v\le t$. The tensor control values on $[-1,\frac12]^3$, computed exactly, are multiplied by $2^{72}$ and rounded down; at every bisection the averages are again rounded down, so the stored numbers are always lower bounds for the exact control values. The box endpoints are integer multiples of $1/F$ with $F=2^{33}$, and each step bisects one coordinate, the three coordinates being used in turn. A box is discarded in the following cases.
+\begin{enumerate}
+\item It contains no point with $u\le v\le t$.
+\item In the monochromatic check, its three intervals cannot all contain a red value ($|\cdot|\le1/16$), and cannot all contain a blue value ($|\cdot|>1/16$).
+\item $\Delta<0$ on the box, which is certified by control values of $\Delta$ of degree $l=2$ (see below) that are all negative.
+\item All stored control values are nonnegative.
+\item Some control value of $\Delta$ of degree $2$ is negative, and the multiplier test below succeeds.
+\end{enumerate}
+Every other box is bisected. The program stops with an error if a midpoint is not an integer multiple of $1/F$, or if all stored control values of a box are negative while all control values of $\Delta$ of degree $2$ are nonnegative.
+
+For the control values of $\Delta$, let one coordinate range over $[a,b]/F$ and put $s_i=(l-i)a+ib$ for $0\le i\le l$. The control values of degree $l$ of this coordinate and of its square are
+\[
+X_i=\frac{s_i}{lF},\qquad Y_i=\frac{s_i^2-(l-i)a^2-ib^2}{l(l-1)F^2},
+\]
+and the tensor control values of $\Delta$ are $1+2X_iX'_jX''_k-Y_i-Y'_j-Y''_k$, where primes refer to the second and third coordinates. The program first uses $l=2$. On boxes on which some of these values are negative it also uses $l=d$, multiplies the control values of $\Delta$ by $d^3(d-1)F^3/2^{60}$ and rounds up, obtaining integers $V_{ijk}$. Let $Q_{ijk}$ be the stored lower bounds for the scaled control values of the polynomial being tested. If there is $c\ge0$ with
+\[
+Q_{ijk}\ge c\,V_{ijk}\qquad(0\le i,j,k\le d),
+\]
+then the polynomial minus $c$ times the correspondingly scaled $\Delta$ has nonnegative control values, so the polynomial is nonnegative at every point of the box where $\Delta\ge0$. The program obtains the upper bounds $c\le Q_{ijk}/V_{ijk}$ from $V_{ijk}>0$ and the lower bounds $c\ge Q_{ijk}/V_{ijk}$ from $V_{ijk}<0$, requires $Q_{ijk}\ge0$ when $V_{ijk}=0$, and decides whether these constraints, together with $c\ge0$, have a common solution by integer cross multiplication.
+
+\paragraph{Integer ranges.} The input control values are checked to have absolute value less than $2^{123}$, so the additions before halving stay within signed $128$-bit integers. The values of a box are converted to signed $64$-bit integers, and the multiplier test is used, only after all of them have absolute value less than $2^{62}$. Since $|X_i|\le1$ and $|Y_i|\le1$ ($Y_i$ is the average of the products of two values drawn without replacement from $l-i$ copies of $a/F$ and $i$ copies of $b/F$), the cleared control values of $\Delta$ have absolute value at most $6l^3(l-1)F^3<2^{121}$, so $|V_{ijk}|<2^{61}$ and all cross products fit in $128$ bits.
+
+For all four dimensions the program completes, which proves \Cref{prop:ineq}, and all values in \eqref{eq:tangent} and \Cref{tab:RL} are confirmed.
+
+\paragraph{Running the verification.} In the directory \texttt{anc}, run \texttt{python3 -B verify\_upper.py}. This requires Python 3.10 or later, \texttt{curl}, and a C++20 compiler with signed \texttt{\_\_int128}. The script downloads the four coefficient files from the commit given above, compiles \texttt{gram\_bound.cpp}, and prints for each dimension the bound and the two numbers of \Cref{tab:RL}; on a laptop this takes about one and a half minutes.
+
+
+\section{Four-point certificates in dimensions 11 and 12}\label{sec:fourpoint}
+
+\subsection{Notation}\label{sec:fp-notation}
+
+In \Cref{sec:fourpoint,sec:11,sec:12}, $n\in\{11,12\}$, $X\subset S^{n-1}$ is a kissing configuration with $N=|X|\ge4$ points, and $t_{xy}=x\cdot y$. We write $P_i=P_i^{(n)}$ as in \Cref{sec:identity}. These polynomials satisfy $P_0=1$ and
+\begin{equation}\label{eq:gegenrec}
+tP_i(t)=\frac{(i+n-2)\,P_{i+1}(t)+i\,P_{i-1}(t)}{2i+n-2}\qquad(i\ge0),
+\end{equation}
+where the second term is absent for $i=0$; we use \eqref{eq:gegenrec} to expand polynomials in this basis. Let $T_j$ be the Chebyshev polynomials of the first kind, let
+\[
+\rho=\frac{6004799503160661}{2^{52}},
+\]
+which is the binary64 number that the certificates below use for $2/(1+\frac12)=\frac43$, and put $Z(t)=\rho\,(t+\tfrac14)$. Since $\rho<\frac43$, we have $|Z(t)|<1$ for $-1\le t\le\frac12$.
+
+Fix an integer $K\ge0$, put $z_0=1$ and
+\[
+z_i=\frac1N\sum_{x,y\in X}P_i(t_{xy})\qquad(1\le i\le K),
+\]
+and let $z=(z_0,\dots,z_K)^\T$. By the addition formula (\Cref{sec:positivity}), $z_i\ge0$ for all $i$. For a polynomial $f=\sum_{i=0}^{K}b_iP_i$ of degree at most $K$ define
+\[
+\Theta(f)=\bigl(Nb_0-f(1),\,b_1,\,\dots,\,b_K\bigr)^\T\in\R^{K+1}.
+\]
+
+\begin{lemma}\label{lem:pairsum}
+Let $f=\sum_{i=0}^Kb_iP_i$. Then
+\[
+\frac1N\sum_{x\ne y}f(t_{xy})=\Theta(f)^\T z
+\qquad\text{and}\qquad
+\binom N2^{-1}\sum_{\{x,y\}\subset X}f(t_{xy})=\frac{\Theta(f)^\T z}{N-1},
+\]
+where the first sum is over ordered pairs of distinct points and the second over unordered pairs. If $b_i\ge0$ for $1\le i\le K$, the second quantity is at least $(Nb_0-f(1))/(N-1)$.
+\end{lemma}
+
+\begin{proof}
+Since $P_i(1)=1$, we have $z_i=1+\frac1N\sum_{x\ne y}P_i(t_{xy})$ for $i\ge1$. As $\sum_{i\ge1}b_i=f(1)-b_0$ and there are $N(N-1)$ ordered pairs of distinct points,
+\[
+\Theta(f)^\T z=Nb_0-f(1)+\sum_{i\ge1}b_i+\frac1N\sum_{x\ne y}\bigl(f(t_{xy})-b_0\bigr)=\frac1N\sum_{x\ne y}f(t_{xy}).
+\]
+Every unordered pair occurs twice among the ordered pairs, which gives the second identity. The last statement follows from $z_0=1$ and $z_i\ge0$.
+\end{proof}
+
+\subsection{The certificates}\label{sec:fp-cert}
+
+Kremer~\cite[Section~1]{KremerPre} proves $K_{11}\le866$ and $K_{12}\le1352$ with four-point sum-of-squares certificates. We use the certificate files \texttt{kissing\_d11.cl2c} and \texttt{kissing\_d12.cl2c} of the release \texttt{kissing-wave5-l2sos-v1} of~\cite{KremerRepo}, which are checked by the program \texttt{verify\_l2sos\_c11.c} in the directory \texttt{kissing-upper-bounds/wave5} of~\cite{KremerRepo} at the commit given in \Cref{sec:verify}. A certificate consists of real symmetric positive definite matrices, a number $s\ge0$, and data that fix the meaning of the rows of the matrices. Each matrix of order $p$ is stored as its upper triangle, column by column, in $p(p+1)/2$ little-endian binary64 numbers; some of the sum-of-squares matrices are stored as the sum of two such arrays. We always use the exact rational values of the stored numbers. Counting from $0$, matrices $0$ to $76$ belong to the \emph{ordinary kernel}, the following $53$ (for $n=11$) or $59$ (for $n=12$) matrices belong to the \emph{two-pole kernel}, and the remaining matrices are sum-of-squares multipliers. Let $K_{00}$ be the top left entry of matrix $0$, let $\mathcal I$ be the family of subsets of $X$ with at most two elements, including $\emptyset$, and put
+\[
+\omega_0(t)=1,\qquad\omega_1(t)=(\tfrac12-t)(1+t),\qquad\omega_2(t)=\tfrac12-t,\qquad\omega_3(t)=1+t ,
+\]
+which are nonnegative for $-1\le t\le\frac12$. We use the following properties of the certificates, which are established in~\cite[Section~1]{KremerPre} and checked by \texttt{verify\_l2sos\_c11.c}.
+
+\begin{enumerate}
+\item[(O)] Every matrix $X_\beta$ of the ordinary kernel defines a kernel $\mathcal K_\beta$ on $\mathcal I$: the value $\mathcal K_\beta(A,B)$ is computed from $X_\beta$ and from two-row zonal polynomials in the Gram matrix of the points of $A$ and $B$, and the matrix $(\mathcal K_\beta(A,B))_{A,B\in\mathcal I}$ is positive semidefinite. We put $\Psi_\beta=\sum_{A,B\in\mathcal I}\mathcal K_\beta(A,B)\ge0$.
+\item[(P)] Every matrix $X_\beta$ of the two-pole kernel has a weight $\omega_{\pi(\beta)}$ with $\pi(\beta)\in\{0,1,2,3\}$ and a degree $k(\beta)\ge0$. For every unordered pair $\{x,y\}\subset X$ of \emph{poles} it defines a positive semidefinite kernel $\mathcal K_{\beta,xy}$ on the family $\mathcal I_{xy}$ consisting of $\emptyset$ and of the sets $\{z'\}$ with $z'\in X\setminus\{x,y\}$. Its value is computed from $X_\beta$, from $t_{xy}$ and the inner products of $x$ and $y$ with the points of $\alpha\cup\alpha'$, and from a homogeneous zonal polynomial of degree $k(\beta)$ for the orthogonal group of $\{x,y\}^\perp$, evaluated at the projections of these points to $\{x,y\}^\perp$. We put
+\[
+\Psi_\beta=\sum_{\{x,y\}\subset X}2\,\omega_{\pi(\beta)}(t_{xy})\sum_{\alpha,\alpha'\in\mathcal I_{xy}}\mathcal K_{\beta,xy}(\alpha,\alpha')\ \ge0 .
+\]
+\item[(S)] Group the terms of $\sum_\beta\Psi_\beta$, the sum over all matrices of both kernels, according to the set $J=A\cup B$ in (O) and $J=\{x,y\}\cup\alpha\cup\alpha'$ in (P). The term with $J=\emptyset$ is $K_{00}$, and the terms with a given nonempty $J$ add up to a number $p_{|J|}(J)$ that depends only on the Gram matrix of $J$, so that
+\[
+\sum_\beta\Psi_\beta=K_{00}+\sum_{\substack{J\subset X\\ 1\le|J|\le4}}p_{|J|}(J),
+\]
+where every subset $J$ appears once. Moreover, for $k=2,3,4$ the sum-of-squares matrices define functions $\sigma_k$ of the Gram matrix of $k$ points, with $\sigma_k(J)\ge0$ for every $J\subset X$ with $|J|=k$, such that the residuals
+\[
+r_1=1+s+p_1,\qquad r_k(J)=p_k(J)+\sigma_k(J)\quad(k=2,3,4)
+\]
+satisfy $|r_1|\le\varepsilon_1$ and $|r_k|\le\varepsilon_k$ for all Gram matrices of $k$ unit vectors with off-diagonal entries in $[-1,\frac12]$, with the numbers $\varepsilon_k$ of \Cref{tab:eps}. ($p_1$ and $r_1$ are constants.)
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rllll}
+\toprule
+$n$ & $\varepsilon_1$ & $\varepsilon_2$ & $\varepsilon_3$ & $\varepsilon_4$\\
+\midrule
+$11$ & $4.1\cdot10^{-11}$ & $1.4\cdot10^{-21}$ & $5.8\cdot10^{-16}$ & $4.1\cdot10^{-14}$\\
+$12$ & $3.4\cdot10^{-16}$ & $1.4\cdot10^{-21}$ & $6\cdot10^{-12}$ & $3.91\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the residuals of the four-point certificates. They are the values printed by \texttt{verify\_l2sos\_c11.c} (see the file \texttt{wave5/c11\_verification\_receipt\_wave5.txt} in~\cite{KremerRepo}), rounded up.}\label{tab:eps}
+\end{table}
+
+In \texttt{verify\_l2sos\_c11.c} the grouping (S) is given by the tables in lines 5828--5850 and the two-pole terms in lines 6138--6224, and the residuals are computed in lines 7152--7326. The layout of matrix $0$ is fixed in lines 1786--1807 and 5985--6038, and the layout of the two-pole matrices in lines 1612--1684.
+
+\begin{proposition}\label{prop:fourpoint}
+Let $n\in\{11,12\}$ and let $X\subset S^{n-1}$ be a kissing configuration with $N$ points. Then
+\[
+N+\sum_\beta\Psi_\beta+\sum_{\substack{J\subset X\\2\le|J|\le4}}\sigma_{|J|}(J)\ \le\ \Omega_n(N):=K_{00}+\sum_{k=1}^4\binom Nk\varepsilon_k ,
+\]
+and every term on the left other than $N$ is nonnegative. In particular $N+\Xi\le\Omega_n(N)$ for every partial sum $\Xi$ of the terms $\Psi_\beta$ and $\sigma_{|J|}(J)$.
+\end{proposition}
+
+\begin{proof}
+By (S), $p_1=r_1-1-s$ and $p_k(J)=r_k(J)-\sigma_k(J)$, so
+\[
+\sum_\beta\Psi_\beta=K_{00}+N(r_1-1-s)+\sum_{k=2}^4\sum_{|J|=k}\bigl(r_k(J)-\sigma_k(J)\bigr)\le K_{00}-N+\sum_{k=1}^4\binom Nk\varepsilon_k-\sum_{2\le|J|\le4}\sigma_{|J|}(J),
+\]
+since $s\ge0$. Nonnegativity of the terms was stated in (O), (P) and (S).
+\end{proof}
+
+\begin{remark}
+Dropping all terms $\Psi_\beta$ and $\sigma_k$ gives $N\le\Omega_n(N)$, which excludes $N=867$ for $n=11$ and $N=1353$ for $n=12$; this is Kremer's bound. Below we use $N=866$ and $N=1348$, for which $N<\Omega_n(N)$, and show that the kept terms are larger than $\Omega_n(N)-N$.
+\end{remark}
+
+\section{The kissing number in dimension 11}\label{sec:11}
+
+\begin{theorem}\label{thm:11}
+$K_{11}\le865$.
+\end{theorem}
+
+Let $n=11$ and suppose that $X\subset S^{10}$ is a kissing configuration with $N=866$ points. For $j\ge0$ let $C_j(t)=\bigl(T_0(Z(t)),\dots,T_j(Z(t))\bigr)^\T$. Let $H$ and $H'$ be matrices $130$ and $131$ of \texttt{kissing\_d11.cl2c}, the first two sum-of-squares matrices. The matrix $H$ has order $11$; its upper triangle is stored as the sum of two arrays starting at the byte offsets $944396$ and $22179748$ (counted from $0$). The matrix $H'$ has order $10$ and starts at offset $944928$. By lines 7180--7189 of \texttt{verify\_l2sos\_c11.c}, the function $\sigma_2$ of (S) is
+\[
+\sigma_2(t)=C_{10}(t)^\T H\,C_{10}(t)+\bigl(1-Z(t)^2\bigr)\,C_9(t)^\T H'\,C_9(t),
+\]
+where $t$ is the inner product of the two points. \Cref{prop:fourpoint} gives
+\begin{equation}\label{eq:11a}
+N+\sum_{\{x,y\}\subset X}\sigma_2(t_{xy})\le\Omega_{11}(N).
+\end{equation}
+
+Let $\Pi(t)=\binom N2\sigma_2(t)$, a polynomial of degree $20$ with rational coefficients, and
+\[
+Q(t)=\frac{224+4319t+9094t^2-93448t^3-256628t^4+158288t^5+884816t^6+600000t^7}{1000}.
+\]
+
+\begin{lemma}\label{lem:11poly}
+$\Pi(t)\ge Q(t)$ for $-1\le t\le\frac12$.
+\end{lemma}
+
+\begin{proof}
+Write $(\Pi-Q)(-1+\frac32u)=\sum_{i=0}^{20}b_iu^i$. The Bernstein coefficients of this polynomial on $[0,1]$ are $c_j=\sum_{i\le j}b_i\binom ji/\binom{20}i$ ($0\le j\le20$). If they are all positive, the polynomial is positive on $[0,1]$, since the Bernstein basis polynomials are nonnegative and sum to $1$. Otherwise we bisect with the de Casteljau recurrence (\Cref{sec:verify}): the averages of neighbouring coefficients are taken repeatedly until one number remains, and the first entries and the reversed last entries of the successive rows are the coefficients on the two halves. The program \texttt{verify\_pair.py} carries this out in rational arithmetic; after at most two levels of bisection all coefficients are positive.
+\end{proof}
+
+With \eqref{eq:gegenrec} for $n=11$, $Q=\sum_{i=0}^7a_iP_i$ with
+\[
+(a_0,\dots,a_7)=\Bigl(\frac{132593}{71500},\frac{3079547}{221000},\frac{156467}{2750},\frac{15722754}{104975},\frac{8396308}{30875},\frac{758288}{2125},\frac{728672}{2375},\frac{48000}{323}\Bigr).
+\]
+
+\begin{proof}[Proof of \Cref{thm:11}]
+By \Cref{lem:11poly} and \Cref{lem:pairsum} with $K=7$, since $a_1,\dots,a_7>0$,
+\[
+\sum_{\{x,y\}\subset X}\sigma_2(t_{xy})\ \ge\ \binom N2^{-1}\sum_{\{x,y\}\subset X}Q(t_{xy})\ \ge\ L:=\frac{Na_0-Q(1)}{N-1}.
+\]
+Exact rational arithmetic gives $\lfloor10^6L\rfloor=345\,996$ and $\lfloor10^6\,\Omega_{11}(N)\rfloor=866\,208\,401$, where $K_{00}$ is the binary64 number at byte offset $10860$ of \texttt{kissing\_d11.cl2c}. Hence $N+L>\Omega_{11}(N)$, contradicting \eqref{eq:11a}. A kissing configuration with more than $866$ points contains one with $866$ points, so $K_{11}\le865$.
+\end{proof}
+
+The program \texttt{verify\_pair.py} reads the certificate, checks its header and layout, computes $\Pi$, the coefficients $a_i$, $L$ and $\Omega_{11}(866)$ exactly, and proves \Cref{lem:11poly}.
+
+\section{The kissing number in dimension 12}\label{sec:12}
+
+\begin{theorem}\label{thm:12}
+$K_{12}\le1347$.
+\end{theorem}
+
+Let $n=12$ and suppose that $X\subset S^{11}$ is a kissing configuration with $N=1348$ points. We use \Cref{sec:fp-notation} with $K=11$. We keep the term $E_0=\Psi_0$ of matrix $0$ and the sum $E_*$ of the terms $\Psi_\beta$ of four matrices of the two-pole kernel, described in \Cref{sec:12poles}. By \Cref{prop:fourpoint},
+\begin{equation}\label{eq:12a}
+N+E_0+E_*\le\Omega_{12}(N).
+\end{equation}
+
+\subsection{The trivial block of the ordinary kernel}
+
+Matrix $0$ of \texttt{kissing\_d12.cl2c} is a matrix $M$ of order $14$; its order is stored at byte offset $12976$, followed by its $105$ upper-triangular entries. By lines 1786--1807, 5985--6038 and 7092--7099 of \texttt{verify\_l2sos\_c11.c}, all row scales of this block equal $1$, and its rows correspond to the empty set, to single points and to pairs of points: with $\phi(\emptyset)=e_0$, $\phi(\{x\})=e_1$ and
+\[
+\phi(\{x,y\})=\bigl(0,0,T_0(Z(t_{xy})),T_1(Z(t_{xy})),\dots,T_{11}(Z(t_{xy}))\bigr)^\T
+\]
+we have $\mathcal K_0(A,B)=\phi(A)^\T M\phi(B)$. Hence
+\[
+E_0=\xi^\T M\xi,\qquad \xi=\sum_{A\in\mathcal I}\phi(A)=\Bigl(1,\,N,\,\Bigl(\sum_{\{x,y\}\subset X}T_j(Z(t_{xy}))\Bigr)_{j=0}^{11}\Bigr)^\T .
+\]
+Let $V$ be the $14\times12$ matrix with rows $e_0^\T$, $Ne_0^\T$ and $\frac N2\Theta(T_j\circ Z)^\T$ for $0\le j\le11$, where $e_0=(1,0,\dots,0)^\T\in\R^{12}$ and $T_j\circ Z$ is expanded with \eqref{eq:gegenrec}.
+
+\begin{lemma}\label{lem:E0}
+$E_0=z^\T Gz$ with $G=V^\T MV$, and $G$ is positive semidefinite.
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:pairsum}, $\sum_{\{x,y\}}T_j(Z(t_{xy}))=\frac N2\cdot\frac1N\sum_{x\ne y}T_j(Z(t_{xy}))=\frac N2\Theta(T_j\circ Z)^\T z$. With $z_0=1$ this shows $\xi=Vz$. The matrix $M$ is positive definite.
+\end{proof}
+
+\subsection{Four blocks of the two-pole kernel}\label{sec:12poles}
+
+Number the matrices of the two-pole kernel from $0$, so that two-pole matrix $\beta$ is matrix $77+\beta$ of the file. The two-pole matrices $0$, $15$, $29$ and $44$ are the matrices of degree $k=0$ and parity $0$ with the weights $\omega_0$, $\omega_1$, $\omega_2$ and $\omega_3$, respectively (lines 1612--1684). We denote them by $H_0,H_1,H_2,H_3$. They have order $\kappa_i+161$, where $\kappa_0=12$ and $\kappa_1=\kappa_2=\kappa_3=11$, and their first entries are at the byte offsets $181376$, $543660$, $822044$ and $1152416$. Let
+\[
+\gamma=\frac{822241035294227}{2^{53}},\qquad \gamma_0=\frac{3378112112901123}{2^{57}},\qquad \gamma_1=\gamma_2=\gamma_3=\frac{1950353937736199}{2^{56}}
+\]
+be the binary64 row scales of these blocks (the binary64 values of $1/\sqrt{120}$, $1/\sqrt{1820}$ and $1/\sqrt{1820\cdot0.75}$).
+
+Let $\{x,y\}$ be a pair of poles, $t=t_{xy}$ and $u=Z(t)$. For $z'\in X\setminus\{x,y\}$ put $s=Z(x\cdot z')$ and $s'=Z(y\cdot z')$. Index the last $161$ coordinates of $\R^{\kappa_i+161}$ by the triples $(a,q,r)$ of nonnegative integers with $a+q+2r\le10$, ordered by $a+q+2r$, then by $r$, then by $q$. Define $\psi_i\in\R^{\kappa_i+161}$ by
+\[
+(\psi_i)_j=\gamma\,T_j(u)\quad(0\le j<\kappa_i),\qquad
+(\psi_i)_{(a,q,r)}=\gamma_i\,T_a(u)\sum_{z'\in X\setminus\{x,y\}}T_q\Bigl(\frac{s+s'}2\Bigr)(ss')^r .
+\]
+For $k=0$ the zonal factor in (P) equals $1$, and the kernel $\mathcal K_{\beta,xy}$ of the block $H_i$ is $\mathcal K_{\beta,xy}(\alpha,\alpha')=\phi_i(\alpha)^\T H_i\phi_i(\alpha')$, where $\phi_i(\emptyset)$ carries the first $\kappa_i$ entries of $\psi_i$ and $\phi_i(\{z'\})$ carries the summand for $z'$ of the last $161$ entries. Hence $\sum_{\alpha,\alpha'}\mathcal K_{\beta,xy}(\alpha,\alpha')=\psi_i^\T H_i\psi_i$. In $2\psi_i^\T H_i\psi_i$, the terms with $\alpha=\alpha'=\emptyset$, with exactly one of $\alpha,\alpha'$ empty, with $\alpha=\alpha'\ne\emptyset$, and with distinct nonempty $\alpha,\alpha'$ occur with the factors $2$, $4$, $2$ and $4$ per unordered choice, which are the factors used in lines 6155--6224 of \texttt{verify\_l2sos\_c11.c}. Therefore
+\[
+E_*:=\sum_{i=0}^3\Psi_{77+\beta_i}=2\sum_{\{x,y\}\subset X}\ \sum_{i=0}^3\omega_i(t_{xy})\,\psi_i^\T H_i\psi_i ,
+\]
+where $\beta_0,\dots,\beta_3=0,15,29,44$ and $\psi_i$ is formed for the pair $\{x,y\}$.
+
+\subsection{Moments shared by the four blocks}
+
+For a pair of poles $\{x,y\}$ with $u=Z(t_{xy})$ define the moment vector $\mu\in\R^{36}$ by
+\[
+\mu_{qr}=\frac1{N-2}\sum_{z'\in X\setminus\{x,y\}}T_q\Bigl(\frac{s+s'}2\Bigr)(ss')^r\qquad(q,r\ge0,\ q+2r\le10).
+\]
+There are $36$ such pairs $(q,r)$, and $\mu_{00}=1$ because $|X\setminus\{x,y\}|=N-2$. The same vector $\mu$ enters all rows $(a,q,r)$ and all four blocks. Let $F_i(u)$ be the $(\kappa_i+161)\times36$ matrix whose first $\kappa_i$ rows are $\gamma T_j(u)e_{00}^\T$ ($0\le j<\kappa_i$) and whose row $(a,q,r)$ is $\gamma_i(N-2)T_a(u)e_{qr}^\T$. Then $\psi_i=F_i(u)\mu$. Put
+\[
+B(u)=N(N-1)\sum_{i=0}^3\omega_i\bigl(u/\rho-\tfrac14\bigr)\,F_i(u)^\T H_iF_i(u),
+\]
+a symmetric $36\times36$ matrix whose entries are polynomials in $u$. Since $N(N-1)=2\binom N2$,
+\begin{equation}\label{eq:Estar}
+E_*=\binom N2^{-1}\sum_{\{x,y\}\subset X}\mu^\T B(u)\,\mu ,
+\end{equation}
+with $u$ and $\mu$ formed for the pair $\{x,y\}$.
+
+\begin{lemma}\label{lem:Bpd}
+If $-1\le t\le\frac12$ and $u=Z(t)$, then $B(u)$ is positive definite.
+\end{lemma}
+
+\begin{proof}
+The weights $\omega_i(t)$ are nonnegative and the matrices $H_i$ are positive definite, so every term of $B(u)$ is positive semidefinite. In the term $i=0$, $\omega_0=1$, and the $36$ rows $(0,q,r)$ of $F_0(u)$ form the matrix $\gamma_0(N-2)I_{36}$ because $T_0=1$. Hence $F_0(u)$ has rank $36$ and $F_0(u)^\T H_0F_0(u)$ is positive definite.
+\end{proof}
+
+Let
+\[
+\begin{aligned}
+10^5\,Q_*(t)={}&119058+333453t+10851974t^2+15819930t^3-168808209t^4\\
+&-405979811t^5+397383536t^6+1277126033t^7+588118149t^8 .
+\end{aligned}
+\]
+
+\begin{lemma}\label{lem:det}
+The polynomial $\mathcal D_*(u)=\det\bigl(B(u)-Q_*(u/\rho-\frac14)\,e_{00}e_{00}^\T\bigr)$ is positive on $[-1,1]$.
+\end{lemma}
+
+The proof is the computation described at the end of this section.
+
+\begin{corollary}\label{cor:Estar}
+$E_*\ge h_*^\T z$, where $h_*=\Theta(Q_*)/(N-1)\in\R^{12}$.
+\end{corollary}
+
+\begin{proof}
+Fix a pair of poles with $t=t_{xy}$, and let $B'=B(u)-Q_*(t)e_{00}e_{00}^\T$; note $u/\rho-\frac14=t$. The principal submatrix of $B'$ obtained by deleting row and column $00$ coincides with that of $B(u)$, which is positive definite by \Cref{lem:Bpd}. Since $|u|<1$, \Cref{lem:det} gives $\det B'>0$, so the Schur complement of this submatrix in $B'$ is positive and $B'$ is positive definite. With $\mu_{00}=1$ we get $\mu^\T B(u)\mu\ge Q_*(t)$. By \eqref{eq:Estar} and \Cref{lem:pairsum}, $E_*\ge\binom N2^{-1}\sum_{\{x,y\}}Q_*(t_{xy})=h_*^\T z$.
+\end{proof}
+
+\subsection{The tangent-plane bound}
+
+\begin{proof}[Proof of \Cref{thm:12}]
+Let $I_0=\{7,8,9,10\}$. Let $v\in\R^{12}$ have $v_0=1$, $v_j=0$ for $j\notin I_0\cup\{0\}$, and let $v_{I_0}$ be the solution of
+\[
+G_{I_0I_0}v_{I_0}=-G_{I_00}-\tfrac12(h_*)_{I_0},
+\]
+where $G_{I_00}$ is the part of column $0$ of $G$ in the rows $I_0$. Put $d=2Gv+h_*$ and $L=d_0-v^\T Gv$. Exact rational elimination shows that $G_{I_0I_0}$ is positive definite (all pivots are positive), that
+\[
+d_j\ge0\qquad(1\le j\le11),
+\]
+and that $\lfloor10^6L\rfloor=4\,576\,262$ and $\lfloor10^6\,\Omega_{12}(N)\rfloor=1\,352\,537\,981$. By construction $d_j=0$ for $j\in I_0$. Since $G$ is positive semidefinite, $z^\T Gz\ge2v^\T Gz-v^\T Gv$. Hence, by \Cref{lem:E0}, \Cref{cor:Estar}, $z_0=1$ and $z_j\ge0$,
+\[
+E_0+E_*\ge2v^\T Gz-v^\T Gv+h_*^\T z=d^\T z-v^\T Gv\ge d_0-v^\T Gv=L .
+\]
+Then $N+E_0+E_*\ge N+L>\Omega_{12}(N)$, which contradicts \eqref{eq:12a}. A kissing configuration with more than $1348$ points contains one with $1348$ points, so $K_{12}\le1347$.
+\end{proof}
+
+\subsection{Verification}
+
+The program \texttt{verify\_shared.py} carries out all computations of this section. It uses routines of \texttt{verify\_four.py} and \texttt{verify\_poles.py} to read the certificate, to check its header, the layout of matrix $0$, the orders and offsets of $H_0,\dots,H_3$ and their row scales, and to compute $G$, $h_*$, $L$ and $\Omega_{12}(1348)$ exactly.
+
+For \Cref{lem:det} write $\ell_{qr}=11-q-2r$; then $\sum_{q,r}\ell_{qr}=161$. In column $(q,r)$, the entries of $F_0(u)$ are polynomials of degree at most $\ell_{qr}$ and those of $F_1,F_2,F_3$ of degree at most $\ell_{qr}-1$, and the weights have degree at most $2$. Hence the entry $((q,r),(q',r'))$ of $B(u)-Q_*(u/\rho-\frac14)e_{00}e_{00}^\T$ has degree at most $\ell_{qr}+\ell_{q'r'}$, and $\mathcal D_*$ has degree at most $322$. The program builds a positive integer multiple of this matrix with integer polynomial entries, using $2T_aT_b=T_{a+b}+T_{|a-b|}$ and the exact binary values of the stored numbers, and checks the degree bounds. It computes the determinant exactly at the $323$ integers $-161,\dots,161$ and recovers by Newton interpolation, with exact division at every step, a polynomial $\mathcal D_1=c\,\mathcal D_*$ with an integer $c>0$. Let
+\[
+A(y)=(1+y)^{322}\,\mathcal D_1\Bigl(\frac{y-1}{y+1}\Bigr),
+\]
+so that $y\in[0,\infty)$ corresponds to $u\in[-1,1)$, the constant term of $A$ is $\mathcal D_1(-1)$ and the coefficient of $y^{322}$ is $\mathcal D_1(1)$. If all coefficients of $A$ are nonnegative and these two are positive, then $\mathcal D_1>0$ on $[-1,1]$. Otherwise the program replaces $A$ by the two polynomials
+\[
+(2+y)^{322}A\Bigl(\frac y{2+y}\Bigr)\qquad\text{and}\qquad A(1+2y),
+\]
+which correspond to $y\in[0,1]$ and $y\in[1,\infty)$, and repeats. After four levels all polynomials pass the test.
+
+\section{Sign vectors and sparse data}\label{sec:lowerprelim}
+
+For a binary word $c\in\F_2^\ell$ let $\sgn(c)=\bigl((-1)^{c_1},\dots,(-1)^{c_\ell}\bigr)\in\{\pm1\}^\ell$ be its sign vector, $\wt(c)$ its weight and $d(c,c')=\wt(c+c')$ the Hamming distance. Then
+\[
+\sgn(c)\cdot\sgn(c')=\ell-2\,d(c,c').
+\]
+In each construction below all vectors have the same squared norm $\nu$, and we show that distinct vectors have inner product at most $\nu/2$. Then the vectors are pairwise distinct, and after scaling to norm $2$ they are the centres of unit balls touching the unit ball centred at the origin, so their number is a lower bound for $K_n$.
+
+\subsection{The sparse data of Carder}\label{sec:sparse}
+
+For $n\in\{34,35\}$ we use the arrays \texttt{supports}, \texttt{roots} and \texttt{stars} of the file \texttt{dim}$n$\texttt{/witness.npz} in the archive \texttt{kissing-bounds-2026-12-12.zip} of~\cite{Carder}, and no other part of that configuration. Coordinates of $\R^n$ are numbered from $0$, and a support is an integer whose binary digit of weight $2^i$ indicates coordinate $i$. The program \texttt{verify\_tail.py} checks in integer arithmetic that the data have the following properties.
+\begin{enumerate}
+\item[(D1)] Every support is a set of $8$ coordinates, and distinct supports meet in at most $4$ coordinates.
+\item[(D2)] The rows $v$ of \texttt{roots} and \texttt{stars} are integer vectors with $|v|^2=32$, $\sum_i|v_i|\le16$, and $\sum_{i\in S}|v_i|\le8$ for every support $S$; distinct rows have inner product at most $16$.
+\end{enumerate}
+For $n=34$ there are $2013$ supports, $2140$ roots and $128$ stars; for $n=35$ there are $2202$ supports, $2102$ roots and $326$ stars.
+
+Let $\Theta$ be a finite set of vectors $\theta\in\R^n$ with nonnegative entries such that
+\begin{equation}\label{eq:rootpattern}
+\sum_i\theta_i|v_i|\le16\qquad\text{for every root or star }v\text{ and every }\theta\in\Theta .
+\end{equation}
+Call a support $S$ \emph{admissible} if $\sum_{i\in S}\theta_i\le8$ for every $\theta\in\Theta$. Let $\mathcal Z_\Theta$ be the set consisting of all roots and stars, and, for every admissible support $S$, of the $128$ vectors with entries $\pm2$ on $S$ and $0$ elsewhere that have an even number of entries $-2$.
+
+\begin{lemma}\label{lem:sparse}
+All vectors of $\mathcal Z_\Theta$ have squared norm $32$, and distinct vectors of $\mathcal Z_\Theta$ have inner product at most $16$. If $y\in\R^n$ satisfies $|y_i|\le1$ for all $i$, or $|y_i|\le\theta_i$ for all $i$ for some $\theta\in\Theta$, then $y\cdot\zeta\le16$ for every $\zeta\in\mathcal Z_\Theta$.
+\end{lemma}
+
+\begin{proof}
+Two distinct vectors on the same support have an even number of sign differences, hence at least two, and inner product at most $4\cdot(8-2\cdot2)=16$. Vectors on distinct supports have inner product at most $4\cdot4=16$ by (D1). A vector on a support $S$ and a root or star $v$ have inner product at most $2\sum_{i\in S}|v_i|\le16$ by (D2), and roots and stars are covered by (D2). If $|y_i|\le1$ for all $i$, then $y\cdot\zeta\le2\cdot8$ for a vector $\zeta$ on a support and $y\cdot v\le\sum_i|v_i|\le16$ for a root or star $v$. If $|y_i|\le\theta_i$, then $y\cdot\zeta\le2\sum_{i\in S}\theta_i\le16$ for a vector on an admissible support $S$, and $y\cdot v\le\sum_i\theta_i|v_i|\le16$ by \eqref{eq:rootpattern}.
+\end{proof}
+
+\section{Eight-bit words and the Cheng--Sloane code}\label{sec:codes}
+
+We write words of $\F_2^8$ as two hexadecimal digits, and $u\cdot v\in\F_2$ denotes the standard bilinear form. When the eight coordinates of a block of $\R^n$ carry the sign vector of a word of $\F_2^8$, we use one fixed bijection between the bits and the coordinates; nothing below depends on its choice. Let $\one=\mathtt{FF}$ and
+\[
+U=\langle\mathtt{A9},\mathtt{9C},\mathtt{87}\rangle,\qquad
+(w_1,w_2,w_3,w_4)=(\mathtt{CC},\mathtt{AA},\mathtt{F0},\mathtt{96}),\qquad
+Y=\langle w_1,w_2,w_3\rangle .
+\]
+
+\begin{lemma}\label{lem:words}
+\begin{enumerate}
+\item[(a)] The seven nonzero words of $U$ and the seven nonzero words of $Y$ have weight $4$, and $w_4=w_1+w_2+w_3$. Hence $\dim U=\dim Y=3$, any three of $w_1,\dots,w_4$ are linearly independent, and $w_1+w_2+w_3+w_4=0$ is their only nontrivial linear relation.
+\item[(b)] $U$ is self-orthogonal, $\one\perp U$, and the matrix $(u\cdot w_j)$ with $u$ running through $\mathtt{A9},\mathtt{9C},\mathtt{87}$ and $j=1,2,3$ is $\left(\begin{smallmatrix}0&1&0\\1&0&0\\0&0&1\end{smallmatrix}\right)$. Consequently $Y\cap(U+\langle\one\rangle)=\{0\}$.
+\item[(c)] For $b\in\F_2$ and $u\in U$, $\wt(b\one+u)\in\{0,4,8\}$, and it is $0$ only for $b=0$, $u=0$. For $b\in\F_2$, $u\in U$ and $y\in Y\setminus\{0\}$, the weight of $b\one+u+y$ is positive, even, and congruent to $2(u\cdot y)$ modulo $4$; in particular it is at least $2$, and it equals $2$ only if $u\cdot y=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The weights and the matrix in (a) and (b) are checked directly (\texttt{check\_binary\_codes} in \texttt{verify\_128.py}). For distinct nonzero $u,u'\in U$, $4=\wt(u+u')=8-2|u\cap u'|$, so $|u\cap u'|=2$ is even; and $\one\cdot u=\wt(u)\bmod2=0$. Thus $U+\langle\one\rangle\perp U$. If $y\in Y\cap(U+\langle\one\rangle)$, then $y\perp U$, and since the matrix in (b) is invertible, $y=0$. For (c), $\wt(u)\in\{0,4\}$ and $\wt(\one+u)=8-\wt(u)$. If $y\ne0$, then $\wt(u+y)=\wt(u)+\wt(y)-2|u\cap y|\equiv2(u\cdot y)\pmod4$, and $\wt(\one+x)=8-\wt(x)\equiv\wt(x)\pmod 4$ for every word $x$ of even weight. All words involved have even weight, and $b\one+u+y\ne0$ by (b).
+\end{proof}
+
+\begin{lemma}\label{lem:CS}
+Let $C_{32}\subset(\F_2^8)^4$ be the set of words $(b_i\one+u_i+v_i)_{i=1}^4$ with
+\[
+b\in\F_2^4,\qquad u_i\in U,\ u_1+u_2+u_3+u_4=0,\qquad \lambda\in\F_2^4,\ v_i=\sum_{j\ne i}\lambda_jw_j .
+\]
+Then $C_{32}$ is a linear code of length $32$, dimension $17$ and minimum distance $8$.
+\end{lemma}
+
+This is the $[32,17,8]$ code of Cheng and Sloane~\cite[Section~III, Figure~6]{CS89}: their eight-bit words $a,b,c,w,x,y,z$ are $\mathtt{A9},\mathtt{9C},\mathtt{87},\mathtt{CC},\mathtt{AA},\mathtt{F0},\mathtt{96}$.
+
+\begin{proof}
+The code is the image of a linear map from a parameter space of dimension $4+9+4=17$. We show that every nonzero parameter gives a word of weight at least $8$; this proves injectivity and the minimum distance. If $\lambda=0$, the blocks are $b_i\one+u_i$. If some $u_i\ne0$, then at least two $u_i$ are nonzero because their sum is $0$, and these blocks have weight $4$; otherwise some $b_i=1$ and that block has weight $8$. If $\wt(\lambda)\ge2$, every $v_i$ is a sum of between one and three distinct words $w_j$, hence nonzero by \Cref{lem:words}(a), and every block has weight at least $2$ by \Cref{lem:words}(c). If $\lambda$ has a single nonzero entry $\lambda_j$, then $v_j=0$ and $v_i=w_j$ for $i\ne j$, so the three blocks $i\ne j$ have weight at least $2$. The total weight is less than $8$ only if block $j$ vanishes, i.e.\ $u_j=0$, and the three other blocks have weight $2$, i.e.\ $u_i\cdot w_j=1$ for all $i\ne j$ by \Cref{lem:words}(c). But $\sum_{i\ne j}u_i=u_j=0$, so $\sum_{i\ne j}u_i\cdot w_j=0$, a contradiction.
+\end{proof}
+
+For a set $K\subset\{1,2,3,4\}$ of three block labels and an offset $a=(a_k)_{k\in K}\in Y^K$ let
+\[
+C_K(a)=\Bigl\{(b_k\one+u_k+t+a_k)_{k\in K}:\ b\in\F_2^K,\ u_k\in U,\ \sum_{k\in K}u_k=0,\ t\in Y\Bigr\}\subset(\F_2^8)^K .
+\]
+
+\begin{lemma}\label{lem:three}
+\begin{enumerate}
+\item[(a)] $|C_K(a)|=2^{12}$, and distinct words of $C_K(a)$ have distance at least $8$.
+\item[(b)] If $a'\in Y^K$ differs from $a$ in exactly one block, then $d(x,x')\ge4$ for all $x\in C_K(a)$ and $x'\in C_K(a')$.
+\item[(c)] If $a_k+a_{k'}\notin\langle w_k,w_{k'}\rangle$ for all distinct $k,k'\in K$, then $d(x,c|_K)\ge4$ for all $x\in C_K(a)$ and $c\in C_{32}$, where $c|_K$ is the restriction of $c$ to the blocks in $K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The difference of the words given by two parameter choices is $(\beta_k\one+\mu_k+r)_{k\in K}$ with $\beta\in\F_2^K$, $\mu_k\in U$, $\sum_k\mu_k=0$ and $r\in Y$. Suppose the parameters differ. If $r=0$, then as in the proof of \Cref{lem:CS} either two blocks have weight $4$ or one block has weight $8$. If $r\ne0$, every block has positive even weight by \Cref{lem:words}(c), so the total weight is at least $6$, and it equals $6$ only if every block has weight $2$, which requires $\mu_k\cdot r=1$ for all three $k$, impossible since $\sum_k\mu_k\cdot r=0$. So the weight is at least $8$; in particular the $2^{3+6+3}$ parameter choices give distinct words.
+
+(b) Let $a'_{k_0}=a_{k_0}+y$ with $y\in Y\setminus\{0\}$ and $a'_k=a_k$ for $k\ne k_0$. Then $x+x'=(\beta_k\one+\mu_k+r+[k=k_0]\,y)_{k\in K}$ with $\beta,\mu,r$ as in (a), but now without the assumption that the parameters differ. If $r\ne0$, the two blocks $k\ne k_0$ have weight at least $2$. If $r=0$ and $\beta_k\one+\mu_k\ne0$ for some $k\ne k_0$, that block has weight at least $4$. Otherwise $\mu_k=0$ for both $k\ne k_0$, hence also $\mu_{k_0}=0$, and block $k_0$ equals $\beta_{k_0}\one+y$, of weight $4$.
+
+(c) Write $c=(b'_i\one+u'_i+v_i)_{i=1}^4$ as in \Cref{lem:CS}. Block $k$ of $x+c|_K$ is $\beta_k\one+\mu_k+\delta_k$ with $\mu_k\in U$ and $\delta_k=t+a_k+v_k\in Y$. For distinct $k,k'\in K$, $v_k+v_{k'}=\lambda_kw_k+\lambda_{k'}w_{k'}$, so $\delta_k+\delta_{k'}=(a_k+a_{k'})+(v_k+v_{k'})\ne0$ by hypothesis. Hence at most one $\delta_k$ vanishes, and the other two blocks have weight at least $2$ by \Cref{lem:words}(c).
+\end{proof}
+
+\section{Dimension 34}\label{sec:34}
+
+\begin{theorem}\label{thm:34}
+$K_{34}\ge401\,628$.
+\end{theorem}
+
+\begin{proof}
+Write $\R^{34}=\R^2\times(\R^8)^4$: coordinates $0,1$ form the head, and coordinates $2+8(k-1),\dots,9+8(k-1)$ form block $k$ for $k=1,2,3,4$. All vectors below have squared norm $32$, and we show that distinct vectors have inner product at most $16$.
+
+\emph{First family.} The $2^{17}$ vectors $(0,0,\sgn(c))$ with $c\in C_{32}$. Distinct vectors have inner product $32-2d\le16$ by \Cref{lem:CS}.
+
+\emph{Second family.} Let $K=\{1,2,3\}$, $p_0=(2,2)$, $p_1=(2,-2)$, and
+\[
+a^{(0)}=(0,\ w_3,\ w_1+w_2),\qquad a^{(1)}=(w_1,\ w_3,\ w_1+w_2)\in Y^K .
+\]
+The second family consists of the $2\cdot2\cdot2^{12}=16\,384$ vectors $(\pm p_j,\sgn(x),0^8)$ with $j\in\{0,1\}$ and $x\in C_K(a^{(j)})$. In the basis $w_1,w_2,w_3$ of $Y$ the pairwise sums of the entries of $a^{(0)}$ are $w_3$, $w_1+w_2$ and $w_1+w_2+w_3$, and those of $a^{(1)}$ are $w_1+w_3$, $w_2$ and $w_1+w_2+w_3$, for the block pairs $\{1,2\}$, $\{1,3\}$, $\{2,3\}$; none lies in the plane spanned by the two corresponding words $w_k,w_{k'}$. So \Cref{lem:three}(c) applies to both offsets, and $a^{(0)},a^{(1)}$ differ only in block $1$.
+
+Two vectors of the second family with the same $j$ and the same head have inner product at most $8+24-2\cdot8=16$ by \Cref{lem:three}(a); with the same $j$ and opposite heads, at most $-8+24=16$. For different $j$ the heads are orthogonal, and the inner product is at most $24-2\cdot4=16$ by \Cref{lem:three}(b). A vector of the first family and one of the second meet only in blocks $1,2,3$, and their inner product is at most $24-2\cdot4=16$ by \Cref{lem:three}(c).
+
+\emph{Sparse vectors.} Let $\theta=(2,2,1^{24},0^8)$ and $\Theta=\{\theta\}$. The program \texttt{verify\_tail.py} checks \eqref{eq:rootpattern} and finds $1968$ admissible supports, so $|\mathcal Z_\Theta|=1968\cdot128+2140+128=254\,172$. Vectors of the first family satisfy $|y_i|\le1$, and vectors of the second family satisfy $|y_i|\le\theta_i$, so \Cref{lem:sparse} bounds all remaining inner products by $16$.
+
+The total is $2^{17}+16\,384+254\,172=401\,628$.
+\end{proof}
+
+\section{Dimension 35}\label{sec:35}
+
+\begin{theorem}\label{thm:35}
+$K_{35}\ge446\,844$.
+\end{theorem}
+
+\begin{proof}
+Write $\R^{35}=\R^3\times(\R^8)^4$: coordinates $0,1,2$ form the head, whose standard basis vectors we call $e_1,e_2,e_3$, and coordinates $3+8(k-1),\dots,10+8(k-1)$ form block $k$ for $k=1,2,3,4$. All vectors have squared norm $32$.
+
+\emph{First family.} The $2^{17}$ vectors $(0,0,0,\sgn(c))$ with $c\in C_{32}$, with inner products at most $16$ as in dimension $34$.
+
+\emph{Second family.} For $\ell\in\{1,2,3\}$ let $\{i,j\}=\{1,2,3\}\setminus\{\ell\}$ with $i<j$, and $K_\ell=\{i,j,4\}$. For $\epsilon\in\{0,1\}$ define $a^{\ell,\epsilon}\in Y^{K_\ell}$ by
+\[
+a^{\ell,\epsilon}_i=w_j,\qquad a^{\ell,\epsilon}_j=w_i+w_4,\qquad a^{\ell,\epsilon}_4=\epsilon w_4 .
+\]
+The second family consists of the vectors whose head is $\pm2\bigl(e_i+(-1)^\epsilon e_j\bigr)$, whose block $\ell$ is $0$, and whose blocks in $K_\ell$ carry $\sgn(x)$ for some $x\in C_{K_\ell}(a^{\ell,\epsilon})$. There are $3\cdot2\cdot2\cdot2^{12}=49\,152$ of them.
+
+We first check the hypothesis of \Cref{lem:three}(c). The words $w_i,w_j,w_4$ form a basis of $Y$ by \Cref{lem:words}(a). In this basis, $a_i+a_j=w_i+w_j+w_4$ has coefficient $1$ at $w_4$, so it does not lie in $\langle w_i,w_j\rangle$; $a_i+a_4=w_j+\epsilon w_4$ has coefficient $1$ at $w_j$, so it does not lie in $\langle w_i,w_4\rangle$; and $a_j+a_4=w_i+(1+\epsilon)w_4$ has coefficient $1$ at $w_i$, so it does not lie in $\langle w_j,w_4\rangle$.
+
+Now let $y,y'$ be distinct vectors of the second family, with labels $(\ell,\epsilon)$ and $(\ell',\epsilon')$.
+\begin{itemize}
+\item If $\ell=\ell'$ and $\epsilon=\epsilon'$, the heads are equal or opposite, and the inner product is at most $8+24-2\cdot8=16$ by \Cref{lem:three}(a), or at most $-8+24=16$.
+\item If $\ell=\ell'$ and $\epsilon\ne\epsilon'$, the heads are orthogonal and the offsets differ only in block $4$, so the inner product is at most $24-2\cdot4=16$ by \Cref{lem:three}(b).
+\item If $\ell\ne\ell'$, let $p$ be the third element of $\{1,2,3\}$. The heads have only coordinate $p$ in common and contribute at most $4$. Block $\ell$ of $y$ and block $\ell'$ of $y'$ vanish, so only blocks $p$ and $4$ contribute further. For $y$, the sum $a_p+a_4$ of its offsets in these blocks is congruent to $w_{\ell'}$ modulo $\langle w_4\rangle$: if $p=i$, then $\ell'=j$ and $a_i+a_4=w_j+\epsilon w_4$; if $p=j$, then $\ell'=i$ and $a_j+a_4=w_i+(1+\epsilon)w_4$. Likewise the corresponding sum for $y'$ is congruent to $w_\ell$. Write the two binary words in blocks $p$ and $4$ as in the definition of $C_K$; the $Y$-components $\delta_p,\delta_4$ of their differences satisfy $\delta_p+\delta_4\equiv w_\ell+w_{\ell'}\not\equiv0\pmod{\langle w_4\rangle}$, because the parameters $t$ cancel and $w_\ell+w_{\ell'}\notin\{0,w_4\}$. So one of the two blocks has a nonzero $Y$-component in its difference and, by \Cref{lem:words}(c), at least two sign differences. The two blocks contribute at most $16-2\cdot2=12$, and the inner product is at most $4+12=16$.
+\end{itemize}
+A vector of the first family and a vector of the second family with label $\ell$ meet only in the blocks of $K_\ell$, and their inner product is at most $24-2\cdot4=16$ by \Cref{lem:three}(c).
+
+\emph{Sparse vectors.} For $\ell\in\{1,2,3\}$ let $\theta^{(\ell)}$ have the entry $0$ at head coordinate $\ell$ and $2$ at the two other head coordinates, the entries $0$ in block $\ell$, and the entries $1$ in the three other blocks; this is the vector of absolute values of the second-family vectors with label $\ell$. Let $\Theta=\{\theta^{(1)},\theta^{(2)},\theta^{(3)}\}$. The function \texttt{cuboctahedron} of \texttt{verify\_tail.py} checks \eqref{eq:rootpattern} and finds $2064$ admissible supports, so $|\mathcal Z_\Theta|=2064\cdot128+2102+326=266\,620$. \Cref{lem:sparse} bounds all inner products between sparse and dense vectors by $16$.
+
+The total is $2^{17}+49\,152+266\,620=446\,844$.
+\end{proof}
+
+\section{Dimension 128}\label{sec:128}
+
+\begin{theorem}\label{thm:128}
+$K_{128}\ge9\,038\,737\,368\,832$.
+\end{theorem}
+
+All vectors below have squared norm $128$, and we show that distinct vectors have inner product at most $64$. Every vector has $s$ nonzero coordinates, all of absolute value $\sqrt{128/s}$, with $s\in\{128,32,8,2\}$; we call the vectors with a given $s$ a layer. A vector with $s$ nonzero coordinates and one with $s'>s$ have inner product at most $s\sqrt{128/s}\sqrt{128/s'}=128\sqrt{s/s'}\le64$, since $s'\ge4s$. Hence it suffices to bound the inner products within each layer. The layers $s=128,8,2$ are those of Edel, Rains and Sloane~\cite[Section~3]{ERS98}; we include proofs for completeness. The layer $s=32$ is new. The coordinates are labelled in two ways, by $\mathbb V\times\mathbb W$ in \Cref{sec:128-32} and by the field $\F_{128}$ in \Cref{sec:128-full,sec:128-octads}; any bijection between the two labellings may be used, since different layers interact only through the bound just proved.
+
+\subsection{The layer with 32 nonzero coordinates}\label{sec:128-32}
+
+Let $\mathbb V=\F_2^4$ and $\mathbb W=\F_2^3$, and label the $128$ coordinates by $\mathbb V\times\mathbb W$. For $x\in\mathbb V$ the eight coordinates $\{x\}\times\mathbb W$ form the \emph{group} $x$. Where an ordering of a finite set of binary vectors is needed, we use the lexicographic order. We construct three families $\mathcal A_{16},\mathcal A_8,\mathcal A_4$ of vectors with entries in $\{0,\pm1\}$ and exactly $32$ nonzero entries, and show that distinct vectors in their union have inner product at most $16$; multiplying all of them by $2$ gives the layer $s=32$. A vector of $\mathcal A_g$ has nonzero entries in exactly $g$ groups, with $32/g$ nonzero entries in each of them; we call the set of these $g$ groups its group set.
+
+For $g<g'$ we have $g'\ge2g$, and a vector of $\mathcal A_g$ and one of $\mathcal A_{g'}$ have at most $g\cdot32/g'\le16$ common nonzero coordinates. Within each family, the group sets used form a family of $g$-subsets of $\mathbb V$ any two of which meet in at most $g/2$ elements, so vectors with different group sets have at most $(g/2)(32/g)=16$ common nonzero coordinates. It remains to consider pairs of vectors of the same family with the same group set.
+
+\paragraph{The family $\mathcal A_{16}$.} Here the group set is $\mathbb V$. For $a\in\mathbb W\setminus\{0\}$ the translation by $a$ splits $\mathbb W$ into four pairs $\{w,w+a\}$; for each pair, with $w$ the smaller element, take the vectors $e_w+e_{w+a}$ and $e_w-e_{w+a}$ of $\R^{\mathbb W}$. These eight vectors form an orthogonal basis $\mathcal F_a$ of $\R^{\mathbb W}$ of vectors of squared norm $2$. Pairs for different $a$ share at most one element, so vectors of different bases have inner product of absolute value at most $1$. Label the vectors of each $\mathcal F_a$ by the elements of $\F_8=\F_2[X]/(X^3+X^2+1)$, writing the integer $4b_2+2b_1+b_0$ for $b_2X^2+b_1X+b_0$. Let $\mathcal Q\subset\F_8^{16}$ be the linear code with parity check matrix
+\[
+H=[I_8\mid R],\qquad R_{ij}=r_{(i+j)\bmod8}\quad(0\le i,j<8),\qquad r=(1,0,2,1,2,4,1,1),
+\]
+which is the matrix given by Edel~\cite{EdelQ}. Since the left half is the identity, $|\mathcal Q|=8^8$. Every seven columns of $H$ are linearly independent (\texttt{check\_octary\_matrix} in \texttt{verify\_128.py} computes the rank of all $\binom{16}7=11\,440$ submatrices), so nonzero words of $\mathcal Q$ have weight at least $8$. Let
+\[
+\mathcal P=\Bigl\{p\in\F_2^{\mathbb V}:\ \sum_xp_x=0,\ \sum_xp_x\,x=0\Bigr\}.
+\]
+The five parity checks are independent, as the columns of the points $0,e_1,\dots,e_4$ span $\F_2^5$, so $|\mathcal P|=2^{11}$. Words of $\mathcal P$ have even weight, and a word of weight $2$ would need two distinct points with sum $0$; so nonzero words have weight at least $4$. Identify the $16$ positions of $\mathcal Q$ with $\mathbb V$. For $a\in\mathbb W\setminus\{0\}$, $q\in\mathcal Q$ and $p\in\mathcal P$ the vector of $\mathcal A_{16}$ has, in group $x$, the vector $(-1)^{p_x}\mathcal F_a(q_x)$, where $\mathcal F_a(q_x)$ is the vector of $\mathcal F_a$ labelled $q_x$. Two such vectors with different $a$ have inner product at most $16\cdot1$. With the same $a$ and different $q$, they agree in label in at most $8$ groups, the other groups contribute $0$, and the inner product is at most $8\cdot2=16$. With the same $a$ and $q$ and different $p$, the inner product is $2(16-2d(p,p'))\le32-16=16$. Hence
+\[
+|\mathcal A_{16}|=7\cdot8^8\cdot2^{11}=240\,518\,168\,576 .
+\]
+
+\paragraph{The family $\mathcal A_8$.} The group sets are the $30$ affine hyperplanes of $\mathbb V$, the two level sets of each of the $15$ nonzero linear functionals; two distinct hyperplanes meet in $0$ or $4$ points. For a nonzero linear functional $f$ on $\mathbb W$ and $\epsilon\in\F_2$, consider on each of the two level sets of $f$, which have four elements, the vectors with entries $\pm1$ on the level set and $0$ elsewhere whose number of entries $-1$ is congruent to $\epsilon$ modulo $2$, and whose first nonzero entry is $+1$. Each level set gives four such vectors; any two of them differ in exactly two signs and are orthogonal, and vectors on different level sets are orthogonal. So we obtain an orthogonal basis $\mathcal B_{f,\epsilon}$ of $\R^{\mathbb W}$ of eight vectors of squared norm $4$. For different $f$ the level sets meet in two points, and for the same $f$ and different $\epsilon$ two vectors on the same level set differ in one or three signs; hence vectors of different bases among these $7\cdot2=14$ bases have inner product of absolute value at most $2$. Fix a group set and one of the $14$ bases, and label the eight groups of the group set and the eight vectors of the basis by $\F_8$. For a polynomial $h\in\F_8[X]$ of degree at most $4$ (including $0$) and a binary word $\varsigma$ of length $8$ and even weight, the vector of $\mathcal A_8$ has, in the group labelled $\tau$, the basis vector labelled $h(\tau)$ multiplied by $(-1)^{\varsigma_\tau}$. Two such vectors with the same group set and different bases have inner product at most $8\cdot2=16$. With the same basis and different polynomials, the polynomials agree at most at $4$ points, and the inner product is at most $4\cdot4=16$. With the same basis and polynomial and different $\varsigma$, at least two groups have opposite signs, and the inner product is at most $32-2\cdot8=16$. Hence
+\[
+|\mathcal A_8|=30\cdot14\cdot8^5\cdot2^7=1\,761\,607\,680 .
+\]
+
+\paragraph{The family $\mathcal A_4$.} The group sets are the affine $2$-planes of $\mathbb V$. Three distinct points lie in exactly one such plane and each plane contains four triples, so there are $\binom{16}3/4=140$ planes, and two distinct planes meet in at most two points. On the $32$ coordinates of a plane, whose four groups and the coordinates within each group are ordered, we put the sign vectors of the words of $C_{32}$ (\Cref{lem:CS}). Two of them have inner product at most $32-2\cdot8=16$. Hence
+\[
+|\mathcal A_4|=140\cdot2^{17}=18\,350\,080 .
+\]
+
+\subsection{The layer with 128 nonzero coordinates}\label{sec:128-full}
+
+Label the coordinates by $\F_{128}=\F_2[X]/(X^7+X+1)$ and let
+\[
+E=\{1,3,5,7,9,11,13,15,19,21,23,27\}.
+\]
+Let $C_{128}$ be a $43$-dimensional subspace of the space of binary words $c=(c_x)_{x\in\F_{128}}$ with
+\[
+\sum_xc_x=0\qquad\text{and}\qquad\sum_xc_x\,x^j=0\quad(j\in E);
+\]
+the latter are $12$ equations over $\F_{128}$, so there are at most $1+12\cdot7=85$ binary conditions and such a subspace exists.
+
+Let $E'$ be the set of residues $2^ij\bmod127$ with $j\in E$ and $0\le i<7$. Since $c_x\in\F_2$, $\bigl(\sum_xc_xx^j\bigr)^2=\sum_xc_xx^{2j}$, and $x^{127}=1$ for $x\ne0$ while $0^j=0$ for $j>0$; hence $\sum_xc_xx^j=0$ for all $j\in E'$. The set $E'$ contains $\{1,\dots,28\}$ and all integers in $[1,126]$ whose binary expansion has at most three digits $1$ (\texttt{check\_binary\_codes} in \texttt{verify\_128.py}).
+
+If a nonzero $c$ had weight $w\le29$, with support $x_1,\dots,x_w$, then $\sum_kx_k^j=0$ for $0\le j\le w-1$ (with $x^0=1$), so the Vandermonde matrix $(x_k^j)$, which is invertible, would annihilate the all-ones vector. Hence nonzero words have weight at least $30$.
+
+We show that all weights are divisible by $4$. Regard $\F_{128}$ as a $7$-dimensional vector space over $\F_2$. The seven maps $x\mapsto x^{2^i}$, $0\le i<7$, are $\F_2$-linear, and a nonzero $\F_{128}$-linear combination of them is a polynomial of degree at most $64$, which cannot vanish at all $128$ points; so they span the $7$-dimensional $\F_{128}$-space of $\F_2$-linear maps $\F_{128}\to\F_{128}$, which contains the seven coordinate functions $\xi_1,\dots,\xi_7$. A product of at most three coordinate functions is therefore an $\F_{128}$-linear combination of monomials $x^{2^a+2^b+2^{c}}$ (and of the constant $1$ for the empty product), and after combining equal powers of two and using $x^{128}=x$ the exponents are $0$ or integers in $[1,126]$ with at most three binary digits $1$. Hence every $c\in C_{128}$ is orthogonal to the evaluation words of all square-free monomials of degree at most $3$ in $\xi_1,\dots,\xi_7$. There are $1+7+21+35=64$ such words, and they are linearly independent: restricted to the indicator vectors of the subsets of at most three coordinates, ordered by size, they form a triangular matrix with ones on the diagonal. The product of two such monomials involves at most six variables and therefore takes the value $1$ an even number of times, so the $64$ words are pairwise orthogonal; each has weight $2^{7-\deg}$, divisible by $4$. Their span is thus a self-dual code containing $c$, and since $\wt(a+b)=\wt(a)+\wt(b)-2|a\cap b|$ with $|a\cap b|$ even for orthogonal words, all its weights are divisible by $4$. Together with the bound $30$, nonzero words of $C_{128}$ have weight at least $32$.
+
+The layer consists of the $2^{43}$ vectors $\sgn(c)$, $c\in C_{128}$, with inner products at most $128-2\cdot32=64$.
+
+\subsection{The layers with 8 and 2 nonzero coordinates}\label{sec:128-octads}
+
+On the projective line $\F_{128}\cup\{\infty\}$ we identify an integer with the element of $\F_{128}$ whose coefficient of $X^i$ is its binary digit of weight $2^i$. Let $\mathcal O$ be the union of the orbits, under the group of fractional linear transformations of $\F_{128}\cup\{\infty\}$, of the eleven $8$-sets $\{\infty,0,1\}\cup T$ with $T$ in \Cref{tab:tails}; these are the orbit representatives of the constant weight code $C(129,8,8)_2$ given by Edel~\cite{EdelC}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+$(2,5,10,35,121)$ & $(2,6,12,89,123)$ & $(2,8,55,97,124)$\\
+$(2,15,30,46,117)$ & $(2,22,61,74,78)$ & $(2,24,80,94,100)$\\
+$(2,27,28,40,75)$ & $(2,49,57,107,120)$ & $(4,15,28,45,55)$\\
+$(4,37,67,86,88)$ & $(8,14,21,33,108)$ & \\
+\bottomrule
+\end{tabular}
+\caption{The sets $T$ of \Cref{sec:128-octads}.}\label{tab:tails}
+\end{table}
+
+Write points of the projective line as columns $(x,1)^\T$ and $\infty=(1,0)^\T$, and let $[x,y]$ be the determinant of two such columns. For an ordered triple $(a,b,c)$ of distinct points, the map
+\[
+x\longmapsto\frac{[x,b]\,[c,a]}{[x,a]\,[c,b]}
+\]
+is the unique fractional linear transformation sending $(a,b,c)$ to $(\infty,0,1)$; uniqueness holds because only the identity fixes $\infty$, $0$ and $1$. Hence the blocks of $\mathcal O$ that contain $\{\infty,0,1\}$ are exactly the images of the eleven representatives under these maps, over all ordered triples of their points. The function \texttt{check\_octads} of \texttt{verify\_128.py} finds $462$ distinct such blocks, whose $462\binom52=4620$ pairs of points outside $\{\infty,0,1\}$ are all distinct. If two distinct blocks of $\mathcal O$ met in at least five points, a transformation sending three common points to $\infty,0,1$ would give two of these $462$ blocks sharing two further points, which is impossible. So distinct blocks meet in at most four points. The group is $3$-transitive and $\mathcal O$ is invariant, so every $3$-set lies in exactly $462$ blocks and every point in the same number of blocks. Hence $|\mathcal O|=462\binom{129}3/\binom83=2\,883\,408$, and removing the blocks that contain $\infty$ leaves
+\[
+2\,883\,408\cdot\frac{121}{129}=2\,704\,592
+\]
+blocks, which are $8$-subsets of $\F_{128}$ meeting pairwise in at most four points.
+
+The layer $s=8$ consists, for each of these blocks, of the $128$ vectors with entries $\pm4$ on the block and $0$ elsewhere that have an even number of entries $-4$. Vectors on different blocks have inner product at most $4\cdot16=64$, and distinct vectors on the same block differ in at least two signs and have inner product at most $(8-4)\cdot16=64$. There are $2\,704\,592\cdot128=346\,187\,776$ of them.
+
+The layer $s=2$ consists of the $4\binom{128}2=32\,512$ vectors with two entries $\pm8$ and all other entries $0$. Distinct supports share at most one coordinate, and distinct vectors on the same support differ in at least one sign, so all inner products are at most $64$.
+
+\subsection{The total}
+
+\begin{proof}[Proof of \Cref{thm:128}]
+By the above, the union of the layers is a set of vectors of squared norm $128$ with pairwise inner products at most $64$. Its size is
+\[
+\begin{aligned}
+&2^{43}+|\mathcal A_{16}|+|\mathcal A_8|+|\mathcal A_4|+346\,187\,776+32\,512\\
+&\quad=8\,796\,093\,022\,208+240\,518\,168\,576+1\,761\,607\,680+18\,350\,080+346\,187\,776+32\,512\\
+&\quad=9\,038\,737\,368\,832 .
+\end{aligned}
+\]
+\end{proof}
+
+The construction of~\cite{ERS98} uses $512\,064\cdot2^{17}=67\,117\,252\,608$ vectors in the layer $s=32$ and has $8\,863\,556\,495\,104$ vectors in total; the new layer has $242\,298\,126\,336$ vectors.
+
+\section{Ancillary files}\label{sec:anc}
+
+The directory \texttt{anc} contains the following programs. Each one stops with an error if any check fails.
+\begin{itemize}
+\item \texttt{verify\_upper.py} and \texttt{gram\_bound.cpp}: \Cref{thm:three}, as described in \Cref{sec:verify}. Run \texttt{python3 -B verify\_upper.py} (Python 3.10 or later, \texttt{curl}, a C++20 compiler with signed \texttt{\_\_int128}).
+\item \texttt{verify\_pair.py}: \Cref{thm:11}. Run \texttt{python3 -B verify\_pair.py}, optionally followed by the path of a local copy of \texttt{kissing\_d11.cl2c}; otherwise the file is downloaded with \texttt{curl}.
+\item \texttt{verify\_shared.py}, using \texttt{verify\_four.py} and \texttt{verify\_poles.py}: \Cref{thm:12}. Run \texttt{uv run -{}-no-project -{}-with python-flint python -B verify\_shared.py}, optionally followed by the path of a local copy of \texttt{kissing\_d12.cl2c}; otherwise the needed byte ranges are downloaded with \texttt{curl}.
+\item \texttt{verify\_tail.py}: the properties (D1), (D2) and \eqref{eq:rootpattern} and the counts of admissible supports in \Cref{thm:34,thm:35}. Run \texttt{uv run -{}-no-project -{}-with numpy python -B verify\_tail.py}, optionally followed by the path of a local copy of the archive of~\cite{Carder}.
+\item \texttt{verify\_128.py}: the finite facts used in \Cref{sec:128} and the count. Run \texttt{python3 -B verify\_128.py}.
+\end{itemize}
+The scripts \texttt{verify\_four.py} and \texttt{verify\_poles.py} can also be run on their own; they check the weaker bounds $K_{12}\le1351$ and $K_{12}\le1349$ obtained from parts of the argument of \Cref{sec:12}.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{kissing-numbers-v2}
+\endgroup
+
+\end{document}
