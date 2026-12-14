@@ -1,0 +1,15 @@
+name = "Octal"
+defaultTargets = ["Octal", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Octal"
+globs = ["Octal", "Octal.+"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

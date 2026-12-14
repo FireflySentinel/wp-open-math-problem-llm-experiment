@@ -30,6 +30,8 @@ jobs:
             theorems: GameColor.not_monotoneInColours GameColor.counterexample
           - project: lander-conjecture
             theorems: Lander.not_lander_conjecture Lander.lander_counterexample Lander.flss_question_6_8
+          - project: octal-games
+            theorems: Octal.not_all_finite_octal_games_eventually_periodic Octal.counterexample_P0_nimValue Octal.counterexample_not_eventuallyPeriodic
     defaults:
       run:
         working-directory: ${{ matrix.project }}/lean
@@ -40,6 +42,7 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the Mathlib cache
+        if: matrix.project != 'octal-games'
         run: lake exe cache get
       - name: Build
         run: lake build

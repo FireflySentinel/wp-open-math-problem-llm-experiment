@@ -56,6 +56,7 @@ Are the nim-sequences of all finite octal games ultimately periodic? The questio
 
 - Paper: [octal-games/paper/octal_nonperiodic.pdf](octal-games/paper/octal_nonperiodic.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25185173](https://doi.org/10.5281/zenodo.25185173)
+- Lean 4 formalization: [octal-games/lean](octal-games/lean) — not every finite octal game has an eventually periodic nim-sequence, via the explicit game and the nim-values along the arithmetic progression; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
 ## Lander's conjecture
 
