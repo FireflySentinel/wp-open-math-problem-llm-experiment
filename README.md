@@ -19,6 +19,13 @@ If an abelian group G of order v contains a difference set of order n, and a pri
 - Zenodo: [doi:10.5281/zenodo.25184585](https://doi.org/10.5281/zenodo.25184585)
 - Lean 4 formalization: [lander-conjecture/lean](lander-conjecture/lean) — Lander's conjecture is false, via the explicit difference set in C₉ × C₈³ × C₂⁵, and Question 6.8 of Feng, Leung, Schmidt and Smith has a positive answer; no `sorry`, axioms propext, Classical.choice, Quot.sound.
 
+## Universal graphs with forbidden subgraphs
+
+For which finite sets C of graphs does the class of countable C-free graphs (no member of C as a subgraph) have a member that contains every countable C-free graph as an induced subgraph? See [Wikipedia](https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Model_theory_and_formal_languages). We give an exact criterion: from C one effectively constructs a tree of finite sequences that has no infinite branch exactly when a strongly universal C-free graph exists. Conversely, every recursive tree is realised by a finite set of finite connected forbidden graphs, so the existence of a strongly universal C-free graph is a Π¹₁-complete property of C and in particular undecidable, answering a question of Cherlin and Shelah. Finite sets containing countably infinite graphs are treated as well.
+
+- Paper: [cfree-universality/paper/cfree-universal.pdf](cfree-universality/paper/cfree-universal.pdf) (LaTeX source alongside).
+- Zenodo: [doi:10.5281/zenodo.25185070](https://doi.org/10.5281/zenodo.25185070)
+
 ## Grünbaum–Nash-Williams conjecture
 
 Every 4-connected graph embedded in the torus has a Hamilton cycle. Conjectured independently by Grünbaum (1970) and Nash-Williams (1973); see [Wikipedia](https://en.wikipedia.org/wiki/Gr%C3%BCnbaum%E2%80%93Nash-Williams_conjecture).
