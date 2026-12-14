@@ -63,6 +63,12 @@ Split {1, …, 2n} into two sets A and B of n elements each and count, for each 
 
 - Proof: [erdos-minimum-overlap/PROOF.md](erdos-minimum-overlap/PROOF.md). The certificate `witness.json`, the exact checkers `verify.py` (Python standard library) and `direct.cpp`, and `construct.py`, which rebuilds the certificate from `lee-v1.2.0.json`, are alongside.
 
+## Cap set growth constant
+
+A cap set in 𝔽₃ⁿ is a set containing no line, that is, no three distinct points summing to zero; see [Wikipedia](https://en.wikipedia.org/wiki/Cap_set). With r(n) the largest size of a cap set in 𝔽₃ⁿ, the growth constant C₄ = lim r(n)^(1/n) is the constant 4a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/4a.html), where the largest recorded lower bound was 2.22967738323; version 4 of [deletfsi/cap-set-growth-constant](https://github.com/deletfsi/cap-set-growth-constant/tree/39a732e2b70092dc748e480d9ffdb79ef74fb9a7) gives 2.22969266. We prove C₄ > 2.229710563. In each block of the recursive construction, words with no zero are admitted together with words with exactly one zero. On a line mixing the two kinds, the two words with one zero are edges of the Boolean lattice with a common endpoint; each such word is coloured by the XOR of a bit read at its lower end and a bit read at its upper end, both defined locally even when an endpoint has two allowed extensions, so the two edges receive opposite colours. This gives the weighted recursion F(x)^b ≥ (C₄/3)·η·b·x·F(B/(ηbx)) with η = 10661655/33554432 and B = 0.320731, which closes after two applications; fed into Lu's seven-dimensional alphabets and Wu's 28-step closed walks, it yields three exact 2×2 spectral certificates that take the bound from 2 to 2.229710563.
+
+- Proof: [cap-set-constant/PROOF.md](cap-set-constant/PROOF.md). The exact checker `verify.py` (Python standard library) is alongside.
+
 ## Leinster groups
 
 A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. Leinster asked whether there are infinitely many. We construct Leinster groups of unbounded order, so there are infinitely many; all of them are nonabelian, which also confirms Leinster's conjecture that there are infinitely many nonabelian perfect groups in his original sense.
