@@ -6,7 +6,7 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 
 | Problem | Result | Files |
 |---|---|---|
-| Scholz conjecture | False: some n has ℓ(2ⁿ−1) > n−1+ℓ(n) | [paper](scholz-conjecture/paper/scholz-counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25153604) · [Lean](scholz-conjecture/lean) |
+| Scholz conjecture | False: some n has ℓ(2ⁿ−1) > n−1+ℓ(n) | [paper](scholz-conjecture/paper/scholz-counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217709) · [Lean](scholz-conjecture/lean) |
 | Černý conjecture | Reset words of length ≤ (1/8−δ)n³ for all large n | [paper](cerny-conjecture/paper/cerny-below-one-eighth.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217464) · [Lean](cerny-conjecture/lean) |
 | Lattice sphere packing | Density ≥ 2⁻ᵈ·d³·exp(−C(log d)^(2/3)(log log d)^(1/3)), C = 3(169π/336)^(1/3) | [paper](lattice-sphere-packing/paper/lattice-packing-d3-explicit.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217486) · [Lean](lattice-sphere-packing/lean) |
 | 1/3–2/3 conjecture | Balance constant of finite posets > 6141/20000 | [paper](one-third-two-thirds-conjecture/paper/balance-constant-6141-20000.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217456) · [Lean](one-third-two-thirds-conjecture/lean)¹ |
