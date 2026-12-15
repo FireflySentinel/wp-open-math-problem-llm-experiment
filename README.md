@@ -16,4 +16,5 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 | Periodicity of octal games | False: a finite octal game with unbounded nim-sequence | [paper](octal-games/paper/octal_nonperiodic.pdf) · [Lean](octal-games/lean) |
 | Lander's conjecture | False: a Hadamard difference set in C₉ × C₈³ × C₂⁵ | [paper](lander-conjecture/paper/lander_counterexample.pdf) · [Lean](lander-conjecture/lean) |
 | Universal C-free graphs | Existence is Π¹₁-complete, hence undecidable | [paper](cfree-universality/paper/cfree-universal.pdf) · [Lean](cfree-universality/lean) |
+| Shelah's conjecture on the local Hanf number below the continuum | Independent of ZFC even when $\aleph_{\omega_1} < 2^{\aleph_0}$ | [paper](shelah-hanf-number/paper/shelah.pdf) |
 
