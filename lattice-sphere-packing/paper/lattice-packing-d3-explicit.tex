@@ -65,7 +65,9 @@ How large a ball centred at the origin can avoid all nonzero points of a lattice
 \]
 where $\lambda_1(\Lambda)$ is the length of a shortest nonzero vector and the supremum is over full rank lattices. We write $\Delta_d$ for the supremum of the upper densities of arbitrary packings of congruent balls in $\R^d$.
 
-The Minkowski--Hlawka theorem~\cite{Hla43} gives $2^d\Delta_d^L\ge 2\zeta(d)$. Rogers~\cite{Rog47} obtained a bound of order $d$ for this quantity. Venkatesh~\cite{Ven13} proved that $2^d\Delta_d^L\ge65963d$ for all sufficiently large $d$ and that a bound of order $d\log\log d$ holds in infinitely many dimensions. In the latter result the lattice admits a group of roots of unity as symmetries. A single short vector then implies the presence of many short vectors of the same length.
+Minkowski~\cite[\S15, (86)]{Min05} proved that $2^d\Delta_d^L\ge 2\zeta(d)$ for $d\ge2$. The Minkowski--Hlawka theorem~\cite{Hla43} extends this packing bound to every centrally symmetric convex body. Rogers~\cite{Rog47} obtained a lower bound for $2^d\Delta_d^L$ linear in $d$. Davenport and Rogers~\cite{DR47} improved the constant, and Ball~\cite{Bal92} proved that $2^d\Delta_d^L\ge 2(d-1)\zeta(d)$.
+
+Symmetries of the lattice can force short vectors to occur in large orbits. In dimensions divisible by four, Vance~\cite[(1.1)]{Van11} used the $24$ units of the Hurwitz integers to improve the asymptotic coefficient of $d$ from $2$ to $6/e$. Venkatesh~\cite[Theorem~1]{Ven13} proved that $2^d\Delta_d^L\ge65963d$ in all sufficiently large dimensions and obtained a lower bound of order $d\log\log d$ in infinitely many dimensions. In the latter construction a group of roots of unity acts freely on the nonzero vectors, and its order grows with the dimension.
 
 A different way of increasing the volume is to vary the shape of the ball. One can use any origin-centred ellipsoid in place of the ball, since a linear change of variables takes the ellipsoid to a ball and preserves packing density. Klartag~\cite{Kla26} used a stochastic deformation of the ellipsoid to obtain a lower bound of order $d^2$ for $2^d\Delta_d^L$. Gargava, Gr\"obner and Simkin~\cite[Theorem~1.1]{GGS26} combined deformation with cyclic symmetry and obtained a bound of order $d^2\log\log d$ in all sufficiently large dimensions.
 
@@ -123,7 +125,7 @@ The choice of the factors in \Cref{sec:mult} makes the first term negligible. Th
 
 \section{Lattice sections and averaging}\label{sec:average}
 
-We recall the description of the rational summands for a finite abelian group. Let $G$ preserve a lattice $\Lambda$ in $\R^d$ and act orthogonally. A complex character $\chi$ has values in a cyclotomic field $K=\Q(\chi(G))$. Multiplication by these values defines a rational representation on $K$. It is irreducible since their rational span is $K$. Its complex characters are the conjugates of $\chi$, each occurring once. Conversely, decomposing the regular representation in this way accounts for every character, and hence for every rational irreducible representation. In particular
+The rational group algebra of a finite abelian group is a direct sum of cyclotomic fields~\cite{PW50}. Let $G$ be such a group acting orthogonally on $\R^d$ and preserving a lattice $\Lambda$. We recall how the characters determine the summands of $\Q\Lambda$. A complex character $\chi$ has values in a cyclotomic field $K=\Q(\chi(G))$. Multiplication by these values defines a rational representation on $K$. It is irreducible since their rational span is $K$. Its complex characters are the conjugates of $\chi$, each occurring once. Conversely, decomposing the regular representation in this way accounts for every character, and hence for every rational irreducible representation. In particular
 \[
  \Q\Lambda=\bigoplus_{i\in\mathcal I} K_i^{r_i},
  \qquad g(x_i)_i=(\chi_i(g)x_i)_i,
@@ -132,7 +134,13 @@ where $\chi_i$ represents one orbit under Galois conjugation and $K_i=\Q(\chi_i(
 
 The \emph{support} of $v=\sum_i v_i$ is the set of indices for which $v_i\ne0$. If $\chi_i(g)\ne1$, multiplication by $\chi_i(g)-1$ is invertible even after extending scalars to $\R$. Consequently the stabilizer of $v$ in $G$ is $\bigcap_{i\in\supp v}\ker\chi_i$. In a faithful representation a vector of full support has trivial stabilizer. If $M$ is odd, its orbit under $G$ and change of sign has size $2M$, since no element of odd order takes a nonzero vector to its negative.
 
-A section $\Lambda\cap V_S$ has full rank in $V_S$ by rationality. Write $D_S$ for its covolume in the induced metric, with $D_\varnothing=1$. The next lemma allows us to vary the lattice while preserving all these numbers.
+A section $\Lambda\cap V_S$ has full rank in $V_S$ by rationality. Write $D_S$ for its covolume in the induced metric, with $D_\varnothing=1$. For comparison, let $L$ be a random unimodular lattice in dimension $d\ge2$, with the invariant probability measure. Siegel's mean value theorem~\cite[(2)]{Sie45} gives
+\[
+    \E\sum_{0\ne v\in L} F(v)=\int_{\R^d}F(v)\,dv
+\]
+for bounded, compactly supported Riemann integrable $F$. We need a separate mean for each support $S$, with all the $D_S$ fixed.
+
+We use Construction~A in each rational summand. Loeliger~\cite[Theorem~1]{Loe97} obtained a lattice mean by averaging over linear codes defined over a prime field. In the cyclotomic case Moustrou~\cite[Lemma~4]{Mou17} averaged over lines in a two-dimensional space over a residue field. We choose a hyperplane independently in each residue space. The indices then multiply on every section, even when $\Lambda$ does not split as a direct sum.
 
 \begin{lemma}\label{lem:average}
 If $r_i\ge2$ for all $i$, there are random $G$-invariant lattices $\Gamma_\ell$ with $\covol(\Gamma_\ell\cap V_S)=D_S$ for all $S$ such that
@@ -265,7 +273,7 @@ Multiplying by $2\kappa_j$ and integrating in $t$ proves the assertion.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:sym}]
-For the random lattice in \Cref{lem:average}, dilated as in \eqref{eq:small}, the expected number of nonzero points in the closed unit ball tends to $1/d+o(d^{-2})$ as $\ell\to\infty$. In the shell $1<|v|\le R$ keep one point per orbit of full support and every point of proper support. Write $\Sigma$ for the sum of $\Phi_s(b_v)$ over the retained points. By \Cref{lem:average,lem:shell} and \eqref{eq:small},
+For the random lattice in \Cref{lem:average}, dilated as in \eqref{eq:small}, the expected number of nonzero points in the closed unit ball tends to $1/d+o(d^{-2})$ as $\ell\to\infty$. In the shell $1<|v|\le R$ we keep one representative per orbit of full support and every vector of proper support. For full support this amounts to weighting each point by the reciprocal $1/(2M)$ of its orbit size, as in the count of short codewords in double circulant codes by Gaborit and Z\'emor~\cite[(8)]{GZ07}. Write $\Sigma$ for the sum of $\Phi_s(b_v)$ over the retained points. By \Cref{lem:average,lem:shell} and \eqref{eq:small},
 \[
   \limsup_{\ell\to\infty}\E\Sigma
     \le(2+o(1))e^s\left(\frac1{2Md}+o(d^{-2})\right)=(1+o(1))q.
@@ -421,9 +429,22 @@ Choose independent uniform lines $\omega_j\in\mathcal D_j$ and, independently of
    g=f_\varnothing,\qquad a=\E g .
 \]
 
-For an event of probability $p$ in a finite product space, $\phi(p)$ is at most the sum of $\E\phi(p_i)$, where $p_i$ is the conditional probability given all coordinates except $i$. Indeed, for $p>0$ condition the product measure on the event. Its relative entropy is $\log(1/p)$. By the chain rule this is the sum of the expected relative entropies of individual coordinates given the preceding ones. Conditioning on all other coordinates only increases each expectation by convexity, giving $\E\phi(p_i)/p$ for coordinate $i$.
+We use tensorization of entropy and the Efron--Stein inequality in their forms for indicators~\cite[\S\S3.1--3.2]{BBLM05}. If $f$ indicates an event of probability $p$ in a finite product space and $p_i$ is its conditional probability given all coordinates except $i$, then
+\begin{equation}\label{eq:tensor}
+   \phi(p)\le\sum_i\E\phi(p_i),\qquad
+   p(1-p)\le\sum_i\E[p_i(1-p_i)].
+\end{equation}
+For a common proof, let $z_i$ be the conditional mean of $f$ given the first $i$ coordinates, with $z_0=p$. Since the $i$th coordinate is independent of all the others, the conditional mean of $p_i$ given the first $i$ coordinates is $z_{i-1}$. For either of the jointly convex functions
+\[
+   L(x,y)=x\log(x/y) \qquad\text{or}\qquad L(x,y)=(x-y)^2
+\]
+conditional Jensen gives $\E L(z_i,z_{i-1})\le\E L(f,p_i)$. Here $0\log(0/y)=0$ even at $y=0$. To see the telescoping sum, put $h(x)=x\log x$ or $x^2$, respectively. Whenever $Y$ is a conditional mean of $X$ we have $\E L(X,Y)=\E h(X)-\E h(Y)$ by conditioning on $Y$. Thus
+\[
+   \E h(z_i)-\E h(z_{i-1})\le \E h(f)-\E h(p_i).
+\]
+Summing over $i$ and using $f\in\{0,1\}$ proves \eqref{eq:tensor}.
 
-Here the coordinates are the lines and the single subset $I$. Hence
+Apply the first inequality to the event defined by $f_I$, taking the lines as separate coordinates and the entire subset $I$ as one further coordinate. Multiplying by $W$ gives
 \begin{equation}\label{eq:entropy}
    W\phi(c/W)\le\sum_I w_I\sum_{j\notin I}\E\phi(t_{I,j})
                       +\E[v\log(W/v)] .
@@ -446,7 +467,7 @@ since $f_I$ is independent of $\omega_j$. Replacing $f_J$ by $g$ costs at most $
 \]
 The coefficient of $\E|f_J-g|$ in these two bounds sums to $w_J B_J$ for each nonempty $J$, and $f_\varnothing=g$.
 
-Finally the positive remainder for $J=\varnothing$ contributes at least $\rho w_\varnothing a(1-a)$, since $\sum_j\E[t_{\varnothing,j}(1-t_{\varnothing,j})]\ge\operatorname{Var}g$. In a product orthonormal basis containing the constant in each coordinate, the square of each nonconstant coefficient occurs in at least one conditional variance. Combining \eqref{eq:entropy} and \eqref{eq:margin} now gives
+Finally the second inequality in \eqref{eq:tensor} applied to $g$ gives $\sum_j\E[t_{\varnothing,j}(1-t_{\varnothing,j})]\ge a(1-a)$. Thus the positive remainder for $J=\varnothing$ contributes at least $\rho w_\varnothing a(1-a)$. Combining \eqref{eq:entropy} and \eqref{eq:margin} now gives
 \[
    2\log\covol(\Lambda\cap V_S)-W\phi(c/W)
       \ge \tfrac12\rho w_\varnothing a(1-a)+\rho\sum_I w_I\E|f_I-g|.
@@ -474,7 +495,7 @@ We have $H(S)=H(S^c)$ and $D(S)\ge0$. For a nonempty proper selection, $H(S)\ge\
 \end{lemma}
 
 \begin{proof}
-The projection of $\Z^A$ onto $V_{S^c}$ is dual to $\Z^A\cap V_{S^c}$, since a vector there pairs integrally with all projections exactly when it pairs integrally with $\Z^A$. The covolume of the projection times that of $\Z^A\cap V_S$ equals one, as is seen by lifting a basis of the projection. This gives the symmetry.
+The equality $H(S)=H(S^c)$ is the determinant identity for complementary rational subspaces~\cite{McM84}. Indeed the projection of $\Z^A$ onto $V_{S^c}$ is dual to $\Z^A\cap V_{S^c}$, since a vector there pairs integrally with all projections exactly when it pairs integrally with $\Z^A$. The covolume of the projection times that of $\Z^A\cap V_S$ equals one, as is seen by lifting a basis of the projection. This gives the symmetry.
 
 Write $b=|S|>0$, and let the columns of $M$ be a basis of $\Z^A\cap V_S$. The rows $v_x$ of $Q=M(M^\T M)^{-1/2}$ satisfy
 \[
@@ -584,7 +605,7 @@ with an absolute constant $C$.
 \end{proposition}
 
 \begin{proof}
-We separate the nonzero characters into the punctured parts of linear subspaces. Identify $\widehat A$ with $\F_p^s\oplus\F_{p^{k-s}}$ and choose a linear injection $\iota:\F_p^s\to\F_{p^{k-s}}$. Take
+We use a partial $s$-spread covering the complement of a $(k-s)$-dimensional subspace~\cite[Lemma~3]{HKK18}. Identify $\widehat A$ with $\F_p^s\oplus\F_{p^{k-s}}$ and choose a linear injection $\iota:\F_p^s\to\F_{p^{k-s}}$. Take
 \[
  \Delta_c=\{(x,c\iota(x)):x\in\F_p^s\}\quad(c\in\F_{p^{k-s}}),
        \qquad \Delta_\infty=0\oplus\F_{p^{k-s}}.
@@ -646,7 +667,7 @@ There is a $\theta_0\le k/2+1$ such that
 \end{lemma}
 
 \begin{proof}
-Let $F(t)=P^{-1}\#\{a:r_a\le t\}$. On the grid $(p-1)^{-1}\Z$ this function is log-concave. Indeed its values are proportional to the convolution of $k$ copies of the indicator of $\{0,\ldots,p-1\}$ with the indicator of the nonnegative integers. Each indicator $b$ gives a matrix $(b_{i-j})_{i,j\in\Z}$ with nonnegative minors of order two. Matrix multiplication preserves this property by Cauchy--Binet (all sums involved are finite), and the adjacent minors give log-concavity. Interpolating $\log F$ linearly between nonnegative grid points gives a concave function whose exponential majorizes the step function.
+Let $F(t)=P^{-1}\#\{a:r_a\le t\}$. On the grid $(p-1)^{-1}\Z$ this function is log-concave by the convolution property of log-concave sequences~\cite[Proposition~2]{Sta89}. Indeed its values are proportional to the convolution of $k$ copies of the indicator of $\{0,\ldots,p-1\}$ with the indicator of the nonnegative integers. Each indicator $b$ gives a matrix $(b_{i-j})_{i,j\in\Z}$ with nonnegative minors of order two. Matrix multiplication preserves this property by Cauchy--Binet (all sums involved are finite), and the adjacent minors give log-concavity. Interpolating $\log F$ linearly between nonnegative grid points gives a concave function whose exponential majorizes the step function.
 
 Let $m=k/2$ and $y=\sqrt{k\log k}$. We need two tail estimates,
 \[
@@ -682,7 +703,9 @@ The $M_a$ form a basis of $\fm$ over $\mathfrak R$. Indeed modulo $p$ the group 
    \F_P[X_1,\ldots,X_k]/(X_1^p,\ldots,X_k^p),
        \qquad X_j=\delta_{e_j}-\delta_0
 \]
-for an $\F_p$-basis $(e_j)$ of $\F_P$, by generation and dimension. Modulo the square of the reduced augmentation ideal the map $x\mapsto\delta_x-\delta_0$ is additive. The linear functional taking its value at $x$ to $\operatorname{Tr}_{\F_P/\F_p}(bx)$ takes $Y_i$ to
+for an $\F_p$-basis $(e_j)$ of $\F_P$, by generation and dimension. The monomials in the $X_j$ with exponents below $p$ give the Jennings basis~\cite{Jen41} for this elementary abelian group. We change generators to diagonalize the action of $\F_P^\times$.
+
+Modulo the square of the reduced augmentation ideal the map $x\mapsto\delta_x-\delta_0$ is additive. The linear functional taking its value at $x$ to $\operatorname{Tr}_{\F_P/\F_p}(bx)$ takes $Y_i$ to
 \[
       \sum_{r<k} b^{p^r}\sum_{x\ne0} x^{p^r-p^i}=-b^{p^i}.
 \]
@@ -727,7 +750,7 @@ We shall use a simple consequence of symmetry. Let a lattice $\Gamma$ admit an o
 \end{equation}
 Indeed $H_\Gamma$ is submodular. Extend a basis of the common section for $S\cap S'$ to bases of the two sections. Their union generates a sublattice of the section for $S\cup S'$, and after projection off the common space the two added families are orthogonal. Comparing covolumes gives
 $H_\Gamma(S)+H_\Gamma(S')\ge H_\Gamma(S\cup S')+H_\Gamma(S\cap S')$.
-Order the summands and let $d_i$ be the increments of $H_\Gamma$ along the initial segments. Submodularity gives $H_\Gamma(S)\ge\sum_{i\in S}d_i$ by adding the elements of $S$ in order. Averaging over the induced permutation group proves \eqref{eq:transitive}.
+For $S\ne\varnothing$, its translates cover each index equally often, so \eqref{eq:transitive} is a case of the fractional partition inequality for submodular functions~\cite{MT10}. To see this directly, order the summands and let $d_i$ be the increments of $H_\Gamma$ along the initial segments. Submodularity gives $H_\Gamma(S)\ge\sum_{i\in S}d_i$ by adding the elements of $S$ in order. Averaging over the induced permutation group proves \eqref{eq:transitive}.
 
 \begin{proof}[Proof of \Cref{prop:ideal}]
 Use \Cref{lem:quotient} in $a=\lceil v/(km)\rceil$ disjoint groups of $k$ copies of $Z_0$. This is possible since $ka/u\le2\beta+k/u\le3\beta$. Replace each group by $\mathcal J$ to form $Z_*$ and retain $v/k$ factors of the quotient maps, extending by zero on the unchanged copies. This gives the surjection $\psi$ of \eqref{eq:graph}. Write
@@ -1081,7 +1104,27 @@ The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial directi
 
 \begingroup
 \small
-\begin{thebibliography}{GGS26}
+\begin{thebibliography}{BBLM05}
+
+\bibitem[Bal92]{Bal92}
+Keith Ball.
+\newblock A lower bound for the optimal density of lattice packings.
+\newblock \emph{International Mathematics Research Notices}, 1992(10):217--221, 1992.
+
+\bibitem[BBLM05]{BBLM05}
+St\'ephane Boucheron, Olivier Bousquet, G\'abor Lugosi, and Pascal Massart.
+\newblock Moment inequalities for functions of independent random variables.
+\newblock \emph{Annals of Probability}, 33(2):514--560, 2005.
+
+\bibitem[DR47]{DR47}
+H.~Davenport and C.~A. Rogers.
+\newblock Hlawka's theorem in the geometry of numbers.
+\newblock \emph{Duke Mathematical Journal}, 14(2):367--375, 1947.
+
+\bibitem[GZ07]{GZ07}
+Philippe Gaborit and Gilles Z\'emor.
+\newblock On the construction of dense lattices with a given automorphisms group.
+\newblock \emph{Annales de l'Institut Fourier}, 57(4):1051--1062, 2007.
 
 \bibitem[GGS26]{GGS26}
 Nihar Gargava, Matthias Gr\"obner, and Michael Simkin.
@@ -1093,15 +1136,70 @@ Edmund Hlawka.
 \newblock Zur {G}eometrie der {Z}ahlen.
 \newblock \emph{Mathematische Zeitschrift}, 49:285--312, 1943.
 
+\bibitem[HKK18]{HKK18}
+Thomas Honold, Michael Kiermaier, and Sascha Kurz.
+\newblock Partial spreads and vector space partitions.
+\newblock In \emph{Network Coding and Subspace Designs}, pages 131--170. Springer, Cham, 2018.
+
+\bibitem[Jen41]{Jen41}
+S.~A. Jennings.
+\newblock The structure of the group ring of a $p$-group over a modular field.
+\newblock \emph{Transactions of the American Mathematical Society}, 50(1):175--185, 1941.
+
 \bibitem[Kla26]{Kla26}
 Boaz Klartag.
 \newblock Lattice packing of spheres in high dimensions using a stochastically evolving ellipsoid.
 \newblock \emph{Inventiones Mathematicae}, 244(3):1251--1279, 2026.
 
+\bibitem[Loe97]{Loe97}
+Hans-Andrea Loeliger.
+\newblock Averaging bounds for lattices and linear codes.
+\newblock \emph{IEEE Transactions on Information Theory}, 43(6):1767--1773, 1997.
+
+\bibitem[MT10]{MT10}
+Mokshay Madiman and Prasad Tetali.
+\newblock Information inequalities for joint distributions, with interpretations and applications.
+\newblock \emph{IEEE Transactions on Information Theory}, 56(6):2699--2713, 2010.
+
+\bibitem[McM84]{McM84}
+Peter McMullen.
+\newblock Determinants of lattices induced by rational subspaces.
+\newblock \emph{Bulletin of the London Mathematical Society}, 16(3):275--277, 1984.
+
+\bibitem[Min05]{Min05}
+Hermann Minkowski.
+\newblock Diskontinuit\"atsbereich f\"ur arithmetische \"Aquivalenz.
+\newblock \emph{Journal f\"ur die reine und angewandte Mathematik}, 129:220--274, 1905.
+
+\bibitem[Mou17]{Mou17}
+Philippe Moustrou.
+\newblock On the density of cyclotomic lattices constructed from codes.
+\newblock \emph{International Journal of Number Theory}, 13(5):1261--1274, 2017.
+
+\bibitem[PW50]{PW50}
+Sam Perlis and Gordon~L. Walker.
+\newblock Abelian group algebras of finite order.
+\newblock \emph{Transactions of the American Mathematical Society}, 68(3):420--426, 1950.
+
 \bibitem[Rog47]{Rog47}
 C.~A. Rogers.
 \newblock Existence theorems in the geometry of numbers.
 \newblock \emph{Annals of Mathematics}, 48(4):994--1002, 1947.
+
+\bibitem[Sie45]{Sie45}
+Carl Ludwig Siegel.
+\newblock A mean value theorem in geometry of numbers.
+\newblock \emph{Annals of Mathematics}, 46(2):340--347, 1945.
+
+\bibitem[Sta89]{Sta89}
+Richard~P. Stanley.
+\newblock Log-concave and unimodal sequences in algebra, combinatorics, and geometry.
+\newblock \emph{Annals of the New York Academy of Sciences}, 576:500--535, 1989.
+
+\bibitem[Van11]{Van11}
+Stephanie Vance.
+\newblock Improved sphere packing lower bounds from Hurwitz lattices.
+\newblock \emph{Advances in Mathematics}, 227(5):2144--2156, 2011.
 
 \bibitem[Ven13]{Ven13}
 Akshay Venkatesh.
