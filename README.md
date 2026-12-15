@@ -1,4 +1,4 @@
-# Open math problems
+# Wikipedia Open Math Problem LLM Experiment
 
 [![Lean](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/actions/workflows/lean.yml/badge.svg)](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/actions/workflows/lean.yml)
 
