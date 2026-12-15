@@ -10,611 +10,341 @@
 \usepackage{cite}
 \usepackage{tikz}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage{enumitem}
 \usepackage{thm-restate}
+\widowpenalty=10000
+\clubpenalty=10000
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{plain}
 
 \Crefname{theorem}{Theorem}{Theorems}
 \Crefname{lemma}{Lemma}{Lemmas}
 \Crefname{proposition}{Proposition}{Propositions}
-\Crefname{corollary}{Corollary}{Corollaries}
-\Crefname{remark}{Remark}{Remarks}
 \Crefname{section}{Section}{Sections}
-\Crefname{subsection}{Section}{Sections}
 \Crefname{figure}{Figure}{Figures}
-\Crefname{definition}{Definition}{Definitions}
 \numberwithin{equation}{section}
 
 \newcommand{\covol}{\operatorname{covol}}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\erfc}{\operatorname{erfc}}
-\newcommand{\red}{\operatorname{red}}
-\newcommand{\ord}{\operatorname{ord}}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\R}{\mathbb R}
-\newcommand{\CC}{\mathbb C}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
-\newcommand{\HS}{\mathrm{HS}}
 \newcommand{\op}{\mathrm{op}}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cB}{\mathcal B}
 \newcommand{\cO}{\mathcal O}
-\newcommand{\cH}{\mathcal H}
 \newcommand{\fm}{\mathfrak m}
 \newcommand{\fp}{\mathfrak p}
 \newcommand{\T}{\mathsf T}
-\newcommand{\bzero}{\mathbf 0}
 
-\title{Lattice sphere packings in high dimensions:\\
-a lower bound of $d^{3-o(1)}2^{-d}$}
-\author{Alex Gu\thanks{%
-University of Chicago,
-Chicago, IL, USA.
-Email: \texttt{phoenix1203@uchicago.edu}.}
-}
+\title{Lattice sphere packings of density $d^{3-o(1)}2^{-d}$\\ in high dimensions}
+\author{Qiyuan(Alex) Gu\thanks{University of Chicago, Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
+
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We prove that in every sufficiently large dimension $d$ there is a lattice sphere packing of density at least $d^{3-o(1)}2^{-d}$, improving the lower bound of order $d^2\log\log d\,2^{-d}$ due to Gargava, Gr\"obner and Simkin. We construct lattices with an abelian group of symmetries of order $d^{1-o(1)}$ and a space of invariant quadratic forms of dimension $d^{2-o(1)}$. The group identifies constraints imposed by lattice points in the same orbit, while the invariant forms give us room to deform an ellipsoid. To make both large, we prescribe the multiplicities of the rational representations of the group and glue the corresponding lattices separately at each prime.
+We prove that in every sufficiently large dimension $d$ there is a lattice sphere packing of density at least
+$d^3 2^{-d}\exp\big(-C(\log d)^{2/3}(\log\log d)^{1/3}\big)$, where $C=3(169\pi/336)^{1/3}$. The previous lower bound of Gargava, Gr\"obner and Simkin was of order $d^2\log\log d\,2^{-d}$.
+We construct lattices admitting an abelian group of order $d^{1-o(1)}$ whose fixed space has dimension $d^{1-o(1)}$. The quadratic forms on the fixed space alone give $d^{2-o(1)}$ parameters for deforming an ellipsoid. To control the lattice points with small orbits we give simultaneous lower bounds for the covolumes of the sections by sums of rational isotypic components.
 \end{abstract}
 
 \section{Introduction}
 
-A lattice sphere packing in $\R^d$ is a packing of congruent balls whose centres form a lattice. Write $\Delta_d^L$ for the supremum of the densities of lattice sphere packings in $\R^d$ and $\Delta_d$ for the supremum of the upper densities of arbitrary sphere packings, so that $\Delta_d\ge\Delta_d^L$. If $\kappa_d$ denotes the volume of the unit ball and $\lambda_1(\Lambda)$ the length of a shortest nonzero vector of a lattice $\Lambda$, then
+How large a ball centred at the origin can avoid all nonzero points of a lattice of determinant one? If its radius is $r$, the balls of radius $r/2$ about all the lattice points have disjoint interiors. Thus, writing $\kappa_d$ for the volume of the unit ball in $\R^d$, the lattice packing density $\Delta_d^L$ satisfies
 \[
-  2^d\Delta_d^L
-    =\sup_{\Lambda}\frac{\kappa_d\,\lambda_1(\Lambda)^d}{\covol(\Lambda)}.
+  2^d\Delta_d^L=\sup_\Lambda
+   \frac{\kappa_d\lambda_1(\Lambda)^d}{\covol(\Lambda)},
 \]
-Equivalently, $2^d\Delta_d^L$ is the supremum of the volumes of origin-centred balls whose interiors contain no other point of a lattice of covolume one.
+where $\lambda_1(\Lambda)$ is the length of a shortest nonzero vector and the supremum is over full rank lattices. We write $\Delta_d$ for the supremum of the upper densities of arbitrary packings of congruent balls in $\R^d$.
 
-The Minkowski--Hlawka theorem~\cite{Hla43} gives $\Delta_d^L\ge2\zeta(d)\,2^{-d}$. Rogers~\cite{Rog47} proved a lower bound of order $d\,2^{-d}$. After several improvements of the constant factor, Venkatesh~\cite{Ven13} proved that $\Delta_d^L\ge65963\,d\,2^{-d}$ for all sufficiently large $d$, and, using lattices with the symmetries of cyclotomic fields, he obtained a lower bound of order $d\log\log d\,2^{-d}$ for infinitely many $d$. Klartag~\cite{Kla26} proved a lower bound of order $d^2\,2^{-d}$ by deforming a ball into an ellipsoid which contains no nonzero lattice point in its interior. Gargava, Gr\"obner and Simkin~\cite[Theorem~1.1]{GGS26} obtained a further factor of $\log\log d$ by imposing cyclic symmetry on the deformation. Their bound, of order $d^2\log\log d\,2^{-d}$, was the best known lower bound for $\Delta_d^L$, and also for $\Delta_d$.
+The Minkowski--Hlawka theorem~\cite{Hla43} gives $2^d\Delta_d^L\ge 2\zeta(d)$. Rogers~\cite{Rog47} obtained a bound of order $d$ for this quantity. Venkatesh~\cite{Ven13} proved that $2^d\Delta_d^L\ge65963d$ for all sufficiently large $d$ and that a bound of order $d\log\log d$ holds in infinitely many dimensions. In the latter result the lattice admits a group of roots of unity as symmetries. A single short vector then implies the presence of many short vectors of the same length.
 
-We prove the following bound. Here and throughout, logarithms are natural.
+A different way of increasing the volume is to vary the shape of the ball. One can use any origin-centred ellipsoid in place of the ball, since a linear change of variables takes the ellipsoid to a ball and preserves packing density. Klartag~\cite{Kla26} used a stochastic deformation of the ellipsoid to obtain a lower bound of order $d^2$ for $2^d\Delta_d^L$. Gargava, Gr\"obner and Simkin~\cite[Theorem~1.1]{GGS26} combined deformation with cyclic symmetry and obtained a bound of order $d^2\log\log d$ in all sufficiently large dimensions.
 
-\begin{theorem}\label{thm:main}
-Let $T=\log d$, $H=\log T$ and $C_*=3(169\pi/336)^{1/3}\approx3.49425$. For every sufficiently large integer $d$,
+All logarithms in the following theorem and throughout the paper are natural.
+
+\begin{restatable}{theorem}{packing}\label{thm:main}
+Put $T=\log d$, $H=\log T$ and $C_*=3(169\pi/336)^{1/3}$. For every sufficiently large integer $d$,
 \[
-  \Delta_d\ge\Delta_d^L\ge
-  2^{-d}d^3\exp\!\left(-C_*T^{2/3}H^{1/3}\,\Xi(H)\right),
+ \Delta_d\ge\Delta_d^L\ge
+  2^{-d}d^3\exp\!\left(-C_* T^{2/3}H^{1/3}\,\Xi(H)\right),
 \]
 where
 \[
-  \Xi(H)=1-\frac{76}{273}\frac{\log H}{H}
-           +\frac{32}{91}\frac{\log\log H}{H}
-           +O\left(\frac1H\right).
+ \Xi(H)=1-\frac{76}{273}\frac{\log H}{H}
+            +\frac{32}{91}\frac{\log\log H}{H}
+            +O\!\left(\frac1H\right).
 \]
-\end{theorem}
+\end{restatable}
 
-In particular, we may replace $\Xi(H)$ by $1$ for large $H$. For every $\varepsilon>0$ this gives $\Delta_d^L\ge d^{3-\varepsilon}2^{-d}$ in all sufficiently large dimensions. Thus the exponent of $d$ in the lower bounds for $\Delta_d^L$ and $\Delta_d$ increases from $2$ to $3-o(1)$.
+In particular $\Xi(H)$ may be replaced by $1$ for large $H$. For each $\varepsilon>0$ the bound exceeds $2^{-d}d^{3-\varepsilon}$ in all sufficiently large dimensions.
 
-We now describe the proof. Suppose that a lattice is invariant under a finite group $G$ of orthogonal transformations. In searching for a large ellipsoid with no nonzero lattice point in its interior, we may restrict the defining quadratic form to be $G$-invariant. Every orbit of lattice points then imposes just one constraint on the form, but we have fewer coefficients to vary. Write $M=|G|$, assume that $M$ is odd, and let $q$ be the dimension of the space of $G$-invariant quadratic forms of trace zero. A nonzero vector with trivial stabilizer gives rise to $2M$ points under the action of $G$ and change of sign. We let the traceless part of the form perform a Brownian motion in the space of invariant forms, and whenever the boundary of the ellipsoid reaches a lattice point, we keep this point on the boundary for the rest of the motion. In \Cref{prop:density} we show that this gives
-\begin{equation}\label{eq:outline}
-   2^d\Delta_d^L \ \ge\ (1-o(1))\,\frac{qM}{e},
+There is a difficulty in making use of a large group of symmetries. Each orbit imposes just one condition on an invariant ellipsoid, but requiring invariance can greatly reduce the number of ellipsoids available. Consider, for example, an abelian group $G$ of odd order $M$ acting by translations on the coordinates of $\R^G$. The matrix of an invariant quadratic form has entries $a_{x-y}$ with $a_z=a_{-z}$. Hence there are only $(M+1)/2$ independent entries, compared with $M(M+1)/2$ for an arbitrary form.
+
+Now adjoin a space of dimension $m$ on which $G$ acts trivially. Already the forms on this space give $m(m+1)/2$ parameters. There is a price for this increase. Every lattice vector in the new space is fixed by $G$, and even one short vector there can prevent a deformation in many of the new directions. In an orthogonal sum of two unimodular lattices the problem is particularly apparent. If both summands have dimension $m$, a ball of volume one in dimension $2m$ cuts out a ball of volume
+\[
+        \frac{\kappa_m}{\sqrt{\kappa_{2m}}}
+             =2^{m/2+O(\log m)}
+\]
+in each summand. We shall give the lattice a large covolume in \emph{both} summands while keeping its determinant one.
+
+More generally let $G$ act faithfully by linear isometries of a lattice $\Lambda$ of covolume one. Write $\R^d=\bigoplus_{i\in\mathcal I}V_i$ for its rational isotypic decomposition, extended to $\R$. For $S\subseteq\mathcal I$ put $V_S=\bigoplus_{i\in S}V_i$ and $d_S=\dim V_S$. The preceding volume comparison suggests subtracting $d_S\log(d/d_S)$ from twice the logarithm of the covolume of $\Lambda\cap V_S$. The following result makes this precise. Write
+\[
+   Q_0=\{X\in\R^{d\times d}: X=X^\T,\ \tr X=0,\          Xg=gX\ \text{for every }g\in G\},\qquad q=\dim Q_0.
+\]
+
+\begin{restatable}{theorem}{symmetricpacking}\label{thm:sym}
+Let $G$ be an abelian group of odd order $M<d$ acting faithfully by linear isometries on a unimodular lattice $\Lambda\subset\R^d$. Suppose that every rational irreducible constituent of $\Q\Lambda$ occurs with multiplicity at least two. Suppose, as $d\to\infty$, that $M=d^{1-o(1)}$, $q=d^{2-o(1)}$, and that for some $\tau_d$ with $\tau_d/\log d\to\infty$,
+\begin{equation}\label{eq:criterion}
+ 2\log\covol(\Lambda\cap V_S)\ \ge\
+ d_S\log\frac{d}{d_S}+\tau_d\min\{|S|,|\mathcal I\setminus S|\}
 \end{equation}
-if the lattice is chosen from a random family of $G$-invariant lattices which satisfies a mean value formula, and if the vectors with nontrivial stabilizer lie in proper sums of rational isotypic components which meet the lattice in sections of large covolume.
-
-The problem is to make $M$ and $q$ large simultaneously. For example, the regular representation of an abelian group has dimension $M$ but every complex character occurs just once. At the other extreme, adjoining a large subspace on which the group acts trivially produces many invariant quadratic forms, but every lattice point in this subspace has a small orbit. We use groups of order $d^{1-o(1)}$ with a fixed subspace of dimension $d^{1-o(1)}$. The forms on this subspace alone give $q=d^{2-o(1)}$. To control the points with small orbits we make the lattice induced on the fixed subspace very sparse. We must do the same on every proper sum of rational isotypic components. This is the main difficulty of the construction.
-
-Our group is $G=\prod_{j=1}^n\F_{p_j}^{k_j}$, where the primes $p_j$ are of size $(\log d)^{2/3+o(1)}$, their number $n$ is of order $(\log d/\log\log d)^{2/3}$, and $\log M=\log d-O\big((\log d)^{1/3}(\log\log d)^{2/3}\big)$. A rational irreducible representation of $G$ is determined by choosing, for every $j$, either the trivial character of $\F_{p_j}^{k_j}$ or a line through the origin of its dual. We give it a multiplicity $u_I$ which depends only on the set $I$ of the indices $j$ at which the trivial character is chosen. For $|I|\ge2$ the logarithm of $u_I$ is approximately $\sum_{j\in I}k_j\log p_j-F_{|I|}L$, where $L$ is approximately $\log p_j$ for every $j$, and $F_1<F_2<\dots<F_n$ are parameters. The trivial representation then has multiplicity about $d\,e^{-F_nL}$, so that $q\ge d^2e^{-2F_nL-O(1)}$. We have to keep $F_n$ small while every proper sum of rational isotypic components meets the lattice in a section of large covolume.
-
-Fix $j$ and the choices at all other indices. The components obtained by varying the choice at $j$ consist of copies of the nontrivial part of the regular representation of $A_j=\F_{p_j}^{k_j}$ and of copies of its trivial representation. At $p_j$ we join the lattice on which $A_j$ acts trivially to lattices on which it acts by translations. In one construction we partition the nonzero characters of $A_j$ into the sets of nonzero vectors of subspaces, and attach a summand with trivial action to each of several such subspaces. In another we use the augmentation ideal of a group ring. Multiplication in a suitable basis of this ideal is governed by carries in base $p_j$. This allows us to produce many quotients with trivial action at once. The choice between the two constructions depends on how many of the other prime factors act trivially. The lattices obtained at the different primes are put together by prescribing the lattice separately at each prime. The logarithm of the covolume of a section of the resulting lattice is then a sum of contributions of the individual primes, and an entropy inequality for product measures reduces the required lower bound to estimates at a single prime.
-
-To obtain lattices in every sufficiently large dimension we combine copies of the lattices constructed for the products of the first $b$ factors of $G$, $1\le b\le n$. The random lattices are obtained by reducing the components of this lattice modulo prime ideals of rings of cyclotomic integers. The size of $F_n$ is determined by the increments $F_l-F_{l-1}$, which must be large enough to provide the quotients required at each prime. For small $l$ we have $F_l\approx\frac{\sqrt\pi}2K\sqrt l$, where $K$ is a parameter. For larger $l$ the orders of the quotients have to be rounded to integers, and we control the resulting recursion by an almost conserved quantity. This gives $F_n=(3+\lambda_*)n+\pi K^2/(16(2-\lambda_*))+O(n/L)$ for a parameter $\lambda_*\to\frac14$, and the choice of the ratio of $n$ and $K^2$ gives the constant $C_*$ in \Cref{thm:main}.
-
-The paper is organized as follows. \Cref{sec:prelim} contains notation, facts about sections of lattices, a lemma which prescribes a lattice separately at finitely many primes, and two inequalities for product measures. In \Cref{sec:structure} we state \Cref{prop:density,prop:construction} and deduce \Cref{thm:main} from them. \Cref{prop:density} is proved in \Cref{sec:ellipsoid}. In \Cref{sec:params} we choose the group and the multiplicities, and we state \Cref{prop:Lambda}, which provides lattices whose sections have large covolume. \Cref{sec:average,sec:Fn} deduce \Cref{prop:construction} from \Cref{prop:Lambda}. In \Cref{sec:average} we construct the lattices in dimension $d$ and the random lattices, and in \Cref{sec:Fn} we determine $F_n$. The rest of the paper proves \Cref{prop:Lambda}. \Cref{sec:regular,sec:digits} contain the two local constructions, \Cref{sec:local} constructs the lattice at a single prime, and \Cref{sec:sections} puts these lattices together.
-
-\section{Preliminaries}\label{sec:prelim}
-
-For real symmetric matrices we use the inner product $\langle X,Y\rangle=\tr(XY)$, the associated Hilbert--Schmidt norm $\|\cdot\|_\HS$, and the operator norm $\|\cdot\|_\op$, and $x^\T$ denotes the transpose. We write $\kappa_j$ for the volume of the unit ball of $\R^j$. Unless another limit is specified, the asymptotic notation refers to $d\to\infty$.
-
-\subsection{Lattices and their sections}\label{sec:lattices}
-
-A lattice $\Lambda$ in a Euclidean space $V$ is a discrete subgroup spanning $V$. Its covolume is the square root of the Gram determinant of any basis. If $\Lambda\cap U$ spans a subspace $U$, we call it a \emph{section} of $\Lambda$. The zero lattice has covolume one. We use $0\log(C/0)=0$ for $C>0$, by continuity.
-
-We shall use the following elementary facts.
-\begin{enumerate}[label=(L\arabic*)]
-\item\label{L:index} For lattices $\Gamma'\subseteq\Gamma$ in $V$, $\covol(\Gamma')=[\Gamma:\Gamma']\covol(\Gamma)$.
-\item\label{L:proj} Let $V=U\oplus U^\perp$ and let $\pi$ be the orthogonal projection onto $U$. If $\Gamma$ is a lattice in $V$ such that $\Gamma\cap U^\perp$ has full rank in $U^\perp$, then $\pi(\Gamma)$ is a lattice in $U$ and $\covol(\Gamma)=\covol(\Gamma\cap U^\perp)\covol(\pi(\Gamma))$. (Take a basis of $\Gamma\cap U^\perp$ and lift a basis of $\pi(\Gamma)$.)
-\item\label{L:tensor} If $\Gamma_k$ is a lattice in $V_k$ for $k=1,\dots,K$, the $\Z$-span $\bigotimes_k\Gamma_k$ of the pure tensors is a lattice in the Euclidean tensor product $\bigotimes_kV_k$, and
+for every nonempty proper $S\subset\mathcal I$. Then
 \[
-\covol\Big(\bigotimes_k\Gamma_k\Big)=\prod_k\covol(\Gamma_k)^{\prod_{k'\ne k}\dim V_{k'}},
+             2^d\Delta_d^L\ \ge\ (1-o(1))\,\frac{Mq}{e}.
 \]
-because the Gram matrix of the product basis is the Kronecker product of the Gram matrices. Moreover, if $U\subseteq V_1$ is a subspace, then $(\Gamma_1\otimes\Gamma_2)\cap(U\otimes V_2)=(\Gamma_1\cap U)\otimes\Gamma_2$. Indeed, writing an element as $\sum_k\gamma_k\otimes e_k$ in a basis $(e_k)$ of $\Gamma_2$, it lies in $U\otimes V_2$ if and only if every $\gamma_k$ lies in $U$.
-\end{enumerate}
+\end{restatable}
 
-The next observation will allow us to compare a section with the whole lattice when a group acts transitively on the summands.
+The two factors in this bound have different origins. Counting by orbits under $G$ and change of sign divides the contribution of vectors of full support by $2M$. Each contact removes at most one of the $q$ independent directions of motion. We prove \Cref{thm:sym} in \Cref{sec:average,sec:motion}.
 
-\begin{lemma}\label{lem:submod}
-Let $V=\bigoplus_{x\in X}V_x$ be an orthogonal decomposition of a Euclidean space over a finite set $X$, let $\Gamma$ be a lattice in $V$ such that $\Gamma\cap V_S$ has full rank in $V_S=\bigoplus_{x\in S}V_x$ for every $S\subseteq X$, and put $\mathcal H(S)=2\log\covol(\Gamma\cap V_S)$. Then $\mathcal H(S)+\mathcal H(S')\ge\mathcal H(S\cup S')+\mathcal H(S\cap S')$ for all $S,S'\subseteq X$. If moreover a group of isometries of $V$ preserves $\Gamma$, permutes the spaces $V_x$, and acts transitively on $X$, then $\mathcal H(S)\ge\frac{|S|}{|X|}\mathcal H(X)$ for every $S\subseteq X$.
-\end{lemma}
+To prove \Cref{thm:main} we construct a lattice satisfying \eqref{eq:criterion} for which both $M$ and the dimension of the fixed space are $d^{1-o(1)}$. We use a product of elementary abelian groups of distinct prime exponents. The crucial freedom is that one can change the multiplicity of a character when one factor acts trivially, and make the change depend on \emph{which other factors} already act trivially. We show in \Cref{sec:product} how to use this freedom to bound all the section covolumes at once. The local constructions in \Cref{sec:regular,sec:quotient} determine how large the successive increases in multiplicity can be. Their effect on the dimension of the fixed space will give the constant in \Cref{thm:main}.
 
-\begin{proof}
-Extend a basis of $\Gamma\cap V_{S\cap S'}$ to bases of $\Gamma\cap V_S$ and of $\Gamma\cap V_{S'}$. All these vectors together span a full-rank sublattice of $\Gamma\cap V_{S\cup S'}$, whose covolume is at least $\covol(\Gamma\cap V_{S\cup S'})$ by~\ref{L:index}. Projecting orthogonally to the complement of $V_{S\cap S'}$, the added vectors from $S$ fall into $V_{S\setminus S'}$ and those from $S'$ into $V_{S'\setminus S}$, which are orthogonal. Hence that covolume equals $\covol(\Gamma\cap V_{S\cap S'})$ times the product of the covolumes of the two projected families, which are $\covol(\Gamma\cap V_S)/\covol(\Gamma\cap V_{S\cap S'})$ and $\covol(\Gamma\cap V_{S'})/\covol(\Gamma\cap V_{S\cap S'})$. This is the first claim.
+\section{Lattice sections and averaging}\label{sec:average}
 
-For the second, order $X=\{x_1,\dots,x_N\}$ and put $\Delta_i=\mathcal H(\{x_1,\dots,x_i\})-\mathcal H(\{x_1,\dots,x_{i-1}\})$, so $\sum_i\Delta_i=\mathcal H(X)$ since $\mathcal H(\varnothing)=0$. Adding the elements of $S$ in this order, submodularity shows that each addition increases $\mathcal H$ by at least the corresponding $\Delta_i$. Hence $\mathcal H(S)\ge\sum_{x_i\in S}\Delta_i$. The group preserves $\mathcal H$, and averaging over the images $gS$, each $x_i$ lies in $gS$ with probability $|S|/|X|$.
-\end{proof}
-
-\subsection{Prescribing a lattice at finitely many primes}\label{sec:patch}
-
-For a prime $\ell$ write $\Z_{(\ell)}$ for the rationals with denominator prime to $\ell$, and $\ord_\ell$ for the valuation normalized by $\ord_\ell(\ell)=1$. Two lattices $\Gamma_1,\Gamma_2$ in $V$ are commensurable if $\Gamma_1\cap\Gamma_2$ has finite index in both. Then $\covol(\Gamma_1)/\covol(\Gamma_2)=[\Gamma_2:\Gamma_1\cap\Gamma_2]/[\Gamma_1:\Gamma_1\cap\Gamma_2]$ is a positive rational number. For a prime $\ell$ and a lattice $\Gamma$ write $\Gamma_{(\ell)}=\Z_{(\ell)}\Gamma$.
-
-\begin{enumerate}[label=(L\arabic*),start=4]
-\item\label{L:local} Let $\Gamma,\Gamma_1,\Gamma_2$ be lattices in $V$ with $\Gamma_1,\Gamma_2$ commensurable, and let $\ell$ be a prime. Then $\Gamma=\bigcap_{\ell'}\Gamma_{(\ell')}$, where $\ell'$ runs over all primes. We have $(\Gamma\cap U)_{(\ell)}=\Gamma_{(\ell)}\cap U$ for every subspace $U$. We have $(\Gamma_1\cap\Gamma_2)_{(\ell)}=\Gamma_{1(\ell)}\cap\Gamma_{2(\ell)}$, and $\ord_\ell\big(\covol(\Gamma_1)/\covol(\Gamma_2)\big)$ depends only on $\Gamma_{1(\ell)}$ and $\Gamma_{2(\ell)}$. In particular it vanishes if $\Gamma_{1(\ell)}=\Gamma_{2(\ell)}$.
-\end{enumerate}
-
-Indeed, if $x\in\bigcap_{\ell'}\Gamma_{(\ell')}$, then for every $\ell'$ some integer prime to $\ell'$ maps $x$ into $\Gamma$, so the order of $x$ in $\Q\Gamma/\Gamma$ is $1$. If $x\in\Gamma_{(\ell)}\cap U$ then $cx\in\Gamma\cap U$ for some integer $c$ prime to $\ell$, and similarly for intersections. Finally, for lattices $\Gamma'\subseteq\Gamma''$ of finite index, $\ell^{\ord_\ell[\Gamma'':\Gamma']}=|\Gamma''_{(\ell)}/\Gamma'_{(\ell)}|$, and we apply this to $\Gamma_1\cap\Gamma_2$ inside $\Gamma_1$ and inside $\Gamma_2$.
-
-\begin{lemma}\label{lem:patch}
-Let $R$ be a lattice in $V$, let $p_1,\dots,p_m$ be distinct primes, let $e_1,\dots,e_m\ge1$ be integers, $B_*=\prod_jp_j^{e_j}$, and let $R^{(1)},\dots,R^{(m)}$ be lattices with $p_j^{e_j}R\subseteq R^{(j)}\subseteq p_j^{-e_j}R$. Put $B_j=B_*/p_j^{e_j}$ and
+We recall the description of the rational summands for a finite abelian group. Let $G$ preserve a lattice $\Lambda$ in $\R^d$ and act orthogonally. A complex character $\chi$ has values in a cyclotomic field $K=\Q(\chi(G))$. Multiplication by these values defines a rational representation on $K$. It is irreducible since their rational span is $K$. Its complex characters are the conjugates of $\chi$, each occurring once. Conversely, decomposing the regular representation in this way accounts for every character, and hence for every rational irreducible representation. In particular
 \[
-\Lambda=\{x\in B_*^{-1}R:\ B_j\,x\in R^{(j)}\text{ for }j=1,\dots,m\}.
+ \Q\Lambda=\bigoplus_{i\in\mathcal I} K_i^{r_i},
+ \qquad g(x_i)_i=(\chi_i(g)x_i)_i,
 \]
-Then $\Lambda$ is a lattice with $B_*R\subseteq\Lambda\subseteq B_*^{-1}R$, $\Lambda_{(p_j)}=R^{(j)}_{(p_j)}$ for every $j$, and $\Lambda_{(\ell)}=R_{(\ell)}$ for every prime $\ell\notin\{p_1,\dots,p_m\}$. Every linear map preserving $R$ and all $R^{(j)}$ preserves $\Lambda$.
-\end{lemma}
+where $\chi_i$ represents one orbit under Galois conjugation and $K_i=\Q(\chi_i(G))$. The corresponding real spaces $V_i$ are orthogonal, since distinct complex characters are orthogonal for an invariant Hermitian form. Set $a_i=[K_i:\Q]$, so $\dim V_i=a_ir_i$.
 
-\begin{proof}
-For $\ell\ne p_j$ we have $R^{(j)}_{(\ell)}=R_{(\ell)}$, because $p_j$ is a unit in $\Z_{(\ell)}$. Hence, by~\ref{L:local}, an element $y\in p_j^{-e_j}R$ lies in $R^{(j)}$ if and only if $y\in R^{(j)}_{(p_j)}$. Since $B_jx\in p_j^{-e_j}R$ for $x\in B_*^{-1}R$ and $B_j$ is a unit in $\Z_{(p_j)}$, we get $\Lambda=\{x\in B_*^{-1}R:x\in R^{(j)}_{(p_j)}\ \forall j\}$. Clearly $B_*R\subseteq\Lambda$, so $\Lambda$ is a lattice, and $\Lambda_{(\ell)}=R_{(\ell)}$ for $\ell\nmid B_*$. Also $\Lambda_{(p_j)}\subseteq R^{(j)}_{(p_j)}$.
+The \emph{support} of $v=\sum_i v_i$ is the set of indices for which $v_i\ne0$. If $\chi_i(g)\ne1$, multiplication by $\chi_i(g)-1$ is invertible even after extending scalars to $\R$. Consequently the stabilizer of $v$ in $G$ is $\bigcap_{i\in\supp v}\ker\chi_i$. In a faithful representation a vector of full support has trivial stabilizer. If $M$ is odd, its orbit under $G$ and change of sign has size $2M$, since no element of odd order takes a nonzero vector to its negative.
 
-Conversely, let $y\in R^{(j)}_{(p_j)}$, choose an integer $c$ prime to $p_j$ with $cy\in R^{(j)}\subseteq p_j^{-e_j}R$, and put $x=B_j^2c\,y$. Then $x\in p_j^{-e_j}R\subseteq B_*^{-1}R$, $x\in R^{(j)}_{(p_j)}$, and for $j'\ne j$ we have $x\in p_{j'}^{2e_{j'}}R_{(p_{j'})}\subseteq R^{(j')}_{(p_{j'})}$. Thus $x\in\Lambda$ and $y\in\Lambda_{(p_j)}$. The last assertion is clear from the definition.
-\end{proof}
+A section $\Lambda\cap V_S$ has full rank in $V_S$ by rationality. Write $D_S$ for its covolume in the induced metric, with $D_\varnothing=1$. The next lemma allows us to vary the lattice while preserving all these numbers.
 
-\subsection{Two inequalities for product measures}\label{sec:product}
-
-We recall two inequalities for product measures. The first bounds the entropy of an event by the sum of its conditional entropies in the individual coordinates.
-
-\begin{lemma}\label{lem:tensorization}
-Let $(\Omega_k,\mu_k)$, $k=1,\dots,K$, be finite probability spaces with $\mu_k(y)>0$ for all $y$, let $\mu=\bigotimes_k\mu_k$ on $\Omega=\prod_k\Omega_k$, and let $S\subseteq\Omega$ with $v=\mu(S)$. For $k$ and $x_{-k}\in\Omega_{-k}=\prod_{k'\ne k}\Omega_{k'}$ let $v_k(x_{-k})=\mu_k\{y\in\Omega_k:(y,x_{-k})\in S\}$. Then
-\begin{equation}\label{eq:tensorization}
-v\log\frac1v\ \le\ \sum_{k=1}^K\ \E_{x_{-k}}\Big[v_k(x_{-k})\log\frac1{v_k(x_{-k})}\Big],
-\end{equation}
-where $x_{-k}$ is distributed according to $\bigotimes_{k'\ne k}\mu_{k'}$.
-\end{lemma}
-
-\begin{proof}
-If $v=0$ there is nothing to prove. Otherwise let $\nu=\mu(\cdot\mid S)$. Its relative entropy with respect to $\mu$ is $D(\nu\|\mu)=\log(1/v)$. Let $x=(x_1,\dots,x_K)$ be distributed according to $\nu$. By the chain rule, and since $\mu$ is a product measure,
-\[
-D(\nu\|\mu)=\sum_{k=1}^K\E_\nu\Big[D\big(\nu(x_k\in\cdot\mid x_1,\dots,x_{k-1})\,\big\|\,\mu_k\big)\Big].
-\]
-The conditional law of $x_k$ given $x_1,\dots,x_{k-1}$ is the conditional expectation, given $x_1,\dots,x_{k-1}$, of its conditional law given $x_{-k}$, and $D(\cdot\|\mu_k)$ is convex. Hence the $k$-th term is at most $\E_\nu\big[D(\nu(x_k\in\cdot\mid x_{-k})\|\mu_k)\big]$. Given $x_{-k}$, the law of $x_k$ is $\mu_k$ conditioned on a set of measure $v_k(x_{-k})$, so this relative entropy equals $\log(1/v_k(x_{-k}))$. Finally, the law of $x_{-k}$ under $\nu$ has density $v_k(x_{-k})/v$ with respect to $\bigotimes_{k'\ne k}\mu_{k'}$. Multiplying by $v$ gives~\eqref{eq:tensorization}.
-\end{proof}
-
-We also use the Efron--Stein inequality in the following form. If $f$ is a real function on a finite product probability space $\Omega=\prod_k\Omega_k$, then $\operatorname{Var}f\le\sum_k\E\big[\operatorname{Var}(f\mid x_{-k})\big]$. Indeed, expanding $f$ in a tensor product orthonormal basis whose first element in each coordinate is the constant $1$, the variance is the sum of the squared coefficients of the nonconstant basis elements, and each of them occurs in the conditional variance given $x_{-k}$ for every coordinate $k$ in which the basis element is nonconstant.
-
-\section{Structure of the proof}\label{sec:structure}
-
-Let $G$ be a finite group of odd order $M<d$ acting orthogonally on $\R^d$. Write
-\[
-  Q_0=\{X\in\R^{d\times d}: X=X^\T,\ \tr X=0,\ gX=Xg\text{ for all }g\in G\},
-  \qquad q=\dim Q_0 .
-\]
-We write $|X|=\|X\|_\HS$ for $X\in Q_0$.
-
-Fix an orthogonal decomposition $\R^d=\bigoplus_{i\in\mathcal I} V_i$ into nonzero $G$-invariant subspaces. For $S\subseteq\mathcal I$ let $V_S=\bigoplus_{i\in S}V_i$ and $d_S=\dim V_S$. The \emph{support} of $v$ is the set of indices of its nonzero components.
-
-\begin{proposition}\label{prop:density}
-Suppose $M=d^{1-o(1)}$, $q=d^{2-o(1)}$ and every vector of full support has trivial stabilizer in $G$. Suppose further that for each sufficiently large $d$ there is a sequence of random $G$-invariant lattices $\Gamma_\ell$ of covolume $d\kappa_d$ with the following properties.
-\begin{enumerate}[label=(\roman*)]
-\item For every nonempty $S\subseteq\mathcal I$, the section $\Gamma_\ell\cap V_S$ has full rank in $V_S$ and fixed covolume $D_S$. For every bounded, compactly supported, Riemann integrable $F:V_S\to\R$,
+\begin{lemma}\label{lem:average}
+If $r_i\ge2$ for all $i$, there are random $G$-invariant lattices $\Gamma_\ell$ with $\covol(\Gamma_\ell\cap V_S)=D_S$ for all $S$ such that
 \begin{equation}\label{eq:average}
- \lim_{\ell\to\infty}\E\!
- \sum_{\substack{v\in\Gamma_\ell\\ \supp(v)=S}}F(v)=
- \frac{1}{D_S}\int_{V_S} F(v)\,dv .
+  \lim_{\ell\to\infty}\E\!
+    \sum_{\substack{v\in\Gamma_\ell\\ \supp v=S}} F(v)
+     =\frac1{D_S}\int_{V_S} F(v)\,dv
 \end{equation}
-\item The covolumes of the proper sections satisfy
+for every nonempty $S$ and every bounded, compactly supported Riemann integrable function $F$ on $V_S$.
+\end{lemma}
+
+\begin{proof}
+Let $\cO_i$ be the ring of integers of $K_i$. In the rational coordinates just described, $\Lambda$ is commensurable with $\Xi=\bigoplus_i\cO_i^{r_i}$. Choose a positive integer $m$ with $m\Xi\subseteq\Lambda\subseteq m^{-1}\Xi$. For each rational prime $\ell\nmid m$, choose a prime ideal $\fp_i$ over $\ell$ in each $\cO_i$ and let $\nu_i=|\cO_i/\fp_i|$. Reduction modulo $\fp_i$ is defined on $m^{-1}\cO_i$. The simultaneous reduction map
+\[
+  \Lambda\cap V_S\longrightarrow
+       \prod_{i\in S}(\cO_i/\fp_i)^{r_i}
+\]
+is onto, as is seen by restricting it to $m\Xi\cap V_S$.
+
+Independently in each factor choose a uniform hyperplane through zero. Let $\Lambda'$ consist of those lattice vectors whose reductions belong to the chosen hyperplanes. The action is by scalars on each factor, so $\Lambda'$ is $G$-invariant. In the section $V_S$ its index is $\prod_{i\in S}\nu_i$. Thus the map $D$ acting on $V_i$ by the scalar $\nu_i^{-1/(a_ir_i)}$ restores every section covolume, and we take $\Gamma_\ell=D\Lambda'$.
+
+For fixed $d$ and $v\in\Lambda$ suppose $v_i\ne0$ reduces to zero. A nonzero coordinate $\alpha$ of $mv_i$ lies in $\fp_i$, whence
+\[
+      \nu_i\le |N_{K_i/\Q}(\alpha)|\le C|v_i|^{a_i}.
+\]
+The last bound follows by taking the product over embeddings, with $C$ independent of $\ell$. Hence $|Dv|\gg\nu_i^{(1-1/r_i)/a_i}\to\infty$. Such a vector eventually contributes nothing to the sum in \eqref{eq:average}. All other vectors of support $S$ survive with probability
+\[
+  \prod_{i\in S}\frac{\nu_i^{r_i-1}-1}{\nu_i^{r_i}-1}
+           =(1+o_\ell(1))\prod_{i\in S}\nu_i^{-1}.
+\]
+The image under $D$ of a fundamental parallelepiped of $\Lambda\cap V_S$ has diameter tending to zero and volume $D_S\prod_{i\in S}\nu_i^{-1}$. The assertion now follows by Riemann summation, applied to $F$ multiplied by the indicator of full support in $V_S$. This changes $F$ only on a finite union of proper subspaces.
+\end{proof}
+
+In the proof of \Cref{thm:sym} we apply \Cref{lem:average} to $(d\kappa_d)^{1/d}\Lambda$. From now on $D_S$ denotes the section covolume after this dilation. Stirling's formula gives
+\[
+ \log\frac{\kappa_{d_S}}{D_S}
+ =\frac{d_S}2\log\frac d{d_S}-\log\covol(\Lambda\cap V_S)+O(\log d).
+\]
+Thus, by \eqref{eq:criterion},
 \begin{equation}\label{eq:small}
- \sum_{\varnothing\ne S\subsetneq\mathcal I}\frac{\kappa_{d_S}}{D_S}=o(d^{-2}).
+ \frac{\kappa_d}{D_{\mathcal I}}=\frac1d,\qquad
+ \sum_{\varnothing\ne S\subsetneq\mathcal I}\frac{\kappa_{d_S}}{D_S}
+       =o(d^{-2}).
 \end{equation}
-\end{enumerate}
-Then $2^d\Delta_d^L\ge (1-o(1))qM/e$.
-\end{proposition}
+Indeed for $h=\min(|S|,|\mathcal I\setminus S|)\ge1$ there are at most $2d^h$ such $S$, and each contributes at most $\exp(-h\tau_d/2+O(\log d))$. This also explains the term $d_S\log(d/d_S)$ in \eqref{eq:criterion}.
 
-For a ball of radius one, the right hand side of \eqref{eq:average} is $\kappa_{d_S}/D_S$. Vectors of full support contribute $1/d$ to the expected count in the limit. Counting their orbits divides this contribution by $2M$. By \eqref{eq:small}, even if we count the other vectors individually, their total remains negligible.
+\section{Empty ellipsoids with prescribed symmetries}\label{sec:motion}
 
-To state the second proposition recall $T=\log d$, $H=\log T$, and put
+The deformation of Klartag~\cite{Kla26} and its use with symmetries in~\cite{GGS26} suggest measuring the effect of a contact by the time for which it restricts the motion. We first give the estimate in the space $Q_0$, with the matrix inner product $\langle X,Y\rangle=\tr(XY)$ and norm $|X|$. For a standard normal random variable $\xi$ let
 \[
-   x_*=\left(\frac{2\pi}{91}\right)^{1/3},
-   \qquad A(t)=(3+t)x_*+\frac{\pi}{16(2-t)x_*^2}.
+    \phi_t(b)=\Prob\{\sqrt{2t}\,|\xi|\ge b\},\qquad
+    \Phi_s(b)=\int_0^s\phi_t(b)\,dt\qquad(b>0).
 \]
-
-\begin{proposition}\label{prop:construction}
-For every sufficiently large integer $d$ there is a group, decomposition and sequence of lattices satisfying the hypotheses of \Cref{prop:density}. For some
+Set
 \[
- L=\tfrac23 H+\tfrac13\log H+\log\log H+O(1),
- \qquad K=\frac{1}{x_*}\left(\frac TL\right)^{1/3},
- \qquad \lambda_*=\frac{1}{2L}\log\frac{K}{\log K},
+     s=\log(qdM),\qquad \varepsilon=40\sqrt{ds/q}.
 \]
-they satisfy
+Throughout this section $q$ and $M$ satisfy the hypotheses of \Cref{thm:sym}. In particular $s\sim4\log d$ and $s\varepsilon=o(1)$.
+
+\begin{lemma}\label{lem:motion}
+Let $C$ be the intersection of finitely many half-spaces $\langle\eta_i,x\rangle\le b_i$ in $Q_0$, with $|\eta_i|=1$ and $b_i>0$. There is an $x\in C$ such that
 \[
- \log\frac dM=O(KL),\qquad
- \log\frac{d^2}{q}\le 2T^{2/3}L^{1/3}\left(A(\lambda_*)+O(1/L)\right).
-\]
-\end{proposition}
-
-\begin{proof}[Proof of \Cref{thm:main}]
-By \Cref{prop:density,prop:construction},
-\begin{equation}\label{eq:loss}
- \log\frac{d^3}{2^d\Delta_d^L}
- \le 2T^{2/3}L^{1/3}\left(A(\lambda_*)+O(1/L)\right)+O(KL).
-\end{equation}
-Since $KL=O(T^{1/3}L^{2/3})=o(T^{2/3}H^{-2/3})$, the last term can be absorbed into the first error term. We have
-\begin{align*}
- L^{1/3}
-  &=\left(\frac{2H}3\right)^{1/3}
-     \left(1+\frac{\log H}{6H}+\frac{\log\log H}{2H}+O(1/H)\right),\\
- \lambda_*
-  &=\frac{H-\log L-3\log x_*-3\log\log K}{6L}\\
-  &=\frac14-\frac98\frac{\log H}H-\frac38\frac{\log\log H}H+O(1/H).
-\end{align*}
-Here we used $\log K=\frac13(H-\log L)-\log x_*$ and $\log\log K=\log H+O(1)$. Substituting $x_*^3=2\pi/91$ gives
-\[
- A(1/4)=\tfrac{39}{8}x_*,\qquad
- \frac{A'(1/4)}{A(1/4)}=\frac{36}{91},\qquad
- 2(2/3)^{1/3} A(1/4)=C_*.
-\]
-In the Taylor expansion of $A(\lambda_*)$ at $1/4$ the quadratic error is $o(1/H)$. After division by $C_*T^{2/3}H^{1/3}$, the right hand side of \eqref{eq:loss} becomes
-\[
-  1+\left(\frac16-\frac98\cdot\frac{36}{91}\right)\frac{\log H}{H}
-   +\left(\frac12-\frac38\cdot\frac{36}{91}\right)\frac{\log\log H}{H}
-   +O(1/H).
-\]
-These are the two coefficients in the theorem.
-\end{proof}
-
-\Cref{prop:density} is proved in \Cref{sec:ellipsoid}. The rest of the paper is devoted to the proof of \Cref{prop:construction}, which is completed in \Cref{sec:proofconstruction}.
-
-\section{Deforming the ellipsoid}\label{sec:ellipsoid}
-
-We prove \Cref{prop:density}. Write $N=2M$. Every vector of full support has $N$ distinct images under $G\times\{\pm1\}$. Indeed, the stabilizer in $G$ is trivial by hypothesis, and an element of odd order cannot send a nonzero vector to its negative.
-
-The deformation takes place in $Q_0$. We write $\Pi_0$ for the orthogonal projection from the space of symmetric matrices onto $Q_0$. The projection of a rank-one matrix gives the normal to a constraint on the deformation. We first estimate its length.
-
-\subsection{Projections of rank-one matrices}
-
-\begin{lemma}\label{lem:Pi0}
-For every unit vector $\omega\in\R^d$ and $g\in G$, $\Pi_0((g\omega)(g\omega)^\T)=\Pi_0(\omega\omega^\T)$ and
-\[
-\|\Pi_0(\omega\omega^\T)\|_\HS^2\ \ge\ \frac1M-\frac1d\ >\ 0 .
-\]
-Moreover $v^\T Hv=\langle H,\Pi_0(vv^\T)\rangle$ for $H\in Q_0$ and $v\in\R^d$.
-\end{lemma}
-
-\begin{proof}
-The map $\Pi(H)=\frac1M\sum_{g}gHg^\T$ is the orthogonal projection onto the space $Q$ of symmetric matrices commuting with $G$, since conjugation by orthogonal matrices is an isometry. As $I_d\in Q$ and $Q_0=Q\cap I_d^\perp$, we have $\Pi_0(H)=\Pi(H)-\frac{\tr H}dI_d$, which gives the invariance. The matrix $\Pi(\omega\omega^\T)$ is positive semidefinite with trace $1$ and rank at most $M$, so its squared norm is at least $1/M$, and $\|\Pi(\omega\omega^\T)-I_d/d\|_\HS^2=\|\Pi(\omega\omega^\T)\|_\HS^2-1/d$. We have $M<d$ by hypothesis. The last assertion holds because $v^\T Hv=\langle H,vv^\T\rangle$.
-\end{proof}
-
-Put
-\[
-s=\log\frac{qdN}2,\qquad \varepsilon_0=40\sqrt{\frac{ds}q},\qquad R=1+2\varepsilon_0 .
-\]
-By the hypotheses on $q$ and $M$, we have $s=(4+o(1))\log d$ and $\varepsilon_0=d^{-1/2+o(1)}$. In particular $s\varepsilon_0=o(1)$. For a unit vector $\omega$ put $\alpha(\omega)=\|\Pi_0(\omega\omega^\T)\|_\HS$. On the unit sphere of a $j$-dimensional subspace $V$ define
-\[
-Z_V(\omega)=\frac{j^2\alpha(\omega)^2}{2q}.
-\]
-
-\begin{lemma}\label{lem:Z}
-Let $V\subseteq\R^d$ be a subspace of dimension $j\ge1$ and let $\omega$ be uniformly distributed on the unit sphere of $V$. Then $\E Z_V\le1+d/(2q)$, and $\E e^{uZ_V}\le(1+o(1))e^u$ uniformly in $V$ and $0\le u\le2s$.
-\end{lemma}
-
-\begin{proof}
-Let $P_V$ be the orthogonal projection onto $V$ and $H_1,\dots,H_q$ an orthonormal basis of $Q_0$, so that $\alpha(\omega)^2=\sum_k(\omega^\T H_k\omega)^2$. For a standard Gaussian vector $g$ in $V$ and a symmetric $H$, $\E(g^\T Hg)^2=(\tr P_VH)^2+2\|P_VHP_V\|_\HS^2$. Writing $g=|g|\omega$ with $|g|$ independent of $\omega$ and $\E|g|^4=j(j+2)$, and summing over $k$, using $\sum_k\langle H_k,P_V\rangle^2\le\|P_V\|_\HS^2=j$ and $\sum_k\|P_VH_kP_V\|_\HS^2\le q$, we obtain
-\[
- \E\alpha^2\le\frac{j+2q}{j(j+2)},\qquad
- \E Z_V\le1+\frac j{2q}.
-\]
-
-For $y$ in the closed unit ball of $V$ let $h(y)=\frac j{\sqrt{2q}}\|\Pi_0(yy^\T)\|_\HS$, so that $h(\omega)=\sqrt{Z_V(\omega)}$ and $h(cy)=c^2h(y)$. Since $\|yy^\T-y'y'^\T\|_\HS\le2|y-y'|$ there and $\Pi_0$ is $1$-Lipschitz, $h$ is $\sqrt2\,j/\sqrt q$-Lipschitz. The map $y\mapsto y/\max(|y|,\sqrt j/2)$ is $2/\sqrt j$ times the nearest-point projection onto the ball of radius $\sqrt j/2$, so $\Upsilon(y)=h\big(y/\max(|y|,\sqrt j/2)\big)$ is $K_0$-Lipschitz on $V$ with $K_0=2\sqrt{2j/q}$, and $\Upsilon(y)\le h(y/|y|)$ by homogeneity.
-
-Let $g,g'$ be independent standard Gaussian vectors in $V$ and $g_\vartheta=g\cos\vartheta+g'\sin\vartheta$. For smooth $\Upsilon$ (the general case follows by mollification),
-\[
-\Upsilon(g)-\Upsilon(g')=-\int_0^{\pi/2}\langle\nabla\Upsilon(g_\vartheta),\dot g_\vartheta\rangle\,d\vartheta,\qquad \dot g_\vartheta=-g\sin\vartheta+g'\cos\vartheta,
-\]
-and for each $\vartheta$ the vectors $g_\vartheta,\dot g_\vartheta$ are independent standard Gaussian vectors. By Jensen's inequality, first in $g'$ and then in $\vartheta$ uniform on $[0,\pi/2]$, for real $\lambda$
-\[
-\E e^{\lambda(\Upsilon(g)-\E\Upsilon)}\le\E e^{\lambda(\Upsilon(g)-\Upsilon(g'))}\le\frac2\pi\int_0^{\pi/2}\E e^{-\frac\pi2\lambda\langle\nabla\Upsilon(g_\vartheta),\dot g_\vartheta\rangle}d\vartheta\le e^{\pi^2\lambda^2K_0^2/8}.
-\]
-Hence $\Prob(\Upsilon\ge\E\Upsilon+y)\le e^{-qy^2/(4\pi^2j)}$. Moreover $\E\Upsilon\le\E\sqrt{Z_V(\omega)}\le\sqrt{1+d/(2q)}$. On the event $|g|\ge\sqrt j/2$ we have $\Upsilon(g)=\sqrt{Z_V(g/|g|)}$ with $g/|g|$ uniform and independent of $|g|$, and by the Paley--Zygmund inequality this event has probability at least $\frac9{16}(\E|g|^2)^2/\E|g|^4\ge\frac3{16}$.
-
-Taking $y=T^{-2}$ and using $d/q=d^{-1+o(1)}$, we obtain $\Prob(Z_V>1+3T^{-2})\le\frac{16}3e^{-q/(4\pi^2dT^4)}=\exp(-d^{1-o(1)})$. Always $Z_V\le d^2/(2q)=d^{o(1)}$. For $0\le u\le2s\le8T$ therefore
-\[
-\E e^{uZ_V}\le e^{u(1+3T^{-2})}+\exp\big(u\,d^{o(1)}-d^{1-o(1)}\big)=(1+o(1))e^u .\qedhere
-\]
-\end{proof}
-
-\subsection{The constraints on the ellipsoid}
-
-For $x\in Q_0$ consider the quadratic form with matrix $A_x=I_d+\sqrt{2/q}\,x$. We seek a positive definite $A_x$ of small determinant such that $v^\T A_xv\ge1$ at every nonzero lattice point. For $|v|>1$ put $\omega=v/|v|$ and
-\[
-\eta_v=-\frac{\Pi_0(\omega\omega^\T)}{\alpha(\omega)}\in Q_0,\qquad \mathsf b_v=\sqrt{\frac q2}\,\frac{1-|v|^{-2}}{\alpha(\omega)}>0 .
-\]
-Then $\eta_v$ is a unit vector and, by \Cref{lem:Pi0}, $v^\T A_xv=|v|^2\big(1-\sqrt{2/q}\,\alpha(\omega)\langle\eta_v,x\rangle\big)$, so that $v^\T A_xv\ge1$ if and only if $\langle\eta_v,x\rangle\le\mathsf b_v$. Moreover $\eta_v,\mathsf b_v$ depend only on the orbit $O$ of $v$ under $G\times\{\pm1\}$, and every $u\in O$ satisfies $u^\T A_xu=v^\T A_xv$.
-
-The next function controls the effect of a constraint at distance $y$ from the origin during a deformation of duration $u$. For a standard normal random variable $\xi$, let
-\[
-  \phi_u(y)=\Prob(\sqrt{2u}\,|\xi|>y)
-   =\frac2{\sqrt\pi}\int_{y/(2\sqrt u)}^\infty e^{-z^2}\,dz,
-  \qquad \Phi_u(y)=\int_0^u\phi_\tau(y)\,d\tau .
-\]
-Here $y\ge0$, $u>0$ and $\Phi_0=0$. Both functions decrease in $y$, and $0\le\Phi_u(y)\le\Phi_u(0)=u$. On the open quadrant $\partial_u\phi_u=\partial_y^2\phi_u$ and $\phi_\tau(y)\to0$ as $\tau\downarrow0$. Consequently,
-\begin{equation}\label{eq:heat}
-  \partial_u\Phi_u(y)=\partial_y^2\Phi_u(y)=\phi_u(y),\qquad
-  |\partial_y\Phi_u(y)|\le\int_0^u\frac{d\tau}{\sqrt{\pi\tau}}=2\sqrt{u/\pi}.
-\end{equation}
-
-\begin{lemma}\label{lem:goodlattice}
-There is a $G$-invariant lattice $\Gamma^*$ of covolume $d\kappa_d$ with no nonzero point in the closed unit ball and with the following property. In the shell $1<|v|\le R$, take one representative from each orbit of lattice points of full support and every lattice point of proper support. For the resulting set $\mathcal C$,
-\[
-   \sum_{v\in\mathcal C}\Phi_s(\mathsf b_v)\le (1+o(1))q .
+   \|\sqrt{2/q}\,x\|_{\op}\le\varepsilon,\qquad
+   \frac{|x|^2}{2q}\ge s-\frac1q\sum_i\Phi_s(b_i)-o(1).
 \]
 \end{lemma}
 
 \begin{proof}
-For each value of the random lattice in \Cref{prop:density} choose $\mathcal C$ as in the statement. Write $\Sigma$ for the displayed sum and $N_1$ for the number of nonzero points of length at most one. Applying \eqref{eq:average} to the indicators of unit balls and using \eqref{eq:small} gives
+Starting at zero, run Brownian motion with covariance $2I$ until the first contact with a bounding hyperplane. Continue in that hyperplane, projecting the increments onto its direction space. At every further contact retain all equalities already attained and impose the new ones. There are finitely many changes of subspace, even if several contacts occur at once. For a standard Brownian motion $B$ on $Q_0$ this gives
 \[
- \limsup_{\ell\to\infty}\E N_1\le 1/d+o(d^{-2}).
+ x_t=\sqrt2\int_0^t P_u\,dB_u\in C,
 \]
-For $\varnothing\ne S\subseteq\mathcal I$ let $F_S(v)=\mathbf 1\{1<|v|\le R\}\,\Phi_s(\mathsf b_v)$ on $V_S$. It is bounded by $s$ and continuous inside the shell, since $\alpha$ is continuous and positive. Every orbit of a vector with full support has exactly $N$ elements. Thus
+where $P_u$ projects onto the common orthogonal complement of the normals of the hyperplanes reached by time $u$. Let $\sigma_i$ be the first contact time with the $i$-th hyperplane. The stochastic integral isometry gives
 \[
-\Sigma=\frac1N\sum_{\supp(v)=\mathcal I}F_{\mathcal I}(v)+\sum_{\varnothing\ne S\subsetneq\mathcal I}\ \sum_{\supp(v)=S}F_S(v).
+ \frac12\E |x_s|^2
+  =\int_0^s\E\tr P_t\,dt
+  \ge qs-\sum_i\int_0^s\Prob\{\sigma_i\le t\}\,dt.
 \]
-Let $j=d_S$. In polar coordinates $v=\varrho\omega$ on $V_S$, with $\varrho=e^{w/j}$, we have $dv=\kappa_je^w\,dw\,d\sigma(\omega)$, where $\sigma$ is the uniform probability measure on the unit sphere of $V_S$, and
-\[
-\mathsf b_{e^{w/j}\omega}=\frac{j\,(1-e^{-2w/j})}{2\sqrt{Z_{V_S}(\omega)}}\ \ge\ \frac w{\sqrt z},\qquad z=\frac{Z_{V_S}(\omega)}{(1-2\varepsilon_0)^2},
-\]
-for $0\le w\le j\log R$, because $2w/j\le4\varepsilon_0$ and $1-e^{-x}\ge x(1-x/2)$. By monotonicity and Fubini's theorem,
-\[
-\int_0^\infty e^w\phi_u(w/\sqrt z)\,dw=\E\int_0^{\sqrt{2uz}|\xi|}e^w\,dw\le\E e^{\sqrt{2uz}|\xi|}\le2e^{uz}.
-\]
-As $u/(1-2\varepsilon_0)^2\le u(1+5\varepsilon_0)\le2s$ and $s\varepsilon_0=o(1)$, \Cref{lem:Z} gives
-\[
-\frac1{D_S}\int_{V_S}F_S\ \le\ \frac{2\kappa_j}{D_S}\int_0^s\E_\omega e^{uZ_{V_S}/(1-2\varepsilon_0)^2}du\ \le\ (2+o(1))\frac{\kappa_j}{D_S}e^s .
-\]
-For $S=\mathcal I$, $\kappa_d/D_{\mathcal I}=1/d$, and $(2+o(1))e^s/(dN)=(1+o(1))q$. For the other $S$, the total is at most $(1+o(1))qdN\cdot o(d^{-2})=o(q)$ by \eqref{eq:small} and $N<2d$. Hence, by~\eqref{eq:average}, $\limsup\E\Sigma\le(1+o(1))q$.
 
-Fix $\ell$ with $\E N_1\le3/d$ and $\E\Sigma\le(1+o(1))q$. Some value $\Gamma^*$ of $\Gamma_\ell$ with $N_1=0$ satisfies $\Sigma\le\E\Sigma/\Prob(N_1=0)\le(1+o(1))q$.
+We claim that $\Prob\{\sigma_i\le t\}\le\phi_t(b_i)$. Indeed the distance $y_u=b_i-\langle\eta_i,x_u\rangle$ is a martingale with $d\langle y\rangle_u=2|P_u\eta_i|^2\,du\le2\,du$. For $y>0$ the Gaussian integral gives $\partial_t\phi_t(y)=\partial_y^2\phi_t(y)\ge0$, and $\phi_t(0)=1$ for $t>0$. For any $\delta>0$, It\^o's formula up to $\sigma_i\wedge t$ shows that $\phi_{t+\delta-u}(y_u)$ has nonpositive drift, since $|P_u\eta_i|\le1$. It is bounded and equals one at a contact. Its initial value bounds the contact probability from above. Letting $\delta\downarrow0$ proves the claim.
+
+It remains to restrict the operator norm. For every unit vector $\omega\in\R^d$, the scalar martingale $\omega^\T x_t\omega$ has quadratic variation at most $2t$, since $|\omega\omega^\T|=1$. The exponential martingale inequality gives
+$\Prob\{|\omega^\T x_s\omega|\ge y\}\le2\exp(-y^2/(4s))$.
+A maximal $1/4$-separated set on the unit sphere has at most $9^d$ points by comparison of disjoint balls of radius $1/8$. Approximating a unit eigenvector shows that the maximum absolute value of the quadratic form on this set is at least half its operator norm. Consequently
+\[
+ \Prob\{\|\sqrt{2/q}\,x_s\|_{\op}>\varepsilon\}
+     \le2\cdot9^d\exp(-q\varepsilon^2/(32s))\le e^{-40d}.
+\]
+The same scalar tail bound applies to every coordinate of $x_s$ in an orthonormal basis of $Q_0$, giving fourth moments $O(s^2)$ and thus $\E |x_s|^4=O(q^2s^2)$. By Cauchy--Schwarz the exceptional event contributes $o(1)$ to $\E |x_s|^2/(2q)$. Taking a point of maximal norm in $C$ subject to the operator norm bound proves the assertion.
 \end{proof}
 
-\subsection{Brownian motion in the space of forms}
-
-Begin at the identity form and let its traceless part follow Brownian motion in $Q_0$. Whenever the boundary of the ellipsoid reaches a lattice point, we keep that point on the boundary for the rest of the motion. Each such restriction removes at most one direction. The heat equation in \eqref{eq:heat} will allow us to bound the effect of these restrictions.
-
-\begin{proposition}\label{prop:motion}
-For the lattice and set $\mathcal C$ of \Cref{lem:goodlattice}, there exists $x^*\in Q_0$ such that
+Consider the ellipsoid with defining matrix $A_x=I_d+\sqrt{2/q}\,x$. Let $\Pi_0$ be the orthogonal projection onto $Q_0$. For $|\omega|=1$,
 \[
- \big\|\sqrt{2/q}\,x^*\big\|_\op\le\varepsilon_0,\qquad
- \langle\eta_v,x^*\rangle\le\mathsf b_v\quad(v\in\mathcal C),\qquad
- \frac{|x^*|^2}{2q}\ge s-1-o(1).
+   \Pi_0(\omega\omega^\T)
+     =\frac1M\sum_{g\in G}(g\omega)(g\omega)^\T-\frac1d I_d,\qquad
+   \alpha(\omega)=|\Pi_0(\omega\omega^\T)|.
 \]
-\end{proposition}
-
-\begin{proof}
-Write $y_v(x)=\mathsf b_v-\langle\eta_v,x\rangle$ for $v\in\mathcal C$. Let $(B_t)$ be standard Brownian motion in $Q_0$. We start with $T_0=0$, $x_0=0$ and $\mathcal K_0=\varnothing$. Given $T_k<s$ and the set $\mathcal K_k$ of constraints at equality, let $\mathsf P_k$ be the orthogonal projection in $Q_0$ onto the orthogonal complement of $\{\eta_v:v\in\mathcal K_k\}$. Set
-\[
- x_t=x_{T_k}+\sqrt2\,\mathsf P_k(B_t-B_{T_k})
-\]
-until the first time $T_{k+1}$ at which $t=s$ or $y_v(x_t)=0$ for some $v\notin\mathcal K_k$. Put $\mathcal K_{k+1}=\{v:y_v(x_{T_{k+1}})=0\}$. All the previously active constraints stay at equality. Thus the construction reaches $s$ in at most $|\mathcal C|+1$ steps and $y_v(x_t)\ge0$ throughout. Writing $\mathsf P_t$ for the current projection gives $x_t=\sqrt2\int_0^t\mathsf P_\tau\,dB_\tau$.
-
-For $0\le t<s$ consider
-\[
-   \Psi_t=\tfrac12|x_t|^2-\sum_{v\in\mathcal C}\Phi_{s-t}(y_v(x_t)).
-\]
-On $[T_k,T_{k+1})$ an active constraint contributes $s-t$ to the sum. For any other constraint $dy_v=-\sqrt2\langle\mathsf P_k\eta_v,dB_t\rangle$, with quadratic variation $2|\mathsf P_k\eta_v|^2\,dt$. By It\^o's formula and \eqref{eq:heat},
-\[
- d\Psi_t=d\mathcal M_t+
- \left(\tr\mathsf P_k+|\mathcal K_k|+
- \sum_{v\notin\mathcal K_k}\phi_{s-t}(y_v)(1-|\mathsf P_k\eta_v|^2)\right)dt .
-\]
-The drift is at least $q$, since $\tr\mathsf P_k\ge q-|\mathcal K_k|$. The martingale integrands are $\sqrt2\,\mathsf P_k x_t$ and $\sqrt2\,\partial_y\Phi_{s-t}(y_v)\mathsf P_k\eta_v$. The bound in \eqref{eq:heat} and $\E|x_t|^2\le2qt$ show that the local martingale $\mathcal M$ is a martingale on each $[0,t]$ with $t<s$. Continuity at each stopping time and $\Phi\ge0$ give
-\[
-  \tfrac12\E |x_t|^2\ge\E\Psi_t\ge qt-\sum_{v\in\mathcal C}\Phi_s(\mathsf b_v).
-\]
-As $|x_t|^2$ is a submartingale, \Cref{lem:goodlattice} yields
-\begin{equation}\label{eq:secondmoment}
-   \frac{\E |x_s|^2}{2q}\ge s-1-o(1).
+Indeed averaging gives the projection onto the invariant symmetric matrices and the scalar part is then removed. The average has trace one and rank at most $M$, so $\alpha^2\ge1/M-1/d>0$. For $v=r\omega$ with $r>1$, the condition $v^\T A_xv\ge1$ is precisely the half-space with
+\begin{equation}\label{eq:distance}
+   \eta_v=-\frac{\Pi_0(\omega\omega^\T)}{\alpha(\omega)},\qquad
+   b_v=\sqrt{\frac q2}\,\frac{1-r^{-2}}{\alpha(\omega)}.
 \end{equation}
+Both quantities are constant on each orbit under $G$ and change of sign.
 
-For a unit vector $\omega\in\R^d$, $\omega^\T x_t\omega=\langle x_t,\Pi_0(\omega\omega^\T)\rangle$ is a continuous martingale with quadratic variation at most $2s\|\Pi_0(\omega\omega^\T)\|_\HS^2\le2s$, so $\Prob(|\omega^\T x_s\omega|\ge y)\le2e^{-y^2/(4s)}$.
+In estimating the sum in \Cref{lem:motion} we must account also for orbits of size less than $2M$. The following integral estimate holds in every section, including those contained in the fixed space.
 
-A maximal $\frac14$-separated set $\mathcal N$ on the unit sphere has $|\mathcal N|\le9^d$, since the balls of radius $\frac18$ around its points are disjoint and contained in the ball of radius $\frac98$. For a symmetric matrix $Y$, if $|\omega_0^\T Y\omega_0|=\|Y\|_\op$ and $\omega\in\mathcal N$ has $|\omega-\omega_0|\le\frac14$, then $|\omega^\T Y\omega|\ge\|Y\|_\op-2|\omega-\omega_0|\|Y\|_\op\ge\frac12\|Y\|_\op$. Hence
+\begin{lemma}\label{lem:shell}
+For every subspace $V$ of dimension $j\ge1$ and $R=1+2\varepsilon$,
 \[
-\Prob\big(\|\sqrt{2/q}\,x_s\|_\op>\varepsilon_0\big)\le\sum_{\omega\in\mathcal N}\Prob\big(|\omega^\T x_s\omega|>\varepsilon_0\sqrt{q/8}\big)\le2\cdot9^de^{-q\varepsilon_0^2/(32s)}=2\cdot9^de^{-50d}\le e^{-40d}.
+  \int_{v\in V,\ 1<|v|\le R}\Phi_s(b_v)\,dv
+       \le (2+o(1))\kappa_j e^s
 \]
-
-By It\^o's formula the drift of $|x_t|^4$ is $4|x_t|^2\tr\mathsf P_t+8|\mathsf P_tx_t|^2\le4(q+2)|x_t|^2$, so $\E|x_s|^4\le4q(q+2)s^2$. By the Cauchy--Schwarz inequality the contribution to~\eqref{eq:secondmoment} of the event $\{\|\sqrt{2/q}\,x_s\|_\op>\varepsilon_0\}$ is at most $(4q(q+2)s^2e^{-40d})^{1/2}/(2q)=o(1)$. Hence some outcome satisfies $\|\sqrt{2/q}\,x_s\|_\op\le\varepsilon_0$ and $|x_s|^2/(2q)\ge s-1-o(1)$, and we take $x^*=x_s$ there.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:density}]
-Let $x^*$ be as in \Cref{prop:motion} and put $A=A_{x^*}$. This is positive definite since $\|A-I_d\|_\op\le\varepsilon_0<1/2$. For a lattice point $v\in\Gamma^*$ with $|v|>R$,
-\[
- v^\T Av\ge(1-\varepsilon_0)|v|^2>(1-\varepsilon_0)(1+2\varepsilon_0)^2>1.
-\]
-For $0<|v|\le R$ the point $v$ or a representative of its orbit is in $\mathcal C$, so $v^\T Av\ge1$ by the constraint on $x^*$.
-
-The eigenvalues $\lambda_k$ of $\sqrt{2/q}\,x^*$ satisfy $|\lambda_k|\le\varepsilon_0$, $\sum_k\lambda_k=0$ and $\sum_k\lambda_k^2=2|x^*|^2/q$. Applying $\log(1+\lambda)\le\lambda-(\tfrac12-\tfrac{\varepsilon_0}3)\lambda^2$ for $|\lambda|\le\varepsilon_0$, we obtain
-\[
--\tfrac12\log\det A\ \ge\ \big(1-\tfrac23\varepsilon_0\big)\frac{|x^*|^2}{2q}\ \ge\ s-1-o(1).
-\]
-The lattice $A^{1/2}\Gamma^*$ has covolume $d\kappa_d(\det A)^{1/2}$, and its nonzero vectors have length at least $1$, since $|A^{1/2}v|^2=v^\T Av$. Placing balls of radius $\frac12$ at its points,
-\[
-2^d\Delta_d^L\ \ge\ \frac{\kappa_d}{d\kappa_d(\det A)^{1/2}}\ \ge\ \frac{e^{s-1-o(1)}}d=(1-o(1))\frac{qM}{e}.\qedhere
-\]
-\end{proof}
-
-\section{The group and the multiplicities}\label{sec:params}
-
-We now specify the group $G$ and its rational representations. Each factor $A_j=\F_{p_j}^{k_j}$ of $G$ acts either trivially or through one of the nonzero lines of its dual. We shall give the same multiplicity $u_I$ to all irreducible constituents on which exactly the factors $A_j$, $j\in I$, act trivially. Increasing $u_{[n]}$ enlarges the space of invariant forms. How large this multiplicity can be depends on the quotients available when one changes a single factor from nontrivial to trivial. At the end of the section we introduce the representations of the products of the first $b$ factors of $G$ and state \Cref{prop:Lambda}, which provides lattices in these representations whose sections have large covolume.
-
-\subsection{Primes and dimensions}
-
-With $T,H,x_*$ as in \Cref{sec:structure}, put
-\[
-   X=C_X T^{2/3} H^{1/3}\log H,\qquad \upsilon=1/\log H,
-\]
-where $C_X$ is a sufficiently large absolute constant. We choose many primes in a short interval on the logarithmic scale. Its width enters the second term of $\Xi(H)$.
-
-\begin{lemma}\label{lem:window}
-There is a real number $L=\log X+O(1)$ such that $[e^L,e^{L+\upsilon}]$ contains more than $10(T/L)^{2/3}$ primes. In particular $L=\frac23H+\frac13\log H+\log\log H+O(1)$.
+uniformly in $V$.
 \end{lemma}
 
 \begin{proof}
-Let $\ell_m=\operatorname{lcm}(1,\dots,m)$. In Legendre's formula for $\ord_p\binom{2m}m$ every power of $p$ contributes $0$ or $1$, and each prime power in $(m,2m]$ contributes $1$. Hence $\ell_{2m}/\ell_m$ divides $\binom{2m}m$, which divides $\ell_{2m}$. Iterating $\binom{2m}m\le4^m$ along powers of $2$ gives $\log\ell_m\le4m$, and $\binom{2m}m\ge4^m/(2m+1)$ gives $\log\ell_m\ge m\log2-O(\log m)$.
+Let $\omega$ be uniform on the unit sphere of $V$ and put $Z=j^2\alpha(\omega)^2/(2q)$. We first show that
+\begin{equation}\label{eq:mgf}
+        \E e^{uZ}\le(1+o(1))e^u,\qquad 0\le u\le2s.
+\end{equation}
+If $H_1,\ldots,H_q$ is an orthonormal basis of $Q_0$ and $P$ projects onto $V$, then for a standard Gaussian $g$ in $V$,
+\[
+ j(j+2)\E\alpha^2
+ =\sum_i\E(g^\T H_i g)^2
+ =\sum_i\big(\langle P,H_i\rangle^2+2|PH_iP|^2\big)
+ \le j+2q .
+\]
+Here $g/|g|$ is independent of $|g|$ and $\E|g|^4=j(j+2)$. In particular $\E Z\le1+d/(2q)$.
 
-Since the prime powers $p^e\le y$ with $e\ge2$ contribute $O(\sqrt y\log y)$ to $\log\ell_{\lfloor y\rfloor}$, we get $\sum_{X<p\le16X}\log p\ge(16\log2-4)X-o(X)$, so $[X,16X]$ contains $\gg X/\log X$ primes. Dividing $[\log X,\log16X]$ into $O(1/\upsilon)$ intervals of length at most $\upsilon$, one of them contains $\gg\upsilon X/\log X\gg C_XT^{2/3}H^{-2/3}$ primes, which exceeds $10(T/L)^{2/3}$ if $C_X$ is large, since $L\ge\log X\ge H/2$. Let $L$ be its left endpoint.
+For concentration, extend $\sqrt Z$ from the sphere by setting
+\[
+  f(g)=\frac j{\sqrt{2q}}|\Pi_0(yy^\T)|,\qquad
+  y=\frac g{\max(|g|,\sqrt j/2)} .
+\]
+The map to $y$ is $2/\sqrt j$-Lipschitz by projection onto a ball, and $y\mapsto yy^\T$ is $2$-Lipschitz there for $|y|\le1$. Thus $f$ has Lipschitz constant $a=2\sqrt{2j/q}$ and $\E f\le\sqrt{\E Z}$.
+If $g'$ is an independent copy of $g$, set $g_\theta=g\cos\theta+g'\sin\theta$. Integrating the derivative of $f(g_\theta)$ and applying Jensen's inequality twice gives
+\[
+ \E e^{\lambda(f(g)-\E f)}
+ \le\E e^{\lambda(f(g)-f(g'))}
+ \le\frac2\pi\int_0^{\pi/2}
+       \E e^{-(\pi/2)\lambda\langle\nabla f(g_\theta),\dot g_\theta\rangle}
+           \,d\theta
+ \le e^{\pi^2\lambda^2a^2/8}.
+\]
+The last inequality uses independence of $g_\theta$ and $\dot g_\theta$ and follows for Lipschitz $f$ by smoothing. The event $|g|\ge\sqrt j/2$ has probability at least $3/16$ by the second moment bound for $|g|^2$. On this event $f(g)=\sqrt{Z(g/|g|)}$. With $T=\log d$ we obtain
+\[
+ \Prob\{Z>1+3T^{-2}\}\le \tfrac{16}3\exp(-q/(4\pi^2 dT^4)).
+\]
+Since $Z\le d^2/(2q)=d^{o(1)}$ and $s=O(T)$, this proves \eqref{eq:mgf}.
+
+Finally write $r=e^{w/j}$. The radial volume element is $\kappa_j e^w\,dw$ for normalized spherical measure, and by \eqref{eq:distance}
+\[
+ b_{r\omega}=\frac{j(1-e^{-2w/j})}{2\sqrt Z}
+   \ge\frac{w}{\sqrt z},\qquad z=\frac{Z}{(1-2\varepsilon)^2},
+       \qquad 0<w\le j\log R .
+\]
+For fixed $\omega$, integration first in $w$ gives
+\[
+ \int_0^\infty e^w\phi_t(w/\sqrt z)\,dw
+     =\E_\xi\big(e^{\sqrt{2tz}|\xi|}-1\big)\le2e^{tz}.
+\]
+By \eqref{eq:mgf} and $s\varepsilon=o(1)$, the spherical average of $e^{tz}$ is at most $(1+o(1))e^t$ for $0\le t\le s$. Integration in $t$ proves the lemma.
 \end{proof}
 
-Fix such an $L$ and set $L_+=L+\upsilon$. The parameters are given by
+\begin{proof}[Proof of \Cref{thm:sym}]
+For the random lattice in \Cref{lem:average}, dilated as in \eqref{eq:small}, the expected number of nonzero points in the closed unit ball tends to $1/d+o(d^{-2})$ as $\ell\to\infty$. In the shell $1<|v|\le R$ keep one point per orbit of full support and every point of proper support. Write $\Sigma$ for the sum of $\Phi_s(b_v)$ over the retained points. By \Cref{lem:average,lem:shell} and \eqref{eq:small},
 \[
- \begin{aligned}
- B_0&=(T/L)^{1/3}, & K&=B_0/x_*, & Q&=e^{KL},\\
- h_*&=\lfloor L/100\rfloor, & N_*&=\operatorname{lcm}(1,\ldots,h_*), & \varpi&=2N_* L_+ .
- \end{aligned}
+  \limsup_{\ell\to\infty}\E\Sigma
+    \le(2+o(1))e^s\left(\frac1{2Md}+o(d^{-2})\right)=(1+o(1))q.
 \]
-Requiring the dimensions $k_j$ to be divisible by $N_*$ will allow us to apply \Cref{prop:quotient} with any $2\le s\le h_*$. Since $\log N_*\le4h_*\le L/25$, we have $\varpi\le T^{2/75+o(1)}$. In particular $\varpi=o(KL^{-c})$ for every fixed $c$.
+The functions integrated here are bounded and continuous off the two boundary spheres. Taking $\ell$ sufficiently large and conditioning on the unit ball containing only zero gives a lattice $\Gamma$ of covolume $d\kappa_d$ with this property and $\Sigma\le(1+o(1))q$.
 
-List the primes of $[e^L,e^{L+\upsilon}]$ in any order, write $L_j=\log p_j\in[L,L_+]$, and let $k_j$ be the largest multiple of $N_*$ with $k_jL_j\le KL$. Let $p_1,\dots,p_n$ be the longest initial segment with $\sum_{j\le n}k_jL_j\le T-10KL$, and put $E_j=p_j^{k_j}-1$ and $M=\prod_{j\le n}p_j^{k_j}$. Then, uniformly in $j$,
-\begin{equation}\label{eq:primes}
-\begin{gathered}
-KL-\varpi\le\log E_j\le k_jL_j\le KL,\qquad k_j\sim K,\qquad 16\le k_j\le p_j^{2/3},\\
-T-11KL\le\log M\le T-10KL,\qquad n=x_*B_0^2\big(1+O(L^{-3})\big).
-\end{gathered}
-\end{equation}
-Indeed $k_jL_j\ge KL-N_*L_j$. The bound $k_j\le p_j^{2/3}$ follows from $K\le T^{1/3}$ and $p_j\ge X\ge T^{2/3}$ for large $d$. Also $n=(T+O(KL))/(KL+O(\varpi))$ with $T/(KL)=x_*B_0^2$. In particular $n<10(T/L)^{2/3}$, so enough primes are available.
-
-\subsection{The parameters $F_l$}\label{sec:layers}
-
-The main parameter $F_l$ measures how sparse the constituents on which exactly $l$ factors act trivially are. More precisely, when $|I|=l\ge2$, their combined dimension as a fraction of the dimension of the constituents on which no factor acts trivially will be asymptotic to $e^{-F_lL}$. We shall need the increment $\mathsf a_l=F_l-F_{l-1}$ to be large enough to provide the necessary quotients, but small enough to keep $F_n$ close to its minimum.
-
-Let
+Apply \Cref{lem:motion} to the retained half-spaces. The resulting $A_x$ is positive definite. Every nonzero $v\in\Gamma$ satisfies $v^\T A_xv\ge1$, by invariance in the shell and by $(1-\varepsilon)R^2>1$ outside it. Since $\tr x=0$, expansion of the logarithm on the eigenvalues gives
 \[
-b_*=\lceil K^2/h_*^2\rceil,\qquad \lambda_*=\frac{\log(K/\log K)}{2L},
+   -\tfrac12\log\det A_x
+      \ge(1-O(\varepsilon))\frac{|x|^2}{2q}
+      \ge s-1-o(1).
 \]
-so that $\lambda_*\to\frac14$, $b_*\to\infty$ and $b_*/n\asymp L^{-2}$. Let $\epsilon\in(0,\frac14]$ be an absolute constant, fixed in \Cref{lem:sectionineq}. Write $\bar F_l=F_l/l$. The case $l=1$ corresponds to the regular representation. Put
+The shortest nonzero vector of $A_x^{1/2}\Gamma$ has length at least one. Its packing by balls of radius $1/2$ therefore gives
 \[
-F_1=K,\qquad z_{1,j}=\frac{k_jL_j}L+\frac14,\qquad \delta_1=\frac18 .
+   2^d\Delta_d^L\ge\frac1{d\sqrt{\det A_x}}
+       \ge\frac{e^{s-1-o(1)}}d=(1-o(1))\frac{Mq}{e}.\qedhere
 \]
-For $l\ge2$ we put $F_l=F_{l-1}+\mathsf a_l$ and $z_{l,j}=z_l$ for all $j$.
-
-When $2\le l\le b_*$ the construction will use subspaces of dimension $s_{l,j}$ in the dual of $A_j$. Define
-\[
-\beta_l=L^{-4}\,\frac{l-1}n\Big(\frac{e^{-2\varpi}}n\Big)^{\mathbf 1\{l=2\}},\quad \varrho_l=\frac{\log(4K/\beta_l)}L,\quad y_l=\frac{F_{l-1}+\varrho_l+2+l}{2l-1},\quad s_{l,j}=\Big\lceil\frac{y_lL}{L_j}\Big\rceil,
-\]
-\[
-\mathsf a_l=\varrho_l+\max_j\frac{s_{l,j}L_j}L,\qquad \delta_l=\frac18,\qquad z_l=2y_l-\delta_l .
-\]
-For $b_*<l\le n$ we use the quotients in \Cref{prop:quotient}. Put $\xi_l=\bar F_l+10/L$ for $l\ge b_*$. The remaining parameters are defined recursively by
-\[
-\begin{gathered}
-s_{l,j}=s_l=\lceil\xi_{l-1}/2\rceil,\qquad \delta_l=\tfrac1{16}\min(1,2s_l-\bar F_{l-1}),\qquad z_l=2s_l-\delta_l,\\
-\beta_l=\epsilon\,\frac{l-1}n\,\delta_{l-1},\qquad \mathsf a_l=\frac{s_lL_+}L+\lambda_*+\frac{\log(4/\beta_l)}L .
-\end{gathered}
-\]
-
-
-\begin{lemma}\label{lem:layers}
-For large $d$ the following hold. For $2\le l\le n$,
-\begin{equation}\label{eq:layers}
-\frac1{2L}\le\delta_l\le\frac18,\qquad z_l\ge\bar F_l+4\delta_l,\qquad \mathsf a_l\le\big(\tfrac13+o(1)\big)K,\qquad 2\le s_{l,j}\le\frac{k_j}2 ,
-\end{equation}
-and $s_l\le h_*$ for $l>b_*$. For $1\le l\le n$,
-\begin{equation}\label{eq:Fl}
-F_l=K\prod_{i=2}^l\frac{2i}{2i-1}+O\Big(l+\frac{\varpi\sqrt l}L\Big),\qquad \prod_{i=2}^l\frac{2i}{2i-1}=\frac{4^l}{2\binom{2l}l}=\frac{\sqrt{\pi l}}2\Big(1+O\Big(\frac1l\Big)\Big).
-\end{equation}
-Moreover, for $b_*<l\le n$, $\bar F_l\ge(1-\frac1{2l})\bar F_{l-1}$, $\bar F_l>3$, and $\mathsf a_l=s_l+\lambda_*+o(1)$ with $\mathsf a_l/l=o(1/L)$.
-\end{lemma}
-
-\begin{proof}
-For $2\le l\le b_*$ the definition of $s_{l,j}$ gives
-\[
- y_l\le \frac{s_{l,j}L_j}{L}\le y_l+\frac{L_j}L\le y_l+2,
- \qquad \varrho_l+y_l\le\mathsf a_l\le\varrho_l+y_l+2 .
-\]
-Thus $F_l\le F_{l-1}+\varrho_l+y_l+2=2ly_l-l$, so that $z_l-\bar F_l\ge1-\delta_l\ge4\delta_l$. Since
-$\log(1/\beta_l)=O(\log T)+2\varpi\mathbf 1\{l=2\}$, we have $\varrho_l=O(1)+(2\varpi/L)\mathbf 1\{l=2\}$. It follows that
-\[
- 0\le F_l-\frac{2l}{2l-1}F_{l-1}
-       \le O(1)+O(\varpi/L)\mathbf 1\{l=2\}.
-\]
-Write $P_l=\prod_{i=2}^l2i/(2i-1)$, with $P_1=1$. The product formula in \eqref{eq:Fl} follows from the central binomial coefficient and Stirling's formula. As $P_l/P_i=O(\sqrt{l/i})$, summing the errors proves \eqref{eq:Fl} up to $b_*$. Also $F_l\ge KP_l$, and $P_l/\sqrt l$ decreases to $\sqrt\pi/2$. Consequently
-\[
- y_l\ge\frac{F_{l-1}}{2l-1}
-     \ge\frac{K P_l}{2l}\ge\frac{\sqrt\pi}{4}\frac K{\sqrt l}.
-\]
-This tends to infinity uniformly for $l\le b_*$ since $K/\sqrt{b_*}\sim h_*$. For the upper bound, $P_{l-1}/(2l-1)$ decreases from $1/3$ at $l=2$. Thus $y_l\le K/3+O(1+\varpi/L)$, which gives the bounds for $s_{l,j}$ and $\mathsf a_l$.
-
-For $l>b_*$ we use induction. By~\eqref{eq:Fl}, $\xi_{b_*}=\frac{\sqrt\pi}2h_*+O(1)\le2h_*$. Suppose $\xi_{l-1}\le2h_*$. Then $s_l\le h_*$, and $2s_l-\bar F_{l-1}\ge\xi_{l-1}-\bar F_{l-1}=10/L$ gives $\frac1{2L}\le\delta_l\le\frac1{16}$. Hence $\beta_l\ge\epsilon\frac{b_*}n\frac1{2L}$ and $\log(4/\beta_l)=O(\log L)$, so $\mathsf a_l=s_l+s_l\upsilon/L+\lambda_*+O(\log L/L)=s_l+\lambda_*+o(1)$. Since
-\begin{equation}\label{eq:xirec}
-l\,\xi_l=(l-1)\xi_{l-1}+\mathsf a_l+\frac{10}L ,
-\end{equation}
-$\xi_l$ is a weighted average of $\xi_{l-1}$ and $\mathsf a_l+10/L\le h_*+1$, so $\xi_l\le2h_*$. By induction this holds for all $l$.
-
-Next, $s_l\ge\bar F_{l-1}/2$ gives $\mathsf a_l\ge\bar F_{l-1}/2$ and $\bar F_l\ge(1-\frac1{2l})\bar F_{l-1}$, so by~\eqref{eq:Fl} at $b_*$,
-\[
-\bar F_l\ \ge\ \bar F_{b_*}\prod_{i=b_*+1}^l\Big(1-\frac1{2i}\Big)\ \ge\ \Big(\frac{\sqrt\pi}2-o(1)\Big)\frac K{\sqrt l}\ \ge\ \frac{\sqrt\pi}{2x_*^{3/2}}-o(1)\ >\ 3,
-\]
-since $K/\sqrt n\to x_*^{-3/2}$. Hence $s_l\ge2$, and $s_l\le h_*\le k_j/2$.
-
-Moreover $\mathsf a_l/l\le(h_*+1)/b_*=O(h_*^3/K^2)=o(1/L)$, so with $\gamma=2s_l-\bar F_{l-1}\ge10/L$ we get $z_l-\bar F_l=\gamma-\delta_l-(\mathsf a_l-\bar F_{l-1})/l\ge\frac{15}{16}\gamma-o(1/L)\ge\frac\gamma4\ge4\delta_l$. Finally $\mathsf a_l=\bar F_{l-1}/2+O(1)=F_{l-1}/(2l-1)+O(1)$, so the earlier recurrence persists and~\eqref{eq:Fl} holds up to $n$.
 \end{proof}
 
-\subsection{Integral multiplicities}
+\section{Sections for a product of groups}\label{sec:product}
 
-For $I\subseteq[n]=\{1,\dots,n\}$ put
-\begin{equation}\label{eq:uI}
-U=\lceil T^8e^{4\varpi}\rceil\operatorname{lcm}(1,\dots,\lceil K\rceil),\qquad u_I=U\ (|I|\le1),\qquad u_I=U\Big\lfloor e^{-F_lL}\prod_{j\in I}E_j\Big\rfloor\ (|I|=l\ge2).
-\end{equation}
-
-\begin{lemma}\label{lem:mult}
-\begin{enumerate}[label=(\alph*)]
-\item Every $u_I$ is a multiple of every $k_j$, and $\log U=o(KL)$.
-\item For $|I|=l\ge2$, $x_I=e^{-F_lL}\prod_{j\in I}E_j\ge Q^{(l-1)/2}$.
-\item Let $j\in I$, $J=I\setminus\{j\}$, $l=|I|$ and $g=u_I/u_J$. Then $g=1$ if $l=1$, and for $l\ge2$
+Let $G=\prod_{j=1}^b A_j$, where $A_j=\F_{p_j}^{k_j}$ and the $p_j$ are distinct odd primes. In the regular representation of $A_j$ the trivial character gives the constant functions. The remaining rational constituents are indexed by the lines $\lambda$ of the dual $\widehat A_j$, since Galois conjugation multiplies a nonzero linear functional by an arbitrary nonzero scalar. Write $\mathcal D_j$ for this set of lines and $E_j=p_j^{k_j}-1$. For a choice $0\ne\xi_\lambda\in\lambda$ the corresponding real space and lattice are
 \[
-Q^{1/2}\le g\le2E_je^{-\mathsf a_lL}\le\beta_l\,p_j^{k_j-s_{l,j}}\cdot\begin{cases}K^{-1},&l\le b_*,\\\sqrt{\log K/K},&l>b_*.\end{cases}
+  V_\lambda=\{f\circ\xi_\lambda:f\in\R^{\F_{p_j}},\
+           \textstyle\sum_y f(y)=0\},\qquad
+  Z_\lambda=V_\lambda\cap\Z^{A_j}.
 \]
-In particular $u_I\ge u_J$.
-\end{enumerate}
-\end{lemma}
+Translation by $a$ sends a function $F(x)$ to $F(x-a)$. We use on $V_\lambda$ the ordinary inner product on functions multiplied by the constant making $Z_\lambda$ unimodular.
 
-\begin{proof}
-(a) Since $k_j\le K$, $k_j$ divides $\operatorname{lcm}(1,\dots,\lceil K\rceil)$, whose logarithm is at most $4K+4=o(KL)$.
-
-(b) By~\eqref{eq:primes} and~\eqref{eq:Fl}, $\log x_I\ge l(KL-\varpi)-F_lL$. For $l\ge2$ we have $\frac{l+1}2-\prod_{i=2}^l\frac{2i}{2i-1}\ge\max(\frac16,\frac l4-1)$, and $l\varpi$ together with $L$ times the error term in~\eqref{eq:Fl} is $o(KL)$ for bounded $l$ and $o(lKL)$ in general. Hence $\log x_I\ge\frac{l-1}2KL$.
-
-(c) For $l=2$, $g=\lfloor x_I\rfloor$ and $x_I=E_je^{-\mathsf a_2L}\cdot e^{-KL}E_i$ with $e^{-KL}E_i\in[e^{-\varpi},1]$, where $J=\{i\}$. For $l\ge3$, $g=\lfloor x_I\rfloor/\lfloor x_J\rfloor$ with $x_I/x_J=E_je^{-\mathsf a_lL}$ and $x_J\ge Q^{1/2}$. In either case,
+Galois conjugation acts independently at distinct primes by the Chinese remainder theorem. Thus the rational constituents of $G$ are indexed by
 \[
-  \tfrac12 E_j e^{-\mathsf a_lL-\varpi}\le g\le 2 E_j e^{-\mathsf a_lL},
-\] and the lower bound is at least $Q^{1/2}$ by~\eqref{eq:layers}. For $2\le l\le b_*$ we have $\mathsf a_lL\ge\log(4K/\beta_l)+s_{l,j}L_j$, and for $l>b_*$ we have $\mathsf a_lL\ge s_lL_j+\lambda_*L+\log(4/\beta_l)$ with $e^{-\lambda_*L}=\sqrt{\log K/K}$. This gives the upper bounds.
-\end{proof}
-
-\subsection{The lattices $\Lambda_b$}\label{sec:prefix}
-
-It will be useful to carry out the construction for every initial segment of the primes. This lets us adjust the dimension at the end without changing the group of symmetries.
-
-Fix $1\le b\le n$, let $G_b=\prod_{j\le b}A_j$, and let $\mathcal D_j$ be the set of lines through the origin of $\hat A_j$. For each $\lambda\in\mathcal D_j$ fix $0\ne\xi_\lambda\in\lambda$. Let $\mathcal I_b$ be the set of tuples $i=(i_j)_{j\le b}$ with $i_j\in\{0\}\cup\mathcal D_j$, and write $I(i)=\{j:i_j=0\}$ for the coordinates at which the representation is trivial. Put
-\[
-V_i=\R^{u_{I(i)}}\otimes\bigotimes_{j\le b,\,j\notin I(i)}V_{i_j\setminus\{0\}},\qquad E^{(b)}=\bigoplus_{i\in\mathcal I_b}V_i ,
+ \mathcal I_b=\prod_{j\le b}(\{0\}\cup\mathcal D_j),\qquad
+ I(i)=\{j:i_j=0\}.
 \]
-on which $G_b$ acts trivially on the first factor and by translations on the others. Then
-\begin{equation}\label{eq:wI}
-c_i=\dim V_i=u_{I}\prod_{j\notin I}(p_j-1),\qquad w_I=u_I\prod_{j\le b,\,j\notin I}E_j,\qquad W_b=\sum_{I\subseteq[b]}w_I,
+Choose positive integral multiplicities $u_I$ for $I\subseteq[b]=\{1,\ldots,b\}$. Our representation and a reference lattice in it are the direct sums of
+\[
+ V_i=\R^{u_I}\otimes\bigotimes_{j\notin I}V_{i_j},
+ \qquad R_i=\Z^{u_I}\otimes\bigotimes_{j\notin I}Z_{i_j},
+ \qquad I=I(i).
+\]
+The group acts trivially on the first factor. Give the sum the orthogonal tensor product metric, so $R=\bigoplus_i R_i$ and all its sections by sums of the $V_i$ have covolume one. The dimension of the whole representation and that of the part with a given $I$ are respectively
+\begin{equation}\label{eq:weights}
+       W=\sum_{I\subseteq[b]}w_I,\qquad
+       w_I=u_I\prod_{j\notin I} E_j .
 \end{equation}
-where $I=I(i)$ and $w_I$ is the sum of $c_i$ over the indices with $I(i)=I$. Here and below in this construction, products over coordinates are restricted to $[b]$.
+In particular the fixed space has dimension $w_{[b]}=u_{[b]}$.
 
-At the prime $p_j$ we hold all indices except $i_j$ fixed. Each such family of indices is a fibre of the projection that forgets $i_j$. \Cref{fig:fibre} illustrates how two primes act on the same decomposition.
-
+\begin{example}\label{ex:two}
+Take two primes and $u_\varnothing=u_{\{1\}}=u_{\{2\}}=1$. If the last multiplicity $u_{\{1,2\}}$ is also one, we get the regular representation. Increasing it to $m$ increases the dimension by $m-1$. In \Cref{fig:fibre} each row with $i_2\ne0$ still consists, as a representation of $A_1$, of $p_2-1$ copies of its regular representation. The bottom row now has $m$ copies of the trivial representation of $A_1$ and one copy of each other rational irreducible. The same change occurs in the first column for $A_2$. Thus the same $m$ coordinates can be used twice, once at each prime.
+\end{example}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1.95cm,y=0.68cm]
@@ -638,724 +368,747 @@ At the prime $p_j$ we hold all indices except $i_j$ fixed. Each such family of i
   \foreach \j in {0.5,1.5} \draw (-0.5,\j)--(3.5,\j);
   \foreach \i in {0.5,1.5,2.5} \draw (\i,-0.5)--(\i,2.5);
 \end{tikzpicture}
-\caption{Multiplicities for two primes. The rows are fibres for $p_1$ and the columns are fibres for $p_2$. The shaded row and column meet in the subspace fixed by both groups.}\label{fig:fibre}
+\caption{Rational multiplicities for two factors. The shaded row and column intersect in the fixed space of $A_1\times A_2$.}\label{fig:fibre}
 \end{figure}
 
-The weights $w_I$ decrease rapidly as $I$ grows.
+Fixing all entries of $i$ except $i_j$ gives a \emph{fibre} $\mathfrak F$. Let $J$ be the set of fixed zero entries and $I=J\cup\{j\}$. The space of this fibre is the tensor product of
+\begin{equation}\label{eq:fibre}
+   W_{j,J}=\Big(\R^{u_J}\otimes\bigoplus_{\lambda\in\mathcal D_j}V_\lambda\Big)
+                  \oplus\R^{u_I}
+\end{equation}
+with the space $Y_{\mathfrak F}=\bigotimes_{h\notin I}V_{i_h}$. Denote the reference lattices in these two spaces by $R_{j,J}$ and $Z_{\mathfrak F}$, respectively. We shall change the lattice in $W_{j,J}$, leaving $Z_{\mathfrak F}$ unchanged. A subset $S$ of $\mathcal I_b$ selects some of the lines in the fibre and possibly its zero entry. Denote this selection by $S_{\mathfrak F}$, the fraction of lines selected by $t$, and the indicator of the zero entry by $e$. Sections always include all copies of each selected constituent.
 
-\begin{lemma}\label{lem:weights}
-Let $1\le b\le n$, let $\varnothing\ne I\subseteq[b]$ and $j\in I$, and write $l=|I|$ and $J=I\setminus\{j\}$. Then
-\begin{equation}\label{eq:wratio}
+\begin{lemma}\label{lem:product}
+Suppose each $W_{j,J}$ carries an $A_j$-invariant unimodular lattice $\mathfrak L_{j,J}$ in a metric obtained by rescaling lengths separately on the individual copies of the irreducible constituents. Suppose also that
+\[
+ p_j^{k_j}R_{j,J}\subseteq\mathfrak L_{j,J}
+                       \subseteq p_j^{-k_j}R_{j,J}.
+\]
+Let $H_{j,J}$ be twice the logarithm of the section covolume in this metric, with value zero on the empty selection. There is a $G$-invariant unimodular lattice $\Lambda$ commensurable with $R$, with a $G$-invariant metric, such that
+\begin{equation}\label{eq:sum}
+   2\log\covol(\Lambda\cap V_S)
+    =\sum_{j=1}^b\ \sum_{\mathfrak F}
+                \dim Y_{\mathfrak F}\, H_{j,J}(S_{\mathfrak F})
+\end{equation}
+for all $S\subseteq\mathcal I_b$. The inner sum runs over the fibres obtained by varying $i_j$.
+\end{lemma}
+
+\begin{proof}
+Put $P_j=p_j^{k_j}$, $B=\prod_jP_j$ and
+\[
+     R^{(j)}=\bigoplus_{\mathfrak F}\mathfrak L_{j,J}\otimes Z_{\mathfrak F},
+ \qquad
+     \Lambda=\{x\in B^{-1}R:(B/P_j)x\in R^{(j)}
+                               \text{ for all }j\}.
+\]
+The inclusions $BR\subseteq\Lambda\subseteq B^{-1}R$ and invariance under $G$ follow immediately. In $B^{-1}R\cap V_S$ the $j$-th condition has index
+\[
+     [P_j^{-1}R\cap V_S:R^{(j)}\cap V_S],
+\]
+a power of $p_j$, by multiplication by $B/P_j$. These indices are pairwise coprime, so the index of the intersection is their product. Since the reference covolume of $R\cap V_S$ is one, the factors $P_j^{\dim V_S}$ cancel $B^{-\dim V_S}$. This proves the product formula for covolumes in the reference metric.
+
+On each individual copy multiply together the $b$ length factors prescribed by the $b$ metrics. The determinant on a section is multiplicative under these rescalings, so the same product formula holds with the prescribed metrics on the right and the resulting metric on the left. Finally, writing a tensor in a lattice basis of $Z_{\mathfrak F}$ shows that taking the section in a fibre amounts to taking the corresponding section of $\mathfrak L_{j,J}$ and then tensoring with $Z_{\mathfrak F}$. By the Gram determinant formula for tensor products this raises the section covolume to the power $\dim Y_{\mathfrak F}$. Taking logarithms gives \eqref{eq:sum}, and taking all indices proves unimodularity.
+\end{proof}
+
+We next determine what local estimates suffice. Write $\phi(t)=t\log(1/t)$ and interpret $x\log(C/x)$ at $x=0$ by continuity for $C>0$. The nonzero lines in a fibre should contribute $u_J E_j\phi(t)$. There is a further contribution when the section separates the zero entry from the other entries. Its two coefficients need not be equal, since a section of small relative dimension has a larger required covolume per dimension than its complement.
+
+\begin{proposition}\label{prop:section}
+Suppose $W\le2w_\varnothing$. For $j\notin J$, $I=J\cup\{j\}$, suppose the lattices of \Cref{lem:product} satisfy
+\begin{equation}\label{eq:local}
+\begin{aligned}
+ H_{j,J}(S_{\mathfrak F})\ \ge\ &
+      u_J E_j\phi(t)+u_I\big[a_{j,I}e(1-t)+b_{j,I}(1-e)t\big]\\
+    &+u_J E_j
+     \begin{cases}
+       \rho\, t(1-t), & J=\varnothing,\\
+       -h_{j,J}\min(t,1-t),&J\ne\varnothing,
+     \end{cases}
+\end{aligned}
+\end{equation}
+where $\rho>0$ and the other coefficients are nonnegative. For nonempty $I$ set
+\[
+ A_I=\log(W/w_I),\qquad h_I=\sum_{j\notin I}h_{j,I},\qquad
+ B_I=h_I+\sum_{j\notin I}\frac{w_{I\cup\{j\}}}{w_I}
+                \max\{a_{j,I\cup\{j\}},b_{j,I\cup\{j\}}\}.
+\]
+Assume
+\begin{equation}\label{eq:margin}
+ \min\left\{\sum_{j\in I}a_{j,I}-A_I,\             \sum_{j\in I}b_{j,I}-1\right\}\ge B_I+\rho,\qquad
+ \sum_{I\ne\varnothing}w_I h_I\le\tfrac14\rho w_\varnothing .
+\end{equation}
+Then the lattice in \Cref{lem:product} satisfies, for $c=\dim V_S$,
+\begin{equation}\label{eq:gap}
+     2\log\covol(\Lambda\cap V_S)\ge
+        c\log\frac Wc+\frac{\rho}{8}\min(c,W-c).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose independent uniform lines $\omega_j\in\mathcal D_j$. Write $f_I$ for the indicator that the index obtained by replacing $\omega_j$ by zero for $j\in I$ belongs to $S$. Put
+\[
+  \theta_I=\E f_I,\quad a=\theta_\varnothing,\quad
+  \bar\theta=\frac1W\sum_Iw_I\theta_I=\frac cW,\quad
+  t_{I,j}=\E(f_I\mid\omega_h,\ h\ne j)\quad(j\notin I).
+\]
+Allowing the other lines to vary, the pair $(t,e)$ in \eqref{eq:local} is $(t_{J,j},f_{J\cup\{j\}})$. The number of choices of the other lines times $\dim Y_{\mathfrak F}$ is $\prod_{h\notin I}E_h$. Thus by \eqref{eq:sum} the first terms of \eqref{eq:local} sum to
+\[
+             \mathcal L=\sum_I w_I\sum_{j\notin I}\E\phi(t_{I,j}).
+\]
+We claim that
+\begin{equation}\label{eq:entropy}
+ W\phi(\bar\theta)\le\mathcal L+
+  \sum_{I\ne\varnothing}w_I\big[A_I(\theta_I-a)_++(a-\theta_I)_+\big].
+\end{equation}
+
+First, $\phi(\theta_I)\le\sum_{j\notin I}\E\phi(t_{I,j})$ by the entropy inequality for product measures. Indeed, for $\theta_I>0$ condition the product measure on $f_I=1$. Its relative entropy with respect to the original measure is $\log(1/\theta_I)$. By the chain rule this is the sum of expected relative entropies of the coordinates given the preceding ones. Conditioning instead on all other coordinates can only increase each expectation, by convexity. The new term is the conditional expectation under $f_I=1$ of $\log(1/t_{I,j})$, which equals $\E\phi(t_{I,j})/\theta_I$.
+
+Second, the difference $W\phi(\bar\theta)-\sum_Iw_I\phi(\theta_I)$ is the convex function $\sum_Iw_I\theta_I\log(\theta_I/\bar\theta)$ of the vector $\theta$, by joint convexity of $x\log(x/y)$. Express $\theta$ as the average over $0<z<1$ of the indicator vectors of $\{I:\theta_I>z\}$. If these indices have weight $v$, the difference for this indicator is $v\log(W/v)$. For $z\ge a$ bound it by $\sum_{\theta_I>z}w_IA_I$, and for $z<a$ by $W-v$. Integration gives \eqref{eq:entropy}.
+
+The two terms with coefficients $a_{j,I}$ and $b_{j,I}$ contribute at least
+\[
+ w_I\big[a_{j,I}(\theta_I-\theta_J)_+
+              +b_{j,I}(\theta_J-\theta_I)_+\big]
+\]
+for each pair $(I,j)$, since $f_I$ does not depend on $\omega_j$. Indeed,
+$\E[f_I(1-t_{J,j})]=\E[f_I(1-f_J)]$, and similarly for the other term. Replacing $\theta_J$ by $a$ in this lower bound costs at most $w_I\max(a_{j,I},b_{j,I})|\theta_J-a|$. Summing by $J$ gives the second term of $B_J$ multiplied by $w_J|\theta_J-a|$.
+
+The negative terms in \eqref{eq:local} have total magnitude at most
+\[
+   \sum_{J\ne\varnothing} w_Jh_J\big(|\theta_J-a|+2a(1-a)\big)
+\]
+by concavity of $\min(t,1-t)$. The positive remainders contribute at least $\rho w_\varnothing a(1-a)$, since
+$\sum_j\E[t_{\varnothing,j}(1-t_{\varnothing,j})]\ge\operatorname{Var} f_\varnothing$.
+Indeed in a tensor product orthonormal basis including the constant in each coordinate, the squared coefficient of each nonconstant term occurs in at least one conditional variance.
+
+Combining these bounds with \eqref{eq:entropy} and \eqref{eq:margin} gives
+\[
+   2\log\covol(\Lambda\cap V_S)-W\phi(\bar\theta)
+      \ge \tfrac12\rho w_\varnothing a(1-a)
+                       +\rho\sum_I w_I|\theta_I-a|.
+\]
+Finally $\min(c,W-c)\le2W\bar\theta(1-\bar\theta)
+\le2Wa(1-a)+2\sum_I w_I|\theta_I-a|$. This proves \eqref{eq:gap}.
+\end{proof}
+
+\section{Sections of the regular representation}\label{sec:regular}
+
+We now construct the lattices required in \eqref{eq:local}. We work at a single prime $p$ and first give equal multiplicity to every character. Let $A=\F_p^k$, $P=p^k$, $E=P-1$ and $L_p=\log p$. In $\R^A$ with its ordinary metric a selection $S$ of rational constituents will also denote the corresponding set of characters, a union of punctured lines in $\widehat A$ with or without zero. Write $V_S$ for their real subspace, $e=\mathbf1_{\{0\in S\}}$ and $t=(|S|-e)/E$. Put
+\[
+ H(S)=2\log\covol(\Z^A\cap V_S),\qquad
+ D(S)=H(S)-|S|\log(P/|S|).
+\]
+A set of characters forming a linear subspace gives $D(S)=0$. Indeed the corresponding functions are constant on cosets of the annihilator, and the coset indicators are an orthogonal lattice basis. We need strict inequalities when the constants are missing or the set is too large to be a proper subspace.
+
+\begin{lemma}\label{lem:minors}
+We have $H(S)=H(S^c)$ and $D(S)\ge0$. For a nonempty proper selection, $H(S)\ge\log P$. Moreover, for odd $p$,
+\[
+ \begin{array}{lll}
+   D(S)\ge1/4 &\text{if}& |S|>0,\ 0\notin S,\\
+   D(S)\ge |S|/192 &\text{if}& 2P/p\le |S|\le P/2 .
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+The projection of $\Z^A$ onto $V_{S^c}$ is dual to $\Z^A\cap V_{S^c}$, since a vector there pairs integrally with all projections exactly when it pairs integrally with $\Z^A$. The covolume of the projection times that of $\Z^A\cap V_S$ equals one, as is seen by lifting a basis of the projection. This gives the symmetry.
+
+Write $b=|S|>0$, and let the columns of $M$ be a basis of $\Z^A\cap V_S$. The rows $v_x$ of $Q=M(M^\T M)^{-1/2}$ satisfy
+\[
+       \sum_{x\in A}v_xv_x^\T=I_b,\qquad |v_x|^2=b/P=:\theta ,
+\]
+where rows are regarded as vectors in $\R^b$. Indeed $QQ^\T$ is the projection onto $V_S$ and has constant diagonal by translation invariance. For any basis of rows indexed by $I$,
+\begin{equation}\label{eq:minor}
+ \theta^b e^{-D(S)}\le
+    \det(\langle v_x,v_y\rangle)_{x,y\in I}
+      =\frac{\det(M_I)^2}{\det(M^\T M)}\le\theta^b .
+\end{equation}
+The first inequality follows from integrality and the second from Hadamard's inequality. Thus $D(S)\ge0$. For $r=\min(b,P-b)\ge1$ the symmetry gives $H(S)\ge r\log(P/r)\ge\log P$, since $(P/r)^{r-1}\ge2^{r-1}\ge r$.
+
+Fix $I$ and express the rows in this basis, $v_x=\sum_{y\in I}c_{xy}v_y$. Choose disjoint $J,K\subseteq I$ and a set $Y$ of rows, all of the same maximum possible size $\sigma$, such that both $c_{Y,J}$ and $c_{Y,K}$ are invertible. Thus any two of $J,K,Y$, together with $I_0=I\setminus(J\cup K)$, form a basis of rows. We claim that
+\begin{equation}\label{eq:sigma}
+                         \sigma\le4D(S).
+\end{equation}
+For $\sigma>0$, project orthogonally off the span of the rows in $I_0$. The three projected sets span $\sigma$-spaces in dimension $2\sigma$. If $P_1,P_2,P_3$ are their projections, apply $(\tr U)^2\le 2\sigma\tr(U^2)$ to $U=P_1+P_2+P_3$. It gives $\sum_{i<j}\tr(P_iP_j)\ge3\sigma/4$.
+For a pair of sets, their joint Gram determinant is the product of the two Gram determinants times
+\[
+  \det\big((I-P_iP_jP_i)|_{\operatorname{im} P_i}\big)
+          \le \exp(-\tr(P_iP_j)).
+\]
+This follows by orthonormalizing within each set and taking a Schur complement. Restoring the rows in $I_0$ multiplies the determinant by their Gram determinant. Hadamard's inequality bounds the product of the three separate Gram determinants by $\theta^b$. Hence \eqref{eq:minor} gives $\tr(P_iP_j)\le D(S)$ for each pair, proving \eqref{eq:sigma}.
+
+If $\sigma=0$, every row has exactly one nonzero coefficient in the chosen basis. Parallel rows have equal length and must coincide, since translations permute the rows by orthogonal transformations of odd order. Thus there are exactly $b$ distinct rows. The column space of $Q$ then consists of all functions constant on the $b$ classes of equal rows. In particular $0\in S$. This proves the first strict bound.
+
+Suppose $2P/p\le b\le P/2$. For $z=x-y\ne0$, summing the characters over each punctured line gives
+\[
+ \frac{\langle v_x,v_y\rangle}{\theta}
+   =\frac{p|S\cap z^\perp|/b-1}{p-1}.
+\]
+In fact the sum over such a line is $p-1$ if it lies in $z^\perp$ and $-1$ otherwise. As $|z^\perp|=P/p$, the absolute value of the displayed ratio is at most $1/2$.
+
+Let $\pi$ project off the span of the rows in $Y\cup J\cup K$. Every nonzero $\pi v_x$ lies on one of the lines spanned by the $\pi v_y$, $y\in I_0$. To see this, eliminate the coefficients of $v_x$ on $J$ by subtracting a combination of rows in $Y$. Separately do the same on $K$. If each remainder had at least two nonzero entries on $I_0$, we could choose distinct indices $\alpha,\beta$ in their respective supports there. Adjoining $x$ to $Y$, $\alpha$ to $J$ and $\beta$ to $K$ preserves invertibility of both submatrices by elimination, contrary to maximality. Thus one remainder proves the assertion after projection.
+
+Since $\sum_x|v_x-\pi v_x|^2=\tr(I-\pi)\le3\sigma$, at most $24\sigma/\theta$ rows lose more than $\theta/8$ in squared norm. Two of the other rows with collinear projections would have absolute inner product at least $(7/8-1/8)\theta$, a contradiction. Hence $P\le b+24\sigma P/b$. We obtain $\sigma\ge b/48$ and the conclusion follows from \eqref{eq:sigma}.
+\end{proof}
+
+Write $Z_0$ for the integral functions on $A$ of sum zero. Give $Z_0$ the metric obtained by multiplying lengths by $p^{-k/(2E)}$, and denote this unimodular lattice by $\Lambda_k^-$. Indeed the integral constants have covolume $\sqrt P$, so \Cref{lem:minors} gives the same covolume for $Z_0$ before rescaling. Write $\Lambda_{k,\gamma}$ for $\Z^A$ with lengths multiplied by $p^{\gamma/2}$ on the constants and by $p^{-\gamma/(2E)}$ on their orthogonal complement. Its covolume is again one. In these metrics the respective logarithms of squared section covolumes are
+\[
+ H_k^-(S)=H(S)-kL_p t\quad(0\notin S),\qquad
+ H_{k,\gamma}(S)=H(S)+\gamma L_p(e-t).
+\]
+
+\begin{lemma}\label{lem:metric}
+For every $k\ge1$ and $0\le\eta\le1/4$ we have $H_k^-(S)\ge0$ if $0\notin S$, and
+\begin{equation}\label{eq:short}
+ H_{k,k-\eta}(S)\ge L_p\big[(2k-\eta)e(1-t)+\eta(1-e)t\big].
+\end{equation}
+For $p$ sufficiently large and $16\le k\le p^{2/3}$,
+\begin{align}
+ H_k^-(S)&\ge E\phi(t) \qquad(0\notin S),\label{eq:minus}\\
+ H_{k,k-1/2}(S)&\ge E\phi(t)+L_p\left[
+ (k+\tfrac14)e(1-t)+\tfrac14(1-e)t+\tfrac18t(1-t)\right].\label{eq:regular}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first assertions follow from $H(S)\ge kL_p$ for nonempty proper selections, with the endpoints checked directly. For the sharper assertions it suffices to show
+\[
+ H(S)-E\phi(t)\ge
+ \begin{cases}
+     kL_pt,&e=0,\\
+     \tfrac78 L_p(1-t),&e=1 .
+ \end{cases}
+\]
+Write $a=Et$, $b=a+e$. Concavity gives $b\log(P/b)\ge a\log(E/a)$. For $0<b<2P/p$ and $e=0$ the additional $1/4$ of \Cref{lem:minors} suffices since $kL_p t\le3kL_p/p=o(1)$. For $e=1$, the difference between these two logarithmic expressions is at least $\log(P/b)-1\ge L_p-\log 2-1$, by $a\log(1+1/a)\le1$.
+
+For $2P/p\le b\le P/2$, \Cref{lem:minors} supplies an additional $b/192>kL_p$. For $b>P/2$ put $r=P-b$. The same argument applies to the complement when $r\ge2P/p$, since $\phi(x)-\phi(1-x)$ is concave and nonnegative on $[0,1/2]$. If $r<2P/p$ and the complement contains a nonzero character then $r\ge p-1$ and
+\[
+ H(S)-E\phi(t)\ge r\log(P/r)-b\log(P/b)
+          \ge (p-1)(\log(p/2)-1)>kL_p .
+\]
+For complement $\{0\}$ the difference equals $kL_p$. The empty and full selections give equality.
+\end{proof}
+
+We turn to unequal multiplicities. Write $u$ for the multiplicity of each nontrivial constituent and $v$ for that of the trivial constituent. The reference lattice in
+\[
+       \mathcal V=(\R^u\otimes V_{\widehat A\setminus\{0\}})\oplus\R^v
+\]
+is $R_0=(\bigoplus_\lambda Z_\lambda)^u\oplus\Z^v$. We seek a unimodular $A$-invariant lattice between $p^kR_0$ and $p^{-k}R_0$, with length changes as in \Cref{lem:product}. Denote twice its logarithmic section covolume by $H_{\mathcal V}(S)$. When $v=u$, \eqref{eq:regular} multiplied by $u$ is available by taking $u$ copies of $\Lambda_{k,k-1/2}$.
+
+To check the lattice inclusions here and below, every function on $\F_p^k$ can be written uniquely as
+\[
+       F=c+\sum_\lambda f_\lambda\circ\xi_\lambda,\qquad
+       \sum_y f_\lambda(y)=0.
+\]
+The constant $c$ is its mean, and $f_\lambda(y)$ is its mean on $\xi_\lambda^{-1}(y)$ minus $c$. Thus integral functions have coefficients in $p^{-k}\Z$, and integral coefficients always give integral functions. Also $\|F\|^2=p^kc^2+p^{k-1}\sum_{\lambda,y} f_\lambda(y)^2$, so the changes of metric are scalings on each copy. These observations apply to the functions factoring through any quotient of $A$, with $k$ replaced by its dimension.
+
+\begin{proposition}\label{prop:spread}
+Suppose $p$ is sufficiently large, $16\le k\le p^{2/3}$, $2\le s\le k/2$ is integral and $0\le\eta\le1/4$. If
+\[
+         \frac vu\le\frac{\beta}{k}p^{k-s},\qquad
+         k/u\le\beta\le1/4,
+\]
+then there exists a lattice as above satisfying
+\begin{equation}\label{eq:unequal}
+ H_{\mathcal V}(S)\ge uE\phi(t)
+      +v L_p\big[(2s-\eta)e(1-t)+\eta(1-e)t\big]
+      -C\beta uE L_p\min(t,1-t)
+\end{equation}
+with an absolute constant $C$.
+\end{proposition}
+
+\begin{proof}
+We separate the nonzero characters into the punctured parts of linear subspaces. Identify $\widehat A$ with $\F_p^s\oplus\F_{p^{k-s}}$ and choose a linear injection $\iota:\F_p^s\to\F_{p^{k-s}}$. Take
+\[
+ \Delta_c=\{(x,c\iota(x)):x\in\F_p^s\}\quad(c\in\F_{p^{k-s}}),
+       \qquad \Delta_\infty=0\oplus\F_{p^{k-s}}.
+\]
+For $x\ne0$ the vector $(x,y)$ belongs to the unique space with $c=y/\iota(x)$. Each copy therefore provides $p^{k-s}$ disjoint sets of nonzero characters, each coming from a quotient of dimension $s$.
+
+Use this partition in $m=\lceil v/p^{k-s}\rceil$ copies, so $mk/u\le2\beta$. Match $v$ of the finite $\Delta_c$ in these copies to the $v$ trivial coordinates. On each matched space together with its trivial coordinate take $\Lambda_{s,s-\eta}$, viewing functions on $A/\Delta_c^\perp$ as functions on $A$. On every unmatched space of dimension $w$ in the dual use $\Lambda_w^-$, and on each of the $u-m$ unpartitioned copies use $\Lambda_k^-$. Take the orthogonal sum. The preceding description of coefficients verifies the inclusions and metric assertion.
+
+For a matched space $\Delta$ let $t_\Delta$ be the fraction of its nonzero characters selected. By \eqref{eq:short} it contributes the corresponding term of \eqref{eq:unequal} with $t_\Delta$ in place of $t$. In any one partitioned copy, disjointness gives
+\[
+ \sum_{\Delta\ \mathrm{matched}}|t_\Delta-t|
+    \le\left(\frac{E}{p^s-1}+p^{k-s}\right)\min(t,1-t)
+    \le3p^{k-s}\min(t,1-t).
+\]
+Indeed one may bound the sum by summing $t_\Delta+t$, or by doing the same for the complementary selection. The cost of replacement is at most $2kL_p$ times this bound. The unmatched spaces contribute nonnegative amounts. Each unpartitioned copy contributes at least $E\phi(t)$ by \eqref{eq:minus}. Since $\phi(t)\le kL_p\min(t,1-t)$ for these fractions, the total loss is $O(mkE L_p\min(t,1-t))$, as required.
+\end{proof}
+
+\section{Trivial quotients of the augmentation ideal}\label{sec:quotient}
+
+When $s$ is small, the factor $1/k$ in \Cref{prop:spread} substantially restricts $v$. We will replace it by $\sqrt{\log k/k}$. To see how a quotient can be used for this purpose, let $Z_*\subseteq Z_0^u$ have finite index and suppose that there is a surjection $\psi:Z_*\to(\Z/p^s\Z)^v$ on which translations act trivially. Then
+\begin{equation}\label{eq:graph}
+ \mathfrak L=\{(x,y)\in Z_*\times p^{-s}\Z^v:
+                     p^sy\bmod p^s=\psi(x)\}
+\end{equation}
+is $A$-invariant. Its projection on the first summand is $Z_*$, whereas its intersection with that summand is $\ker\psi$. The difference of the logarithms of their squared covolumes is $2svL_p$. This is exactly the sum of the two coefficients for the trivial coordinates in \eqref{eq:unequal}.
+
+\begin{proposition}\label{prop:ideal}
+Suppose $p$ and $k$ are sufficiently large, $k\le p^{2/3}$, $2\le s\le\log k$ is a divisor of $k$, and $k$ divides $v$. For $0\le\eta\le1/4$ the conclusion of \Cref{prop:spread} holds if
+\[
+       \frac vu\le\beta\sqrt{\frac{\log k}k}\,p^{k-s},
+                 \qquad k/u\le\beta\le1/4 .
+\]
+\end{proposition}
+
+We identify $A$ with the additive group of $\F_P$. The multiplicative group acts on functions by permuting their arguments. Its transitivity on the dual lines will allow us to treat selections containing almost all characters.
+
+\begin{lemma}\label{lem:quotient}
+Write $\alpha=\sqrt{\log k/k}$. For $k$ sufficiently large and $2\le s\le\log k$ dividing $k$, there are a translation-invariant lattice $\mathcal J$ and a surjection invariant under translations
+\[
+  p^k Z_0^k\subseteq\mathcal J\subseteq Z_0^k,\qquad
+  \psi_0:\mathcal J\longrightarrow\big((\Z/p^s\Z)^k\big)^m
+\]
+such that
+\[
+   m\ge\tfrac12\alpha p^{k-s},\qquad
+   \log_p[Z_0^k:\mathcal J]\le C_0 kE .
+\]
+The kernel contains $p^kZ_0^k$. The group $\F_P^\times$ preserves $\mathcal J$ and the kernel obtained by retaining any subset of the $m$ factors of $\psi_0$.
+\end{lemma}
+
+For $0\le a<P$ let $r_a$ be the sum of the base-$p$ digits of $a$ divided by $p-1$. The reason for this normalization is that a carry decreases $r$ by one. We need a set of at least $\alpha P$ indices with small $r_a$ and a bound for the total amount by which their digit sums lie below a given value.
+
+\begin{lemma}\label{lem:quantile}
+There is a $\theta_0\le k/2+1$ such that
+\[
+ \#\{a:r_a\le\theta_0\}\ge\alpha P,\qquad
+      \frac1P\sum_{a=0}^{P-1}(\theta_0+\log k+2-r_a)_+=O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F(t)=P^{-1}\#\{a:r_a\le t\}$. On the grid $(p-1)^{-1}\Z$ this function is log-concave. Indeed its values are proportional to the convolution of $k$ copies of the indicator of $\{0,\ldots,p-1\}$ with the indicator of the nonnegative integers. Each indicator $b$ gives a matrix $(b_{i-j})_{i,j\in\Z}$ with nonnegative minors of order two. Matrix multiplication preserves this property by Cauchy--Binet (all sums involved are finite), and the adjacent minors give log-concavity. Interpolating $\log F$ linearly between nonnegative grid points gives a concave function whose exponential majorizes the step function.
+
+Choose the first grid point $\theta_0$ with $F(\theta_0)\ge\alpha$. Symmetry and the exponential bound for a sum of $k$ independent uniform digits divided by $p-1$ give
+\[
+  k/2-\sqrt{k\log k}\le\theta_0\le k/2+1.
+\]
+Indeed each centred digit has moment generating function bounded by $\cosh(t/2)\le e^{t^2/8}$, so $F(k/2-x)\le e^{-2x^2/k}$.
+
+We also have $F(k/2-2\sqrt{k\log k})\ge k^{-C}$ for an absolute $C$. To see this, divide the digits as evenly as possible into $\lceil1000\log k\rceil$ groups. The centred sum $Y$ of a group of size $m$ satisfies $\E Y^2\ge m/12$ and $\E Y^4\le4m^2$ by independence. Applying the second moment inequality to $Y^2$ and using symmetry shows that $Y\le-\sqrt{m/24}$ with probability bounded below by an absolute positive constant. The simultaneous event in all groups implies the asserted deviation and has probability at least $k^{-C}$.
+
+The secant slope of the interpolated logarithm from $k/2-2\sqrt{k\log k}$ to the grid point just before $\theta_0$ is therefore $O(\alpha)$. By concavity, at $z=\theta_0+\log k+2$ its exponential is at most $\alpha\exp(O(\alpha\log k))\le2\alpha$. The secant from $z$ to the first grid point at or above $k/2$ now has slope at least $c\alpha$ for an absolute $c>0$, since the increase is at least $\log(1/(4\alpha))$ over a distance $O(\sqrt{k\log k})$. Concavity gives $F(z-y)\le2\alpha e^{-c\alpha y}$ for $y\ge0$. Integrating in $y$ proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{lem:quotient}]
+Let $\mathfrak R=(\Z/p^k\Z)[X]/(f)$, where $f$ is monic of degree $k$ and irreducible modulo $p$. This is free of rank $k$ over $\Z/p^k\Z$, with residue field $\F_P$. Each $a\in\F_P^\times$ lifts uniquely to a root $[a]$ of $X^{P-1}-1$ by successive lifting modulo powers of $p$, since the derivative is a unit. Uniqueness gives $[ab]=[a][b]$.
+
+Write $\delta_x$ for the basis elements of $\mathfrak R[A]$, with $\delta_x\delta_y=\delta_{x+y}$, and $\fm$ for the augmentation ideal, the kernel of summing coefficients. In a basis of $\mathfrak R$ over $\Z/p^k\Z$ this ideal identifies with $(Z_0/p^k Z_0)^k$. We construct an ideal inside $\fm$ whose quotient by multiplication by $\fm$ has many independent elements of order $p^s$.
+
+If $a=\sum_{i<k}a_i p^i$ and $1\le a\le P-1$, put
+\[
+      Y_i=\sum_{x\ne0}[x]^{-p^i}(\delta_x-\delta_0),\qquad
+      M_a=\prod_{i<k}Y_i^{a_i}.
+\]
+The $M_a$ form a basis of $\fm$ over $\mathfrak R$. Indeed modulo $p$ the group ring is
+\[
+   \F_P[X_1,\ldots,X_k]/(X_1^p,\ldots,X_k^p),
+       \qquad X_j=\delta_{e_j}-\delta_0
+\]
+for an $\F_p$-basis $(e_j)$ of $\F_P$, by generation and dimension. Modulo the square of the reduced augmentation ideal the map $x\mapsto\delta_x-\delta_0$ is additive. The linear functional taking its value at $x$ to $\operatorname{Tr}_{\F_P/\F_p}(bx)$ takes $Y_i$ to
+\[
+      \sum_{r<k} b^{p^r}\sum_{x\ne0} x^{p^r-p^i}=-b^{p^i}.
+\]
+As functions of $b$ these are linearly independent, since the polynomials have distinct degrees less than $P$. Thus the linear parts of the $Y_i$ form a basis. An invertible linear substitution preserves the truncated polynomial relations. Passing to the graded ring by degree gives the asserted basis modulo $p$, and the determinant of this change of basis is therefore a unit in $\mathfrak R$.
+
+Under $\delta_x\mapsto\delta_{cx}$ the element $M_a$ has eigenvalue $[c]^a$. These characters are distinct already modulo $p$. Hence $Y_i^p$ is a multiple of $Y_{i+1}$, with subscripts taken modulo $k$. The multiplier is divisible by $p$, since modulo $p$ every element of the augmentation ideal has zero $p$-th power. It follows that
+\begin{equation}\label{eq:carry}
+       M_a M_b\in p^{r_a+r_b-r_c}\mathfrak R M_c,\qquad
+       c\equiv a+b\pmod{P-1},\qquad 1\le c\le P-1 .
+\end{equation}
+Indeed, replacing $Y_i^p$ by a multiple of $Y_{i+1}$ is a cyclic carry in base $p$. Each carry lowers the digit sum by $p-1$ and leaves a nonzero vector of nonnegative exponents. Thus $r_a+r_b-r_c$ is the number of carries.
+
+Among the positive indices with $r_a\le\theta_0$ from \Cref{lem:quantile}, choose those in a most frequent residue class modulo $p^s-1$. Call this set $U$. Then
+\[
+           |U|\ge\frac{\alpha P-1}{p^s-1}\ge \tfrac12\alpha p^{k-s}.
+\]
+Since $p-1$ divides $p^s-1$, all $r_a$ for $a\in U$ have the same fractional part. Choose $\theta\in[\theta_0,\theta_0+1)$ with that fractional part. Define
+\[
+  h_b=\max(0,\lceil\theta+s-r_b\rceil),\qquad
+  \mathfrak b=\bigoplus_{b=1}^{P-1} p^{h_b}\mathfrak R M_b.
+\]
+The inequality $h_b+r_b\ge\theta+s$ and \eqref{eq:carry} show that $\mathfrak b$ is an ideal. Moreover $\sum_bh_b=O(P)$ by \Cref{lem:quantile}, and $\theta+s+1<k$ for large $k$.
+
+Let $\mathfrak j$ be the ideal generated by $\mathfrak b$ and $p^{\theta-r_a}M_a$ for $a\in U$. The reason for choosing a common residue class is that if $a,c\in U$ and $a+b\equiv c\bmod (P-1)$, then $p^s-1\mid b$ since $s\mid k$. For $1\le b\le P-1$ this implies $r_b\ge s$. In fact, collect its digits by position modulo $s$ and carry cyclically in $s$ positions. The result is nonzero and divisible by $p^s-1$, hence has every digit $p-1$. Carrying did not increase the sum.
+
+Consequently for $c\in U$ the coefficient of $M_c$ in $\fm\mathfrak j$ is divisible by $p^{\theta-r_c+s}$, by \eqref{eq:carry}. The same holds in $\mathfrak b$. In $\mathfrak j$ the coefficient is divisible by $p^{\theta-r_c}$. Dividing by this power and reducing modulo $p^s$ for all $c\in U$ gives a surjection
+\[
+         \mathfrak j\longrightarrow(\mathfrak R/p^s\mathfrak R)^U ,
+\]
+since the added generators map to the coordinate vectors. The map kills $\fm\mathfrak j$, so translations act trivially on its image. The eigenvalue formula shows that multiplication by a field element in $\F_P^\times$ preserves the ideal and every kernel specified in the lemma.
+
+Take $\mathcal J$ to be the inverse image of $\mathfrak j$ in $Z_0^k$. The map just defined gives $\psi_0$ with $m=|U|$ and kernel containing $p^kZ_0^k$. Finally
+\[
+  \log_p[Z_0^k:\mathcal J]\le\log_p|\fm/\mathfrak b|
+             =k\sum_b h_b=O(kE).\qedhere
+\]
+\end{proof}
+
+We shall use a simple consequence of symmetry. Let a lattice $\Gamma$ admit an orthogonal decomposition of its ambient space into rational summands permuted transitively by isometries preserving $\Gamma$. If $H_\Gamma(S)$ denotes twice the logarithm of its section covolume on a set $S$ of summands and $X$ is their full index set, then
+\begin{equation}\label{eq:transitive}
+         H_\Gamma(S)\ge \frac{|S|}{|X|}H_\Gamma(X).
+\end{equation}
+Indeed $H_\Gamma$ is submodular. Extend a basis of the common section for $S\cap S'$ to bases of the two sections. Their union generates a sublattice of the section for $S\cup S'$, and after projection off the common space the two added families are orthogonal. Comparing covolumes gives
+$H_\Gamma(S)+H_\Gamma(S')\ge H_\Gamma(S\cup S')+H_\Gamma(S\cap S')$.
+Order the summands and let $d_i$ be the increments of $H_\Gamma$ along the initial segments. Submodularity gives $H_\Gamma(S)\ge\sum_{i\in S}d_i$ by adding the elements of $S$ in order. Averaging over the induced permutation group proves \eqref{eq:transitive}.
+
+\begin{proof}[Proof of \Cref{prop:ideal}]
+Use \Cref{lem:quotient} in $a=\lceil v/(km)\rceil$ disjoint groups of $k$ copies of $Z_0$. This is possible since $ka/u\le2\beta+k/u\le3\beta$. Replace each group by $\mathcal J$ to form $Z_*$ and retain $v/k$ factors of the quotient maps, extending by zero on the unchanged copies. This gives the surjection $\psi$ of \eqref{eq:graph}. Write
+\[
+          D=\log_p[Z_0^u:Z_*]\le C_0kaE,\qquad z=2s-\eta .
+\]
+The lattice \eqref{eq:graph} lies between $p^kR_0$ and $p^{-k}R_0$, by the description of integral functions and the kernel assertion of \Cref{lem:quotient}. Give the first summand the metric of $u$ copies of $\Lambda_k^-$ and the second its standard metric. Projection onto $Z_*$ has kernel $\Z^v$, so the covolume is $p^D$. Multiply lengths in the two summands respectively by
+\[
+              p^{-(2D+zv)/(2uE)},\qquad p^{z/2}.
+\]
+This makes the covolume one.
+
+Write $S'$ for the selected nonzero characters, $X$ for all nonzero characters, and $H_1,H_0$ for twice the logarithmic section covolumes of $Z_*$ and $\ker\psi$ in the original normalized metric. If the trivial summand is selected, the section projects onto the section of $Z_*$ with kernel $\Z^v$. Otherwise it is the section of $\ker\psi$. As $H_1(X)=2DL_p$ and $H_0(X)=2(D+sv)L_p$, the new metric gives
+\[
+  H_{\mathcal V}(S)=H_e(S')-tH_e(X)
+                  +vL_p\big[ze(1-t)+\eta(1-e)t\big].
+\]
+For $t\le1/2$ both lattices are contained in $Z_0^u$, so $H_e(S')\ge uE\phi(t)$ by \eqref{eq:minus}. Also $D+sv=O(\beta uE)$ by the bounds for $ka$ and $v/u$.
+
+For $t>1/2$ the $u-ka$ unchanged copies contribute at least $(u-ka)E\phi(t)$ to the difference $H_e(S')-tH_e(X)$. On the other copies this difference is nonnegative by \eqref{eq:transitive}. Indeed $\F_P^\times$ preserves both lattices and acts transitively on dual lines by the trace pairing. Since $kaE\phi(t)\le kaE(1-t)$, the two cases give \eqref{eq:unequal}.
+\end{proof}
+
+\section{The multiplicities of the rational constituents}\label{sec:mult}
+
+We now choose the factors of $G$ and the multiplicities in \Cref{sec:product}. It is helpful to consider first what \eqref{eq:margin} asks of the construction. Suppose the primes have logarithms close to $L$ and $w_I/W$ is close to $\exp(-F_l L)$ for $|I|=l$. Changing one nonzero entry to zero multiplies the weight by about $\exp(-(F_l-F_{l-1})L)$. A quotient of exponent $p^s$ gives a coefficient of nearly $2sL$ in \eqref{eq:unequal}, and there are $l$ choices of the entry. We thus need $2ls$ at least about $F_l$. On the other hand, the bound on $v/u$ in \Cref{prop:spread,prop:ideal} requires $F_l-F_{l-1}$ to be at least about $s$. Taking both inequalities close to equality suggests
+\[
+                 F_l\simeq \frac{2l}{2l-1}F_{l-1}.
+\]
+This determines the multiplicities when $s$ is large. For bounded $s$, rounding it to an integer changes even the leading term in $F_n$.
+
+As in \Cref{thm:main} put $T=\log d$, $H=\log T$. We use
+\[
+ x_*=(2\pi/91)^{1/3},\qquad
+ X=C_X T^{2/3}H^{1/3}\log H,\qquad \upsilon=1/\log H ,
+\]
+where $C_X$ is a sufficiently large absolute constant. The choice of $x_*$ will be explained in \Cref{sec:density}.
+
+\begin{lemma}\label{lem:primes}
+For some $L=\log X+O(1)$, put
+\[
+ \begin{gathered}
+ B_0=(T/L)^{1/3},\qquad K=B_0/x_*,\qquad Q=e^{KL},\\
+ h=\lfloor L/100\rfloor,\quad N=\operatorname{lcm}(1,\ldots,h),\quad
+ \varpi=2N(L+\upsilon).
+ \end{gathered}
+\]
+There are distinct primes $p_1,\ldots,p_n$ and multiples $k_j$ of $N$ such that, with $L_j=\log p_j$, $E_j=p_j^{k_j}-1$ and $M=\prod_{j=1}^n p_j^{k_j}$,
+\begin{equation}\label{eq:primes}
 \begin{gathered}
-\frac{w_I}{w_J}=\frac{u_I}{u_JE_j}\le\begin{cases}e^{-KL+\varpi},&l=1,\\2e^{-\mathsf a_lL}\le2X^{-2},&l\ge2,\end{cases}\\
-\sum_{|I|=1}w_I\le ne^{-KL+\varpi}w_\varnothing,\qquad \sum_{|I|\ge2}|I|\,w_I=o(Q^{-1})\,w_\varnothing .
+ L\le L_j\le L+\upsilon,\qquad KL-\varpi\le\log E_j\le k_jL_j\le KL,\\
+ T-11KL\le\log M\le T-10KL,\qquad
+ n=x_* B_0^2(1+O(L^{-3})).
 \end{gathered}
 \end{equation}
+Moreover $k_j\sim K$, $16\le k_j\le p_j^{2/3}$, $h\le\log k_j$ and $\varpi=o(K/L^a)$ for every fixed $a>0$.
 \end{lemma}
 
 \begin{proof}
-The first line follows from \Cref{lem:mult} and~\eqref{eq:wI}, where we used $\mathsf a_lL\ge s_{l,j}L_j\ge2\log X$. For the last bound, the sets $I$ of size $2$ have total weight at most $2n^2e^{-KL+\varpi}e^{-\mathsf a_2L}w_\varnothing$ with $\mathsf a_2\ge y_2\ge(\frac13-o(1))K$, and each further element multiplies the total weight by at most $2nX^{-2}=o(1)$.
+Write $\ell_m=\operatorname{lcm}(1,\ldots,m)$. The divisibilities $\ell_{2m}/\ell_m\mid\binom{2m}m\mid\ell_{2m}$ follow by counting the contributions of the powers of each prime. Using $4^m/(2m+1)\le\binom{2m}m\le4^m$ and summing the upper bound along powers of two gives
+\[
+       m\log 2-O(\log m)\le\log\ell_m\le4m.
+\]
+Powers of exponent at least two contribute $O(\sqrt m\log m)$. Thus $[X,16X]$ contains $\gg X/\log X$ primes. Partitioning its logarithm into intervals of length at most $\upsilon$ gives an interval $[L,L+\upsilon]$ containing more than $10(T/L)^{2/3}$ logarithms of primes for $C_X$ large enough. In particular
+\begin{equation}\label{eq:L}
+ L=\tfrac23H+\tfrac13\log H+\log\log H+O(1).
+\end{equation}
+Since $\log N\le4h$, we have $\varpi\le T^{2/75+o(1)}$.
+
+Take the primes in this interval in any order. Let $k_j$ be the largest multiple of $N$ with $k_jL_j\le KL$, so $k_jL_j>KL-NL_j$. This gives the first line of \eqref{eq:primes} and the stated bounds on $k_j$. Stop at the longest initial segment with $\log M\le T-10KL$. Each summand of $\log M$ is $KL+O(\varpi)$, so there are enough primes, the unused difference is at most $KL$, and $n=(T+O(KL))/(KL+O(\varpi))$ gives the second line.
 \end{proof}
 
-For a line $\lambda\in\mathcal D_j$ with $p=p_j$, let $Z_\lambda=\{f\circ\xi_\lambda:f\in\Z^{\F_p},\ \sum_yf(y)=0\}$ and $R=\bigoplus_iR_i$ with $R_i=\Z^{u_{I(i)}}\otimes\bigotimes_{j\notin I(i)}Z_{i_j}$.
+For every $1\le b\le n$ we use the first $b$ factors and the same multiplicity $u_I$ for a given subset $I\subseteq[b]$. The smaller products will allow us to attain dimension $d$ exactly. We shall prove the following statement with $F_l$ defined below.
 
-Let $\langle\cdot,\cdot\rangle_{\rm ref}$ be the inner product for which the $V_i$ are pairwise orthogonal and which on $V_i$ is the tensor product of the standard inner product of $\R^{u_{I(i)}}$ and, on each $V_{i_j\setminus\{0\}}$, the standard inner product of $\R^{A_j}$ multiplied by the constant for which $Z_{i_j}$ has covolume $1$. Then every $R_i$ has covolume $1$. For a coordinate $\alpha$ of $\R^{u_{I(i)}}$ write $V_{i,\alpha}=e_\alpha\otimes\bigotimes_{j\notin I(i)}V_{i_j\setminus\{0\}}$ for the corresponding copy of the representation.
-
-For $S\subseteq\mathcal I_b$ let $V_S=\bigoplus_{i\in S}V_i$ and $c(S)=\dim V_S$. For a lattice $\Lambda_b$ in $E^{(b)}$ we write $H_b(S)=2\log\covol(\Lambda_b\cap V_S)$. The following proposition is proved in \Cref{sec:regular,sec:digits,sec:local,sec:sections}.
-
-\begin{proposition}\label{prop:Lambda}
-If the constant $\epsilon$ of \Cref{sec:layers} is sufficiently small, there is an absolute constant $c_0>0$ with the following property. For every $1\le b\le n$ there are an inner product $\langle\cdot,\cdot\rangle$ on $E^{(b)}$ and a lattice $\Lambda_b\subset E^{(b)}$ such that:
-\begin{enumerate}[label=(\alph*)]
-\item $G_b$ acts orthogonally on $(E^{(b)},\langle\cdot,\cdot\rangle)$ and preserves $\Lambda_b$, and the spaces $V_i$, $i\in\mathcal I_b$, are $G_b$-invariant and pairwise orthogonal;
-\item with $B_*=\prod_{j\le b}p_j^{k_j}$ we have $B_*R\subseteq\Lambda_b\subseteq B_*^{-1}R$, and $\Lambda_{b(\ell)}=R_{(\ell)}$ for every prime $\ell\notin\{p_1,\dots,p_b\}$;
-\item $\covol(\Lambda_b)=1$, and for every $S\subseteq\mathcal I_b$,
-\begin{equation}\label{eq:sectionineq}
-H_b(S)\ \ge\ c(S)\log\frac{W_b}{c(S)}+c_0LQ^{-1}\min\{c(S),W_b-c(S)\}.
+\begin{proposition}\label{prop:blocks}
+There are positive integral multiplicities $u_I$ with $u_J\le u_I$ whenever $J\subseteq I$, with $U=u_\varnothing$ and $\log U=o(KL)$, such that each $G_b=\prod_{j\le b}\F_{p_j}^{k_j}$, $1\le b\le n$, preserves a unimodular lattice $\Lambda_b$ in the representation of \Cref{sec:product}. Its dimension $W_b$ satisfies
+\[
+ W_b=(1+o(1))U\prod_{j\le b}E_j,\qquad
+        \log\frac{W_n}{u_{[n]}}=F_nL+o(1).
+\]
+For a sum of constituents $V_S$ of dimension $c_b(S)$ we have
+\begin{equation}\label{eq:blocks}
+ 2\log\covol(\Lambda_b\cap V_S)\ge
+ c_b(S)\log\frac{W_b}{c_b(S)}
+      +\frac{L}{64Q}\min\{c_b(S),W_b-c_b(S)\}.
 \end{equation}
-\end{enumerate}
 \end{proposition}
 
-A section of dimension $c$ in a lattice of dimension $W$ and covolume one should have covolume at least $(W/c)^{c/2}$ in order to offset the ratio of the volumes of the two unit balls after rescaling. Our goal is to exceed this bound by a factor that still suffices when we sum over all proper sections. The second term in~\eqref{eq:sectionineq} serves this purpose in \Cref{sec:average}, where lattices of different dimensions are combined.
-
-
-\section{Lattices in dimension $d$}\label{sec:average}
-
-In this section and the next we deduce \Cref{prop:construction} from \Cref{prop:Lambda}. We need lattices in every sufficiently large dimension. The dimensions of the lattices $\Lambda_b$ need not divide $d$. We use as many copies of $\Lambda_n$ as possible, then use smaller values of $b$ to fill the remaining dimensions. The second term in~\eqref{eq:sectionineq} compensates for the resulting change in the proportions of the sections.
-
-\subsection{Adjusting the dimension}
-
-Let $G=G_n$ and $\mathcal I=\mathcal I_n$. We regard each $\Lambda_b$, $1\le b\le n$, as a $G$-lattice on which the factors $A_j$, $j>b$, act trivially, and we identify an index of $\mathcal I_b$ with the index of $\mathcal I$ that agrees with it on $[b]$ and is $0$ on $[n]\setminus[b]$. In addition let $\Lambda_0=\Z^U$ and $\Lambda_{-1}=\Z$ with trivial $G$-action, both consisting of the index $\bzero$ with $I(\bzero)=[n]$. Let $C_b$ be the dimension of $\Lambda_b$, so $C_0=U$, $C_{-1}=1$, $C_b=W_b$ for $b\ge1$, and let $C=C_n$. By~\eqref{eq:wratio},
+We first specify the exponents $s$ to be used in each of \Cref{prop:spread,prop:ideal}. Put
 \[
-C_b=U\prod_{j\le b}E_j\,\big(1+O(ne^{-KL+\varpi})\big)\quad(b\ge0),\qquad C=(1+o(1))\,UM .
+   b_*=\lceil K^2/h^2\rceil,\qquad
+   \lambda_*=\frac{\log(K/\log K)}{2L},\qquad L_+=L+\upsilon.
 \]
-For $S\subseteq\mathcal I$ let $c_b(S)$ be the dimension of the sum of the components of $\Lambda_b$ whose index lies in $S$, let $H_b(S)$ be twice the logarithm of the covolume of the corresponding section of $\Lambda_b$, and put
-\[
-c(S)=c_n(S),\qquad \nu_b=\frac{c_b(S)}{C_b},\qquad \nu=\frac{c(S)}C,\qquad \mu(S)=\min\{c(S),C-c(S)\}.
-\]
-Extending an index to $\mathcal I$ adds the set $\{b+1,\ldots,n\}$ to $I(i)$ and preserves the coordinates $i_j\ne0$ for $b\ge0$. The same description, with $i_j=0$ for all $j$, applies to $b=-1$. Thus, since $u_{I\cup\{j\}}\ge u_I$ (\Cref{lem:mult}(c)), the corresponding component of $\Lambda_n$ has at least the same dimension. Hence $c_b(S)\le c(S)$ and $C_b-c_b(S)\le C-c(S)$, which gives $C_b|\nu_b-\nu|\le\mu(S)$.
+Then $b_*/n\asymp L^{-2}$ and $\lambda_*\to1/4$. Write $\bar F_l=F_l/l$ and $\mathsf a_l=F_l-F_{l-1}$ for $l\ge2$. Let $\epsilon\in(0,1/4]$ be an absolute constant to be chosen in the proof of \Cref{prop:blocks}.
 
-Starting from $d$, divide successively by $C_n,C_{n-1},\dots,C_{-1}$, each time keeping the integer quotient and passing the remainder on. This gives
-\begin{equation}\label{eq:fill}
-d=\sum_{b=-1}^nR_bC_b,\qquad r=R_n=\lfloor d/C\rfloor\ge Q^9,\qquad \sum_{b<n}R_b\le4nQ+U,
+For $l=1$ take $F_1=K$, $\delta_1=1/8$. Here we use the regular lattice. For $2\le l\le b_*$ we shall use \Cref{prop:spread}. Set
+\begin{equation}\label{eq:early}
+\begin{aligned}
+ \beta_l&=\frac{l-1}{nL^4}
+         \begin{cases} e^{-2\varpi}/n,&l=2,\\1,&l>2,\end{cases}
+ & \varrho_l&=\frac{\log(4K/\beta_l)}L,\\
+ y_l&=\frac{F_{l-1}+\varrho_l+2+l}{2l-1},
+ &s_{l,j}&=\left\lceil y_lL/L_j\right\rceil,\\
+ \mathsf a_l&=\varrho_l+\max_{j\le n}s_{l,j}L_j/L,
+ &\delta_l&=1/8.
+\end{aligned}
 \end{equation}
-the lower bound by $\log M\le T-10KL$ and $\log U=o(KL)$, the upper bound by $C_b/C_{b-1}\le4Q$ for $b\ge1$ and $C_0=U$. Let
-\[
-\Gamma=\bigoplus_{b=-1}^n\Lambda_b^{\oplus R_b},
-\]
-a $G$-invariant lattice of covolume $1$ in $\R^d$. For $i\in\mathcal I$ let $V_i$ now denote the sum of all components of index $i$ in $\R^d$, $r_i$ its multiplicity and $d_i=\dim V_i$. Thus $d_i=a_ir_i$ with $a_i=\prod_{j:i_j\ne0}(p_j-1)$, and $r_i\ge r$. For $S\subseteq\mathcal I$ let $V_S=\bigoplus_{i\in S}V_i$ and $d_S=\dim V_S$. The support $\supp(v)$ of $v\in\R^d$ is the set of $i$ for which the component of $v$ in $V_i$ is nonzero.
+The smaller value of $\beta_2$ permits the losses from sets of size one to be absorbed by the extra term in \eqref{eq:regular}.
 
-\begin{lemma}\label{lem:fill}
-For every $S\subseteq\mathcal I$,
-\[
-2\log\covol(\Gamma\cap V_S)\ \ge\ d_S\log\frac d{d_S}+Q^7\mu(S).
-\]
+For $b_*<l\le n$ use \Cref{prop:ideal}. Write $\xi_l=\bar F_l+10/L$ starting at $l=b_*$. Define
+\begin{equation}\label{eq:late}
+\begin{aligned}
+ s_{l,j}=s_l&=\lceil\xi_{l-1}/2\rceil,
+   &\delta_l&=\tfrac1{16}\min(1,2s_l-\bar F_{l-1}),\\
+ \mathsf a_l&=s_lL_+/L+\lambda_*+\frac{\log(4/\beta_l)}L,
+   &\beta_l&=\epsilon\,\frac{l-1}n\delta_{l-1}.
+\end{aligned}
+\end{equation}
+Here the term $\lambda_*$ comes from $e^{-\lambda_* L}=\sqrt{\log K/K}$. In both ranges define $F_l=F_{l-1}+\mathsf a_l$ successively.
+
+\begin{lemma}\label{lem:rec}
+For $1\le l\le n$,
+\begin{equation}\label{eq:coarse}
+ F_l=KP_l+O(l+\varpi\sqrt l/L),\qquad
+ P_l=\prod_{i=2}^l\frac{2i}{2i-1}
+    =\frac{4^l}{2\binom{2l}l}
+    =\frac{\sqrt{\pi l}}2(1+O(1/l)).
+\end{equation}
+For $2\le l\le n$ we have
+\begin{equation}\label{eq:room}
+ 2\le s_{l,j}\le k_j/2,\qquad
+ \frac1{2L}\le\delta_l\le\frac18,\qquad
+ \frac{2s_{l,j} L_j}L\ge\bar F_l+5\delta_l,\qquad
+ \mathsf a_l\le(\tfrac13+o(1))K .
+\end{equation}
+For $l>b_*$ we have $s_l\le h$, $\bar F_l>3$ and $\mathsf a_l=s_l+\lambda_*+o(1)$ uniformly.
 \end{lemma}
 
 \begin{proof}
-Let $\phi(x)=x\log(1/x)$. By \Cref{prop:Lambda}(c), and since $H_b(S)=0$ and $\nu_b\in\{0,1\}$ for $b\le0$,
+For $2\le l\le b_*$,
 \[
-2\log\covol(\Gamma\cap V_S)=\sum_bR_bH_b(S)\ \ge\ \sum_bR_bC_b\,\phi(\nu_b)+c_0rLQ^{-1}\mu(S).
+ y_l\le s_{l,j}L_j/L\le y_l+2,\qquad
+ F_l\le F_{l-1}+\varrho_l+y_l+2=2ly_l-l .
 \]
-All the numbers $\nu_b$, $\nu=\nu_n$ and $d_S/d=\sum_b(R_bC_b/d)\nu_b$ lie in $\{0\}\cup[1/d,1]$, on which every secant of $\phi$ has slope at most $T$ in absolute value. Hence
+This proves the required lower bound on $2s_{l,j}L_j/L$. Since $\varrho_l=O(1)+2(\varpi/L)\mathbf1_{\{l=2\}}$, we have
 \[
-d\,\phi(d_S/d)-\sum_bR_bC_b\phi(\nu_b)\ \le\ 2T\sum_{b<n}R_bC_b|\nu_b-\nu|\ \le\ 2T\mu(S)\sum_{b<n}R_b .
+ 0\le F_l-\frac{2l}{2l-1}F_{l-1}
+       \le O(1)+O(\varpi/L)\mathbf1_{\{l=2\}} .
 \]
-By~\eqref{eq:fill}, $c_0rLQ^{-1}-2T(4nQ+U)\ge Q^7$, and $d\,\phi(d_S/d)=d_S\log(d/d_S)$.
+The formula for $P_l$ follows by cancellation and Stirling's formula. Multiplying each error at $i$ by $P_l/P_i=O(\sqrt{l/i})$ gives \eqref{eq:coarse} through $b_*$. Moreover $P_l/\sqrt l$ decreases to $\sqrt\pi/2$, and $P_{l-1}/(2l-1)$ decreases from $1/3$. Hence
+\[
+       \frac{\sqrt\pi K}{4\sqrt l}\le\frac{KP_l}{2l}
+                  \le y_l\le K/3+O(1+\varpi/L).
+\]
+The lower bound tends to infinity even at $b_*$, while $k_j\sim K$. This proves \eqref{eq:room} in the first range.
+
+Now $\xi_{b_*}=(\sqrt\pi/2)h+O(1)$. If $\xi_{l-1}\le2h$, then $s_l\le h$ and $2s_l-\bar F_{l-1}\ge10/L$, giving the lower bound on $\delta_l$. Inductively $\beta_l\ge\epsilon b_*/(2nL)$, so $\log(4/\beta_l)=O(\log L)$ and
+\[
+   \mathsf a_l=s_l+\lambda_*+O((s_l\upsilon+\log L)/L)
+             =s_l+\lambda_*+o(1).
+\]
+The identity $l\xi_l=(l-1)\xi_{l-1}+\mathsf a_l+10/L$ gives $\xi_l\le2h$ and closes the induction. Also $\mathsf a_l\ge\bar F_{l-1}/2$, so
+\[
+ \bar F_l\ge\bar F_{b_*}\prod_{i=b_*+1}^l(1-1/(2i))
+ \ge(\sqrt\pi/2-o(1))K/\sqrt l
+ \ge\sqrt\pi/(2x_*^{3/2})-o(1)>3.
+\]
+The product estimate follows by taking logarithms and using $b_*\to\infty$. Thus $s_l\ge2$. As $(h+1)/b_*=o(1/L)$, we have $\bar F_l\le\bar F_{l-1}+o(1/L)$. The definition of $\delta_l$ now gives $2s_l\ge\bar F_l+5\delta_l$. Finally $\mathsf a_l=\bar F_{l-1}/2+O(1)=F_{l-1}/(2l-1)+O(1)$, so the same summation proves \eqref{eq:coarse} throughout.
 \end{proof}
 
-Let $\Gamma_0=(d\kappa_d)^{1/d}\Gamma$, which has covolume $d\kappa_d$, and $D_S=\covol(\Gamma_0\cap V_S)$.
+We can now take integral multiplicities. Let
+\begin{equation}\label{eq:mult}
+\begin{aligned}
+ U&=\lceil T^8e^{4\varpi}\rceil\operatorname{lcm}(1,\ldots,\lceil K\rceil),\\
+ u_I&=
+   \begin{cases}
+       U,& |I|\le1,\\
+       U\lfloor x_I\rfloor,\quad x_I=e^{-F_lL}\displaystyle\prod_{j\in I}E_j,
+                    & |I|=l\ge2 .
+   \end{cases}
+\end{aligned}
+\end{equation}
+Every $k_j$ divides $U$ and $\log U=o(KL)$ by the bound on the least common multiple in \Cref{lem:primes}. The factor $\lceil T^8e^{4\varpi}\rceil$ ensures that $k_j/U=o(\beta_l)$ uniformly for $l\ge2$.
 
-\begin{lemma}\label{lem:supports}
-For large $d$ and every $S\ne\varnothing,\mathcal I$ we have $\log(\kappa_{d_S}/D_S)\le-\frac13Q^7\mu(S)$, and
-\begin{equation}\label{eq:supportsum}
-\sum_{\varnothing\ne S\subsetneq\mathcal I}\frac{\kappa_{d_S}}{D_S}\ \le\ \exp(-Q^6).
+\begin{lemma}\label{lem:ratios}
+If $j\in I$, $|I|=l\ge2$ and $J=I\setminus\{j\}$, then $x_I\ge Q^{(l-1)/2}$ and
+\begin{equation}\label{eq:ratios}
+ Q^{1/2}\le \frac{u_I}{u_J}
+  \le 2E_je^{-\mathsf a_lL}
+  \le \beta_l p_j^{k_j-s_{l,j}}
+        \begin{cases}
+             1/K,& l\le b_*,\\
+             \sqrt{\log K/K},& l>b_* .
+        \end{cases}
+\end{equation}
+For every $b\le n$ the weights in \eqref{eq:weights} satisfy
+\begin{equation}\label{eq:tails}
+ \sum_{|I|=1}w_I\le n e^{\varpi}Q^{-1}w_\varnothing,\qquad
+ \sum_{|I|\ge2}|I|w_I=o(Q^{-1})w_\varnothing .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-We have $\log D_S=\frac{d_S}d\log(d\kappa_d)+\log\covol(\Gamma\cap V_S)$, and Stirling's formula $\log\kappa_j=\frac j2\log\frac{2\pi e}j+O(\log(j+1))$ gives $\log\kappa_{d_S}-\frac{d_S}d\log(d\kappa_d)=\frac{d_S}2\log\frac d{d_S}+O(\log d)$. By \Cref{lem:fill}, $\log(\kappa_{d_S}/D_S)\le-\frac12Q^7\mu(S)+O(\log d)$, and $\mu(S)\ge1$.
-
-Since every index has dimension at least $1$ in $\Lambda_n$, $\mu(S)\ge\min(|S|,|\mathcal I\setminus S|)$. Grouping the sets $S$ according to the smaller of $S$ and its complement, the sum is at most $2\big[(1+e^{-Q^7/3})^{|\mathcal I|}-1\big]\le4|\mathcal I|e^{-Q^7/3}$, and $|\mathcal I|\le C<d$.
-\end{proof}
-
-\subsection{The rational representations}
-
-The next two lemmas identify each summand with copies of a cyclotomic field, and show why it suffices to control proper sections. The identification will also let us average independently on distinct summands.
-
-For a prime $p$ put $\zeta_p=e^{2\pi\sqrt{-1}/p}$. For $i\in\mathcal I$ let $\pi_i=\{p_j:i_j\ne0\}$, $K_i=\Q(\zeta_p:p\in\pi_i)$ and $\cO_i=\Z[\zeta_p:p\in\pi_i]$, the ring of integers of $K_i$. Since the primes are distinct, $[K_i:\Q]=a_i$. For $g=(g_j)_j\in G$ let
+Start with $e^{-F_1L}E_i$ for the first element $i$ of $I$. This lies in $[e^{-\varpi},1]$. Each further element multiplies the expression by $E_j e^{-\mathsf a_lL}\ge Q^{2/3-o(1)}$ by \Cref{lem:primes,lem:rec}. Since $\varpi=o(KL)$, this proves the bound for $x_I$. Rounding and the exceptional first factor give
 \[
-\chi_i(g)=\prod_{j:i_j\ne0}\zeta_{p_j}^{\xi_{i_j}(g_j)}\in K_i .
+   \tfrac12 e^{-\varpi}E_j e^{-\mathsf a_l L}
+       \le u_I/u_J\le 2E_je^{-\mathsf a_l L}.
 \]
-Let $V_\Q=\Q\Gamma$ and $V_{i,\Q}=V_i\cap V_\Q$.
+The lower bound exceeds $Q^{1/2}$, and the last inequality of \eqref{eq:ratios} follows from \eqref{eq:early} and \eqref{eq:late}.
 
-\begin{lemma}\label{lem:rational}
-For each $i$ there is a $\Q$-linear isomorphism $V_{i,\Q}\cong K_i^{r_i}$ under which every $g\in G$ acts as multiplication by $\chi_i(g)$, and $V_i=V_{i,\Q}\otimes_\Q\R$. The same holds for $\Gamma_0$, with $V_\Q$ replaced by $(d\kappa_d)^{1/d}V_\Q$.
-\end{lemma}
-
-\begin{proof}
-By \Cref{prop:Lambda}(b), each $\Lambda_b$ is commensurable with its reference lattice, whose component of index $i$ is $\Z^{u}\otimes\bigotimes_{j:i_j\ne0}Z_{i_j}$ for the appropriate multiplicity $u$.
-
-For a prime $p$ and a line $\lambda$, the map $f\circ\xi_\lambda\mapsto\sum_yf(y)\zeta_p^y$ is a $\Q$-linear isomorphism from $\Q Z_\lambda$ onto $\Q(\zeta_p)$. It is injective because the only $\Q$-linear relations among $\zeta_p^y$, $y\in\F_p$, are multiples of $\sum_y\zeta_p^y=0$, and both sides have dimension $p-1$. Translation by $x$ maps $f\circ\xi_\lambda$ to $f(\cdot-\xi_\lambda(x))\circ\xi_\lambda$, whose image is $\zeta_p^{\xi_\lambda(x)}\sum_yf(y)\zeta_p^y$. Finally the multiplication map $\bigotimes_{p\in\pi_i}\Q(\zeta_p)\to K_i$ is surjective between spaces of the same dimension, hence an isomorphism.
+For singletons $w_{\{j\}}/w_\varnothing=1/E_j$. Subsequently $w_I/w_J\le2e^{-\mathsf a_lL}\le2X^{-2}$, with the stronger estimate $2Q^{-1/3}$ at $l=2$ since $y_2\ge K/3$. Thus the total weight at size two is at most $2n^2 e^\varpi Q^{-4/3}w_\varnothing$. Each further size multiplies the total by at most $2nX^{-2}=o(1)$. This gives \eqref{eq:tails}.
 \end{proof}
 
-\begin{lemma}\label{lem:orbits}
-If $v\in\R^d$ has $\supp(v)=\mathcal I$, then the stabilizer of $v$ in $G\times\{\pm1\}$ is trivial, so the orbit of $v$ under $G\times\{\pm1\}$ has exactly $N=2M$ elements.
-\end{lemma}
+\begin{proof}[Proof of \Cref{prop:blocks}]
+The monotonicity follows from \Cref{lem:ratios}. The dimension estimates follow from \eqref{eq:mult} and \eqref{eq:tails}, since $w_\varnothing=U\prod_{j\le b}E_j$. We verify the hypotheses of \Cref{prop:section} with $\rho=L/(8Q)$.
 
-\begin{proof}
-Suppose $gv=v$. By \Cref{lem:rational}, on $V_i=(K_i\otimes_\Q\R)^{r_i}$ the element $g$ acts as multiplication by $\chi_i(g)\in K_i$, and $\chi_i(g)-1$ is either $0$ or a unit of $K_i$, hence a unit of $K_i\otimes_\Q\R$. As $v_i\ne0$, $\chi_i(g)=1$ for all $i$.
-
-For $j\le n$ and $\lambda\in\mathcal D_j$ take the index $i$ with $i_j=\lambda$ and $i_{j'}=0$ for $j'\ne j$. Then $\zeta_{p_j}^{\xi_\lambda(g_j)}=1$ for all lines $\lambda$, so $g_j=0$. Thus $g=1$. If $gv=-v$, then $g^2v=v$, so $g^2=1$ and, $M$ being odd, $g=1$ and $v=-v$, which is impossible.
-\end{proof}
-
-\subsection{Invariant forms}
-
-We use $Q_0$ and $q$ as in \Cref{sec:structure}. Our lower bound for $q$ comes entirely from the copies of the trivial representation.
-
-\begin{lemma}\label{lem:q}
-$d^2\ge q\ge d^2\exp(-2F_nL-O(1))$, and $F_nL=O(nL)=o(T)$.
-\end{lemma}
-
-\begin{proof}
-The space of all matrices has dimension $d^2$. The group $G$ acts trivially on $V_\bzero$, and $V_\bzero^\perp$ is $G$-invariant, so every symmetric matrix that vanishes on $V_\bzero^\perp$ and maps $V_\bzero$ into itself commutes with $G$. Hence $q\ge r_\bzero(r_\bzero+1)/2-1$. Now $r_\bzero\ge ru_{[n]}$ and $r\ge d/(2C)$, and by~\eqref{eq:uI}, \Cref{lem:mult}(b) and $C=(1+o(1))U\prod_jE_j$,
+For $I=J\cup\{j\}$ of size $l=1$ take $U$ copies of $\Lambda_{k_j,k_j-1/2}$. By \eqref{eq:regular} we may use
 \[
-\log\frac C{u_{[n]}}=F_nL+o(1).
+        a_{j,I}=k_jL_j+L/4,\qquad b_{j,I}=\delta_1L ,
 \]
-Finally $F_n=O(n)$ by~\eqref{eq:Fl}, and $nL=O(B_0^2L)=o(T)$.
-\end{proof}
-
-\subsection{The mean value formula}
-
-We now obtain \eqref{eq:average}. For each summand we reduce modulo a prime ideal and require the reduction to belong to a random hyperplane. Since $G$ acts by scalars, these conditions preserve the action. In each section, the change in covolume will be exactly cancelled by a dilation.
-
-\begin{proposition}\label{prop:average}
-There exists a sequence of random $G$-invariant lattices $\Gamma_\ell$, each taking finitely many values, for which $\covol(\Gamma_\ell\cap V_S)=D_S$ for all $S\subseteq\mathcal I$, with $D_S$ as in \Cref{lem:supports}. They satisfy \eqref{eq:average} for every nonempty $S$ and every function $F$ as in \Cref{prop:density}.
-\end{proposition}
-
-\begin{proof}
-Using \Cref{lem:rational} for $\Gamma_0$, let $\Xi=\bigoplus_i\cO_i^{r_i}$, a lattice in $\R^d$ commensurable with $\Gamma_0$. Fix an integer $H_0\ge1$ with $H_0\Xi\subseteq\Gamma_0\subseteq H_0^{-1}\Xi$. Let $\ell$ run through the primes not dividing $H_0$. For each $i$ choose a prime ideal $\fp_i$ of $\cO_i$ above $\ell$, and let $\nu_i=|\cO_i/\fp_i|\ge\ell$. Every coordinate of a vector of $\Gamma_0$ lies in $H_0^{-1}\cO_i$, which is contained in the localization of $\cO_i$ at $\fp_i$. Let $\red_i:\Gamma_0\to(\cO_i/\fp_i)^{r_i}$ be the reduction of the $V_i$-component.
-
-Since $\Gamma_0\cap V_S\supseteq\bigoplus_{i\in S}H_0\cO_i^{r_i}$ and $H_0$ is invertible modulo $\fp_i$, the map $(\red_i)_{i\in S}:\Gamma_0\cap V_S\to\prod_{i\in S}(\cO_i/\fp_i)^{r_i}$ is onto for every $S$. Moreover $\red_i(gv)=\overline{\chi_i(g)}\,\red_i(v)$.
-
-For each $i$ independently, let $\cH_i$ be a uniformly random hyperplane of $(\cO_i/\fp_i)^{r_i}$ (recall $r_i\ge r\ge2$). Let $\Gamma'_\ell=\{v\in\Gamma_0:\red_i(v)\in\cH_i\ \forall i\}$ and $\Gamma_\ell=T_\ell\Gamma'_\ell$, where $T_\ell$ acts on $V_i$ as multiplication by $\nu_i^{-1/d_i}$. Since the reductions act by scalars, $\Gamma'_\ell$ is $G$-invariant, and $T_\ell$ commutes with $G$.
-
-For every $S$, $\Gamma'_\ell\cap V_S$ has index $\prod_{i\in S}\nu_i$ in $\Gamma_0\cap V_S$ by surjectivity, and $\det(T_\ell|_{V_S})=\prod_{i\in S}\nu_i^{-1}$, so $\covol(\Gamma_\ell\cap V_S)=D_S$.
-
-Let $S\ne\varnothing$ and let $F$ be supported in the ball of radius $\rho_0$. Consider $v\in\Gamma_0$ with $\supp(v)=S$. If $\red_i(v)=0$ for some $i\in S$, then some nonzero coordinate $\alpha$ of $H_0v_i\in\cO_i^{r_i}$ lies in $\fp_i$, so $|N_{K_i/\Q}(\alpha)|=[\cO_i:\alpha\cO_i]\ge\nu_i$. By the arithmetic--geometric mean inequality over the embeddings of $K_i$ and the equivalence of norms on the fixed space $V_i$, $|v_i|\ge c_d\,\nu_i^{1/a_i}$ with $c_d>0$ independent of $\ell$. Then $|T_\ell v|\ge c_d\,\nu_i^{(1-1/r_i)/a_i}\ge c_d\,\ell^{1/(2a_i)}$, which exceeds $\rho_0$ for large $\ell$. Such $v$ do not contribute.
-
-If $\red_i(v)\ne0$ for all $i\in S$, then $v\in\Gamma'_\ell$ with probability
+since $E_j\le Q$ and $L_j\ge L$. For $l\ge2$ take $u=u_J$, $v=u_I$, $s=s_{l,j}$ and $\eta=\delta_l L/L_j$. By \Cref{lem:ratios}, \Cref{prop:spread} applies for $l\le b_*$ and \Cref{prop:ideal} for $l>b_*$. Indeed $k_j\le K$, $\sqrt{\log K/K}\le\sqrt{\log k_j/k_j}$, and in the latter range $s_l\le h$ implies $s_l\mid N\mid k_j$. Thus \eqref{eq:unequal} gives \eqref{eq:local} with
 \[
-\pi_S=\prod_{i\in S}\frac{\nu_i^{r_i-1}-1}{\nu_i^{r_i}-1}=(1+o_\ell(1))\prod_{i\in S}\nu_i^{-1}.
+    a_{j,I}=2s_{l,j}L_j-\delta_l L,\qquad
+    b_{j,I}=\delta_l L,\qquad h_{j,J}=C'\beta_l L
 \]
-Hence, for large $\ell$, the left side of~\eqref{eq:average} before the limit equals $\pi_S\sum F(u)$, the sum over $u\in T_\ell(\Gamma_0\cap V_S)$ with $\supp(u)=S$. The lattice $T_\ell(\Gamma_0\cap V_S)$ has covolume $D_S\prod_{i\in S}\nu_i^{-1}$, and the image under $T_\ell$ of a fixed fundamental parallelepiped has diameter tending to $0$. By the convergence of Riemann sums, $\pi_S$ times the sum over all $u$ tends to $D_S^{-1}\int F$.
+for an absolute $C'$ independent of $\epsilon$.
 
-The vectors $u$ with $\supp(u)\subsetneq S$ lie in the lattices $T_\ell(\Gamma_0\cap V_{S'})$, $S'\subsetneq S$, which contain $O(\prod_{i\in S'}\nu_i)$ points of norm at most $\rho_0$. Multiplied by $\pi_S$, their contribution tends to $0$.
+By \eqref{eq:tails}, $A_{\{j\}}=\log E_j+o(1)$ and for $l\ge2$, $A_I=F_lL+o(1)$, uniformly. Thus \eqref{eq:room} gives
+\[
+ \min\left\{\sum_{j\in I}a_{j,I}-A_I,\ \sum_{j\in I}b_{j,I}-1\right\}
+                      \ge\tfrac12 l\delta_l L .
+\]
+Here $l\delta_l L\to\infty$ uniformly, by the two ranges of $\delta_l$. For nonempty $I$ the sum $B_I-h_I$ is at most $4KnLX^{-2}=o(1)$, using $w_{I\cup\{j\}}/w_I\le2X^{-2}$. Moreover $n\beta_{l+1}\le\epsilon l\delta_l$ for $l<n$ by \eqref{eq:early} and \eqref{eq:late} for large $d$. Choose $\epsilon$ so $C'\epsilon\le1/8$. Then $h_I\le l\delta_l L/8$, proving the first inequality of \eqref{eq:margin}.
+
+For the second inequality, when $|I|=1$ we have $h_I\le C'Ln\beta_2=C'e^{-2\varpi}/(nL^3)$. For $|I|\ge2$ use $h_I\le |I|L$. Applying \eqref{eq:tails} gives
+$\sum_{I\ne\varnothing}w_Ih_I=o(L/Q)w_\varnothing$.
+As $W_b\le2w_\varnothing$, \Cref{prop:section} gives \eqref{eq:blocks}.
 \end{proof}
 
-\section{The multiplicity of the trivial representation}\label{sec:Fn}
+\section{The fixed space and the packing density}\label{sec:density}
 
-It remains to evaluate $F_n$, which by \Cref{lem:q} controls the number of invariant quadratic forms. In the range $l\le b_*$ the main term is given by the product in \eqref{eq:Fl}. For larger $l$, rounding the orders of the quotients to integers affects the leading constant. We keep the rounding in the recurrence and exploit the fact that the order is constant on successive intervals of the variable $\xi$.
+The fraction of the dimension fixed by $G_n$ in \Cref{prop:blocks} is $\exp(-F_nL+o(1))$. By \eqref{eq:coarse} we already have $F_n=O(n)$, which suffices for a packing of density $d^{3-o(1)}2^{-d}$. To compute the constant in \Cref{thm:main} we determine the contribution of the integer $s_l$ in \eqref{eq:late}.
 
 \begin{proposition}\label{prop:Fn}
-$F_n=(3+\lambda_*)\,n+\dfrac{\pi K^2}{16(2-\lambda_*)}+O(n/L)$.
+With the preceding choice of multiplicities,
+\[
+           F_n=(3+\lambda_*)n+\frac{\pi K^2}{16(2-\lambda_*)}
+                        +O(n/L).
+\]
 \end{proposition}
 
-\subsection{Estimating the error in the recurrence}
-
-For $b_*<l\le n$ put $\varsigma_l=(s_l\upsilon+\log(4/\beta_l)+10)/L$. By the proof of \Cref{lem:layers}, $\varsigma_l=o(1)$ uniformly. By~\eqref{eq:xirec} and the definition of $\mathsf a_l$,
+\begin{proof}
+By \eqref{eq:late}, for $l>b_*$,
 \begin{equation}\label{eq:xi}
-l(\xi_l-\xi_{l-1})=s_l+\lambda_*+\varsigma_l-\xi_{l-1}.
+ l\xi_l-(l-1)\xi_{l-1}=s_l+\lambda_*+\varepsilon_l,\qquad
+ \varepsilon_l=\frac{s_l\upsilon+\log(4/\beta_l)+10}L=o(1).
 \end{equation}
-Let $l_1$ be the first $l>b_*$ with $\xi_l\le4$, or $l_1=n$ if there is none, and consider $b_*<l\le l_1$. Then $\xi_{l-1}>4$, so $s_l\ge3$, and since $2s_l-2<\xi_{l-1}\le2s_l$, \eqref{eq:xi} gives
-\begin{equation}\label{eq:xistep}
-\tfrac15s_l\ \le\ l(\xi_{l-1}-\xi_l)\ \le\ 2s_l .
+As long as $s_l=s$ is constant, subtracting $s+\lambda_*$ from $\xi$ makes the left side telescope up to $\varepsilon_l$. To continue this calculation across the changes of $s$, define
+\[
+     \Psi(t)=(s-1-\lambda_*)(t-s-\lambda_*)
+          \quad\text{for }2s-2\le t\le2s,\quad s\ge2 .
+\]
+The two definitions at each endpoint agree. In particular $\Psi$ is continuous, increasing, and $\Psi(t)=t^2/4+O(t)$. We will show that
+\begin{equation}\label{eq:psi}
+                   l\Psi(\xi_l)=\pi K^2/16+O(n/L).
 \end{equation}
-In particular $\xi_l$ decreases and $s_l$ is nonincreasing. By~\eqref{eq:Fl} and \Cref{lem:layers}, $s_l\asymp K/\sqrt l$, and $K^2\asymp n$.
 
-\begin{lemma}\label{lem:varsigma}
-$\sum_{b_*<l\le l_1}s_l\varsigma_l=O(n/L)$.
+Consider the steps up to and including the first with $\xi_l\le4$, or all steps if there is no such $l$. We start with $\xi_{b_*}=(\sqrt\pi/2)K/\sqrt{b_*}+O(1)$. At each step $\xi_{l-1}>4$ and $s_l\ge3$. Since $2s_l-2<\xi_{l-1}\le2s_l$ and $\lambda_*\to1/4$, \eqref{eq:xi} gives
+\begin{equation}\label{eq:decrease}
+          s_l/5\le l(\xi_{l-1}-\xi_l)\le2s_l.
+\end{equation}
+In particular $s_l$ is nonincreasing and $s_l\asymp K/\sqrt l$ by \Cref{lem:rec} and $K^2\asymp n$.
+
+On these steps we have
+\begin{equation}\label{eq:errors}
+                    \sum_l s_l\varepsilon_l=O(n/L).
+\end{equation}
+Indeed $\upsilon\sum_l s_l^2=O(\upsilon K^2\log(n/b_*))=O(n)$ since $\upsilon\log L=O(1)$. Also
+\[
+ \sum_l s_l\left(1+\log\frac n{l-1}\right)
+       \ll K\sum_{l=1}^n\frac{1+\log(n/l)}{\sqrt l}=O(n).
+\]
+By \eqref{eq:late} the remaining sum to bound is $\sum_l s_l\log(1/\delta_{l-1})$. Monotonicity of $s_l$ bounds this by $O(h)+\sum_l s_l\log(1/\delta_l)$. In an interval with $s_l=s$ we have $l=O(n/s^2)$, so by \eqref{eq:decrease} each step decreases $\xi$ by at least $cs^3/n$ for an absolute $c>0$. At the $i$-th step of this interval,
+\[
+       \delta_l\ge\tfrac1{16}\min(1,10/L+(i-1)cs^3/n).
+\]
+There are $O(1+n/s^3)$ steps. The first contributes $O(\log L)$ to the sum of $\log(1/\delta_l)$, the rest $O(1+n/s^3)$ by comparison with $\int_0^1\log(1/x)\,dx=1$. Multiplying by $s$ and summing over $3\le s\le h$ gives $O(h^2\log L+n)=O(n)$, proving \eqref{eq:errors}.
+
+At the initial index $b_*$ the quadratic approximation to $\Psi$ gives \eqref{eq:psi} with error $O(K\sqrt{b_*})=O(n/L)$. Write $\Psi_s$ for the affine function on the interval with index $s$. For $s=s_l$, \eqref{eq:xi} yields
+\[
+ l\Psi_s(\xi_l)-(l-1)\Psi_s(\xi_{l-1})
+           =(s-1-\lambda_*)\varepsilon_l.
+\]
+A step has size at most $2h/b_*=o(1)$. If it crosses an endpoint, replacing $\Psi_s(\xi_l)$ by $\Psi(\xi_l)$ costs at most $2s/l$, since consecutive slopes differ by one. Each endpoint is crossed at most once. The total correction to $l\Psi(\xi_l)$ is $O(h^2)$, so \eqref{eq:errors} proves \eqref{eq:psi}.
+
+Now $\pi K^2/(16n)\to91/32$, strictly between the limits $21/16$ and $77/16$ of $\Psi(4)$ and $\Psi(6)$. A step reaching $\xi_l\le4$ with $l\le n$ would contradict \eqref{eq:psi}. Hence the calculation holds to $n$ and $4<\xi_n<6$. Substitution of $\Psi(\xi_n)=(2-\lambda_*)(\xi_n-3-\lambda_*)$ and $F_n=n(\xi_n-10/L)$ proves the proposition.
+\end{proof}
+
+It remains to pass from $W_n$ to $d$. The smaller lattices in \Cref{prop:blocks} have an important feature. Each constituent in any of them appears with at least the same multiplicity in the largest one. This controls the change in the dimension of a section even when it has small codimension.
+
+\begin{lemma}\label{lem:dimension}
+In dimension $d$ there is a unimodular lattice with a faithful orthogonal action of $G_n$ satisfying \eqref{eq:criterion} with $\tau_d=Q^7$. Each rational constituent occurs at least twice, and
+\[
+          q\ge d^2\exp(-2F_nL-O(1)).
+\]
 \end{lemma}
 
 \begin{proof}
-We have $\log(4/\beta_l)=\log(4/\epsilon)+\log\frac n{l-1}+\log\frac1{\delta_{l-1}}$.
-
-First, $\sum_ls_l^2\upsilon=O(K^2\upsilon\log(n/b_*))=O(n)$, because $\log(n/b_*)=O(\log L)$ and $\upsilon\log L=O(1)$. Second, since $s_l=O(K/\sqrt l)$,
+Let the factors after $b$ act trivially on $\Lambda_b$. Extend each index by zero in those positions. Add $\Lambda_0=\Z^U$ and $\Lambda_{-1}=\Z$ with trivial action, of dimensions $W_0=U$ and $W_{-1}=1$. Successive division starting with $W_n$ and ending with $W_{-1}$ gives nonnegative integers $R_b$ such that
 \[
-\sum_ls_l\Big(1+\log\frac n{l-1}\Big)=O\Big(K\sum_{l\le n}\frac{1+\log(n/l)}{\sqrt l}\Big)=O(K\sqrt n)=O(n).
+ d=\sum_{b=-1}^n R_b W_b,\qquad
+ r=R_n=\lfloor d/W_n\rfloor\ge Q^9,\qquad
+                   \sum_{b<n}R_b\le4nQ+U .
 \]
+Indeed $W_n=(1+o(1))UM$ by \eqref{eq:primes} and \Cref{prop:blocks}, and $W_b/W_{b-1}\le4Q$ for $b\ge1$. Take the orthogonal sum $\Lambda=\bigoplus_b\Lambda_b^{\oplus R_b}$. This lattice is unimodular, and the action is faithful because all dual lines of every factor occur. Each constituent occurs at least $r$ times.
 
-Finally, as $s_l$ is nonincreasing and $\delta_{b_*}=\frac18$, $\sum_ls_l\log(1/\delta_{l-1})\le O(h_*)+\sum_ls_l\log(1/\delta_l)$.
-
-Consider a maximal interval of consecutive values of $l$ with $s_l=s$. There $l=O(n/s^2)$, so by~\eqref{eq:xistep} each step lowers $\xi$ by at least $c_3s^3/n$ for an absolute $c_3>0$. As $\xi_{l-1}\in(2s-2,2s]$ throughout, the interval has length $O(1+n/s^3)$, and at its $i$-th step $2s-\xi_{l-1}\ge(i-1)c_3s^3/n$, so that
+For $S\subseteq\mathcal I_n$ put $c_b=c_b(S)$ using the extended indices, $\nu_b=c_b/W_b$, $\nu=\nu_n$, and $\mu=\min(c_n,W_n-c_n)$. Then $d_S=\sum_bR_bc_b$. By monotonicity of the multiplicities, $c_b\le c_n$ and $W_b-c_b\le W_n-c_n$. Consequently $W_b|\nu_b-\nu|\le\mu$, using both $S$ and its complement. All proportions $\nu_b$ and $d_S/d$ belong to $\{0\}\cup[1/d,1]$, where the secant slopes of $\phi$ have absolute value at most $T$. Comparing each proportion to $\nu$ gives
 \[
-\delta_l\ \ge\ \tfrac1{16}\min\big(1,\ 10/L+(i-1)c_3s^3/n\big).
+ d\phi(d_S/d)-\sum_bR_bW_b\phi(\nu_b)
+       \le2T\sum_{b<n}R_bW_b|\nu_b-\nu|
+       \le2T(4nQ+U)\mu.
 \]
-The first step in the interval contributes $O(\log L)$ to $\sum\log(1/\delta_l)$, and the others contribute $O(1+n/s^3)$, by comparison with $\int_0^1\log(1/t)\,dt=1$. Multiplying by $s$ and summing over $3\le s\le h_*$ gives $O(h_*^2\log L+n)=O(n)$. Dividing by $L$ proves the lemma.
+By \eqref{eq:blocks} the $r$ largest summands alone supply an extra $rL\mu/(64Q)$ over the sum of the $\phi$ terms. For $b\le0$ both the logarithm of the covolume and $\phi(\nu_b)$ vanish. Since $rL/(64Q)-2T(4nQ+U)\ge Q^7$ and $\mu\ge\min(|S|,|\mathcal I_n\setminus S|)$, this proves \eqref{eq:criterion}.
+
+The fixed space has dimension $m\ge r u_{[n]}\ge d u_{[n]}/(2W_n)$. Symmetric traceless forms on that space alone give $q\ge m(m+1)/2-1$. Now use the estimate for $W_n/u_{[n]}$ in \Cref{prop:blocks}.
 \end{proof}
 
-\subsection{An almost conserved quantity}
-
-Define the continuous, increasing, piecewise linear function $\Psi$ on $[2,\infty)$ by
-\[
-\Psi(t)=(s-1-\lambda_*)(t-s-\lambda_*)\qquad(2s-2\le t\le2s,\ s\ge2);
-\]
-the definitions agree at $t=2s$, and $\Psi(t)=t^2/4+O(t)$.
-
-\begin{lemma}\label{lem:Psi}
-For $b_*\le l\le l_1$ we have $l\,\Psi(\xi_l)=\pi K^2/16+O(n/L)$.
-\end{lemma}
+\packing*
 
 \begin{proof}
-By~\eqref{eq:Fl}, $\xi_{b_*}=\frac{\sqrt\pi}2K/\sqrt{b_*}+O(1)$, hence $b_*\Psi(\xi_{b_*})=\pi K^2/16+O(K\sqrt{b_*})$, and $K\sqrt{b_*}=O(K^2/h_*)=O(n/L)$.
-
-Let $b_*<l\le l_1$ and let $\Psi_l(t)=(s_l-1-\lambda_*)(t-s_l-\lambda_*)$ be the linear piece of $\Psi$ containing $\xi_{l-1}$. By~\eqref{eq:xi},
-\[
-l\Psi_l(\xi_l)-(l-1)\Psi_l(\xi_{l-1})=(s_l-1-\lambda_*)\big(l\xi_l-(l-1)\xi_{l-1}-s_l-\lambda_*\big)=(s_l-1-\lambda_*)\varsigma_l .
-\]
-Moreover $|\xi_l-\xi_{l-1}|\le2s_l/l\le2h_*/b_*=o(1)$, so $\xi_l$ lies in the same piece or in the next lower one. In the latter case $|l\Psi(\xi_l)-l\Psi_l(\xi_l)|\le l|\xi_l-\xi_{l-1}|\le2s_l$, because the slopes differ by $1$. Since $\xi$ decreases, each breakpoint is crossed at most once, so these corrections total $O(h_*^2)=O(n/L)$. Summing and using \Cref{lem:varsigma} proves the claim.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:Fn}]
-By~\eqref{eq:primes}, $n/K^2\to x_*^3=2\pi/91$, so $\pi K^2/(16n)\to\frac{91}{32}$. Since $\Psi$ is increasing, $\Psi(4)=(1-\lambda_*)(2-\lambda_*)\to\frac{21}{16}$ and $\Psi(6)=(2-\lambda_*)(3-\lambda_*)\to\frac{77}{16}$, \Cref{lem:Psi} shows that $\xi_l>4$ for all $b_*<l\le l_1$. Hence $l_1=n$, and moreover $4<\xi_n<6$.
-
-On $[4,6]$ we have $\Psi(t)=(2-\lambda_*)(t-3-\lambda_*)$, so \Cref{lem:Psi} gives $n(2-\lambda_*)(\xi_n-3-\lambda_*)=\pi K^2/16+O(n/L)$. Since $F_n=n(\xi_n-10/L)$, the proposition follows.
-\end{proof}
-
-\subsection{Proof of \Cref{prop:construction}}\label{sec:proofconstruction}
-
-\begin{proof}[Proof of \Cref{prop:construction}]
-Use the group $G$ and the decomposition of \Cref{sec:average}. By \eqref{eq:primes},
-\[
-  T-11KL\le\log M\le T-10KL,
-\]
-so $M<d$ and $M=d^{1-o(1)}$. The order $M$ is odd. By \Cref{lem:orbits}, every vector of full support has trivial stabilizer. \Cref{prop:average} gives \eqref{eq:average}, and \eqref{eq:supportsum} implies \eqref{eq:small} since $Q^6/\log d\to\infty$.
-
-By \Cref{lem:q}, $q=d^{2-o(1)}$ and $\log(d^2/q)\le 2F_nL+O(1)$. From \Cref{prop:Fn} and \eqref{eq:primes}, with $K=B_0/x_*$ and $n=x_*B_0^2(1+O(L^{-3}))$, we obtain
+By \eqref{eq:primes} we have $M=d^{1-o(1)}<d$, and $F_n L=O(nL)=o(T)$ by \Cref{prop:Fn}. Thus \Cref{lem:dimension} gives $q=d^{2-o(1)}$ and $Q^7/\log d\to\infty$. Applying \Cref{thm:sym} we obtain
 \begin{align*}
- 2F_nL
-   &=2LB_0^2\left((3+\lambda_*)x_*+
-                 \frac{\pi}{16(2-\lambda_*)x_*^2}+O(1/L)\right)\\
-   &=2T^{2/3}L^{1/3}\left(A(\lambda_*)+O(1/L)\right).
+ \log\frac{d^3}{2^d\Delta_d^L}
+ &\le 2F_nL+O(KL)\\
+ &=2T^{2/3}L^{1/3}\left((3+\lambda_*)x_*+
+       \frac{\pi}{16(2-\lambda_*)x_*^2}+O(1/L)\right)
 \end{align*}
-The assertion follows.
+by $K=B_0/x_*$ and $n=x_*B_0^2(1+O(L^{-3}))$. Here $KL=o(T^{2/3}L^{-2/3})$. At $\lambda_*=1/4$ the function $(3+\lambda_*)x+\pi/(16(2-\lambda_*)x^2)$ is minimized at $x^3=2\pi/91$, explaining the choice of $x_*$.
+
+Write $A(t)=(3+t)x_*+\pi/(16(2-t)x_*^2)$. From \eqref{eq:L} and $\log K=(H-\log L)/3-\log x_*$ we get
+\begin{align*}
+ L^{1/3}&=(2H/3)^{1/3}
+     \left(1+\frac{\log H}{6H}+\frac{\log\log H}{2H}+O(1/H)\right),\\
+ \lambda_*&=\frac{H-\log L-3\log x_*-3\log\log K}{6L}
+       =\frac14-\frac98\frac{\log H}H-\frac38\frac{\log\log H}H+O(1/H).
+\end{align*}
+Direct substitution gives $A(1/4)=39x_*/8$, $A'(1/4)/A(1/4)=36/91$ and $2(2/3)^{1/3}A(1/4)=C_*$. The quadratic remainder in the Taylor expansion is $o(1/H)$. The coefficients of $\log H/H$ and $\log\log H/H$ after factoring out $C_*T^{2/3}H^{1/3}$ are therefore
+\[
+       \frac16-\frac98\frac{36}{91}=-\frac{76}{273},
+       \qquad
+       \frac12-\frac38\frac{36}{91}=\frac{32}{91}.
+\]
+This proves the claimed lower bound. The inequality $\Delta_d\ge\Delta_d^L$ follows by allowing arbitrary packings.
 \end{proof}
 
-
-\section{Covolumes in the regular representation}\label{sec:regular}
-
-We now begin the proof of \Cref{prop:Lambda}. The basic example of the construction is the action of an elementary abelian group $A$ by translations on $\Z^A$. In this section we prove lower bounds for the covolumes of its sections, first in the usual Euclidean metric and then after changing the length of the constant functions. This change will be important when several primes act on the same lattice.
-
-\subsection{Character spaces and integer minors}
-
-Throughout this section $p$ is an odd prime, $L_p=\log p$, $v\ge1$, $A=\F_p^v$ and $B=p^v$. We use the standard inner product and the lattice $\Z^A$ in $\R^A$, on which $A$ acts by translations. Let $\hat A$ be the dual space of $A$. Each $\xi\in\hat A$ defines the character $x\mapsto e^{2\pi\sqrt{-1}\,\xi(x)/p}$. A set $S\subseteq\hat A$ is \emph{admissible} if it is the union of the sets $\lambda\setminus\{0\}$ for some lines $\lambda$ through the origin of $\hat A$, possibly together with $\{0\}$. For admissible $S$ let $V_S$ be the space of real-valued functions in the complex span of the characters $\xi\in S$. Since $S=-S$, $\dim V_S=|S|$. If $\lambda$ is a line and $0\ne\xi\in\lambda$, then $V_{\lambda\setminus\{0\}}=\{f\circ\xi:f\in\R^{\F_p},\ \sum_uf(u)=0\}$, and $V_{\{0\}}$ consists of the constants.
-
-These spaces are pairwise orthogonal, $V_S$ is the orthogonal sum of those it contains, and $V_{\hat A\setminus S}=V_S^\perp$. Put
-\[
-H_R(S)=2\log\covol(\Z^A\cap V_S),\qquad D(S)=H_R(S)-|S|\log\frac B{|S|} .
-\]
-We write $e=e(S)\in\{0,1\}$ for the indicator of $0\in S$ and $t=t(S)=(|S|-e)/(p^v-1)$ for the proportion of nonzero characters in $S$.
-
-\begin{lemma}\label{lem:Rbasic}
-Let $S\subseteq\hat A$ be admissible.
-\begin{enumerate}[label=(\alph*)]
-\item $H_R(S)=H_R(\hat A\setminus S)$.
-\item For $S\ne\varnothing$, let $M$ be a $B\times|S|$ matrix whose columns form a basis of $\Z^A\cap V_S$, let $Q=M(M^\T M)^{-1/2}$, and let $v_x\in\R^{|S|}$, $x\in A$, be the rows of $Q$. Then $|v_x|^2=\theta:=|S|/B$ for all $x$, and for every \emph{row basis} $I\subseteq A$, that is, every set of $|S|$ elements such that $(v_x)_{x\in I}$ is linearly independent,
-\begin{equation}\label{eq:rowgram}
-\theta^{|S|}e^{-D(S)}\ \le\ \det\big(\langle v_x,v_y\rangle\big)_{x,y\in I}\ \le\ \theta^{|S|}.
-\end{equation}
-In particular $D(S)\ge0$.
-\item If $S\ne\varnothing,\hat A$, then $H_R(S)\ge\log B$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) The lattice $\Gamma=\Z^A\cap V_S$ is saturated in $\Z^A$, so a basis $e_1,\dots,e_{|S|}$ of $\Gamma$ extends to a basis $e_1,\dots,e_B$ of $\Z^A$. The dual basis $e_1^*,\dots,e_B^*$ is again a basis of $\Z^A$, and $e^*_{|S|+1},\dots,e^*_B$ is a basis of $\Z^A\cap V_S^\perp$. If $G$ is the Gram matrix of $(e_i)$, the Gram matrix of $(e_i^*)$ is $G^{-1}$, and since $\det G=1$, Jacobi's identity for complementary minors gives $\det(G^{-1})_{22}=\det G_{11}$, where $G_{11}$ is the upper left $|S|\times|S|$ block and $(G^{-1})_{22}$ the complementary lower right block. These are the squared covolumes of the two sections.
-
-(b) $QQ^\T$ is the orthogonal projection onto $V_S$, which commutes with translations, so its diagonal entries $|v_x|^2$ are all equal to its trace divided by $B$. For a row basis $I$,
-\[
-  \det(\langle v_x,v_y\rangle)_{x,y\in I}
-  =\det(Q_I)^2=\frac{\det(M_I)^2}{\det(M^\T M)},
-\]
-where $M_I$ is the square submatrix of rows in $I$. Since $\det M_I$ is a nonzero integer and $\det(M^\T M)=\covol(\Gamma)^2=\theta^{-|S|}e^{D(S)}$, this gives the lower bound, and the upper bound is Hadamard's inequality. Row bases exist because $Q$ has rank $|S|$.
-
-(c) By (a) and (b), $H_R(S)\ge r\log(B/r)$ with $r=\min(|S|,B-|S|)\in[1,B/2]$. Since $r$ is an integer and $B/r\ge2$, we have $(B/r)^{r-1}\ge2^{r-1}\ge r$. Thus $r\log(B/r)\ge\log B$.
-\end{proof}
-
-\subsection{A strict lower bound for $D(S)$}
-
-We need a strict improvement on the bound $D(S)\ge0$ in two situations. When the constants are absent, a fixed positive lower bound suffices. When $S$ contains a positive proportion of the characters, we need a lower bound proportional to $|S|$.
-
-\begin{lemma}\label{lem:excess}
-Let $S\subseteq\hat A$ be admissible. If $S\ne\varnothing$ and $0\notin S$, then $D(S)\ge\frac14$. If $2B/p\le|S|\le B/2$, then $D(S)\ge|S|/192$.
-\end{lemma}
-
-\begin{proof}
-Let $b=|S|$ and use the notation of \Cref{lem:Rbasic}(b). Fix a row basis $I$ and write every row as $v_x=\sum_{y\in I}c_{xy}v_y$. Let $\sigma\ge0$ be maximal such that there are a set $Y$ of $\sigma$ rows and disjoint $\sigma$-element sets $J,K\subseteq I$ for which the coefficient matrices $(c_{xy})_{x\in Y,y\in J}$ and $(c_{xy})_{x\in Y,y\in K}$ are invertible. Let $I_0=I\setminus(J\cup K)$. Then any two of the sets $Y,J,K$ together with $I_0$ index a row basis.
-
-We first claim that $\sigma\le4D(S)$. Assume $\sigma>0$. Project the rows indexed by $Y$, $J$, $K$ orthogonally onto the orthogonal complement of the span of $(v_x)_{x\in I_0}$, a space of dimension $2\sigma$, and let $P_1,P_2,P_3$ be the orthogonal projections onto the spans of the three projected groups, each of dimension $\sigma$. Applying $(\tr P)^2\le2\sigma\tr(P^2)$ to $P=P_1+P_2+P_3$ gives $\sum_{\nu<\mu}\tr(P_\nu P_\mu)\ge3\sigma/4$.
-
-The Gram determinant of two projected groups together is at most the product of their Gram determinants times $\exp(-\tr(P_\nu P_\mu))$. Indeed, after orthonormalizing each group, the remaining factor is the determinant of $I-P_\nu P_\mu P_\nu$ on the range of $P_\nu$, and $\det(I-K)\le e^{-\tr K}$ for $0\le K\le I$. Multiplying by the Gram determinant of $(v_x)_{x\in I_0}$, using Hadamard's inequality for one group together with $I_0$ and $|v_x|^2\le\theta$ for the other, the Gram determinant of the row basis formed by two groups and $I_0$ is at most $\theta^be^{-\tr(P_\nu P_\mu)}$. By~\eqref{eq:rowgram}, $\tr(P_\nu P_\mu)\le D(S)$, and summing over the three pairs gives $3\sigma/4\le3D(S)$.
-
-Suppose now that $0\notin S$ and $b>0$. If $\sigma=0$, every row is a multiple of a row $v_y$, $y\in I$. Otherwise a row with two nonzero coefficients $c_{xy},c_{xz}$ gives $\sigma\ge1$ with $Y=\{x\}$, $J=\{y\}$, $K=\{z\}$. Parallel rows must coincide. Indeed, they have the same length, and if $v_y=-v_x$, then translation by $g=y-x$, which acts on the rows through an orthogonal map of odd order sending $v_x$ to $v_y$, would send $v_x$ to $-v_x$, which is impossible.
-
-Hence the rows take exactly $b$ distinct values, $V_S$, being spanned by the columns of $Q$, consists of all functions constant on the classes of equal rows, and in particular contains the constants. This contradicts $0\notin S$. Thus $\sigma\ge1$ and $D(S)\ge\frac14$.
-
-For the second assertion, assume $2B/p\le b\le B/2$. For $x\ne y$ and $z=x-y$ we have
-\[
-\frac{\langle v_x,v_y\rangle}\theta=\frac{p\,|S\cap z^\perp|/b-1}{p-1},\qquad z^\perp=\{\xi\in\hat A:\xi(z)=0\}.
-\]
-Indeed, $\langle v_x,v_y\rangle=B^{-1}\sum_{\xi\in S}e^{2\pi\sqrt{-1}\xi(z)/p}$. The nonzero part of a line contributes $p-1$ if the line lies in $z^\perp$ and $-1$ otherwise, and $0$ contributes $1$. If $m$ of the $m'$ lines in $S$ lie in $z^\perp$, this sum is $pm-m'+e$, while $|S\cap z^\perp|=(p-1)m+e$ and $b=(p-1)m'+e$. Since $|S\cap z^\perp|\le B/p$, if $b\ge2B/p$ then the right-hand side lies in $[-\frac1{p-1},\frac12)$, so $|\langle v_x,v_y\rangle|\le\theta/2$.
-
-For any row $v_x$, eliminate its coefficients on $J$ using the rows in $Y$, and separately its coefficients on $K$. Consider the coefficients on $I_0$ that remain in each case. At least one of the two remainders has at most one nonzero coefficient on $I_0$. Otherwise we could choose distinct $\alpha,\beta\in I_0$, $\alpha$ in the support of the first remainder and $\beta$ in that of the second, and replace $Y,J,K$ by $Y\cup\{x\}$, $J\cup\{\alpha\}$, $K\cup\{\beta\}$. The two new coefficient matrices are invertible because their Schur complements are the coefficients at $\alpha$ and $\beta$ of the remainders, contradicting the maximality of $\sigma$. Consequently, after the orthogonal projection $\pi$ onto the orthogonal complement of the span of the rows indexed by $Y\cup J\cup K$, every row lies on one of at most $b$ lines, namely the lines through $\pi(v_y)$, $y\in I_0$.
-
-The columns of $Q$ are orthonormal, so $\sum_x|v_x-\pi(v_x)|^2$ equals the dimension of that span, which is at most $3\sigma$. Hence at most $24\sigma B/b$ rows lose more than $\theta/8$ of their squared length. If two other rows had collinear projections, then $|\langle\pi(v_x),\pi(v_y)\rangle|\ge\frac78\theta$, while the components orthogonal to the range of $\pi$ contribute at most $\frac18\theta$ to the inner product, so $|\langle v_x,v_y\rangle|\ge\frac34\theta$, contrary to the preceding bound. Therefore $B\le b+24\sigma B/b$, and $b\le B/2$ gives $\sigma\ge b/48$. Our bound for $\sigma$ yields $D(S)\ge b/192$.
-\end{proof}
-
-\subsection{Changing the length of the constant functions}
-
-For $\gamma\in\R$ let $\Lambda_{v,\gamma}$ be the lattice $\Z^A$ with the inner product in which the lengths of constant functions are multiplied by $p^{\gamma/2}$ and the lengths in their orthogonal complement by $p^{-\gamma/(2(p^v-1))}$. Let $\Lambda^-_v$ be the lattice of integral functions with sum zero, with lengths multiplied by $p^{-v/(2(p^v-1))}$. Both have covolume $1$. For $\Lambda^-_v$ this follows from \Cref{lem:Rbasic}(a), since the integral constants have covolume $p^{v/2}$. For admissible $S$ write $H_{v,\gamma}(S)=2\log\covol(\Lambda_{v,\gamma}\cap V_S)$, and for admissible $S\not\ni0$ write $H^-_v(S)=2\log\covol(\Lambda^-_v\cap V_S)$. Then
-\[
-H_{v,\gamma}(S)=H_R(S)+\gamma L_p(e-t),\qquad H^-_v(S)=H_R(S)-vL_pt\ \ge\ 0,
-\]
-where the inequality follows from \Cref{lem:Rbasic}(c) when $S\ne\varnothing$, as $vL_p=\log B$ and $t\le1$.
-
-\begin{lemma}\label{lem:metrics}
-Let $p$ be sufficiently large and $16\le k\le p^{2/3}$, and put $E=p^k-1$. For every admissible $S\subseteq\widehat{\F_p^k}$,
-\begin{equation}\label{eq:metric1}
-H_{k,k-1/2}(S)\ \ge\ E\,t\log\frac1t+L_p\Big[\big(k+\tfrac14\big)e(1-t)+\tfrac14(1-e)t+\tfrac18t(1-t)\Big],
-\end{equation}
-and for every admissible $S\not\ni0$, $H^-_k(S)\ge E\,t\log(1/t)$. For $2\le v\le k$, $0\le\eta\le\frac14$ and every admissible $S\subseteq\widehat{\F_p^v}$,
-\begin{equation}\label{eq:metric2}
-H_{v,v-\eta}(S)\ \ge\ L_p\Big[\big(2v-\eta\big)e(1-t)+\eta(1-e)t\Big].
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-For~\eqref{eq:metric1} let $B=p^k$, $b=|S|$ and $a=Et=b-e$. Since $x\mapsto x\log(1/x)$ is concave and $B=E+1$,
-\[
-b\log\frac Bb=B\,\phi\Big(\frac{E\cdot(a/E)+1\cdot e}{B}\Big)\ \ge\ E\,\phi(a/E)+\phi(e)=a\log\frac Ea,\qquad\phi(x)=x\log\frac1x .
-\]
-Hence, for~\eqref{eq:metric1} and for the claim on $H^-_k$ together, it suffices to show $H_R(S)-a\log(E/a)\ge kL_pt$ if $e=0$, and $H_R(S)-a\log(E/a)\ge\frac78L_p(1-t)$ if $e=1$. Note $Et\log(1/t)=a\log(E/a)$. Both hold with equality for $S=\varnothing$ and $S=\hat A$.
-
-If $0<b<2B/p$ and $e=0$, \Cref{lem:excess} gives a difference of at least $\frac14$, while $kL_pt\le3kL_p/p=o(1)$ as $k\le p^{2/3}$.
-
-If $0<b<2B/p$ and $e=1$, then $b\log(B/b)-a\log(E/a)\ge\log(B/b)-a\log(1+1/a)\ge\log(B/b)-1\ge L_p-\log2-1$, using $B\ge E$.
-
-If $2B/p\le b\le B/2$, \Cref{lem:excess} gives a difference of at least $b/192\ge p^{k-1}/96$, which exceeds $kL_p$.
-
-Finally suppose $B/2<b<B$ and write $r=B-b$. Then $r\log(B/r)\ge b\log(B/b)$, since the difference divided by $B$ is a concave function of $r/B\in[0,\frac12]$ vanishing at both ends. If $r\ge2B/p$, \Cref{lem:excess} applied to the complement and \Cref{lem:Rbasic}(a) give a difference of at least $r/192$.
-
-If $r<2B/p$ and the complement contains a nonzero character, then $r\ge p-1$, and from $b\log(B/b)=b\log(1+r/b)\le r$ the difference is at least $r(\log(B/r)-1)\ge(p-1)(\log\frac p2-1)>kL_p$. If the complement is $\{0\}$, then $e=0$, $t=1$ and $H_R(S)=H_R(\{0\})=kL_p$, with equality in the required inequality.
-
-For~\eqref{eq:metric2}, if $S\ne\varnothing,\hat A$ then $H_R(S)\ge vL_p$ by \Cref{lem:Rbasic}(c). If $e=1$ this is at least $vL_p(1-t)$, and if $e=0$ at least $vL_pt$. Adding $(v-\eta)L_p(e-t)$ gives the claim. For $S=\varnothing,\hat A$ both sides vanish.
-\end{proof}
-
-
-\section{Quotients of the augmentation ideal}\label{sec:digits}
-
-This section contains the second of the two local constructions. Let $p$ be an odd prime, $k$ a sufficiently large integer, $P=p^k$, and $A=(\F_P,+)$. Write $Z_0$ for the lattice of integer-valued functions on $A$ with sum zero. The next proposition gives a way to adjoin many coordinates with trivial action to $k$ copies of $Z_0$. We will use the quotient map to specify the fractional parts of those coordinates. Put $\mathsf q=\sqrt{\log k/k}$.
-
-\begin{proposition}\label{prop:quotient}
-Let $2\le s\le h\le\log k$ be integers with $s\mid k$. There are a lattice $\mathcal J$ and an integer $m_s$ satisfying
-\[
-   p^k Z_0^k\subseteq\mathcal J\subseteq Z_0^k,\qquad
-   \log_p[Z_0^k:\mathcal J]\le C_2 k(P-1),\qquad
-   m_s\ge\tfrac12\mathsf q\,p^{k-s},
-\]
-where $C_2$ is an absolute constant, and a surjective homomorphism
-\[
-   \psi:\mathcal J\longrightarrow\big((\Z/p^s\Z)^k\big)^{m_s}.
-\]
-Translations $\tau_a$ of $A$ preserve $\mathcal J$ and satisfy $\psi(\tau_a x)=\psi(x)$. Multiplication by any $c\in\F_P^\times$ on $A$ preserves $\mathcal J$ and the kernel of every projection of $\psi$ onto a subset of its $m_s$ factors.
-\end{proposition}
-
-The proof uses a basis of the augmentation ideal indexed by the integers $1,\ldots,P-1$. A product of two basis vectors involves a power of $p$ determined by the carries in adding their indices. We first estimate how many indices of small digit sum can be used while keeping the index of $\mathcal J$ under control.
-
-\subsection{Small digit sums}
-
-For $0\le u\le P-1$ let $\sigma(u)$ be the sum of the base-$p$ digits of $u$, and put
-\[
- r_u=\frac{\sigma(u)}{p-1},\qquad
- \mathsf F(v)=\frac1P\,\#\{0\le u\le P-1:r_u\le v\}.
-\]
-
-\begin{lemma}\label{lem:digitsum}
-Let $0\le h\le\log k$. There is $\vartheta_0\le k/2+1$ with $\mathsf F(\vartheta_0)\ge\mathsf q$ and
-\[
-\frac1P\sum_{u=0}^{P-1}\big(\vartheta_0+h+2-r_u\big)_+\ \le\ C_1,
-\]
-where $C_1$ is an absolute constant.
-\end{lemma}
-
-\begin{proof}
-The digits of a uniform $u$ are independent and uniform on $\{0,\dots,p-1\}$. The counting sequence $m\mapsto\#\{u:\sigma(u)\le m\}$ is the convolution of $k$ copies of the indicator of $\{0,\dots,p-1\}$ and of the indicator of $\Z_{\ge0}$. For each of these sequences $b$, the Toeplitz matrix $(b_{i-i'})_{i,i'\in\Z}$ has nonnegative $2\times2$ minors, and by the Cauchy--Binet formula products of such matrices (all sums being finite) have the same property. For the convolution, the minors of adjacent entries give log-concavity. Thus $\mathsf F$ is log-concave on the grid $(p-1)^{-1}\Z$. For estimates from above we may interpolate $\log\mathsf F$ linearly on the nonnegative part of this grid. The interpolated distribution function majorizes the original step function.
-
-Let $\vartheta_0$ be the first grid point with $\mathsf F(\vartheta_0)\ge\mathsf q$. By symmetry $\mathsf F(k/2)\ge\frac12$, so $\vartheta_0\le k/2+1$. The centred digits $d_i/(p-1)-\frac12$ are symmetric with absolute value at most $\frac12$, so Hoeffding's inequality gives $\mathsf F(k/2-v)\le e^{-2v^2/k}$ for $v\ge0$, and therefore $\vartheta_0\ge k/2-\sqrt{k\log k}$.
-
-For a bound in the other direction, divide the digits into $\lceil1000\log k\rceil$ groups whose sizes $m$ differ by at most one. The centred sum $Y$ of a group satisfies $\E Y^2\ge m/12$ and $\E Y^4\le4m^2$, so by the Paley--Zygmund inequality and symmetry $\Prob(Y\le-\sqrt{m/24})\ge c_4$ for an absolute $c_4>0$. Requiring this for all groups gives $\mathsf F(k/2-2\sqrt{k\log k})\ge k^{-C}$ for an absolute $C$.
-
-By log-concavity, the secant of $\log\mathsf F$ from $k/2-2\sqrt{k\log k}$ to the grid point preceding $\vartheta_0$ has slope $O(\log k/\sqrt{k\log k})=O(\mathsf q)$, and all later secant slopes are at most this. Hence $\mathsf F(\vartheta_0+h+2)\le\mathsf q\exp(O(\mathsf q(h+3)))\le2\mathsf q$, since $\mathsf q\log k\to0$.
-
-From $\vartheta_0+h+2$ to the first grid point $\ge k/2$, where $\mathsf F\ge\frac12$, the function $\log\mathsf F$ increases by at least $\log(1/(4\mathsf q))\ge\frac13\log k$ over a distance $O(\sqrt{k\log k})$, so this secant has slope at least $c'\mathsf q$, and by concavity $\mathsf F(v)\le2\mathsf q\exp(-c'\mathsf q(\vartheta_0+h+2-v))$ for $v\le\vartheta_0+h+2$. Integrating the original distribution function and using this upper bound gives
-\[
-\frac1P\sum_u(\vartheta_0+h+2-r_u)_+=\int_0^\infty\mathsf F(\vartheta_0+h+2-y)\,dy\le\frac2{c'} .\qedhere
-\]
-\end{proof}
-
-\subsection{Multiplication and carries}
-
-Let $\mathfrak R=(\Z/p^k\Z)[Z]/(f)$, where $f$ is a monic polynomial of degree $k$ that is irreducible modulo $p$. This is a free $\Z/p^k\Z$-module of rank $k$, $\mathfrak R/p\mathfrak R\cong\F_P$, and every element not in $p\mathfrak R$ is a unit. Every $a\in\F_P^\times$ has a unique lift $[a]\in\mathfrak R$ with $[a]^{P-1}=1$, obtained by Hensel's lemma since the derivative of $Z^{P-1}-1$ is invertible modulo $p$. By uniqueness $[ab]=[a][b]$.
-
-Let $\mathfrak R[A]$ be the group ring with basis $(\delta_a)_{a\in A}$, $\delta_a\delta_b=\delta_{a+b}$, and let $\fm$ be its augmentation ideal. For $0\le i<k$ and $1\le u\le P-1$ with base-$p$ digits $u_i$ put
-\[
-Y_i=\sum_{a\ne0}[a]^{-p^i}(\delta_a-\delta_0),\qquad \mathsf M_u=\prod_{i<k}Y_i^{u_i}.
-\]
-For $c\in\F_P^\times$ let $\sigma_c$ be the ring automorphism of $\mathfrak R[A]$ with $\sigma_c(\delta_a)=\delta_{ca}$.
-
-\begin{lemma}\label{lem:galois}
-\begin{enumerate}[label=(\alph*)]
-\item The elements $\mathsf M_u$, $1\le u\le P-1$, form an $\mathfrak R$-basis of $\fm$.
-\item $\sigma_c(\mathsf M_u)=[c]^u\mathsf M_u$.
-\item For $1\le u,w\le P-1$ let $v\in\{1,\dots,P-1\}$ be congruent to $u+w$ modulo $P-1$. Then $\mathsf M_u\mathsf M_w=\pi\,\mathsf M_v$ with $\pi\in\mathfrak R$ divisible by $p^{r_u+r_w-r_v}$, and $r_u+r_w-r_v$ is a nonnegative integer.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) Fix a basis $e_1,\dots,e_k$ of $\F_P$ over $\F_p$. Modulo $p$, the group ring is
-\[
-\F_P[X_1,\dots,X_k]/(X_1^p,\dots,X_k^p),\qquad X_t=\delta_{e_t}-\delta_0;
-\]
-these elements generate it, satisfy the relations, and the dimensions agree. In this reduction, on the $k$-dimensional quotient of the augmentation ideal by its square, the map $a\mapsto\delta_a-\delta_0$ is additive, so for $b\in\F_P$ there is a linear functional sending $\delta_a-\delta_0$ to $\operatorname{Tr}(ba)=\sum_{r<k}(ba)^{p^r}$. Its value on $Y_i$ is
-\[
-\sum_{r<k}b^{p^r}\sum_{a\ne0}a^{p^r-p^i}=-b^{p^i}.
-\]
-The functions $b\mapsto b^{p^i}$ are linearly independent, being polynomials of distinct degrees less than $P$, so the $Y_i$ are linearly independent modulo $\fm^2$. Thus they are invertible linear combinations of the $X_t$ plus terms of higher order.
-
-Linear forms $\ell$ satisfy $\ell^p=0$ in characteristic $p$, so the truncated power relations are preserved by invertible linear substitutions, and passing to the graded ring for the filtration by total degree shows that the $\mathsf M_u$ form a basis modulo $p$. By Nakayama's lemma they form an $\mathfrak R$-basis of the free module $\fm$.
-
-(b) $\sigma_c(Y_i)=\sum_{a\ne0}[a]^{-p^i}(\delta_{ca}-\delta_0)=[c]^{p^i}Y_i$.
-
-(c) The characters $c\mapsto[c]^u$, $1\le u\le P-1$, of $\F_P^\times$ are distinct modulo $p$, and $P-1$ is prime to $p$, so $\fm$ is the direct sum of the eigenspaces $\mathfrak R\mathsf M_u$ of the $\sigma_c$. By (b), $Y_i^p$ lies in the eigenspace of $p^{i+1}$, which is that of $Y_{i+1}$ (indices modulo $k$, as $p^k\equiv1$). Hence $Y_i^p=c_iY_{i+1}$, and $c_i\in p\mathfrak R$ because every element of the augmentation ideal of $\F_P[A]$ has $p$-th power $0$.
-
-Multiplying $\mathsf M_u\mathsf M_w$ out and replacing $Y_i^p$ by $c_iY_{i+1}$ until all exponents are less than $p$ amounts to carrying cyclically in base $p$. Each carry contributes a factor in $p\mathfrak R$, preserves the residue of $\sum_ie_ip^i$ modulo $P-1$ and keeps the exponents nonnegative and not all zero, and lowers the digit sum by $p-1$. So the process ends at $\mathsf M_v$ after $r_u+r_w-r_v$ carries.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:quotient}]
-Fix a $\Z/p^k\Z$-basis of $\mathfrak R$. Then $\mathfrak R^A\cong((\Z/p^k\Z)^A)^k$, and $\fm$ corresponds to $(Z_0/p^kZ_0)^k$, translations to multiplications by $\delta_a$, and the permutations $x\mapsto cx$ of $A$ to $\sigma_c$, all acting diagonally on the $k$ copies.
-
-Let $\vartheta_0$ be as in \Cref{lem:digitsum}. Among the at least $P\mathsf q-1$ indices $1\le u\le P-1$ with $r_u\le\vartheta_0$, choose a residue class $\mathcal U$ modulo $p^s-1$ with $m_s=|\mathcal U|\ge(P\mathsf q-1)/(p^s-1)$.
-
-Since $p-1\mid p^s-1$ and $\sigma(u)\equiv u\bmod(p-1)$, the numbers $r_u$, $u\in\mathcal U$, have the same fractional part. Let $\vartheta\in[\vartheta_0,\vartheta_0+1)$ have this fractional part, so $\vartheta-r_u\in\Z_{\ge0}$ for $u\in\mathcal U$. For $1\le v\le P-1$ put
-\[
- \mathsf h_v=\max(0,\lceil\vartheta+s-r_v\rceil),\qquad
- \mathsf h_v+r_v\ge\vartheta+s .
-\] Note that $\vartheta+s+1\le k/2+3+\log k<k$, so all powers of $p$ used below are nonzero in $\mathfrak R$ and leave room for reduction modulo $p^s$.
-
-Let $\mathfrak b$ be the $\mathfrak R$-span of the elements $p^{\mathsf h_v}\mathsf M_v$. We claim that this is an ideal. If $\mathsf M_v\mathsf M_w$ is a multiple of $\mathsf M_{v'}$, then by \Cref{lem:galois}(c) the exponent of $p$ is at least $\mathsf h_v+r_v+r_w-r_{v'}$, a nonnegative integer exceeding $\vartheta+s-r_{v'}$, hence at least $\mathsf h_{v'}$. By \Cref{lem:digitsum}, $\sum_v\mathsf h_v\le\sum_v(\vartheta_0+h+2-r_v)_+\le C_1P$, as $s\le h$.
-
-Let $\mathfrak j$ be the ideal generated by $\mathfrak b$ and the elements $p^{\vartheta-r_u}\mathsf M_u$, $u\in\mathcal U$. If $u,v\in\mathcal U$ and $u+w\equiv v\pmod{P-1}$, then $p^s-1$ divides $w$, because $p^s-1\mid P-1$. Every such $w$ has $r_w\ge s$. Indeed, adding the digits of $w$ in positions congruent modulo $s$ and carrying cyclically among the $s$ positions gives a nonzero number $\equiv0\bmod p^s-1$ with digits less than $p$, hence all digits equal to $p-1$, and these operations do not increase the digit sum.
-
-It follows that the coefficient of $\mathsf M_v$ in $p^{\vartheta-r_u}\mathsf M_u\mathsf M_w$ is divisible by $p^{\vartheta-r_v+r_w}$, hence by $p^{\vartheta-r_v+s}$. The coefficient of $\mathsf M_v$ in an element of $\mathfrak b$ is divisible by $p^{\mathsf h_v}$, hence by $p^{\vartheta-r_v+s}$.
-
-Consequently, for $x\in\mathfrak j$ the coefficient of $\mathsf M_v$, $v\in\mathcal U$, is divisible by $p^{\vartheta-r_v}$, and dividing by $p^{\vartheta-r_v}$ and reducing modulo $p^s$ defines a surjective $\mathfrak R$-linear map $\mathfrak j\to(\mathfrak R/p^s\mathfrak R)^{\mathcal U}$ that vanishes on $\mathfrak b$ and on $\fm\mathfrak j$.
-
-Since $\delta_a-1\in\fm$, translations act trivially on the image. By \Cref{lem:galois}(b), $\sigma_c$ preserves $\mathfrak b$ and $\mathfrak j$ and multiplies the coordinate of $v$ by the unit $[c]^v$, which gives the invariance of the kernels.
-
-Let $\mathcal J$ be the preimage of $\mathfrak j$ in $Z_0^k$ and $\psi$ the composite map, using $\mathfrak R/p^s\mathfrak R\cong(\Z/p^s\Z)^k$. Then $p^kZ_0^k\subseteq\mathcal J$, and
-\[
- \log_p[Z_0^k:\mathcal J]\le\log_p|\fm/\mathfrak b|
-     =k\sum_v\mathsf h_v\le C_1 kP\le 2C_1 k(P-1).
-\] Finally $m_s\ge(P\mathsf q-1)/(p^s-1)\ge\frac12\mathsf q\,p^{k-s}$.
-\end{proof}
-
-
-\section{The lattice at one prime}\label{sec:local}
-
-We first construct a lattice for a single prime while holding the representations at all other primes fixed. Two features of the construction are essential. Its intersections with sums of character spaces must have large covolume, and a change at one prime must leave the lattice unchanged at the others. In this section we construct these lattices and prove the required local estimate. They are combined in \Cref{sec:sections}.
-
-\subsection{Gluing at one prime}
-
-Fix $1\le j\le n$ and a set $J\subseteq[n]\setminus\{j\}$. Put $I=J\cup\{j\}$, $l=|I|$, $p=p_j$, $k=k_j$, $u=u_J$, and $g=u_I/u$ as in \Cref{lem:mult}. Let $A_j=\F_p^k$, let $\hat A_j$ be its dual, $V^{(j)}=V_{\hat A_j\setminus\{0\}}$ the space of functions on $A_j$ with sum zero, and $Z_0$ the lattice of integral functions with sum zero. We define a lattice $\mathfrak L_{j,J}$ with an inner product in
-\[
-W_{j,J}=\big(\R^{u}\otimes V^{(j)}\big)\oplus\R^{u_I},
-\]
-invariant under $A_j$, which acts by translations on $V^{(j)}$ and trivially on $\R^{u_I}$. For an admissible $S\subseteq\hat A_j\setminus\{0\}$ and $e\in\{0,1\}$ let $W_{j,J}(S,e)$ be $(\R^u\otimes V_S)\oplus\R^{u_I}$ if $e=1$ and $\R^u\otimes V_S$ if $e=0$, let $t=|S|/E_j$, and $H_{j,J}(S,e)=2\log\covol(\mathfrak L_{j,J}\cap W_{j,J}(S,e))$.
-
-For a subspace $\Delta\subseteq\hat A_j$ of dimension $w$, the characters in $\Delta$ factor through $A_j/\Delta^\perp\cong\F_p^w$, and we transport $\Lambda_{w,\gamma}$ and $\Lambda^-_w$ to $V_\Delta$ and $V_{\Delta\setminus\{0\}}$ as in \Cref{sec:regular}.
-
-For $l=1$ the two multiplicities are equal to $U$. Identifying $V^{(j)}\oplus\R$ with $\R^{A_j}$ by $(f,c)\mapsto f+c$, we take the orthogonal sum of $U$ copies of $\Lambda_{k,k-1/2}$.
-
-For $2\le l\le b_*$ put $s=s_{l,j}$. Since $s\le k/2$, we can choose an injection $\iota:\F_p^s\to\F_{p^{k-s}}$ of $\F_p$-vector spaces. In $\hat A_j=\F_p^s\oplus\F_{p^{k-s}}$ consider the subspaces
-\[
-  \Delta_c=\{(x,c\iota(x)):x\in\F_p^s\}\quad(c\in\F_{p^{k-s}}),
-  \qquad \Delta_\infty=0\oplus\F_{p^{k-s}}.
-\]
-Their nonzero parts partition $\hat A_j\setminus\{0\}$. Indeed, if $x\ne0$, the unique parameter for $(x,y)$ is $c=y/\iota(x)$. Each copy of $V^{(j)}$ therefore supplies $p^{k-s}$ spaces of the form $V_{\Delta_c\setminus\{0\}}$.
-
-Let $h=\lceil ug/p^{k-s}\rceil$. By \Cref{lem:mult}(c), $h/u\le\beta_l/K+1/U$.
-
-In $h$ of the $u$ copies of $V^{(j)}$ use this decomposition. Choose $ug=u_I$ of the resulting spaces $V_{\Delta_c\setminus\{0\}}$, match them bijectively with the coordinates of $\R^{u_I}$, and on each $V_{\Delta_c\setminus\{0\}}\oplus\R\cong V_{\Delta_c}$ use $\Lambda_{s,s-\eta}$ with $\eta=\delta_lL/L_j\le\frac18$.
-
-On the other subspaces of these $h$ copies use $\Lambda^-_s$ and $\Lambda^-_{k-s}$, and on the remaining $u-h$ copies use $\Lambda^-_k$.
-
-For $b_*<l\le n$ put $s=s_l$. Now $2\le s\le h_*$ and $s\mid N_*\mid k$. This is where the quotients of the augmentation ideal allow us to use many fewer copies of $Z_0$.
-
-Equip all $u$ copies of $V^{(j)}$ with the lattice $Z_0^u$ and the inner product of $\Lambda^-_k$. Let $m_s$ and $\mathcal J$ be as in \Cref{prop:quotient} (applied with $h=h_*\le\log k$), and let $h=\lceil ug/(km_s)\rceil$. By \Cref{lem:mult}(c) and $\sqrt{\log K/K}\le\sqrt{\log k/k}$, $kh/u\le2\beta_l+k/u\le2\epsilon+o(1)\le1$.
-
-Replace $h$ groups of $k$ copies of $Z_0$ by copies of $\mathcal J$, obtaining a lattice $Z_*\subseteq Z_0^u$. Since $k$ divides $u_I$ and $u_I/k\le hm_s$, keeping $u_I/k$ of the factors of the maps $\psi$ gives a surjective homomorphism $\psi:Z_*\to(\Z/p^s\Z)^{u_I}$, invariant under translations, whose kernel contains $p^kZ_0^u$ and all unchanged copies. Let
-\[
-\mathfrak L'=\{(x,y)\in Z_*\times p^{-s}\Z^{u_I}:\ p^sy\bmod p^s=\psi(x)\},
-\]
-and let $D_*=\log_p[Z_0^u:Z_*]\le C_2khE_j$. The projection of $\mathfrak L'$ to the first factor is $Z_*$ with kernel $\Z^{u_I}$, so $\mathfrak L'$ has covolume $p^{D_*}$ for the inner product of $\Lambda^-_k$ on the first factor and the standard one on the second. To obtain $\mathfrak L_{j,J}$ we rescale the lengths on the two summands by
-\[
-   p^{-(2D_*+z_l u_I)/(2uE_j)}
-       \quad\text{on }\R^u\otimes V^{(j)},\qquad
-   p^{z_l/2}\quad\text{on }\R^{u_I}.
-\]
-The resulting covolume is one.
-
-\subsection{The local estimate}
-
-In all cases $\mathfrak L_{j,J}$ is $A_j$-invariant and has covolume $1$, and its inner product is a multiple of the reference inner product of~\Cref{sec:prefix} on each copy of each space $V_{\lambda\setminus\{0\}}$ and on each coordinate of $\R^{u_I}$. We write $E=E_j$.
-
-\begin{lemma}\label{lem:local}
-There is an absolute constant $C_{\rm err}$, independent of $\epsilon$, such that for all admissible $S\subseteq\hat A_j\setminus\{0\}$ and $e\in\{0,1\}$,
-\[
-H_{j,J}(S,e)\ \ge\ u\,E\,t\log\frac1t+u_IL\Big[z_{l,j}e(1-t)+\delta_l(1-e)t\Big]+\mathcal E_{j,J}(t),
-\]
-where $\mathcal E_{j,J}(t)=\frac18uL\,t(1-t)$ if $l=1$ and $\mathcal E_{j,J}(t)=-C_{\rm err}\beta_l\,uEL\min(t,1-t)$ if $l\ge2$.
-\end{lemma}
-
-\begin{proof}
-For $l=1$ this follows from~\eqref{eq:metric1}, since $z_{1,j}L=k_jL_j+\frac L4\le(k+\frac14)L_j$ and $L\le L_j$.
-
-Suppose $2\le l\le b_*$. Sections are orthogonal sums of sections of the summands. Each copy carrying $\Lambda^-_k$ contributes at least $Et\log(1/t)$ by \Cref{lem:metrics}.
-
-Consider one of the $h$ copies of $V^{(j)}$ in which the decomposition is used, and let $\mathcal C$ be the set of its subspaces $\Delta_c$ for which $V_{\Delta_c\setminus\{0\}}$ is matched with a coordinate of $\R^{u_I}$. The summands carrying $\Lambda^-_s$ or $\Lambda^-_{k-s}$ contribute nonnegative amounts. For $\Delta\in\mathcal C$ let $t_\Delta$ be the proportion of nonzero vectors of $\Delta$ in $S$. By~\eqref{eq:metric2} the summand of $\Delta$ contributes at least $L_j[(2s-\eta)e(1-t_\Delta)+\eta(1-e)t_\Delta]$, and $(2s-\eta)L_j\ge2y_lL-\delta_lL=z_lL$, $\eta L_j=\delta_lL$. Replacing $t_\Delta$ by $t$ changes this bound by at most $2kL_j|t_\Delta-t|$, and
-\[
-\sum_{\Delta\in\mathcal C}|t_\Delta-t|\le\Big(\frac E{p^s-1}+p^{k-s}\Big)\min(t,1-t)\le3p^{k-s}\min(t,1-t),
-\]
-since the subspaces have disjoint nonzero parts of size $p^s-1$ and there are at most $p^{k-s}$ of them. Moreover $Et\log(1/t)\le kL_jE\min(t,1-t)$, as $\log(1/t)\le\log E\le kL_j$ for $t>0$ and $t\log(1/t)\le1-t$.
-
-Hence each of these $h$ copies contributes at least $Et\log(1/t)+\sum_{\Delta\in\mathcal C}L[z_le(1-t)+\delta_l(1-e)t]-2kL_jE\min(t,1-t)$. Summing over the copies, the number of matched subspaces is exactly $u_I$, and the sum of the error terms is at most $2hkL_jE\min(t,1-t)$. Since $L_j\le2L$ and $hk/u\le\beta_lk/K+k/U=O(\beta_l)$ (note $K/U=o(\beta_l)$ by~\eqref{eq:uI}), this is at most $C_{\rm err}\beta_luEL\min(t,1-t)$.
-
-Now let $b_*<l\le n$. Write $S_{\max}=\hat A_j\setminus\{0\}$. For $e\in\{0,1\}$ let $\mathcal H_e(S)$ be twice the logarithm of the covolume, for the inner product of $\Lambda^-_k$, of the section by $\R^u\otimes V_S$ of $Z_*$ if $e=1$ and of $\ker\psi$ if $e=0$. If $e=1$, the section of $\mathfrak L'$ projects onto $Z_*\cap(\R^u\otimes V_S)$ with kernel $\Z^{u_I}$. If $e=0$, the section is $(\ker\psi)\cap(\R^u\otimes V_S)$. Hence, accounting for the rescaling, and since $\mathcal H_1(S_{\max})=2D_*L_j$ and $\mathcal H_0(S_{\max})=2(D_*+su_I)L_j$,
-\[
-H_{j,J}(S,e)=\mathcal H_e(S)-t\,\mathcal H_e(S_{\max})+u_IL_j\big[z_le(1-t)+(2s-z_l)(1-e)t\big],
-\]
-and $2s-z_l=\delta_l$.
-
-Suppose first that $t\le\frac12$. Since $Z_*$ and $\ker\psi$ are contained in $Z_0^u$, \ref{L:index} and \Cref{lem:metrics} give $\mathcal H_e(S)\ge uEt\log(1/t)$. Moreover $D_*\le C_2khE=O(\beta_luE)$ and $su_I=sug\le\beta_lu\,sp^{k-s}\le\beta_luE$, so $t\,\mathcal H_e(S_{\max})=O(\beta_luELt)$.
-
-Suppose instead that $t>\frac12$. Both $Z_*$ and $\ker\psi$ are orthogonal sums of the $u-kh$ unchanged copies of $Z_0$ and of a lattice $\Gamma_e$ on the remaining $kh$ copies. The unchanged copies contribute at least $Et\log(1/t)$ each to $\mathcal H_e(S)$ and $0$ to $\mathcal H_e(S_{\max})$.
-
-The lattice $\Gamma_e$ is invariant under the permutations $x\mapsto cx$, $c\in\F_{p^k}^\times$, of $A_j=\F_{p^k}$ (\Cref{prop:quotient}), which preserve the inner product and, via the trace pairing, permute the lines of $\hat A_j$ transitively. By \Cref{lem:submod}, applied to the decomposition into the spaces $\R^{kh}\otimes V_{\lambda\setminus\{0\}}$ over the lines $\lambda$, the contribution of $\Gamma_e$ to $\mathcal H_e(S)-t\,\mathcal H_e(S_{\max})$ is nonnegative. Hence $\mathcal H_e(S)-t\,\mathcal H_e(S_{\max})\ge uEt\log(1/t)-khEt\log(1/t)$, and $khEt\log(1/t)\le khE(1-t)=O(\beta_luE(1-t))$.
-
-In both cases, using $L_j\ge L$, we obtain the claim.
-\end{proof}
-
-
-\section{Combining the lattices at different primes}\label{sec:sections}
-
-In this section we prove \Cref{prop:Lambda}. We fix $1\le b\le n$ and use the notation of \Cref{sec:prefix}. We first combine the lattices $\mathfrak L_{j,J}$ of \Cref{sec:local} into a lattice $\Lambda_b$, and then bound the covolumes of its sections.
-
-\subsection{The lattice $\Lambda_b$}\label{sec:Lambdab}
-
-Fix $j\le b$. For $J\subseteq[b]\setminus\{j\}$ and a choice $i'$ of lines $i'_{j'}\in\mathcal D_{j'}$ for $j'\in[b]\setminus(J\cup\{j\})$, the \emph{fibre} $\mathfrak F=\mathfrak F(j;J,i')$ consists of the indices that agree with $i'$ outside $J\cup\{j\}$, are $0$ on $J$, and are arbitrary at $j$. For fixed $j$ the fibres partition $\mathcal I_b$.
-
-With $Y_{\mathfrak F}=\bigotimes_{j'}V_{i'_{j'}\setminus\{0\}}$ and $Z_{\mathfrak F}=\bigotimes_{j'}Z_{i'_{j'}}$ we have $\bigoplus_{i\in\mathfrak F}V_i=W_{j,J}\otimes Y_{\mathfrak F}$, the index with $i_j=\lambda$ corresponding to $\R^{u_J}\otimes V_{\lambda\setminus\{0\}}\otimes Y_{\mathfrak F}$ and the index with $i_j=0$ to $\R^{u_{J\cup\{j\}}}\otimes Y_{\mathfrak F}$. Let
-\[
-R^{(j)}=\bigoplus_{\mathfrak F}\ \mathfrak L_{j,J}\otimes Z_{\mathfrak F},
-\]
-the sum running over the fibres for $j$, and let $\langle\cdot,\cdot\rangle_{(j)}$ be the inner product which on each fibre is the tensor product of the inner product of $\mathfrak L_{j,J}$ and of $\langle\cdot,\cdot\rangle_{\rm ref}$ on $Y_{\mathfrak F}$.
-
-A function $F$ on $\F_p^w$ decomposes uniquely as $F(x)=c+\sum_\lambda f_\lambda(\xi_\lambda(x))$ with $\sum_yf_\lambda(y)=0$, the sum running over the lines of the dual. We have $c$ is the mean of $F$, and $f_\lambda(y)$ is the mean of $F$ over $\xi_\lambda^{-1}(y)$ minus $c$. If $F$ is integral, then $c$ and all $f_\lambda(y)$ lie in $p^{-w}\Z$.
-
-Applying this to the summands of $\mathfrak L_{j,J}$, and using $p^kZ_0^u\subseteq Z_*\subseteq Z_0^u$ and the denominators $p^s$ of the coordinates of $\R^{u_I}$ when $l>b_*$, we obtain $p_j^{k_j}R\subseteq R^{(j)}\subseteq p_j^{-k_j}R$. Moreover, since $\|F\|^2=p^wc^2+p^{w-1}\sum_\lambda\sum_yf_\lambda(y)^2$, the inner product $\langle\cdot,\cdot\rangle_{(j)}$ equals $\mu_j(i,\alpha)^2\langle\cdot,\cdot\rangle_{\rm ref}$ on each copy $V_{i,\alpha}$, for some positive numbers $\mu_j(i,\alpha)$.
-
-Let $\Lambda_b$ be the lattice obtained from $R$ and $R^{(1)},\dots,R^{(b)}$ by \Cref{lem:patch}, with $e_j=k_j$, and equip $E^{(b)}$ with the inner product $\langle\cdot,\cdot\rangle$ for which the copies $V_{i,\alpha}$ are pairwise orthogonal and which equals $\prod_{j\le b}\mu_j(i,\alpha)^2\langle\cdot,\cdot\rangle_{\rm ref}$ on $V_{i,\alpha}$.
-
-For $S\subseteq\mathcal I_b$ we use $V_S$, $c(S)$ and $H_b(S)$ as in \Cref{sec:prefix}. For a fibre $\mathfrak F=\mathfrak F(j;J,i')$ let $S_{\mathfrak F}=\bigcup\{\lambda\setminus\{0\}:\lambda\in\mathcal D_j,\ i\in S\text{ for the index }i\in\mathfrak F\text{ with }i_j=\lambda\}$ and let $e_{\mathfrak F}$ indicate whether the index of $\mathfrak F$ with $i_j=0$ lies in $S$.
-
-\begin{lemma}\label{lem:prefix}
-\begin{enumerate}[label=(\alph*)]
-\item $\Lambda_b$ is $G_b$-invariant, $G_b$ acts orthogonally on $(E^{(b)},\langle\cdot,\cdot\rangle)$, and the $V_i$ are $G_b$-invariant.
-\item With $B_*=\prod_{j\le b}p_j^{k_j}$ we have $B_*R\subseteq\Lambda_b\subseteq B_*^{-1}R$, and $\Lambda_{b(\ell)}=R_{(\ell)}$ for every prime $\ell\notin\{p_1,\dots,p_b\}$.
-\item For every $S\subseteq\mathcal I_b$,
-\[
-H_b(S)=\sum_{j\le b}\ \sum_{\mathfrak F}\ \dim(Y_{\mathfrak F})\,H_{j,J}(S_{\mathfrak F},e_{\mathfrak F}),
-\]
-where $\mathfrak F=\mathfrak F(j;J,i')$ runs over the fibres for $j$. In particular $\covol(\Lambda_b)=1$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) The group $A_j$ preserves $\mathfrak L_{j,J}$, and for $j'\ne j$ the group $A_{j'}$ preserves every fibre for $j$ and acts on it through $Y_{\mathfrak F}$, preserving $Z_{\mathfrak F}$. Thus $R$ and all $R^{(j)}$ are $G_b$-invariant, and so is $\Lambda_b$ by \Cref{lem:patch}. Translations act orthogonally for $\langle\cdot,\cdot\rangle_{\rm ref}$ and preserve every copy, on which $\langle\cdot,\cdot\rangle$ is a multiple of $\langle\cdot,\cdot\rangle_{\rm ref}$. (b) is part of \Cref{lem:patch}.
-
-(c) All sections have full rank by (b). Write $\covol_{\rm ref}$ and $\covol_{(j)}$ for covolumes with respect to $\langle\cdot,\cdot\rangle_{\rm ref}$ and $\langle\cdot,\cdot\rangle_{(j)}$. Let $\rho_j=\covol_{\rm ref}(R^{(j)}\cap V_S)/\covol_{\rm ref}(R\cap V_S)$, a power of $p_j$ because $p_j^{k_j}(R\cap V_S)\subseteq R^{(j)}\cap V_S\subseteq p_j^{-k_j}(R\cap V_S)$, and $\rho=\covol_{\rm ref}(\Lambda_b\cap V_S)/\covol_{\rm ref}(R\cap V_S)$. By~\ref{L:local} and (b), $\ord_\ell\rho=0$ for $\ell\notin\{p_j\}$ and $\ord_{p_j}\rho=\ord_{p_j}\rho_j$, so $\rho=\prod_j\rho_j$. Since $\covol_{\rm ref}(R\cap V_S)=\prod_{i\in S}\covol_{\rm ref}(R_i)=1$ and both $\langle\cdot,\cdot\rangle$ and $\langle\cdot,\cdot\rangle_{(j)}$ are diagonal in the copies,
-\[
-\covol(\Lambda_b\cap V_S)=\rho\prod_{(i,\alpha)}\prod_j\mu_j(i,\alpha)^{\dim V_{i,\alpha}}=\prod_j\covol_{(j)}(R^{(j)}\cap V_S),
-\]
-the product over the copies of the $V_i$, $i\in S$.
-
-Fix $j$. The space $V_S$ is the orthogonal sum of its intersections $W_{j,J}(S_{\mathfrak F},e_{\mathfrak F})\otimes Y_{\mathfrak F}$ with the fibre spaces. By~\ref{L:tensor} the section of $\mathfrak L_{j,J}\otimes Z_{\mathfrak F}$ by this space is $(\mathfrak L_{j,J}\cap W_{j,J}(S_{\mathfrak F},e_{\mathfrak F}))\otimes Z_{\mathfrak F}$, whose $\langle\cdot,\cdot\rangle_{(j)}$-covolume is $\exp\big(\frac12\dim(Y_{\mathfrak F})H_{j,J}(S_{\mathfrak F},e_{\mathfrak F})\big)$, as $Z_{\mathfrak F}$ has covolume $1$. Summing over fibres and $j$ proves the formula. For $S=\mathcal I_b$ every term vanishes, since each $\mathfrak L_{j,J}$ has covolume $1$.
-\end{proof}
-
-\subsection{From fibres to sections}
-
-Fix $1\le b\le n$ and $S\subseteq\mathcal I_b$. Let $\Omega=\prod_{j\le b}\mathcal D_j$ with the uniform probability measure, and for $I\subseteq[b]$ let $f_I:\Omega\to\{0,1\}$ be the indicator that the index with $I(i)=I$ and lines $(\omega_j)_{j\notin I}$ lies in $S$. It does not depend on the coordinates in $I$. Put
-\[
-\theta_I=\E f_I,\qquad a=\theta_\varnothing,\qquad c(S)=\sum_Iw_I\theta_I,\qquad \bar\theta=\frac{c(S)}{W_b},\qquad \theta_I^\pm=(\theta_I-a)_\pm .
-\]
-For $j\notin I$ let $t_{I,j}=\E[f_I\mid\omega_{j'},\,j'\ne j]$, the average of $f_I$ over the $j$-th coordinate. If $\mathfrak F=\mathfrak F(j;I,i')$ and $\omega$ restricts to $i'$, then $t_{I,j}(\omega)=|S_{\mathfrak F}|/E_j$ is the quantity $t$ of \Cref{lem:local} for $\mathfrak L_{j,I}$ and $(S_{\mathfrak F},e_{\mathfrak F})$, and $e_{\mathfrak F}=f_{I\cup\{j\}}(\omega)$. Let
-\[
-\mathcal L=\sum_{I}w_I\sum_{j\notin I}\E\Big[t_{I,j}\log\frac1{t_{I,j}}\Big],\qquad A_I=\log\frac{W_b}{w_I}.
-\]
-
-\begin{lemma}\label{lem:entropy}
-For every $S\subseteq\mathcal I_b$,
-\begin{equation}\label{eq:entropy}
-c(S)\log\frac{W_b}{c(S)}\ \le\ \mathcal L+\sum_{I\ne\varnothing}w_I\big(A_I\theta_I^++\theta_I^-\big).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Applying \Cref{lem:tensorization} to the event $\{f_I=1\}$ in $\prod_{j\notin I}\mathcal D_j$ gives
-\[
-\theta_I\log\frac1{\theta_I}\le\sum_{j\notin I}\E\Big[t_{I,j}\log\frac1{t_{I,j}}\Big],
-\]
-so $\sum_Iw_I\theta_I\log(1/\theta_I)\le\mathcal L$. Moreover
-\[
-c(S)\log\frac{W_b}{c(S)}=\sum_Iw_I\theta_I\log\frac1{\theta_I}+\Theta(\theta),\qquad \Theta(\theta)=\sum_Iw_I\theta_I\log\frac{\theta_I}{\bar\theta}.
-\]
-As a function of $\theta=(\theta_I)\in[0,1]^{2^b}$, $\Theta$ is convex (each term is the jointly convex function $(x,y)\mapsto x\log(x/y)$ composed with a linear map, $\bar\theta$ being linear in $\theta$) and positively homogeneous of degree one, with $\Theta(0)=0$.
-
-Writing $\theta_I=\int_0^1\mathbf 1\{\theta_I>\tau\}\,d\tau$, Jensen's inequality gives $\Theta(\theta)\le\int_0^1\Theta(\chi^{(\tau)})\,d\tau$, where $\chi^{(\tau)}$ is the indicator vector of $\mathcal T_\tau=\{I:\theta_I>\tau\}$. If $v=\sum_{I\in\mathcal T_\tau}w_I$, then $\Theta(\chi^{(\tau)})=v\log(W_b/v)$.
-
-For $\tau\ge a$ we have $\varnothing\notin\mathcal T_\tau$ and $v\log(W_b/v)\le\sum_{I\in\mathcal T_\tau}w_IA_I$. For $\tau<a$ we use $v\log(W_b/v)\le W_b-v=\sum_{I\notin\mathcal T_\tau}w_I$. Integrating, $\Theta(\theta)\le\sum_{I\ne\varnothing}w_IA_I(\theta_I-a)_++\sum_Iw_I(a-\theta_I)_+$, which is~\eqref{eq:entropy}.
-\end{proof}
-
-\subsection{The section inequality}
-
-The first term in \eqref{eq:entropy} comes from the nontrivial characters in each fibre. The other terms record how the proportion of a section changes when we restrict to the indices with $I(i)=I$. They will be controlled by the quotients with trivial action constructed at each prime.
-
-\begin{lemma}\label{lem:sectionineq}
-If $\epsilon$ is a sufficiently small absolute constant, there is an absolute constant $c_0>0$ such that for every $1\le b\le n$ and every $S\subseteq\mathcal I_b$ the lattice $\Lambda_b$ satisfies~\eqref{eq:sectionineq}.
-\end{lemma}
-
-\begin{proof}
-For $S=\varnothing,\mathcal I_b$ both sides vanish by \Cref{lem:prefix}(c). For $I\ne\varnothing$ and $j\in I$ write $l=|I|$ and $J=I\setminus\{j\}$. We use the bounds~\eqref{eq:wratio} of \Cref{lem:weights}.
-
-By~\eqref{eq:wratio}, $\log(W_b/w_\varnothing)=o(1)$. For $|I|=1$, $I=\{j\}$, we get $A_I=\log E_j+o(1)$, and for $|I|=l\ge2$, $A_I=\log(\prod_{j\in I}E_j/\lfloor x_I\rfloor)+o(1)=F_lL+o(1)$ by \Cref{lem:mult}(b). Hence, by \Cref{lem:layers} and the definition of $z_{1,j}$,
-\begin{equation}\label{eq:AI}
-L\sum_{j\in I}z_{l,j}\ \ge\ A_I+\delta_l\,l\,L,\qquad \min_{1\le l\le n}\delta_l\,l\,L\to\infty .
-\end{equation}
-Indeed $Lz_{1,j}=k_jL_j+\frac L4\ge A_{\{j\}}+\frac L8$, and for $l\ge2$, $lLz_l\ge F_lL+4\delta_llL$. Moreover $\delta_llL\ge\frac L8$ for $l\le b_*$ and $\delta_llL\ge\frac{b_*}2$ for $l>b_*$.
-
-We now sum the local estimates of \Cref{lem:local} using \Cref{lem:prefix}(c). For the fibres $\mathfrak F(j;J,i')$ with fixed $j$ and $J$, the factor $\dim Y_{\mathfrak F}$ times the number of choices of $i'$ equals $\prod_{j'\notin J\cup\{j\}}E_{j'}$, so sums over fibres become expectations over $\Omega$, and $H_b(S)\ge\mathcal L+\mathcal T+\mathcal E$, where the three terms come from the three parts of \Cref{lem:local}. The first part gives $\sum_j\sum_{J\not\ni j}u_J\prod_{j'\notin J}E_{j'}\,\E[t_{J,j}\log(1/t_{J,j})]=\mathcal L$.
-
-The second part, indexed by $I=J\cup\{j\}$, gives
-\[
-\mathcal T=\sum_{I\ne\varnothing}w_I\sum_{j\in I}L\,\E\Big[z_{l,j}f_I(1-f_{I\setminus\{j\}})+\delta_l(1-f_I)f_{I\setminus\{j\}}\Big],
-\]
-because $f_I$ does not depend on $\omega_j$. The two expectations are at least $(\theta_I-\theta_{I\setminus\{j\}})_+$ and $(\theta_{I\setminus\{j\}}-\theta_I)_+$.
-
-Replacing $\theta_{I\setminus\{j\}}$ by $a$ changes each bracket by at most $2K|\theta_{I\setminus\{j\}}-a|$, as $z_{l,j}+\delta_l\le2K$, and nothing for $l=1$. By~\eqref{eq:wratio}, and since each $J\ne\varnothing$ arises from at most $n$ pairs $(I,j)$,
-\begin{equation}\label{eq:Tbound}
-\mathcal T\ \ge\ L\sum_{I\ne\varnothing}w_I\Big[\Big(\sum_{j\in I}z_{l,j}\Big)\theta_I^++\delta_l\,l\,\theta_I^--4KnX^{-2}|\theta_I-a|\Big].
-\end{equation}
-
-The remainders with $J=\varnothing$ contribute
-\[
-\sum_j\frac{w_\varnothing}{E_j}\cdot\frac L8\,\E\big[t_{\varnothing,j}(1-t_{\varnothing,j})\big]\ \ge\ \frac{w_\varnothing L}{8Q}\,a(1-a),
-\]
-by $E_j\le Q$ and the Efron--Stein inequality for $f_\varnothing$ on $\Omega$, whose conditional variances are $t_{\varnothing,j}(1-t_{\varnothing,j})$.
-
-The remainders with $J\ne\varnothing$ are negative, and by $\E\min(t_{J,j},1-t_{J,j})\le\min(\theta_J,1-\theta_J)\le|\theta_J-a|+2a(1-a)$ their sum is at least
-\[
--C_{\rm err}L\sum_{J:\,1\le|J|<b}n\,\beta_{|J|+1}\,w_J\big[|\theta_J-a|+2a(1-a)\big].
-\]
-For $|J|=1$ we have $n\beta_2=L^{-4}e^{-2\varpi}/n$, so by~\eqref{eq:wratio} $\sum_{|J|=1}n\beta_2w_J=o(Q^{-1})w_\varnothing$. For $|J|\ge2$ we have $n\beta_{|J|+1}\le|J|$, and~\eqref{eq:wratio} gives the same bound. So the terms with $a(1-a)$ amount to $o(1)LQ^{-1}w_\varnothing a(1-a)$.
-
-Moreover $n\beta_{|J|+1}\le\epsilon|J|\delta_{|J|}$. This follows from the definition when $|J|+1>b_*$ and otherwise from $L^{-4}\le\epsilon/8$. Choosing $\epsilon$ with $C_{\rm err}\epsilon\le\frac18$, we obtain for an absolute $c_1>0$
-\begin{equation}\label{eq:Ebound}
-\mathcal E\ \ge\ c_1LQ^{-1}w_\varnothing\,a(1-a)-\frac18L\sum_{I\ne\varnothing}|I|\,\delta_{|I|}\,w_I|\theta_I-a| .
-\end{equation}
-
-Combining~\eqref{eq:entropy},~\eqref{eq:AI},~\eqref{eq:Tbound} and~\eqref{eq:Ebound}, and using $KnX^{-2}=o(1/L)$ and $\delta_llL\to\infty$,
-\begin{equation}\label{eq:finalsection}
-H_b(S)-c(S)\log\frac{W_b}{c(S)}\ \ge\ c_1LQ^{-1}w_\varnothing\,a(1-a)+\frac L2\sum_{I\ne\varnothing}|I|\,\delta_{|I|}\,w_I|\theta_I-a| .
-\end{equation}
-Finally, $\min\{c(S),W_b-c(S)\}\le2W_b\bar\theta(1-\bar\theta)$, $\bar\theta(1-\bar\theta)\le a(1-a)+|\bar\theta-a|$, $W_b|\bar\theta-a|\le\sum_Iw_I|\theta_I-a|$ and $W_b\le2w_\varnothing$. Since $|I|\delta_{|I|}\ge\frac18$, this gives~\eqref{eq:sectionineq} with $c_0=c_1/8$.
-\end{proof}
-
-\subsection{Proof of \Cref{prop:Lambda}}
-
-Let $\Lambda_b$ and $\langle\cdot,\cdot\rangle$ be as in \Cref{sec:Lambdab}. The copies $V_{i,\alpha}$ are pairwise orthogonal for $\langle\cdot,\cdot\rangle$, and hence so are the spaces $V_i$. Together with \Cref{lem:prefix}(a),(b) this gives properties (a) and (b) of \Cref{prop:Lambda}. By \Cref{lem:prefix}(c), $\covol(\Lambda_b)=1$, and~\eqref{eq:sectionineq} holds by \Cref{lem:sectionineq}. This proves \Cref{prop:Lambda}.
-
-
-\subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
