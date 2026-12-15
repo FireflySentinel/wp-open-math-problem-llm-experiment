@@ -85,7 +85,7 @@ where
 \]
 \end{restatable}
 
-In particular $\Xi(H)$ may be replaced by $1$ for large $H$. For each $\varepsilon>0$ the bound exceeds $2^{-d}d^{3-\varepsilon}$ in all sufficiently large dimensions.
+In particular $\Xi(H)$ may be replaced by $1$ for large $H$, since the negative term dominates the remaining corrections. For each $\varepsilon>0$ the bound exceeds $2^{-d}d^{3-\varepsilon}$ in all sufficiently large dimensions.
 
 There is a difficulty in making use of a large group of symmetries. Each orbit imposes just one condition on an invariant ellipsoid, but requiring invariance can greatly reduce the number of ellipsoids available. Consider, for example, an abelian group $G$ of odd order $M$ acting by translations on the coordinates of $\R^G$. The matrix of an invariant quadratic form has entries $a_{x-y}$ with $a_z=a_{-z}$. Hence there are only $(M+1)/2$ independent entries, compared with $M(M+1)/2$ for an arbitrary form.
 
@@ -113,9 +113,13 @@ for every nonempty proper $S\subset\mathcal I$. Then
 \]
 \end{restatable}
 
-The two factors in this bound have different origins. Counting by orbits under $G$ and change of sign divides the contribution of vectors of full support by $2M$. Each contact removes at most one of the $q$ independent directions of motion. We prove \Cref{thm:sym} in \Cref{sec:average,sec:motion}.
+The two factors in this bound have different origins. Counting by orbits under $G$ and change of sign divides the contribution of vectors of full support by $2M$. Each equality at a lattice point imposes at most one condition on the $q$ parameters of the ellipsoid. We prove \Cref{thm:sym} in \Cref{sec:average,sec:motion}.
 
-To prove \Cref{thm:main} we construct a lattice satisfying \eqref{eq:criterion} for which both $M$ and the dimension of the fixed space are $d^{1-o(1)}$. We use a product of elementary abelian groups of distinct prime exponents. The crucial freedom is that one can change the multiplicity of a character when one factor acts trivially, and make the change depend on \emph{which other factors} already act trivially. We show in \Cref{sec:product} how to use this freedom to bound all the section covolumes at once. The local constructions in \Cref{sec:regular,sec:quotient} determine how large the successive increases in multiplicity can be. Their effect on the dimension of the fixed space will give the constant in \Cref{thm:main}.
+To prove \Cref{thm:main} we construct a lattice satisfying \eqref{eq:criterion} for which both $M$ and the dimension of the fixed space are $d^{1-o(1)}$. We use a product of elementary abelian groups of distinct prime exponents. The crucial freedom is that one can change the multiplicity of a character when one factor acts trivially, and make the change depend on \emph{which other factors} already act trivially. We show in \Cref{sec:product} how to use this freedom to bound all the section covolumes at once. The local constructions in \Cref{sec:regular,sec:quotient} determine how large the successive increases in multiplicity can be. To see why the size of these increases matters, let $m$ be the final dimension of the fixed space. Traceless forms there give $q\ge m(m+1)/2-1$, so the logarithmic loss from $d^3$ in \Cref{thm:sym} is at most
+\[
+       \log(d/M)+2\log(d/m)+O(1).
+\]
+The choice of the factors in \Cref{sec:mult} makes the first term negligible. The second term determines the constant in \Cref{thm:main}, which we compute in \Cref{sec:density}.
 
 \section{Lattice sections and averaging}\label{sec:average}
 
@@ -177,120 +181,87 @@ Indeed for $h=\min(|S|,|\mathcal I\setminus S|)\ge1$ there are at most $2d^h$ su
 
 \section{Empty ellipsoids with prescribed symmetries}\label{sec:motion}
 
-The deformation of Klartag~\cite{Kla26} and its use with symmetries in~\cite{GGS26} suggest measuring the effect of a contact by the time for which it restricts the motion. We first give the estimate in the space $Q_0$, with the matrix inner product $\langle X,Y\rangle=\tr(XY)$ and norm $|X|$. For a standard normal random variable $\xi$ let
+We seek a matrix $A_x=I_d+\sqrt{2/q}\,x$ with $x\in Q_0$. Each lattice point $v$ outside the unit ball gives a linear constraint $v^\T A_xv\ge1$. We shall make $|x|$ large while keeping the operator norm of $\sqrt{2/q}\,x$ small. Since $\tr x=0$, the resulting gain in the logarithm of the volume is approximately $|x|^2/(2q)$. Here $\langle x,y\rangle=\tr(xy)$ and $|x|^2=\tr(x^2)$.
+
+The ellipsoid deformations of Klartag~\cite{Kla26} and Gargava, Gr\"obner and Simkin~\cite{GGS26} suggest assigning a larger cost to a constraint when its bounding hyperplane is close to the origin. For a standard normal variable $\xi$, let
 \[
-    \phi_t(b)=\Prob\{\sqrt{2t}\,|\xi|\ge b\},\qquad
-    \Phi_s(b)=\int_0^s\phi_t(b)\,dt\qquad(b>0).
+   \phi_t(b)=2\Prob\{\sqrt{2t}\,\xi\ge b\},\qquad
+   \Phi_t(b)=\int_0^t\phi_u(b)\,du
+   \qquad(t>0,\ b\ge0).
 \]
-Set
-\[
-     s=\log(qdM),\qquad \varepsilon=40\sqrt{ds/q}.
-\]
-Throughout this section $q$ and $M$ satisfy the hypotheses of \Cref{thm:sym}. In particular $s\sim4\log d$ and $s\varepsilon=o(1)$.
+Set $\Phi_0(b)=0$. The function $\Phi_t$ satisfies the heat equation, which allows us to compare a polytope with its faces. The sum of these costs over lattice points can be estimated by averaging ellipsoid volumes.
 
 \begin{lemma}\label{lem:motion}
-Let $C$ be the intersection of finitely many half-spaces $\langle\eta_i,x\rangle\le b_i$ in $Q_0$, with $|\eta_i|=1$ and $b_i>0$. There is an $x\in C$ such that
+Let $C$ be a bounded polytope in a Euclidean space of dimension $q$, given by inequalities $\langle\eta_i,x\rangle\le b_i$ with $|\eta_i|=1$ and $b_i>0$. For every $s>0$,
 \[
-   \|\sqrt{2/q}\,x\|_{\op}\le\varepsilon,\qquad
-   \frac{|x|^2}{2q}\ge s-\frac1q\sum_i\Phi_s(b_i)-o(1).
+      \max_{x\in C}\frac{|x|^2}{2}\ \ge\ qs-\sum_i\Phi_s(b_i).
 \]
 \end{lemma}
 
 \begin{proof}
-Starting at zero, run Brownian motion with covariance $2I$ until the first contact with a bounding hyperplane. Continue in that hyperplane, projecting the increments onto its direction space. At every further contact retain all equalities already attained and impose the new ones. There are finitely many changes of subspace, even if several contacts occur at once. For a standard Brownian motion $B$ on $Q_0$ this gives
-\[
- x_t=\sqrt2\int_0^t P_u\,dB_u\in C,
-\]
-where $P_u$ projects onto the common orthogonal complement of the normals of the hyperplanes reached by time $u$. Let $\sigma_i$ be the first contact time with the $i$-th hyperplane. The stochastic integral isometry gives
-\[
- \frac12\E |x_s|^2
-  =\int_0^s\E\tr P_t\,dt
-  \ge qs-\sum_i\int_0^s\Prob\{\sigma_i\le t\}\,dt.
-\]
+For $t,b>0$ the Gaussian integral gives $\partial_t\phi_t(b)=\partial_b^2\phi_t(b)$. Integrating in time and using $\phi_{0+}(b)=0$ gives
+$\partial_b^2\Phi_t(b)=\phi_t(b)=\partial_t\Phi_t(b)$. On the boundary we have $\Phi_t(0)=t$.
 
-We claim that $\Prob\{\sigma_i\le t\}\le\phi_t(b_i)$. Indeed the distance $y_u=b_i-\langle\eta_i,x_u\rangle$ is a martingale with $d\langle y\rangle_u=2|P_u\eta_i|^2\,du\le2\,du$. For $y>0$ the Gaussian integral gives $\partial_t\phi_t(y)=\partial_y^2\phi_t(y)\ge0$, and $\phi_t(0)=1$ for $t>0$. For any $\delta>0$, It\^o's formula up to $\sigma_i\wedge t$ shows that $\phi_{t+\delta-u}(y_u)$ has nonpositive drift, since $|P_u\eta_i|\le1$. It is bounded and equals one at a contact. Its initial value bounds the contact probability from above. Letting $\delta\downarrow0$ proves the claim.
-
-It remains to restrict the operator norm. For every unit vector $\omega\in\R^d$, the scalar martingale $\omega^\T x_t\omega$ has quadratic variation at most $2t$, since $|\omega\omega^\T|=1$. The exponential martingale inequality gives
-$\Prob\{|\omega^\T x_s\omega|\ge y\}\le2\exp(-y^2/(4s))$.
-A maximal $1/4$-separated set on the unit sphere has at most $9^d$ points by comparison of disjoint balls of radius $1/8$. Approximating a unit eigenvector shows that the maximum absolute value of the quadratic form on this set is at least half its operator norm. Consequently
+Write $y_i=b_i-\langle\eta_i,x\rangle$ and consider
 \[
- \Prob\{\|\sqrt{2/q}\,x_s\|_{\op}>\varepsilon\}
-     \le2\cdot9^d\exp(-q\varepsilon^2/(32s))\le e^{-40d}.
+       U(t,x)=qt+\tfrac12|x|^2-\sum_i\Phi_t(y_i)
+       \qquad(0\le t\le s,\ x\in C).
 \]
-The same scalar tail bound applies to every coordinate of $x_s$ in an orthonormal basis of $Q_0$, giving fourth moments $O(s^2)$ and thus $\E |x_s|^4=O(q^2s^2)$. By Cauchy--Schwarz the exceptional event contributes $o(1)$ to $\E |x_s|^2/(2q)$. Taking a point of maximal norm in $C$ subject to the operator norm bound proves the assertion.
+At a point $x\in C$ let $J=\{i:y_i=0\}$ and $E=\bigcap_{i\in J}\eta_i^\perp$. A neighbourhood of $x$ in $x+E$ lies in $C$. Along this face each $\Phi_t(y_i)$ with $i\in J$ equals $t$. Thus every active constraint cancels one unit of the time derivative of $qt$, while restricting to the face loses at most one dimension per active constraint. More precisely, let $P_E$ denote orthogonal projection onto $E$ and $\Delta_E$ the Laplacian along $E$. For $t>0$,
+\[
+  (\partial_t-\Delta_E)U
+       =q-\dim E-|J|-\sum_{i\notin J}
+          (1-|P_E\eta_i|^2)\phi_t(y_i)\le0.
+\]
+Indeed $|J|\ge q-\dim E$. For $\delta>0$ the continuous function $U-\delta t$ attains its maximum on $[0,s]\times C$. At a maximum with $t>0$ its time derivative would be nonnegative, using the left derivative at $s$, and its Laplacian along $E$ nonpositive. This contradicts the strict inequality for $U-\delta t$. Comparing $(s,0)$ with the maximum at time zero and letting $\delta\downarrow0$ proves the lemma.
 \end{proof}
 
-Consider the ellipsoid with defining matrix $A_x=I_d+\sqrt{2/q}\,x$. Let $\Pi_0$ be the orthogonal projection onto $Q_0$. For $|\omega|=1$,
+Take
 \[
-   \Pi_0(\omega\omega^\T)
-     =\frac1M\sum_{g\in G}(g\omega)(g\omega)^\T-\frac1d I_d,\qquad
-   \alpha(\omega)=|\Pi_0(\omega\omega^\T)|.
+    s=\log(qdM),\qquad \varepsilon=40\sqrt{ds/q},\qquad R=1+2\varepsilon.
 \]
-Indeed averaging gives the projection onto the invariant symmetric matrices and the scalar part is then removed. The average has trace one and rank at most $M$, so $\alpha^2\ge1/M-1/d>0$. For $v=r\omega$ with $r>1$, the condition $v^\T A_xv\ge1$ is precisely the half-space with
-\begin{equation}\label{eq:distance}
-   \eta_v=-\frac{\Pi_0(\omega\omega^\T)}{\alpha(\omega)},\qquad
-   b_v=\sqrt{\frac q2}\,\frac{1-r^{-2}}{\alpha(\omega)}.
+Under the hypotheses of \Cref{thm:sym}, $s\sim4\log d$ and $s\varepsilon=o(1)$. To keep $\|\sqrt{2/q}\,x\|_{\op}\le\varepsilon$, take a maximal $1/4$-separated set $\mathcal N$ on the unit sphere in $\R^d$ and impose
+\begin{equation}\label{eq:net}
+   |\omega^\T x\omega|\le B,\qquad
+   B=\tfrac12\varepsilon\sqrt{q/2},\qquad \omega\in\mathcal N .
 \end{equation}
-Both quantities are constant on each orbit under $G$ and change of sign.
+This is a $1/4$-net with at most $9^d$ points, by comparison of disjoint balls of radius $1/8$. Approximating a unit eigenvector within $1/4$ changes the quadratic form by at most $\|x\|_{\op}/2$. These inequalities therefore give a bounded polytope. Each bounding hyperplane has distance at least $B$ from zero since $|\omega\omega^\T|=1$. The Gaussian tail bound gives
+\[
+   2|\mathcal N|\phi_s(B)\le 4\cdot9^d e^{-B^2/(4s)}
+          \le e^{-40d}.
+\]
+Since $\Phi_s(B)\le s\phi_s(B)$, the total cost of the net inequalities is at most $s e^{-40d}$. For a standard Gaussian $Z$ in $Q_0$, each $\omega^\T Z\omega$ has variance at most one. The same tail bound thus shows that $x=\sqrt{2t}\,Z$ violates \eqref{eq:net} with probability at most $e^{-40d}$ for $0\le t\le s$.
 
-In estimating the sum in \Cref{lem:motion} we must account also for orbits of size less than $2M$. The following integral estimate holds in every section, including those contained in the fixed space.
+For $|v|>1$, let $b_v$ be the distance to the hyperplane $v^\T A_xv=1$ in $Q_0$. If the inequality is vacuous set $b_v=\infty$ and $\phi_t(\infty)=\Phi_t(\infty)=0$. Both the inequality and its cost are constant on each orbit under $G$ and change of sign.
 
 \begin{lemma}\label{lem:shell}
-For every subspace $V$ of dimension $j\ge1$ and $R=1+2\varepsilon$,
+Uniformly over subspaces $V$ of dimension $j\ge1$,
 \[
-  \int_{v\in V,\ 1<|v|\le R}\Phi_s(b_v)\,dv
-       \le (2+o(1))\kappa_j e^s
+   \int_{v\in V,\ 1<|v|\le R}\Phi_s(b_v)\,dv
+         \le (2+o(1))\kappa_j e^s .
 \]
-uniformly in $V$.
 \end{lemma}
 
 \begin{proof}
-Let $\omega$ be uniform on the unit sphere of $V$ and put $Z=j^2\alpha(\omega)^2/(2q)$. We first show that
-\begin{equation}\label{eq:mgf}
-        \E e^{uZ}\le(1+o(1))e^u,\qquad 0\le u\le2s.
-\end{equation}
-If $H_1,\ldots,H_q$ is an orthonormal basis of $Q_0$ and $P$ projects onto $V$, then for a standard Gaussian $g$ in $V$,
+Let $0<t\le s$ and $Y=2\sqrt{t/q}\,Z$. For $x=\sqrt{2t}\,Z$ we have $A_x=I_d+Y$. The Gaussian coordinate normal to the hyperplane for $v$ has variance $2t$, so
 \[
- j(j+2)\E\alpha^2
- =\sum_i\E(g^\T H_i g)^2
- =\sum_i\big(\langle P,H_i\rangle^2+2|PH_iP|^2\big)
- \le j+2q .
+   \tfrac12\phi_t(b_v)=\Prob\{v^\T(I_d+Y)v\le1\}.
 \]
-Here $g/|g|$ is independent of $|g|$ and $\E|g|^4=j(j+2)$. In particular $\E Z\le1+d/(2q)$.
+Integrating over $1<|v|\le R$ in $V$ gives the expected volume of the part of this shell satisfying the quadratic inequality. On $\|Y\|_{\op}>\varepsilon$ its contribution is at most $\kappa_j R^j e^{-40d}=o(\kappa_j)$ by \eqref{eq:net}. Otherwise the entire ellipsoid in $V$ has volume $\kappa_j\det(I_V+Y_V)^{-1/2}$, where $Y_V$ is the compression to $V$.
 
-For concentration, extend $\sqrt Z$ from the sphere by setting
+Let $P$ project onto $V$. Since $|Y_V|\le |Y|$ and $\tr Y_V=\langle P,Y\rangle$, Taylor's formula gives on this latter event
 \[
-  f(g)=\frac j{\sqrt{2q}}|\Pi_0(yy^\T)|,\qquad
-  y=\frac g{\max(|g|,\sqrt j/2)} .
+ -\tfrac12\log\det(I_V+Y_V)
+ \le -\sqrt{t/q}\,\langle P,Z\rangle
+       +(1+O(\varepsilon))\,\frac tq |Z|^2 .
 \]
-The map to $y$ is $2/\sqrt j$-Lipschitz by projection onto a ball, and $y\mapsto yy^\T$ is $2$-Lipschitz there for $|y|\le1$. Thus $f$ has Lipschitz constant $a=2\sqrt{2j/q}$ and $\E f\le\sqrt{\E Z}$.
-If $g'$ is an independent copy of $g$, set $g_\theta=g\cos\theta+g'\sin\theta$. Integrating the derivative of $f(g_\theta)$ and applying Jensen's inequality twice gives
+The linear term is centred Gaussian of variance at most $tj/q$, and $|Z|^2$ is a sum of $q$ independent squared standard normal variables. By Cauchy--Schwarz the expectation of the exponential of the right hand side is at most
 \[
- \E e^{\lambda(f(g)-\E f)}
- \le\E e^{\lambda(f(g)-f(g'))}
- \le\frac2\pi\int_0^{\pi/2}
-       \E e^{-(\pi/2)\lambda\langle\nabla f(g_\theta),\dot g_\theta\rangle}
-           \,d\theta
- \le e^{\pi^2\lambda^2a^2/8}.
+    e^{tj/q}\big(1-4(1+O(\varepsilon))t/q\big)^{-q/4}
+    =\exp\!\left(t+O(sd/q+s\varepsilon+s^2/q)\right)
+    =(1+o(1))e^t .
 \]
-The last inequality uses independence of $g_\theta$ and $\dot g_\theta$ and follows for Lipschitz $f$ by smoothing. The event $|g|\ge\sqrt j/2$ has probability at least $3/16$ by the second moment bound for $|g|^2$. On this event $f(g)=\sqrt{Z(g/|g|)}$. With $T=\log d$ we obtain
-\[
- \Prob\{Z>1+3T^{-2}\}\le \tfrac{16}3\exp(-q/(4\pi^2 dT^4)).
-\]
-Since $Z\le d^2/(2q)=d^{o(1)}$ and $s=O(T)$, this proves \eqref{eq:mgf}.
-
-Finally write $r=e^{w/j}$. The radial volume element is $\kappa_j e^w\,dw$ for normalized spherical measure, and by \eqref{eq:distance}
-\[
- b_{r\omega}=\frac{j(1-e^{-2w/j})}{2\sqrt Z}
-   \ge\frac{w}{\sqrt z},\qquad z=\frac{Z}{(1-2\varepsilon)^2},
-       \qquad 0<w\le j\log R .
-\]
-For fixed $\omega$, integration first in $w$ gives
-\[
- \int_0^\infty e^w\phi_t(w/\sqrt z)\,dw
-     =\E_\xi\big(e^{\sqrt{2tz}|\xi|}-1\big)\le2e^{tz}.
-\]
-By \eqref{eq:mgf} and $s\varepsilon=o(1)$, the spherical average of $e^{tz}$ is at most $(1+o(1))e^t$ for $0\le t\le s$. Integration in $t$ proves the lemma.
+Multiplying by $2\kappa_j$ and integrating in $t$ proves the assertion.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:sym}]
@@ -299,9 +270,9 @@ For the random lattice in \Cref{lem:average}, dilated as in \eqref{eq:small}, th
   \limsup_{\ell\to\infty}\E\Sigma
     \le(2+o(1))e^s\left(\frac1{2Md}+o(d^{-2})\right)=(1+o(1))q.
 \]
-The functions integrated here are bounded and continuous off the two boundary spheres. Taking $\ell$ sufficiently large and conditioning on the unit ball containing only zero gives a lattice $\Gamma$ of covolume $d\kappa_d$ with this property and $\Sigma\le(1+o(1))q$.
+Here $s=\log(qdM)$ maximizes $s-e^s/(qdM)$, the main term in the resulting estimate for $|x|^2/(2q)$. The costs are continuous away from the two boundary spheres. Indeed $b_v$ is $(|v|^2-1)\sqrt{q/2}$ divided by the norm of the projection of $vv^\T$ onto $Q_0$, and $\Phi_s$ tends to zero at infinity. Taking $\ell$ sufficiently large and conditioning on the unit ball containing only zero gives a lattice $\Gamma$ of covolume $d\kappa_d$ with this property and $\Sigma\le(1+o(1))q$.
 
-Apply \Cref{lem:motion} to the retained half-spaces. The resulting $A_x$ is positive definite. Every nonzero $v\in\Gamma$ satisfies $v^\T A_xv\ge1$, by invariance in the shell and by $(1-\varepsilon)R^2>1$ outside it. Since $\tr x=0$, expansion of the logarithm on the eigenvalues gives
+Apply \Cref{lem:motion} to the retained half-spaces together with \eqref{eq:net}. We get $|x|^2/(2q)\ge s-1-o(1)$ and $\|\sqrt{2/q}\,x\|_{\op}\le\varepsilon$, so $A_x$ is positive definite. Every nonzero $v\in\Gamma$ satisfies $v^\T A_xv\ge1$, by invariance in the shell and by $(1-\varepsilon)R^2>1$ outside it. Since $\tr x=0$, expansion of the logarithm on the eigenvalues gives
 \[
    -\tfrac12\log\det A_x
       \ge(1-O(\varepsilon))\frac{|x|^2}{2q}
@@ -444,50 +415,43 @@ Then the lattice in \Cref{lem:product} satisfies, for $c=\dim V_S$,
 \end{proposition}
 
 \begin{proof}
-Choose independent uniform lines $\omega_j\in\mathcal D_j$. Write $f_I$ for the indicator that the index obtained by replacing $\omega_j$ by zero for $j\in I$ belongs to $S$. Put
+Choose independent uniform lines $\omega_j\in\mathcal D_j$ and, independently of them, a random subset $I\subseteq[b]$ with probabilities $w_I/W$. Let $f_I(\omega)$ indicate that the index obtained by replacing $\omega_j$ by zero for $j\in I$ belongs to $S$. The resulting event has probability $c/W$. We write $\E$ for the average over the lines, $\E_j$ for the average over $\omega_j$ alone, and put
 \[
-  \theta_I=\E f_I,\quad a=\theta_\varnothing,\quad
-  \bar\theta=\frac1W\sum_Iw_I\theta_I=\frac cW,\quad
-  t_{I,j}=\E(f_I\mid\omega_h,\ h\ne j)\quad(j\notin I).
+   t_{I,j}=\E_j f_I,\qquad v=\sum_I w_I f_I,\qquad
+   g=f_\varnothing,\qquad a=\E g .
 \]
-Allowing the other lines to vary, the pair $(t,e)$ in \eqref{eq:local} is $(t_{J,j},f_{J\cup\{j\}})$. The number of choices of the other lines times $\dim Y_{\mathfrak F}$ is $\prod_{h\notin I}E_h$. Thus by \eqref{eq:sum} the first terms of \eqref{eq:local} sum to
-\[
-             \mathcal L=\sum_I w_I\sum_{j\notin I}\E\phi(t_{I,j}).
-\]
-We claim that
+
+For an event of probability $p$ in a finite product space, $\phi(p)$ is at most the sum of $\E\phi(p_i)$, where $p_i$ is the conditional probability given all coordinates except $i$. Indeed, for $p>0$ condition the product measure on the event. Its relative entropy is $\log(1/p)$. By the chain rule this is the sum of the expected relative entropies of individual coordinates given the preceding ones. Conditioning on all other coordinates only increases each expectation by convexity, giving $\E\phi(p_i)/p$ for coordinate $i$.
+
+Here the coordinates are the lines and the single subset $I$. Hence
 \begin{equation}\label{eq:entropy}
- W\phi(\bar\theta)\le\mathcal L+
-  \sum_{I\ne\varnothing}w_I\big[A_I(\theta_I-a)_++(a-\theta_I)_+\big].
+   W\phi(c/W)\le\sum_I w_I\sum_{j\notin I}\E\phi(t_{I,j})
+                      +\E[v\log(W/v)] .
 \end{equation}
-
-First, $\phi(\theta_I)\le\sum_{j\notin I}\E\phi(t_{I,j})$ by the entropy inequality for product measures. Indeed, for $\theta_I>0$ condition the product measure on $f_I=1$. Its relative entropy with respect to the original measure is $\log(1/\theta_I)$. By the chain rule this is the sum of expected relative entropies of the coordinates given the preceding ones. Conditioning instead on all other coordinates can only increase each expectation, by convexity. The new term is the conditional expectation under $f_I=1$ of $\log(1/t_{I,j})$, which equals $\E\phi(t_{I,j})/\theta_I$.
-
-Second, the difference $W\phi(\bar\theta)-\sum_Iw_I\phi(\theta_I)$ is the convex function $\sum_Iw_I\theta_I\log(\theta_I/\bar\theta)$ of the vector $\theta$, by joint convexity of $x\log(x/y)$. Express $\theta$ as the average over $0<z<1$ of the indicator vectors of $\{I:\theta_I>z\}$. If these indices have weight $v$, the difference for this indicator is $v\log(W/v)$. For $z\ge a$ bound it by $\sum_{\theta_I>z}w_IA_I$, and for $z<a$ by $W-v$. Integration gives \eqref{eq:entropy}.
-
-The two terms with coefficients $a_{j,I}$ and $b_{j,I}$ contribute at least
+The double sum is exactly the contribution of the first terms of \eqref{eq:local} to \eqref{eq:sum}. Indeed, for fixed $J$ and $j\notin J$, summing $\dim Y_{\mathfrak F}$ over the choices of the other nonzero entries gives $\prod_{h\notin J\cup\{j\}}E_h$, which multiplied by $u_J E_j$ is $w_J$. For the last term, fix the lines. If $g=0$, every selected $I$ has $w_I\le v$. If $g=1$, use $v\log(W/v)\le W-v$. Thus
 \[
- w_I\big[a_{j,I}(\theta_I-\theta_J)_+
-              +b_{j,I}(\theta_J-\theta_I)_+\big]
+    v\log(W/v)\le\sum_{I\ne\varnothing} w_I
+                 \big[A_I f_I(1-g)+(1-f_I)g\big].
 \]
-for each pair $(I,j)$, since $f_I$ does not depend on $\omega_j$. Indeed,
-$\E[f_I(1-t_{J,j})]=\E[f_I(1-f_J)]$, and similarly for the other term. Replacing $\theta_J$ by $a$ in this lower bound costs at most $w_I\max(a_{j,I},b_{j,I})|\theta_J-a|$. Summing by $J$ gives the second term of $B_J$ multiplied by $w_J|\theta_J-a|$.
 
-The negative terms in \eqref{eq:local} have total magnitude at most
+For $I=J\cup\{j\}$ with $j\notin J$, the terms with coefficients $a_{j,I}$ and $b_{j,I}$ contribute
 \[
-   \sum_{J\ne\varnothing} w_Jh_J\big(|\theta_J-a|+2a(1-a)\big)
+    w_I\E\big[a_{j,I}f_I(1-f_J)+b_{j,I}(1-f_I)f_J\big],
 \]
-by concavity of $\min(t,1-t)$. The positive remainders contribute at least $\rho w_\varnothing a(1-a)$, since
-$\sum_j\E[t_{\varnothing,j}(1-t_{\varnothing,j})]\ge\operatorname{Var} f_\varnothing$.
-Indeed in a tensor product orthonormal basis including the constant in each coordinate, the squared coefficient of each nonconstant term occurs in at least one conditional variance.
+since $f_I$ is independent of $\omega_j$. Replacing $f_J$ by $g$ costs at most $w_I\max(a_{j,I},b_{j,I})\E|f_J-g|$. The negative terms for $J\ne\varnothing$ are bounded in magnitude using
+\[
+   \E\min(t_{J,j},1-t_{J,j})
+       \le\min(\E f_J,1-\E f_J)
+       \le\E|f_J-g|+2a(1-a).
+\]
+The coefficient of $\E|f_J-g|$ in these two bounds sums to $w_J B_J$ for each nonempty $J$, and $f_\varnothing=g$.
 
-Combining these bounds with \eqref{eq:entropy} and \eqref{eq:margin} gives
+Finally the positive remainder for $J=\varnothing$ contributes at least $\rho w_\varnothing a(1-a)$, since $\sum_j\E[t_{\varnothing,j}(1-t_{\varnothing,j})]\ge\operatorname{Var}g$. In a product orthonormal basis containing the constant in each coordinate, the square of each nonconstant coefficient occurs in at least one conditional variance. Combining \eqref{eq:entropy} and \eqref{eq:margin} now gives
 \[
-   2\log\covol(\Lambda\cap V_S)-W\phi(\bar\theta)
-      \ge \tfrac12\rho w_\varnothing a(1-a)
-                       +\rho\sum_I w_I|\theta_I-a|.
+   2\log\covol(\Lambda\cap V_S)-W\phi(c/W)
+      \ge \tfrac12\rho w_\varnothing a(1-a)+\rho\sum_I w_I\E|f_I-g|.
 \]
-Finally $\min(c,W-c)\le2W\bar\theta(1-\bar\theta)
-\le2Wa(1-a)+2\sum_I w_I|\theta_I-a|$. This proves \eqref{eq:gap}.
+Since $|c-Wa|\le\sum_I w_I\E|f_I-g|$ and $W\le2w_\varnothing$, the bound $\min(a,1-a)\le2a(1-a)$ gives \eqref{eq:gap}.
 \end{proof}
 
 \section{Sections of the regular representation}\label{sec:regular}
@@ -504,7 +468,7 @@ We have $H(S)=H(S^c)$ and $D(S)\ge0$. For a nonempty proper selection, $H(S)\ge\
 \[
  \begin{array}{lll}
    D(S)\ge1/4 &\text{if}& |S|>0,\ 0\notin S,\\
-   D(S)\ge |S|/192 &\text{if}& 2P/p\le |S|\le P/2 .
+   D(S)\ge |S|/40 &\text{if}& 2P/p\le |S|\le P/2 .
  \end{array}
 \]
 \end{lemma}
@@ -524,30 +488,33 @@ where rows are regarded as vectors in $\R^b$. Indeed $QQ^\T$ is the projection o
 \end{equation}
 The first inequality follows from integrality and the second from Hadamard's inequality. Thus $D(S)\ge0$. For $r=\min(b,P-b)\ge1$ the symmetry gives $H(S)\ge r\log(P/r)\ge\log P$, since $(P/r)^{r-1}\ge2^{r-1}\ge r$.
 
-Fix $I$ and express the rows in this basis, $v_x=\sum_{y\in I}c_{xy}v_y$. Choose disjoint $J,K\subseteq I$ and a set $Y$ of rows, all of the same maximum possible size $\sigma$, such that both $c_{Y,J}$ and $c_{Y,K}$ are invertible. Thus any two of $J,K,Y$, together with $I_0=I\setminus(J\cup K)$, form a basis of rows. We claim that
-\begin{equation}\label{eq:sigma}
-                         \sigma\le4D(S).
-\end{equation}
-For $\sigma>0$, project orthogonally off the span of the rows in $I_0$. The three projected sets span $\sigma$-spaces in dimension $2\sigma$. If $P_1,P_2,P_3$ are their projections, apply $(\tr U)^2\le 2\sigma\tr(U^2)$ to $U=P_1+P_2+P_3$. It gives $\sum_{i<j}\tr(P_iP_j)\ge3\sigma/4$.
-For a pair of sets, their joint Gram determinant is the product of the two Gram determinants times
+Normalize the rows to unit vectors $u_x=v_x/\sqrt\theta$. By \eqref{eq:minor} every basis of these rows has Gram determinant at least $e^{-D(S)}$.
+
+Suppose $0\notin S$. The rows lie on more than $b$ distinct lines. Indeed parallel rows coincide, since translations act orthogonally on the rows and have odd order. If there were only $b$ lines, the column space would consist of all functions constant on the $b$ classes of equal rows, including the constants. In any row basis we can therefore find a further row with two nonzero coefficients. Project orthogonally off the span of the other $b-2$ basis rows. In the remaining plane the two basis rows and the further row give three distinct lines. Two make an angle at most $\pi/3$. Together with the $b-2$ rows these give a basis of Gram determinant at most $\sin^2(\pi/3)=3/4$, by Gram--Schmidt. Hence $D(S)\ge\log(4/3)>1/4$.
+
+Now let $2P/p\le b\le P/2$. If $x\ne y$, summation of the characters on each punctured line gives
 \[
-  \det\big((I-P_iP_jP_i)|_{\operatorname{im} P_i}\big)
-          \le \exp(-\tr(P_iP_j)).
+ \langle u_x,u_y\rangle
+     =\frac{p|S\cap(x-y)^\perp|/b-1}{p-1}.
 \]
-This follows by orthonormalizing within each set and taking a Schur complement. Restoring the rows in $I_0$ multiplies the determinant by their Gram determinant. Hadamard's inequality bounds the product of the three separate Gram determinants by $\theta^b$. Hence \eqref{eq:minor} gives $\tr(P_iP_j)\le D(S)$ for each pair, proving \eqref{eq:sigma}.
+The sum on a punctured line is $p-1$ or $-1$ according as it lies in $(x-y)^\perp$ or not. Since $|(x-y)^\perp|=P/p$, the absolute inner product is at most $1/2$.
 
-If $\sigma=0$, every row has exactly one nonzero coefficient in the chosen basis. Parallel rows have equal length and must coincide, since translations permute the rows by orthogonal transformations of odd order. Thus there are exactly $b$ distinct rows. The column space of $Q$ then consists of all functions constant on the $b$ classes of equal rows. In particular $0\in S$. This proves the first strict bound.
-
-Suppose $2P/p\le b\le P/2$. For $z=x-y\ne0$, summing the characters over each punctured line gives
+Build a row basis by choosing at each step, among rows outside the current span, one with the largest squared projection onto that span. Call this maximum $a_i$ at step $i$, and let $e_i$ be the resulting Gram--Schmidt unit vector. Put $J=\{i:a_i\ge1/10\}$. Then
 \[
- \frac{\langle v_x,v_y\rangle}{\theta}
-   =\frac{p|S\cap z^\perp|/b-1}{p-1}.
+      e^{-D(S)}\le\prod_{i=1}^b(1-a_i)\le e^{-|J|/10}.
 \]
-In fact the sum over such a line is $p-1$ if it lies in $z^\perp$ and $-1$ otherwise. As $|z^\perp|=P/p$, the absolute value of the displayed ratio is at most $1/2$.
-
-Let $\pi$ project off the span of the rows in $Y\cup J\cup K$. Every nonzero $\pi v_x$ lies on one of the lines spanned by the $\pi v_y$, $y\in I_0$. To see this, eliminate the coefficients of $v_x$ on $J$ by subtracting a combination of rows in $Y$. Separately do the same on $K$. If each remainder had at least two nonzero entries on $I_0$, we could choose distinct indices $\alpha,\beta$ in their respective supports there. Adjoining $x$ to $Y$, $\alpha$ to $J$ and $\beta$ to $K$ preserves invertibility of both submatrices by elimination, contrary to maximality. Thus one remainder proves the assertion after projection.
-
-Since $\sum_x|v_x-\pi v_x|^2=\tr(I-\pi)\le3\sigma$, at most $24\sigma/\theta$ rows lose more than $\theta/8$ in squared norm. Two of the other rows with collinear projections would have absolute inner product at least $(7/8-1/8)\theta$, a contradiction. Hence $P\le b+24\sigma P/b$. We obtain $\sigma\ge b/48$ and the conclusion follows from \eqref{eq:sigma}.
+To count these steps, take any row $u$ not chosen. We claim that at least half its squared norm lies in the directions $e_i$ with $i\in J$. Consider the last $i\notin J$ for which $\langle u,e_i\rangle\ne0$, if there is one. Just before this step both $u$ and the chosen row $w$ are outside the span, so their squared projections onto it are at most $1/10$. Writing $\Pi$ for that projection, we get
+\[
+ |\langle u,e_i\rangle|^2
+   =\frac{|\langle u,w\rangle-\langle\Pi u,\Pi w\rangle|^2}{1-|\Pi w|^2}
+   \le\frac{(1/2+1/10)^2}{1-1/10}=\frac25 .
+\]
+All preceding directions together contribute at most $1/10$, proving the claim. Summing over the $P-b$ unchosen rows and using $\sum_x u_xu_x^\T=(P/b)I_b$ gives
+\[
+     (P-b)/2\le\sum_{i\in J}\sum_x|\langle u_x,e_i\rangle|^2
+                  =|J|P/b .
+\]
+Thus $|J|\ge b/4$ and $D(S)\ge b/40$.
 \end{proof}
 
 Write $Z_0$ for the integral functions on $A$ of sum zero. Give $Z_0$ the metric obtained by multiplying lengths by $p^{-k/(2E)}$, and denote this unimodular lattice by $\Lambda_k^-$. Indeed the integral constants have covolume $\sqrt P$, so \Cref{lem:minors} gives the same covolume for $Z_0$ before rescaling. Write $\Lambda_{k,\gamma}$ for $\Z^A$ with lengths multiplied by $p^{\gamma/2}$ on the constants and by $p^{-\gamma/(2E)}$ on their orthogonal complement. Its covolume is again one. In these metrics the respective logarithms of squared section covolumes are
@@ -580,7 +547,7 @@ The first assertions follow from $H(S)\ge kL_p$ for nonempty proper selections, 
 \]
 Write $a=Et$, $b=a+e$. Concavity gives $b\log(P/b)\ge a\log(E/a)$. For $0<b<2P/p$ and $e=0$ the additional $1/4$ of \Cref{lem:minors} suffices since $kL_p t\le3kL_p/p=o(1)$. For $e=1$, the difference between these two logarithmic expressions is at least $\log(P/b)-1\ge L_p-\log 2-1$, by $a\log(1+1/a)\le1$.
 
-For $2P/p\le b\le P/2$, \Cref{lem:minors} supplies an additional $b/192>kL_p$. For $b>P/2$ put $r=P-b$. The same argument applies to the complement when $r\ge2P/p$, since $\phi(x)-\phi(1-x)$ is concave and nonnegative on $[0,1/2]$. If $r<2P/p$ and the complement contains a nonzero character then $r\ge p-1$ and
+For $2P/p\le b\le P/2$, \Cref{lem:minors} supplies an additional $b/40>kL_p$. For $b>P/2$ put $r=P-b$. The same argument applies to the complement when $r\ge2P/p$, since $\phi(x)-\phi(1-x)$ is concave and nonnegative on $[0,1/2]$. If $r<2P/p$ and the complement contains a nonzero character then $r\ge p-1$ and
 \[
  H(S)-E\phi(t)\ge r\log(P/r)-b\log(P/b)
           \ge (p-1)(\log(p/2)-1)>kL_p .
@@ -668,7 +635,7 @@ such that
 The kernel contains $p^kZ_0^k$. The group $\F_P^\times$ preserves $\mathcal J$ and the kernel obtained by retaining any subset of the $m$ factors of $\psi_0$.
 \end{lemma}
 
-For $0\le a<P$ let $r_a$ be the sum of the base-$p$ digits of $a$ divided by $p-1$. The reason for this normalization is that a carry decreases $r$ by one. We need a set of at least $\alpha P$ indices with small $r_a$ and a bound for the total amount by which their digit sums lie below a given value.
+For $0\le a<P$ let $r_a$ be the sum of the base-$p$ digits of $a$ divided by $p-1$. Each carry decreases $r$ by one. Below we shall multiply a basis vector of index $a$ by a power of $p$ to make up the deficit of $r_a$ below a common threshold. We need many indices below the threshold to obtain a large quotient. At the same time the sum of the deficits must be small to control the index of $\mathcal J$.
 
 \begin{lemma}\label{lem:quantile}
 There is a $\theta_0\le k/2+1$ such that
@@ -681,15 +648,23 @@ There is a $\theta_0\le k/2+1$ such that
 \begin{proof}
 Let $F(t)=P^{-1}\#\{a:r_a\le t\}$. On the grid $(p-1)^{-1}\Z$ this function is log-concave. Indeed its values are proportional to the convolution of $k$ copies of the indicator of $\{0,\ldots,p-1\}$ with the indicator of the nonnegative integers. Each indicator $b$ gives a matrix $(b_{i-j})_{i,j\in\Z}$ with nonnegative minors of order two. Matrix multiplication preserves this property by Cauchy--Binet (all sums involved are finite), and the adjacent minors give log-concavity. Interpolating $\log F$ linearly between nonnegative grid points gives a concave function whose exponential majorizes the step function.
 
-Choose the first grid point $\theta_0$ with $F(\theta_0)\ge\alpha$. Symmetry and the exponential bound for a sum of $k$ independent uniform digits divided by $p-1$ give
+Let $m=k/2$ and $y=\sqrt{k\log k}$. We need two tail estimates,
 \[
-  k/2-\sqrt{k\log k}\le\theta_0\le k/2+1.
+              F(m-y)\le k^{-2},\qquad F(m-2y)\ge k^{-C}
 \]
-Indeed each centred digit has moment generating function bounded by $\cosh(t/2)\le e^{t^2/8}$, so $F(k/2-x)\le e^{-2x^2/k}$.
+for some absolute $C$. For uniform $a$ the variable $S=m-r_a$ is the sum of $k$ independent symmetric variables in $[-1/2,1/2]$, each of variance at least $1/12$. Their moment generating functions lie between $1+t^2/24$ and $\cosh(t/2)$. Hence for $|t|\le1$,
+\[
+        e^{kt^2/32}\le \E e^{tS}\le e^{kt^2/8}.
+\]
+Taking $t=4\alpha$ gives the first estimate by Markov's inequality. For the second, split at $S=2y$ and apply Cauchy--Schwarz to obtain
+\[
+    e^{kt^2/32}\le e^{2ty}+e^{kt^2/4} F(m-2y)^{1/2}.
+\]
+For $t=100\alpha$ the first term on the right is less than half the left side for large $k$, and all exponentials are powers of $k$.
 
-We also have $F(k/2-2\sqrt{k\log k})\ge k^{-C}$ for an absolute $C$. To see this, divide the digits as evenly as possible into $\lceil1000\log k\rceil$ groups. The centred sum $Y$ of a group of size $m$ satisfies $\E Y^2\ge m/12$ and $\E Y^4\le4m^2$ by independence. Applying the second moment inequality to $Y^2$ and using symmetry shows that $Y\le-\sqrt{m/24}$ with probability bounded below by an absolute positive constant. The simultaneous event in all groups implies the asserted deviation and has probability at least $k^{-C}$.
+Choose the first grid point $\theta_0$ with $F(\theta_0)\ge\alpha$. By the first estimate and symmetry, $m-y\le\theta_0\le m+1$.
 
-The secant slope of the interpolated logarithm from $k/2-2\sqrt{k\log k}$ to the grid point just before $\theta_0$ is therefore $O(\alpha)$. By concavity, at $z=\theta_0+\log k+2$ its exponential is at most $\alpha\exp(O(\alpha\log k))\le2\alpha$. The secant from $z$ to the first grid point at or above $k/2$ now has slope at least $c\alpha$ for an absolute $c>0$, since the increase is at least $\log(1/(4\alpha))$ over a distance $O(\sqrt{k\log k})$. Concavity gives $F(z-y)\le2\alpha e^{-c\alpha y}$ for $y\ge0$. Integrating in $y$ proves the second assertion.
+By the second estimate the secant slope of the interpolated logarithm from $m-2y$ to the grid point just before $\theta_0$ is $O((\log k)/y)=O(\alpha)$. By concavity, at $z=\theta_0+\log k+2$ its exponential is at most $\alpha\exp(O(\alpha\log k))\le2\alpha$. The secant from $z$ to the first grid point at or above $k/2$ now has slope at least $c\alpha$ for an absolute $c>0$, since the increase is at least $\log(1/(4\alpha))$ over a distance $O(\sqrt{k\log k})$. Concavity gives $F(z-y)\le2\alpha e^{-c\alpha y}$ for $y\ge0$. Integrating in $y$ proves the second assertion.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{lem:quotient}]
@@ -824,7 +799,7 @@ Since $\log N\le4h$, we have $\varpi\le T^{2/75+o(1)}$.
 Take the primes in this interval in any order. Let $k_j$ be the largest multiple of $N$ with $k_jL_j\le KL$, so $k_jL_j>KL-NL_j$. This gives the first line of \eqref{eq:primes} and the stated bounds on $k_j$. Stop at the longest initial segment with $\log M\le T-10KL$. Each summand of $\log M$ is $KL+O(\varpi)$, so there are enough primes, the unused difference is at most $KL$, and $n=(T+O(KL))/(KL+O(\varpi))$ gives the second line.
 \end{proof}
 
-For every $1\le b\le n$ we use the first $b$ factors and the same multiplicity $u_I$ for a given subset $I\subseteq[b]$. The smaller products will allow us to attain dimension $d$ exactly. We shall prove the following statement with $F_l$ defined below.
+For every $1\le b\le n$ we use the first $b$ factors and the same multiplicity $u_I$ for a given subset $I\subseteq[b]$. The smaller products will allow us to attain dimension $d$ exactly. We shall choose the multiplicities so that $F_l L$ measures the logarithmic loss of dimension on setting $l$ entries equal to zero. We specify $F_l$ after the statement.
 
 \begin{proposition}\label{prop:blocks}
 There are positive integral multiplicities $u_I$ with $u_J\le u_I$ whenever $J\subseteq I$, with $U=u_\varnothing$ and $\log U=o(KL)$, such that each $G_b=\prod_{j\le b}\F_{p_j}^{k_j}$, $1\le b\le n$, preserves a unimodular lattice $\Lambda_b$ in the representation of \Cref{sec:product}. Its dimension $W_b$ satisfies
@@ -840,46 +815,44 @@ For a sum of constituents $V_S$ of dimension $c_b(S)$ we have
 \end{equation}
 \end{proposition}
 
-We first specify the exponents $s$ to be used in each of \Cref{prop:spread,prop:ideal}. Put
+\subsection{Choosing the exponents}
+
+The two constructions have different ranges of usefulness. When $s$ is large, \Cref{prop:spread} works without any divisibility condition on $s$. Once $s$ is at most $h$, the choice of $N$ ensures $s\mid k_j$ for every $j$ and we can use the larger multiplicities in \Cref{prop:ideal}. Put
 \[
    b_*=\lceil K^2/h^2\rceil,\qquad
    \lambda_*=\frac{\log(K/\log K)}{2L},\qquad L_+=L+\upsilon.
 \]
 Then $b_*/n\asymp L^{-2}$ and $\lambda_*\to1/4$. Write $\bar F_l=F_l/l$ and $\mathsf a_l=F_l-F_{l-1}$ for $l\ge2$. Let $\epsilon\in(0,1/4]$ be an absolute constant to be chosen in the proof of \Cref{prop:blocks}.
 
-For $l=1$ take $F_1=K$, $\delta_1=1/8$. Here we use the regular lattice. For $2\le l\le b_*$ we shall use \Cref{prop:spread}. Set
+For $l=1$ take $F_1=K$, $\delta_1=1/8$. The homogeneous recurrence suggested at the start of this section has solution $KP_l$, where
+\[
+ P_l=\prod_{i=2}^l\frac{2i}{2i-1}
+    =\frac{4^l}{2\binom{2l}l}
+    =\frac{\sqrt{\pi l}}2(1+O(1/l)).
+\]
+In the range $2\le l\le b_*$ we use \Cref{prop:spread}. Since $P_l$ grows like $\sqrt l$, adding a term of order $l$ changes $\bar F_{b_*}$ by only $O(1)$ compared with its main term of order $h$. We take
 \begin{equation}\label{eq:early}
 \begin{aligned}
- \beta_l&=\frac{l-1}{nL^4}
-         \begin{cases} e^{-2\varpi}/n,&l=2,\\1,&l>2,\end{cases}
- & \varrho_l&=\frac{\log(4K/\beta_l)}L,\\
- y_l&=\frac{F_{l-1}+\varrho_l+2+l}{2l-1},
- &s_{l,j}&=\left\lceil y_lL/L_j\right\rceil,\\
- \mathsf a_l&=\varrho_l+\max_{j\le n}s_{l,j}L_j/L,
- &\delta_l&=1/8.
+ F_l&=(K+3\varpi/L)P_l+16l,\qquad
+ &s_{l,j}&=\left\lceil\frac{(\bar F_l+1)L}{2L_j}\right\rceil,\\
+ \delta_l&=1/8,
+ &\beta_l&=\exp\big(-4L-2\varpi\mathbf1_{\{l=2\}}\big).
 \end{aligned}
 \end{equation}
-The smaller value of $\beta_2$ permits the losses from sets of size one to be absorbed by the extra term in \eqref{eq:regular}.
+The linear term leaves room for rounding $s_{l,j}$. The change to the coefficient of $P_l$ allows a smaller $\beta_2$ to offset the variation in the orders of the groups.
 
-For $b_*<l\le n$ use \Cref{prop:ideal}. Write $\xi_l=\bar F_l+10/L$ starting at $l=b_*$. Define
+For $l>b_*$ use \Cref{prop:ideal}. Now a bounded error at every step could affect the leading constant, so we keep the rounding explicit. Write $\xi_l=\bar F_l+10/L$ starting at $l=b_*$. Define successively
 \begin{equation}\label{eq:late}
 \begin{aligned}
  s_{l,j}=s_l&=\lceil\xi_{l-1}/2\rceil,
    &\delta_l&=\tfrac1{16}\min(1,2s_l-\bar F_{l-1}),\\
- \mathsf a_l&=s_lL_+/L+\lambda_*+\frac{\log(4/\beta_l)}L,
-   &\beta_l&=\epsilon\,\frac{l-1}n\delta_{l-1}.
+ \beta_l&=\epsilon\,\frac{l-1}n\delta_{l-1},
+   &F_l&=F_{l-1}+s_lL_+/L+\lambda_*+\frac{\log(4/\beta_l)}L .
 \end{aligned}
 \end{equation}
-Here the term $\lambda_*$ comes from $e^{-\lambda_* L}=\sqrt{\log K/K}$. In both ranges define $F_l=F_{l-1}+\mathsf a_l$ successively.
+Here $e^{-\lambda_* L}=\sqrt{\log K/K}$ is the factor supplied by \Cref{prop:ideal}.
 
 \begin{lemma}\label{lem:rec}
-For $1\le l\le n$,
-\begin{equation}\label{eq:coarse}
- F_l=KP_l+O(l+\varpi\sqrt l/L),\qquad
- P_l=\prod_{i=2}^l\frac{2i}{2i-1}
-    =\frac{4^l}{2\binom{2l}l}
-    =\frac{\sqrt{\pi l}}2(1+O(1/l)).
-\end{equation}
 For $2\le l\le n$ we have
 \begin{equation}\label{eq:room}
  2\le s_{l,j}\le k_j/2,\qquad
@@ -887,42 +860,38 @@ For $2\le l\le n$ we have
  \frac{2s_{l,j} L_j}L\ge\bar F_l+5\delta_l,\qquad
  \mathsf a_l\le(\tfrac13+o(1))K .
 \end{equation}
-For $l>b_*$ we have $s_l\le h$, $\bar F_l>3$ and $\mathsf a_l=s_l+\lambda_*+o(1)$ uniformly.
+For $l>b_*$ we also have $s_l\le h$, $\mathsf a_l=s_l+\lambda_*+o(1)$ and
+\begin{equation}\label{eq:coarse}
+ 3<\bar F_l\asymp K/\sqrt l,\qquad
+       s_l/5\le l(\xi_{l-1}-\xi_l)\le 2s_l .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-For $2\le l\le b_*$,
-\[
- y_l\le s_{l,j}L_j/L\le y_l+2,\qquad
- F_l\le F_{l-1}+\varrho_l+y_l+2=2ly_l-l .
-\]
-This proves the required lower bound on $2s_{l,j}L_j/L$. Since $\varrho_l=O(1)+2(\varpi/L)\mathbf1_{\{l=2\}}$, we have
-\[
- 0\le F_l-\frac{2l}{2l-1}F_{l-1}
-       \le O(1)+O(\varpi/L)\mathbf1_{\{l=2\}} .
-\]
-The formula for $P_l$ follows by cancellation and Stirling's formula. Multiplying each error at $i$ by $P_l/P_i=O(\sqrt{l/i})$ gives \eqref{eq:coarse} through $b_*$. Moreover $P_l/\sqrt l$ decreases to $\sqrt\pi/2$, and $P_{l-1}/(2l-1)$ decreases from $1/3$. Hence
-\[
-       \frac{\sqrt\pi K}{4\sqrt l}\le\frac{KP_l}{2l}
-                  \le y_l\le K/3+O(1+\varpi/L).
-\]
-The lower bound tends to infinity even at $b_*$, while $k_j\sim K$. This proves \eqref{eq:room} in the first range.
+In \eqref{eq:early} we have the exact identity
+\begin{equation}\label{eq:slack}
+ \mathsf a_l-\tfrac12\bar F_l=
+ \begin{cases}24+3\varpi/L,& l=2,\\8,& 3\le l\le b_* .\end{cases}
+\end{equation}
+Indeed $P_l-P_{l-1}=P_l/(2l)$, and at $l=2$ we use $F_1=K$ and $F_2=\tfrac43(K+3\varpi/L)+32$. Since $P_l/l$ decreases, $\bar F_l$ decreases from $(2/3+o(1))K$ at $l=2$ to $(\sqrt\pi/2)h+O(1)$ at $b_*$. This proves \eqref{eq:room} in the first range by $k_j\sim K$ and $\varpi=o(K)$.
 
-Now $\xi_{b_*}=(\sqrt\pi/2)h+O(1)$. If $\xi_{l-1}\le2h$, then $s_l\le h$ and $2s_l-\bar F_{l-1}\ge10/L$, giving the lower bound on $\delta_l$. Inductively $\beta_l\ge\epsilon b_*/(2nL)$, so $\log(4/\beta_l)=O(\log L)$ and
+For the second range, $\mathsf a_l\ge\bar F_{l-1}/2$ gives
 \[
-   \mathsf a_l=s_l+\lambda_*+O((s_l\upsilon+\log L)/L)
-             =s_l+\lambda_*+o(1).
+ \bar F_l\ge(1-1/(2l))\bar F_{l-1}
+         \ge\sqrt{(l-1)/l}\,\bar F_{l-1}.
 \]
-The identity $l\xi_l=(l-1)\xi_{l-1}+\mathsf a_l+10/L$ gives $\xi_l\le2h$ and closes the induction. Also $\mathsf a_l\ge\bar F_{l-1}/2$, so
+Consequently $\bar F_l\ge(\sqrt\pi/2-o(1))K/\sqrt l\ge\sqrt\pi/(2x_*^{3/2})-o(1)>3$. Also $2s_l-\bar F_{l-1}\ge10/L$, so $\delta_l\ge1/(2L)$ and $\beta_l\ge\epsilon b_*/(2nL)$. In particular $\log(4/\beta_l)=O(\log L)$.
+
+Starting from $\xi_{b_*}<2h$, suppose $\xi_{l-1}\le2h$. Then $2\le s_l\le h$ and
 \[
- \bar F_l\ge\bar F_{b_*}\prod_{i=b_*+1}^l(1-1/(2i))
- \ge(\sqrt\pi/2-o(1))K/\sqrt l
- \ge\sqrt\pi/(2x_*^{3/2})-o(1)>3.
+ \mathsf a_l=s_l+\lambda_*+O((h\upsilon+\log L)/L)=s_l+\tfrac14+o(1).
 \]
-The product estimate follows by taking logarithms and using $b_*\to\infty$. Thus $s_l\ge2$. As $(h+1)/b_*=o(1/L)$, we have $\bar F_l\le\bar F_{l-1}+o(1/L)$. The definition of $\delta_l$ now gives $2s_l\ge\bar F_l+5\delta_l$. Finally $\mathsf a_l=\bar F_{l-1}/2+O(1)=F_{l-1}/(2l-1)+O(1)$, so the same summation proves \eqref{eq:coarse} throughout.
+The difference $l(\xi_{l-1}-\xi_l)=\bar F_{l-1}-\mathsf a_l$ lies between $s_l/5$ and $2s_l$. Indeed $2s_l-2<\xi_{l-1}\le2s_l$, and for $s_l=2$ we use $\bar F_{l-1}>3$. Thus $\xi_l$ decreases, closing the induction and giving \eqref{eq:room} by the definition of $\delta_l$. Finally $\mathsf a_l\le\bar F_{l-1}/2+2$ gives $F_l\le(2l/(2l-1))F_{l-1}+2$. The expression $(K+3\varpi/L)P_l+16l$ in \eqref{eq:early} thus remains an upper bound by induction, since $16l-16(l-1)\cdot2l/(2l-1)>8$. This proves \eqref{eq:coarse}.
 \end{proof}
 
-We can now take integral multiplicities. Let
+\subsection{Integral multiplicities}
+
+Let
 \begin{equation}\label{eq:mult}
 \begin{aligned}
  U&=\lceil T^8e^{4\varpi}\rceil\operatorname{lcm}(1,\ldots,\lceil K\rceil),\\
@@ -960,9 +929,13 @@ Start with $e^{-F_1L}E_i$ for the first element $i$ of $I$. This lies in $[e^{-\
    \tfrac12 e^{-\varpi}E_j e^{-\mathsf a_l L}
        \le u_I/u_J\le 2E_je^{-\mathsf a_l L}.
 \]
-The lower bound exceeds $Q^{1/2}$, and the last inequality of \eqref{eq:ratios} follows from \eqref{eq:early} and \eqref{eq:late}.
+The lower bound exceeds $Q^{1/2}$. For $l\le b_*$ the ceiling in \eqref{eq:early} gives $s_{l,j}L_j/L\le\bar F_l/2+2$. Hence by \eqref{eq:slack} and $\log(2K)<L$,
+\[
+   \mathsf a_l L-s_{l,j}L_j\ge\log(2K/\beta_l).
+\]
+This proves the last inequality of \eqref{eq:ratios} in the first range. In the second it follows directly from \eqref{eq:late} and $L_j\le L_+$.
 
-For singletons $w_{\{j\}}/w_\varnothing=1/E_j$. Subsequently $w_I/w_J\le2e^{-\mathsf a_lL}\le2X^{-2}$, with the stronger estimate $2Q^{-1/3}$ at $l=2$ since $y_2\ge K/3$. Thus the total weight at size two is at most $2n^2 e^\varpi Q^{-4/3}w_\varnothing$. Each further size multiplies the total by at most $2nX^{-2}=o(1)$. This gives \eqref{eq:tails}.
+For singletons $w_{\{j\}}/w_\varnothing=1/E_j$. Subsequently $w_I/w_J\le2e^{-\mathsf a_lL}\le2X^{-2}$, with the stronger estimate $2Q^{-1/3}$ at $l=2$ since $\mathsf a_2\ge K/3$. Thus the total weight at size two is at most $2n^2 e^\varpi Q^{-4/3}w_\varnothing$. Each further size multiplies the total by at most $2nX^{-2}=o(1)$. This gives \eqref{eq:tails}.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{prop:blocks}]
@@ -986,7 +959,7 @@ By \eqref{eq:tails}, $A_{\{j\}}=\log E_j+o(1)$ and for $l\ge2$, $A_I=F_lL+o(1)$,
 \]
 Here $l\delta_l L\to\infty$ uniformly, by the two ranges of $\delta_l$. For nonempty $I$ the sum $B_I-h_I$ is at most $4KnLX^{-2}=o(1)$, using $w_{I\cup\{j\}}/w_I\le2X^{-2}$. Moreover $n\beta_{l+1}\le\epsilon l\delta_l$ for $l<n$ by \eqref{eq:early} and \eqref{eq:late} for large $d$. Choose $\epsilon$ so $C'\epsilon\le1/8$. Then $h_I\le l\delta_l L/8$, proving the first inequality of \eqref{eq:margin}.
 
-For the second inequality, when $|I|=1$ we have $h_I\le C'Ln\beta_2=C'e^{-2\varpi}/(nL^3)$. For $|I|\ge2$ use $h_I\le |I|L$. Applying \eqref{eq:tails} gives
+For the second inequality, when $|I|=1$ we have $h_I\le C'Ln\beta_2=C'Ln e^{-4L-2\varpi}$. For $|I|\ge2$ use $h_I\le |I|L$. Applying \eqref{eq:tails} gives
 $\sum_{I\ne\varnothing}w_Ih_I=o(L/Q)w_\varnothing$.
 As $W_b\le2w_\varnothing$, \Cref{prop:section} gives \eqref{eq:blocks}.
 \end{proof}
@@ -1009,7 +982,7 @@ By \eqref{eq:late}, for $l>b_*$,
  l\xi_l-(l-1)\xi_{l-1}=s_l+\lambda_*+\varepsilon_l,\qquad
  \varepsilon_l=\frac{s_l\upsilon+\log(4/\beta_l)+10}L=o(1).
 \end{equation}
-As long as $s_l=s$ is constant, subtracting $s+\lambda_*$ from $\xi$ makes the left side telescope up to $\varepsilon_l$. To continue this calculation across the changes of $s$, define
+As long as $s_l=s$ is constant, subtracting $s+\lambda_*$ from $\xi$ makes the left side telescope up to $\varepsilon_l$. To continue this calculation across the changes of $s$, we want consecutive multiples of $t-s-\lambda_*$ to agree at $t=2s$. Their multipliers must therefore be in the ratio $(s-1-\lambda_*):(s-\lambda_*)$. This gives the function
 \[
      \Psi(t)=(s-1-\lambda_*)(t-s-\lambda_*)
           \quad\text{for }2s-2\le t\le2s,\quad s\ge2 .
@@ -1019,13 +992,9 @@ The two definitions at each endpoint agree. In particular $\Psi$ is continuous, 
                    l\Psi(\xi_l)=\pi K^2/16+O(n/L).
 \end{equation}
 
-Consider the steps up to and including the first with $\xi_l\le4$, or all steps if there is no such $l$. We start with $\xi_{b_*}=(\sqrt\pi/2)K/\sqrt{b_*}+O(1)$. At each step $\xi_{l-1}>4$ and $s_l\ge3$. Since $2s_l-2<\xi_{l-1}\le2s_l$ and $\lambda_*\to1/4$, \eqref{eq:xi} gives
-\begin{equation}\label{eq:decrease}
-          s_l/5\le l(\xi_{l-1}-\xi_l)\le2s_l.
-\end{equation}
-In particular $s_l$ is nonincreasing and $s_l\asymp K/\sqrt l$ by \Cref{lem:rec} and $K^2\asymp n$.
+By \Cref{lem:rec}, the sequence $\xi_l$ is decreasing throughout this range, $s_l$ is nonincreasing and $s_l\asymp K/\sqrt l$. We can therefore estimate the errors separately on each interval of constant $s_l$.
 
-On these steps we have
+We claim that
 \begin{equation}\label{eq:errors}
                     \sum_l s_l\varepsilon_l=O(n/L).
 \end{equation}
@@ -1034,11 +1003,11 @@ Indeed $\upsilon\sum_l s_l^2=O(\upsilon K^2\log(n/b_*))=O(n)$ since $\upsilon\lo
  \sum_l s_l\left(1+\log\frac n{l-1}\right)
        \ll K\sum_{l=1}^n\frac{1+\log(n/l)}{\sqrt l}=O(n).
 \]
-By \eqref{eq:late} the remaining sum to bound is $\sum_l s_l\log(1/\delta_{l-1})$. Monotonicity of $s_l$ bounds this by $O(h)+\sum_l s_l\log(1/\delta_l)$. In an interval with $s_l=s$ we have $l=O(n/s^2)$, so by \eqref{eq:decrease} each step decreases $\xi$ by at least $cs^3/n$ for an absolute $c>0$. At the $i$-th step of this interval,
+By \eqref{eq:late} the remaining sum to bound is $\sum_l s_l\log(1/\delta_{l-1})$. Monotonicity of $s_l$ bounds this by $O(h)+\sum_l s_l\log(1/\delta_l)$. In an interval with $s_l=s$ we have $l=O(n/s^2)$, so by \eqref{eq:coarse} each step decreases $\xi$ by at least $cs^3/n$ for an absolute $c>0$. At the $i$-th step of this interval,
 \[
        \delta_l\ge\tfrac1{16}\min(1,10/L+(i-1)cs^3/n).
 \]
-There are $O(1+n/s^3)$ steps. The first contributes $O(\log L)$ to the sum of $\log(1/\delta_l)$, the rest $O(1+n/s^3)$ by comparison with $\int_0^1\log(1/x)\,dx=1$. Multiplying by $s$ and summing over $3\le s\le h$ gives $O(h^2\log L+n)=O(n)$, proving \eqref{eq:errors}.
+There are $O(1+n/s^3)$ steps. The first contributes $O(\log L)$ to the sum of $\log(1/\delta_l)$, the rest $O(1+n/s^3)$ by comparison with $\int_0^1\log(1/x)\,dx=1$. Multiplying by $s$ and summing over $2\le s\le h$ gives $O(h^2\log L+n)=O(n)$, proving \eqref{eq:errors}.
 
 At the initial index $b_*$ the quadratic approximation to $\Psi$ gives \eqref{eq:psi} with error $O(K\sqrt{b_*})=O(n/L)$. Write $\Psi_s$ for the affine function on the interval with index $s$. For $s=s_l$, \eqref{eq:xi} yields
 \[
@@ -1047,7 +1016,7 @@ At the initial index $b_*$ the quadratic approximation to $\Psi$ gives \eqref{eq
 \]
 A step has size at most $2h/b_*=o(1)$. If it crosses an endpoint, replacing $\Psi_s(\xi_l)$ by $\Psi(\xi_l)$ costs at most $2s/l$, since consecutive slopes differ by one. Each endpoint is crossed at most once. The total correction to $l\Psi(\xi_l)$ is $O(h^2)$, so \eqref{eq:errors} proves \eqref{eq:psi}.
 
-Now $\pi K^2/(16n)\to91/32$, strictly between the limits $21/16$ and $77/16$ of $\Psi(4)$ and $\Psi(6)$. A step reaching $\xi_l\le4$ with $l\le n$ would contradict \eqref{eq:psi}. Hence the calculation holds to $n$ and $4<\xi_n<6$. Substitution of $\Psi(\xi_n)=(2-\lambda_*)(\xi_n-3-\lambda_*)$ and $F_n=n(\xi_n-10/L)$ proves the proposition.
+Now $\pi K^2/(16n)\to91/32$, strictly between the limits $21/16$ and $77/16$ of $\Psi(4)$ and $\Psi(6)$. Thus \eqref{eq:psi} at $l=n$ gives $4<\xi_n<6$. Substitution of $\Psi(\xi_n)=(2-\lambda_*)(\xi_n-3-\lambda_*)$ and $F_n=n(\xi_n-10/L)$ proves the proposition.
 \end{proof}
 
 It remains to pass from $W_n$ to $d$. The smaller lattices in \Cref{prop:blocks} have an important feature. Each constituent in any of them appears with at least the same multiplicity in the largest one. This controls the change in the dimension of a section even when it has small codimension.
