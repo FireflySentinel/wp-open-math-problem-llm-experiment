@@ -7,9 +7,10 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
-\usepackage{cite,xcolor}
+\usepackage{cite}
+\usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{enumitem}
-
+\usepackage{thm-restate}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,8 +21,21 @@
 \newtheorem{construction}[theorem]{Construction}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+
 \theoremstyle{plain}
 
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{construction}{Construction}{Constructions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+
+\numberwithin{equation}{section}
 
 \newcommand{\F}{\mathbb F}
 \newcommand{\Z}{\mathbb Z}
@@ -51,14 +65,14 @@
 \author{Alex Gu\thanks{%
 University of Chicago,
 Chicago, IL, USA.
-Email: \texttt{phoenix1203@uchicago.edu}.}}
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
 \date{}
-
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A finite group $G$ is a Leinster group if the orders of its normal subgroups sum to $2|G|$. A cyclic group is a Leinster group exactly when its order is a perfect number, so Leinster groups are the group-theoretic analogue of perfect numbers. We prove that there are infinitely many Leinster groups, confirming Leinster's conjecture that there are infinitely many nonabelian ones. For every sufficiently large even integer $n$ we construct a Leinster group of order at least $2^{n^3}$. It has the form $B\times\Dih_u$, where $\Dih_u$ is the dihedral group of order $2u$ with $u$ odd, and $B$ is a split extension of a $2$-group of nilpotency class two by a direct product of groups $\GL_d(\F_2)$. The normal subgroups of $B$ are governed by the common kernels of a linear family of matrices over $\F_2$. By encoding an arbitrary table of integers in these matrices we make the two integers that control the normal subgroup sums of $B\times\Dih_u$ run through all points of a large lattice box while $|B|$ stays fixed. The remaining Diophantine condition is met by an odd integer $u$ whose abundancy $\sigma(u)/u$ is prescribed both in the real and in the $2$-adic sense, which we obtain from results of Matom\"aki, Merikoski and Ter\"av\"ainen on primes in short intervals and in arithmetic progressions.
+A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. The cyclic Leinster groups are the cyclic groups of perfect order, and Leinster conjectured in 2001 that there are infinitely many nonabelian Leinster groups. We prove this conjecture: for every sufficiently large even integer $n$ there is a nonabelian Leinster group of order at least $2^{n^3}$. The groups are direct products of a dihedral group of order $2u$, with $u$ odd, and a split extension $B$ of a $2$-group of nilpotency class two by a direct product of groups $\GL_d(\F_2)$. The normal subgroups of $B$ are governed by the common kernels of a linear family of matrices over $\F_2$, and by encoding a table of integers in these matrices we make the two integers that control the normal subgroup sums run through a large lattice box while $|B|$ stays fixed. The remaining Diophantine condition is met by an odd integer $u$ whose abundancy $\sigma(u)/u$ is prescribed both in the real and in the $2$-adic sense.
 \end{abstract}
 
 \section{Introduction}
@@ -67,37 +81,91 @@ For a finite group $G$ write
 \[
 D(G)=\sum_{N\nsg G}|N|,
 \]
-the sum running over all normal subgroups of $G$, including $1$ and $G$. Leinster~\cite{Lei01} called $G$ \emph{perfect} if $D(G)=2|G|$, by analogy with perfect numbers; since the term perfect group already has another meaning, such groups are now called \emph{Leinster groups}. The normal subgroups of the cyclic group $C_n$ correspond to the divisors of $n$, so $D(C_n)=\sigma(n)$ and $C_n$ is a Leinster group exactly when $n$ is a perfect number. Leinster proved that the abelian Leinster groups are precisely the cyclic groups of perfect order~\cite{Lei01}. Similarly, for odd $n$ the normal subgroups of the dihedral group of order $2n$ are the subgroups of the rotation group together with the whole group, so this dihedral group is a Leinster group exactly when $n$ is an odd perfect number. Thus the abelian Leinster groups correspond to the perfect numbers, and the dihedral ones of order $2n$ with $n$ odd to the odd perfect numbers. Leinster also gave nonabelian examples such as $S_3\times C_5$ and $A_5\times C_{15128}$, and conjectured that there are infinitely many nonabelian Leinster groups~\cite{Lei01}. Whether there are infinitely many Leinster groups at all has remained open; infinitely many abelian ones exist if and only if there are infinitely many perfect numbers.
+the sum running over all normal subgroups of $G$, including $1$ and $G$. Leinster~\cite{Lei01} called $G$ \emph{perfect} if $D(G)=2|G|$, by analogy with perfect numbers; since the term perfect group already has another meaning, such groups are now called \emph{Leinster groups}. The normal subgroups of the cyclic group $C_n$ correspond to the divisors of $n$, so $D(C_n)=\sigma(n)$ and $C_n$ is a Leinster group exactly when $n$ is a perfect number. Leinster proved that the abelian Leinster groups are precisely the cyclic groups of perfect order~\cite{Lei01}. Similarly, for odd $n$ the normal subgroups of the dihedral group of order $2n$ are the subgroups of the rotation group together with the whole group, so this dihedral group is a Leinster group exactly when $n$ is an odd perfect number. Thus the abelian Leinster groups correspond to the perfect numbers, and the dihedral ones of order $2n$ with $n$ odd to the odd perfect numbers. Leinster also gave nonabelian examples such as $S_3\times C_5$ and $A_5\times C_{15128}$, and made the following conjecture.
 
-We settle this question.
+\begin{conjecture}[Leinster~\cite{Lei01}]\label{conj:leinster}
+There are infinitely many nonabelian Leinster groups.
+\end{conjecture}
 
-\begin{theorem}\label{thm:main}
+Whether there are infinitely many Leinster groups at all has remained open; infinitely many abelian ones exist if and only if there are infinitely many perfect numbers. We prove \Cref{conj:leinster}:
+
+\begin{restatable}{theorem}{mainThm}\label{thm:main}
 There are infinitely many Leinster groups. More precisely, for every sufficiently large even integer $n$ there is a nonabelian Leinster group of order at least $2^{n^3}$.
-\end{theorem}
+\end{restatable}
 
-The groups have the form $G=B\times\Dih_u$, where $\Dih_u$ is the dihedral group of order $2u$ with $u>1$ odd and
+We now describe the proof. The groups have the form $G=B\times\Dih_u$, where $\Dih_u$ is the dihedral group of order $2u$ with $u>1$ odd and
 \[
 B=P\rtimes\prod_{s}\GL_{d_s}(\F_2),
 \]
-with $P$ a $2$-group of nilpotency class two whose commutator subgroup $Y\cong\F_2^m$ is central in $B$. The construction has three parts.
-
-\emph{Reduction to two integers} (Section~\ref{sec:dihedral}). If every quotient of $B$ has an elementary abelian $2$-group as its centre, then $D(B\times\Dih_u)$ depends on $B$ only through $|B|=2^mK$ and two integers $S$ and $T$: the sum of the orders of the proper normal subgroups $N$ of $B$, and the same sum weighted by $|Z(B/N)|/2^m$. If $2^{m+1}\mid\sigma(u)$ and $a=\sigma(u)/2^{m+1}$, the Leinster condition becomes the linear equation
+with $P$ a $2$-group of nilpotency class two whose commutator subgroup $Y\cong\F_2^m$ is central in $B$. If every quotient of $B$ has an elementary abelian $2$-group as its centre, then $D(B\times\Dih_u)$ depends on $B$ only through $|B|=2^mK$ and two integers $S$ and $T$: the sum of the orders of the proper normal subgroups $N$ of $B$, and the same sum weighted by $|Z(B/N)|/2^m$. If $2^{m+1}\mid\sigma(u)$ and $a=\sigma(u)/2^{m+1}$, the Leinster condition becomes the linear equation
 \[
-aS+uT=(u-2^ma)K .
+aS+uT=(u-2^ma)K ,
 \]
+see \Cref{prop:dihedral} and \Cref{cor:linear}.
 
-\emph{Normal subgroups from matrices} (Section~\ref{sec:groups}). The commutator map of $P$ is built from linear maps $M_s:Y^*\to\Mat_{l_s}(\F_2)$, one for each factor $\GL_{d_s}(\F_2)$, acting on multiplicity spaces of the natural module and its dual. The normal subgroups of $B$ are classified by their intersection with $Y$, and the class belonging to a subspace $A\le Y^*$ has total weight $W(A)$, a product of Gaussian-binomial expressions in the dimensions of the common left and right kernels of the matrices $M_s(y)$, $y\in A$. Hence $(S,T)=\sum_A W(A)\,(2^{m-\dim A},1)$.
+The commutator map of $P$ is built from linear maps $M_s:Y^*\to\Mat_{l_s}(\F_2)$, one for each factor $\GL_{d_s}(\F_2)$, acting on multiplicity spaces of the natural module and its dual. The normal subgroups of $B$ are classified by their intersection with $Y$, and the class belonging to a subspace $A\le Y^*$ has total weight $W(A)$, a product of Gaussian-binomial expressions in the dimensions of the common left and right kernels of the matrices $M_s(y)$, $y\in A$. Hence $(S,T)=\sum_A W(A)\,(2^{m-\dim A},1)$ by \Cref{prop:ST}.
 
-\emph{Realizing a lattice box} (Sections~\ref{sec:gadgets}, \ref{sec:lattice} and~\ref{sec:family}). We choose the matrices so that the dimensions of the groups $\GL_{d_s}(\F_2)$ and of the multiplicity spaces, hence $|B|$, are fixed, while $(S,T)$ can be moved by any vector of the lattice $2^r(2^\mu\Z\times\Z)$ whose coordinates are at most $2^{m^2/4-O(n^5)}$ in absolute value. The matrices are block matrices whose kernels are computed by straight-line programs over $\F_2$. One block isolates the contributions of the subspaces $A$ whose projection to a fixed coordinate subspace is a single line; other blocks impose vanishing conditions on the remaining coordinates under control of switch bits, and an inclusion--exclusion over all switch patterns isolates the contribution of one coordinate subspace of each dimension. In this way an arbitrary integer table can be written into the coefficients of a single matrix of fixed size, and each entry of the table multiplies a prescribed vector.
+We choose the matrices so that the dimensions of the groups $\GL_{d_s}(\F_2)$ and of the multiplicity spaces, hence $|B|$, are fixed, while $(S,T)$ can be moved by any vector of the lattice $2^r(2^\mu\Z\times\Z)$ whose coordinates are at most $2^{m^2/4-O(n^5)}$ in absolute value (\Cref{prop:family}). The matrices are block matrices whose kernels are computed by straight-line programs over $\F_2$. One block isolates the contributions of the subspaces $A$ whose projection to a fixed coordinate subspace is a single line; other blocks impose vanishing conditions on the remaining coordinates under control of switch bits, and an inclusion--exclusion over all switch patterns isolates the contribution of one coordinate subspace of each dimension. In this way an arbitrary integer table can be written into the coefficients of a single matrix of fixed size, and each entry of the table multiplies a prescribed vector (\Cref{prop:table}).
 
-\emph{Choosing $u$} (Sections~\ref{sec:abundancy} and~\ref{sec:proof}). Finally we choose an odd $u$ with $\sigma(u)/u$ extremely close to $2^{m+1}(K-T_0)/(2^mK+S_0)$ and congruent to it modulo a large power of $2$, using the results of Matom\"aki, Merikoski and Ter\"av\"ainen~\cite{MMT24} on primes in short intervals and in arithmetic progressions. The remaining linear equation is then solved exactly inside the lattice box.
+Finally we choose an odd $u$ with $\sigma(u)/u$ extremely close to $2^{m+1}(K-T_0)/(2^mK+S_0)$, where $(S_0,T_0)$ is the centre of the lattice box, and congruent to it modulo a large power of $2$ (\Cref{lem:abundancy}). For this we use the results of Matom\"aki, Merikoski and Ter\"av\"ainen~\cite{MMT24} on primes in short intervals and in arithmetic progressions. The remaining linear equation is then solved exactly inside the lattice box.
 
-\subsection*{Notation}
-All logarithms are to base $2$. All vector spaces are over $\F_2$ unless stated otherwise. For $0\le i\le j$ let $\gb ji$ denote the number of $i$-dimensional subspaces of $\F_2^j$, and put
+The paper is organized as follows. \Cref{sec:prelim} contains the notation and the standard facts which we use: two lemmas on modules for $\GL_d(\F_2)$, estimates for Gaussian binomial coefficients, and the two results of~\cite{MMT24}. In \Cref{sec:dihedral} we reduce the Leinster condition for $B\times\Dih_u$ to the linear equation above. \Cref{sec:groups} contains the construction of the groups $B$ and the computation of $S$ and $T$. The matrices are built from straight-line programs in \Cref{sec:gadgets}, and \Cref{sec:lattice} contains two lemmas on representations of lattice vectors and of integers with bounded coefficients. In \Cref{sec:family} we construct a family of groups of the same order whose pairs $(S,T)$ fill a lattice box. Odd integers with prescribed abundancy are constructed in \Cref{sec:abundancy}, and \Cref{thm:main} is proved in \Cref{sec:proof}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We fix the notation and collect the standard facts used below. All logarithms are to base $2$. All vector spaces are over $\F_2$ unless stated otherwise. For $0\le i\le j$ let $\gb ji$ denote the number of $i$-dimensional subspaces of $\F_2^j$, and put
 \[
 \Phi_j(x)=\sum_{i=0}^j\gb ji x^i .
 \]
 If $\mathcal U$ is a simple module with $|\mathcal U|=Q$ and $\Omega$ is a $j$-dimensional space, the submodules of $\mathcal U\otimes\Omega$ of the form $\mathcal U\otimes\Omega'$ have total order $\Phi_j(Q)$. We write $\sigma(u)$ for the sum of the divisors of $u$ and $\rho(u)=\sigma(u)/u$. For a rational number $x$ with odd denominator and an integer $\Lambda\ge0$, a congruence $x\equiv x'\pmod{2^\Lambda}$ means that $x-x'$ has $2$-adic valuation at least $\Lambda$. Constants implied by $O(\cdot)$ are absolute unless indicated otherwise.
+
+\subsection{Modules for $\GL_d(\F_2)$}\label{sec:modules}
+
+\begin{lemma}\label{lem:GL}
+Let $d\ge3$, $H=\GL_d(\F_2)$ and $U=\F_2^d$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $H$ is a nonabelian simple group; in particular $H$ is perfect and $Z(H)=1$.
+\item $U$ and $U^*$ are simple $\F_2H$-modules with $\End_H(U)=\End_H(U^*)=\F_2$, and $U\not\cong U^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) is classical, since $\GL_d(\F_2)=\mathrm{PSL}_d(\F_2)$. For (b), $H$ is transitive on the nonzero vectors of $U$, so $U$ is simple, and $U^*$ is the twist of $U$ by the automorphism $g\mapsto(g^{\mathsf T})^{-1}$, so it is simple as well. The $\F_2$-span of $H$ is a subalgebra of $\Mat_d(\F_2)$ containing $E_{ij}=(1+E_{ij})-1$ for $i\ne j$, hence also $E_{ii}=E_{ij}E_{ji}$; so it is $\Mat_d(\F_2)$, and an $H$-endomorphism of $U$ commutes with all matrices and is a scalar. The same holds for $U^*$. Finally, the stabiliser of $e_1$ in $H$ contains $1+E_{ij}$ for all $i\ne j$ with $j\ne1$. A linear form $\phi$ fixed by all these satisfies $\phi\circ(1+E_{ij})=\phi$, that is, $\phi(e_i)=0$; since $d\ge3$ every $i$ admits such a $j$, so $\phi=0$. Thus the stabiliser of a nonzero vector of $U$ fixes no nonzero vector of $U^*$, and $U\not\cong U^*$.
+\end{proof}
+
+\begin{lemma}\label{lem:submodules}
+Let $X=\bigoplus_{k}\mathcal U_k\otimes\Omega_k$, where the $\mathcal U_k$ are pairwise nonisomorphic simple modules for a group with $\End(\mathcal U_k)=\F_2$, and the $\Omega_k$ are finite-dimensional spaces. Then the submodules of $X$ are exactly the subspaces $\bigoplus_k\mathcal U_k\otimes\Omega_k'$ with $\Omega'_k\le\Omega_k$. In particular, the sum of the orders of all submodules of $X$ is $\prod_k\Phi_{\dim\Omega_k}(|\mathcal U_k|)$.
+\end{lemma}
+
+\begin{proof}
+$X$ is semisimple, so every submodule $R$ is the sum of its simple submodules. A simple submodule isomorphic to $\mathcal U_k$ lies in $\mathcal U_k\otimes\Omega_k$, since its projections to the other summands vanish by Schur's lemma, and it is the image of an injective homomorphism $\mathcal U_k\to\mathcal U_k\otimes\Omega_k$. Since $\End(\mathcal U_k)=\F_2$ we have $\Hom(\mathcal U_k,\mathcal U_k\otimes\Omega_k)=\{\xi\mapsto\xi\otimes\omega:\omega\in\Omega_k\}$, so the simple submodule is $\mathcal U_k\otimes\omega$ for some $\omega\ne0$. Hence $R=\bigoplus_k\mathcal U_k\otimes\Omega'_k$, where $\Omega'_k$ is the span of the $\omega$ that occur. Conversely all such subspaces are submodules.
+\end{proof}
+
+\subsection{Gaussian binomial coefficients}\label{sec:gauss}
+
+\begin{lemma}\label{lem:gauss}
+For $0\le i\le j$ we have $2^{i(j-i)}\le\gb ji\le4\cdot2^{i(j-i)}$. Consequently:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for $a\in\{0,1,2\}$ and $j\ge0$, $\tfrac12\,2^{(j+a)^2/4}\le\Phi_j(2^a)\le16\cdot2^{(j+a)^2/4}$;
+\item if $l\le d$, then $2^{dl}\le\Phi_l(2^d)\le4\cdot2^{dl}$; if moreover $d-l\ge4$, then $\Phi_l(2^d)\le2\cdot2^{dl}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $\gb ji=2^{i(j-i)}\prod_{r=0}^{i-1}\frac{1-2^{r-j}}{1-2^{r-i}}$; each factor of the numerator is at most $1$ and at least the corresponding factor of the denominator, and $\prod_{r\ge1}(1-2^{-r})>1/4$. For (a), write $i(j-i)+ai=(j+a)^2/4-(i-(j+a)/2)^2$; the lower bound follows from the term with $i$ closest to $(j+a)/2$ in $[0,j]$, at distance at most $1$, and the upper bound from $\sum_{i\in\Z}2^{-(i-c)^2}\le 2\sum_{t\ge0}2^{-t^2}<4$ for every real $c$. For (b), $\Phi_l(2^d)/2^{dl}=\sum_{t=0}^{l}\gb lt2^{-dt}$, whose $t=0$ term is $1$ and whose remaining terms are at most $4\cdot2^{t(l-t)-dt}\le4\cdot2^{-t^2}$, respectively at most $4\cdot2^{-t(d-l)}$.
+\end{proof}
+
+\subsection{Primes in arithmetic progressions and in short intervals}\label{sec:primes}
+
+We use the following two results on primes.
+
+\begin{theorem}[Matom\"aki, Merikoski and Ter\"av\"ainen~{\cite[Theorem~1.1]{MMT24}}]\label{thm:linnik}
+If $Q$ is sufficiently large, then every residue class modulo $Q$ coprime to $Q$ contains a prime $p\le Q^{350}$.
+\end{theorem}
+
+\begin{theorem}[Matom\"aki, Merikoski and Ter\"av\"ainen~{\cite[Theorem~1.2]{MMT24}}]\label{thm:short}
+If $X$ is sufficiently large, then the interval $(X-X^{39/40},X]$ contains a prime.
+\end{theorem}
 
 \section{Direct products with dihedral groups}\label{sec:dihedral}
 
@@ -125,7 +193,7 @@ If $J\le\langle r\rangle$, then $J$ has odd order and $Z(B/N)$ is a $2$-group, s
 \end{proof}
 
 \begin{corollary}\label{cor:linear}
-In the situation of Proposition~\ref{prop:dihedral}, suppose that $2^{m+1}\mid\sigma(u)$ and put $a=\sigma(u)/2^{m+1}$. Then $B\times\Dih_u$ is a Leinster group if and only if
+In the situation of \Cref{prop:dihedral}, suppose that $2^{m+1}\mid\sigma(u)$ and put $a=\sigma(u)/2^{m+1}$. Then $B\times\Dih_u$ is a Leinster group if and only if
 \begin{equation}\label{eq:linear}
 aS+uT=(u-2^ma)K .
 \end{equation}
@@ -139,7 +207,7 @@ Equivalently, $\rho(u)$ must equal $2^{m+1}(K-T)/(2^mK+S)$. We shall first fix $
 
 \section{Groups built from linear families of matrices}\label{sec:groups}
 
-\subsection{The construction}
+\subsection{The construction}\label{sec:construction}
 
 \begin{construction}\label{con:B}
 Let $Y=\F_2^m$ with dual space $Y^*$ and pairing $\langle y,z\rangle$ for $y\in Y^*$, $z\in Y$. Let $\cS$ be a finite index set and for each $s\in\cS$ let $d_s\ge3$ and $l_s\ge1$ be integers and
@@ -180,31 +248,9 @@ It is convenient to identify $U_s^{l_s}$ with $U_s\otimes\F_2^{l_s}$ and $(U_s^*
 Associativity follows from bilinearity of $\beta$, and the formula for the inverse is checked directly using $2\beta(v,v)=0$. Since $\beta(0,\cdot)=\beta(\cdot,0)=0$, the elements $(0,z)$ commute with $P$, and $H$ fixes them. From $pp'=(v+v',z+z'+\beta(v,v'))$ and $p'p=(v+v',z+z'+\beta(v',v))$ we get $pp'=p'p\,(0,\beta(v,v')+\beta(v',v))$, which gives (b). For (c), $\beta(gv,gv')=\beta(v,v')$ because $(gw')(gx)=w'(x)$ for $w'\in U_s^*$, $x\in U_s$ and $g\in H_s$. For (d), take $v\in V_s$ with $x_{sj}=\xi$ and all other components $0$, and $v'\in V_s$ with $w'_{si}=\phi$ and all other components $0$. Then $\beta(v',v)=0$ and $\langle y,\beta(v,v')\rangle=M_s(y)_{ij}\phi(\xi)$. If $y$ annihilates all these elements, choosing $\phi(\xi)=1$ shows $M_s(y)=0$, so $y=0$ by injectivity of $M_s$. Part (e) is clear, as $\dim V_s=2d_sl_s$.
 \end{proof}
 
-\subsection{Modules for $\GL_d(\F_2)$}
+\subsection{The normal subgroups of $B$}\label{sec:normal}
 
-\begin{lemma}\label{lem:GL}
-Let $d\ge3$, $H=\GL_d(\F_2)$ and $U=\F_2^d$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $H$ is a nonabelian simple group; in particular $H$ is perfect and $Z(H)=1$.
-\item $U$ and $U^*$ are simple $\F_2H$-modules with $\End_H(U)=\End_H(U^*)=\F_2$, and $U\not\cong U^*$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Part (a) is classical, since $\GL_d(\F_2)=\mathrm{PSL}_d(\F_2)$. For (b), $H$ is transitive on the nonzero vectors of $U$, so $U$ is simple, and $U^*$ is the twist of $U$ by the automorphism $g\mapsto(g^{\mathsf T})^{-1}$, so it is simple as well. The $\F_2$-span of $H$ is a subalgebra of $\Mat_d(\F_2)$ containing $E_{ij}=(1+E_{ij})-1$ for $i\ne j$, hence also $E_{ii}=E_{ij}E_{ji}$; so it is $\Mat_d(\F_2)$, and an $H$-endomorphism of $U$ commutes with all matrices and is a scalar. The same holds for $U^*$. Finally, the stabiliser of $e_1$ in $H$ contains $1+E_{ij}$ for all $i\ne j$ with $j\ne1$. A linear form $\phi$ fixed by all these satisfies $\phi\circ(1+E_{ij})=\phi$, that is, $\phi(e_i)=0$; since $d\ge3$ every $i$ admits such a $j$, so $\phi=0$. Thus the stabiliser of a nonzero vector of $U$ fixes no nonzero vector of $U^*$, and $U\not\cong U^*$.
-\end{proof}
-
-In the situation of Construction~\ref{con:B}, the $H$-modules $U_s,U_s^*$ $(s\in\cS)$ are simple, pairwise nonisomorphic (for $s\ne t$ the modules attached to $s$ and $t$ have different kernels in $H$), nontrivial, and have endomorphism ring $\F_2$. Consequently every submodule $R$ and every quotient of $V$ satisfies $R^H=0$ and $[R,H]=R$, where $[R,H]$ is the span of the elements $gv-v$: indeed $R/[R,H]$ is a trivial quotient of $R$, and every composition factor of $R$ is nontrivial.
-
-\begin{lemma}\label{lem:submodules}
-Let $X=\bigoplus_{k}\mathcal U_k\otimes\Omega_k$, where the $\mathcal U_k$ are pairwise nonisomorphic simple modules for a group with $\End(\mathcal U_k)=\F_2$, and the $\Omega_k$ are finite-dimensional spaces. Then the submodules of $X$ are exactly the subspaces $\bigoplus_k\mathcal U_k\otimes\Omega_k'$ with $\Omega'_k\le\Omega_k$. In particular, the sum of the orders of all submodules of $X$ is $\prod_k\Phi_{\dim\Omega_k}(|\mathcal U_k|)$.
-\end{lemma}
-
-\begin{proof}
-$X$ is semisimple, so every submodule $R$ is the sum of its simple submodules. A simple submodule isomorphic to $\mathcal U_k$ lies in $\mathcal U_k\otimes\Omega_k$, since its projections to the other summands vanish by Schur's lemma, and it is the image of an injective homomorphism $\mathcal U_k\to\mathcal U_k\otimes\Omega_k$. Since $\End(\mathcal U_k)=\F_2$ we have $\Hom(\mathcal U_k,\mathcal U_k\otimes\Omega_k)=\{\xi\mapsto\xi\otimes\omega:\omega\in\Omega_k\}$, so the simple submodule is $\mathcal U_k\otimes\omega$ for some $\omega\ne0$. Hence $R=\bigoplus_k\mathcal U_k\otimes\Omega'_k$, where $\Omega'_k$ is the span of the $\omega$ that occur. Conversely all such subspaces are submodules.
-\end{proof}
-
-\subsection{The normal subgroups of $B$}
+By \Cref{lem:GL}, in the situation of \Cref{con:B} the $H$-modules $U_s,U_s^*$ $(s\in\cS)$ are simple, pairwise nonisomorphic (for $s\ne t$ the modules attached to $s$ and $t$ have different kernels in $H$), nontrivial, and have endomorphism ring $\F_2$. Consequently every submodule $R$ and every quotient of $V$ satisfies $R^H=0$ and $[R,H]=R$, where $[R,H]$ is the span of the elements $gv-v$: indeed $R/[R,H]$ is a trivial quotient of $R$, and every composition factor of $R$ is nontrivial.
 
 For $A\le Y^*$ write $A^\perp=\{z\in Y:\langle y,z\rangle=0\text{ for all }y\in A\}$, so that $|Y/A^\perp|=2^{\dim A}$, and put
 \[
@@ -220,7 +266,7 @@ W(A)=
 \]
 
 \begin{proposition}\label{prop:ST}
-Let $B$ be as in Construction~\ref{con:B}. Then $Z(B/N)$ is an elementary abelian $2$-group for every $N\nsg B$, and the integers $S,T$ of Proposition~\ref{prop:dihedral} are
+Let $B$ be as in \Cref{con:B}. Then $Z(B/N)$ is an elementary abelian $2$-group for every $N\nsg B$, and the integers $S,T$ of \Cref{prop:dihedral} are
 \begin{equation}\label{eq:ST}
 (S,T)=\sum_{A\le Y^*}W(A)\,\bigl(2^{m-\dim A},1\bigr).
 \end{equation}
@@ -233,34 +279,34 @@ For $N\nsg B$ there is a unique $A\le Y^*$ with $N\cap Y=A^\perp$. We show that 
 \end{equation}
 with $Z(B/N)$ elementary abelian; this proves the proposition.
 
-\emph{Step 1. If $N\nsg B$ and the image of $N$ in some $H_s$ is nontrivial, then $Y\le N$.} The image of $N$ in $H=B/P$ is normal, hence so is its image in $H_s$, which therefore equals $H_s$ by Lemma~\ref{lem:GL}(a). Work in $B/Y=V\rtimes H$. For $n\in N$ with image $(v,g)$ and $\xi\in V_s$, the commutator of $n$ and $\xi$ is $g_s\xi-\xi$, where $g_s$ is the $H_s$-component of $g$. As $g_s$ ranges over $H_s$, these elements span $[V_s,H_s]=V_s$. Hence for every $\xi\in V_s$ there is $n_\xi\in N\cap P$ of the form $(\xi,z_\xi)$. By Lemma~\ref{lem:P}(b), the commutators of the elements $n_\xi$ with the elements $(\xi',0)$, $\xi'\in V_s$, are $(0,\beta(\xi,\xi')+\beta(\xi',\xi))$, and by Lemma~\ref{lem:P}(d) they span $Y$. Thus $Y\le N$.
+\emph{Step 1. If $N\nsg B$ and the image of $N$ in some $H_s$ is nontrivial, then $Y\le N$.} The image of $N$ in $H=B/P$ is normal, hence so is its image in $H_s$, which therefore equals $H_s$ by \Cref{lem:GL}(a). Work in $B/Y=V\rtimes H$. For $n\in N$ with image $(v,g)$ and $\xi\in V_s$, the commutator of $n$ and $\xi$ is $g_s\xi-\xi$, where $g_s$ is the $H_s$-component of $g$. As $g_s$ ranges over $H_s$, these elements span $[V_s,H_s]=V_s$. Hence for every $\xi\in V_s$ there is $n_\xi\in N\cap P$ of the form $(\xi,z_\xi)$. By \Cref{lem:P}(b), the commutators of the elements $n_\xi$ with the elements $(\xi',0)$, $\xi'\in V_s$, are $(0,\beta(\xi,\xi')+\beta(\xi',\xi))$, and by \Cref{lem:P}(d) they span $Y$. Thus $Y\le N$.
 
 \emph{Step 2. The case $A\ne0$.} Here $Y\not\le N$, so $N\le P$ by Step 1. Let $R\le V$ be the image of $N$; it is an $H$-submodule. Put
 \[
 V(A)=\bigoplus_{s}\Bigl(U_s\otimes\cK_s(A)\ \oplus\ U_s^*\otimes\cK'_s(A)\Bigr)\le V .
 \]
-By \eqref{eq:beta} and the perfectness of the pairings, for $v=(x,w)\in V$ and $y\in Y^*$ we have $\langle y,\beta(v,v')+\beta(v',v)\rangle=0$ for all $v'\in V$ if and only if $(1\otimes M_s(y))x_s=0$ and $(1\otimes M_s(y)^{\mathsf T})w_s=0$ for all $s$, that is, $x_s\in U_s\otimes\ker M_s(y)$ and $w_s\in U_s^*\otimes\ker M_s(y)^{\mathsf T}$. Since $[N,P]\le N\cap Y=A^\perp$, Lemma~\ref{lem:P}(b) shows $R\le V(A)$. Moreover, \eqref{eq:beta} gives $\langle y,\beta(v,v')\rangle=0$ for $v,v'\in V(A)$ and $y\in A$, so $\beta(V(A),V(A))\subseteq A^\perp$.
+By \eqref{eq:beta} and the perfectness of the pairings, for $v=(x,w)\in V$ and $y\in Y^*$ we have $\langle y,\beta(v,v')+\beta(v',v)\rangle=0$ for all $v'\in V$ if and only if $(1\otimes M_s(y))x_s=0$ and $(1\otimes M_s(y)^{\mathsf T})w_s=0$ for all $s$, that is, $x_s\in U_s\otimes\ker M_s(y)$ and $w_s\in U_s^*\otimes\ker M_s(y)^{\mathsf T}$. Since $[N,P]\le N\cap Y=A^\perp$, \Cref{lem:P}(b) shows $R\le V(A)$. Moreover, \eqref{eq:beta} gives $\langle y,\beta(v,v')\rangle=0$ for $v,v'\in V(A)$ and $y\in A$, so $\beta(V(A),V(A))\subseteq A^\perp$.
 
 Let $P_R=\{(v,z):v\in R\}$. Then $P_R/A^\perp$ is abelian, and the map $\iota:R\to P_R/A^\perp$, $v\mapsto(v,0)A^\perp$, is an $H$-equivariant homomorphism because $\beta(R,R)\subseteq A^\perp$. The group $N/A^\perp$ meets $Y/A^\perp$ trivially and maps onto $R$, so $N/A^\perp=\{\iota(v)\,(0,f(v))A^\perp:v\in R\}$ for a unique map $f:R\to Y/A^\perp$, which is an $H$-equivariant homomorphism since $N$ is $H$-invariant and $H$ acts trivially on $Y$. As $Y/A^\perp$ is a trivial module, $f$ vanishes on $[R,H]=R$. Hence
 \[
 N=N(R):=\{(v,z):v\in R,\ z\in A^\perp\}.
 \]
-Conversely, for every submodule $R\le V(A)$ the set $N(R)$ is a subgroup (as $\beta(R,R)\subseteq A^\perp$), is $H$-invariant, and is normalised by $P$ because $[N(R),P]\subseteq A^\perp$ by the computation above; also $N(R)\cap Y=A^\perp$ and $|N(R)|=2^{m-\dim A}|R|$. By Lemma~\ref{lem:submodules}, applied to $V(A)$, the orders $|R|$ sum to $W(A)$.
+Conversely, for every submodule $R\le V(A)$ the set $N(R)$ is a subgroup (as $\beta(R,R)\subseteq A^\perp$), is $H$-invariant, and is normalised by $P$ because $[N(R),P]\subseteq A^\perp$ by the computation above; also $N(R)\cap Y=A^\perp$ and $|N(R)|=2^{m-\dim A}|R|$. By \Cref{lem:submodules}, applied to $V(A)$, the orders $|R|$ sum to $W(A)$.
 
 It remains to compute the centre. Since $Y$ is central, $YN(R)/N(R)\cong Y/A^\perp$ is central in $B/N(R)$. Conversely let $b=(v,z)g$ with $g\in H$ represent a central element of $B/N(R)$. Its image in $B/P=H$ is central, so $g=1$. Then $hv-v\in R$ for all $h\in H$, so $v+R$ is a fixed point of $V/R$, whence $v\in R$ and $b\in N(R)Y$. Thus $Z(B/N(R))\cong Y/A^\perp$ is elementary abelian of order $2^{\dim A}$.
 
-\emph{Step 3. The case $A=0$.} Now $Y\le N$, and $B/Y=\prod_s G_s$ with $G_s=V_s\rtimes H_s$. Let $\bar N\nsg B/Y$ be proper and let $\Sigma$ be the set of $s$ such that the image of $\bar N$ in $H_s$ is nontrivial. For $s\in\Sigma$, the argument of Step 1 shows $V_s\le\bar N$. Moreover, for $n\in\bar N$ with $H_s$-component $g$ and $h\in H_s$, the commutator of $n$ and $h$ lies in $\bar N\cap G_s$ and has $H_s$-component $[g,h]$. Since $H_s$ is perfect, $\bar N\cap G_s\supseteq V_s$ projects onto $H_s$, so $G_s\le\bar N$. For $s\notin\Sigma$ the image of $\bar N$ in $G_s$ lies in $V_s$. Hence $\bar N=\prod_{s\in\Sigma}G_s\times R$ with $R$ an $H$-submodule of $\bigoplus_{s\notin\Sigma}V_s$, and conversely all such subgroups are normal. By Lemma~\ref{lem:submodules}, the total order of the normal subgroups of $B/Y$ is $\prod_s\bigl(|G_s|+\Phi_{l_s}(Q_s)^2\bigr)$, and $|G_s|=K_s$. Removing $\bar N=B/Y$ and multiplying by $|Y|=2^m$ gives the first part of \eqref{eq:classsum}. The centre of $B/N\cong\prod_{s\notin\Sigma}G_s/R_s$ is trivial: a central element has trivial $H_s$-components because $Z(H_s)=1$, and then its $V_s$-components are fixed points of $V_s/R_s$, hence zero.
+\emph{Step 3. The case $A=0$.} Now $Y\le N$, and $B/Y=\prod_s G_s$ with $G_s=V_s\rtimes H_s$. Let $\bar N\nsg B/Y$ be proper and let $\Sigma$ be the set of $s$ such that the image of $\bar N$ in $H_s$ is nontrivial. For $s\in\Sigma$, the argument of Step 1 shows $V_s\le\bar N$. Moreover, for $n\in\bar N$ with $H_s$-component $g$ and $h\in H_s$, the commutator of $n$ and $h$ lies in $\bar N\cap G_s$ and has $H_s$-component $[g,h]$. Since $H_s$ is perfect, $\bar N\cap G_s\supseteq V_s$ projects onto $H_s$, so $G_s\le\bar N$. For $s\notin\Sigma$ the image of $\bar N$ in $G_s$ lies in $V_s$. Hence $\bar N=\prod_{s\in\Sigma}G_s\times R$ with $R$ an $H$-submodule of $\bigoplus_{s\notin\Sigma}V_s$, and conversely all such subgroups are normal. By \Cref{lem:submodules}, the total order of the normal subgroups of $B/Y$ is $\prod_s\bigl(|G_s|+\Phi_{l_s}(Q_s)^2\bigr)$, and $|G_s|=K_s$. Removing $\bar N=B/Y$ and multiplying by $|Y|=2^m$ gives the first part of \eqref{eq:classsum}. The centre of $B/N\cong\prod_{s\notin\Sigma}G_s/R_s$ is trivial: a central element has trivial $H_s$-components because $Z(H_s)=1$, and then its $V_s$-components are fixed points of $V_s/R_s$, hence zero.
 \end{proof}
 
 \begin{corollary}\label{cor:parity}
-In Construction~\ref{con:B}, every $W(A)$ is odd and $S$ is odd. If $m$ is even, then $T$ is odd. Moreover $K$ is even.
+In \Cref{con:B}, every $W(A)$ is odd and $S$ is odd. If $m$ is even, then $T$ is odd. Moreover $K$ is even.
 \end{corollary}
 
 \begin{proof}
 Each $Q_s$ is even, so $\Phi_r(Q_s)$ is odd; each $K_s$ is even because $|H_s|$ is. Hence $W(A)$ is odd for every $A$. In \eqref{eq:ST} the only odd term of $S$ is the one with $A=Y^*$. The number of subspaces of $Y^*$ is $\sum_i\gb mi$, and every $\gb mi$ is odd, being the value at $2$ of a polynomial with constant term $1$; so $T\equiv m+1\pmod2$.
 \end{proof}
 
-\section{Matrix gadgets}\label{sec:gadgets}
+\section{Linear matrices from straight-line programs}\label{sec:gadgets}
 
 In this section we fix a decomposition $Y^*=E\oplus F$ with $\dim E=h\ge2$, and coordinates $y=(y_0,z,f)$ with $(y_0,z)\in E=\F_2\times\F_2^{h-1}$ and $f\in F$. A \emph{linear matrix} of size $l$ is a linear map $M:Y^*\to\Mat_l(\F_2)$, that is, a matrix whose entries are linear forms on $Y^*$. For $A\le Y^*$ we write $\cK(M,A)=\bigcap_{y\in A}\ker M(y)$ and $\cK'(M,A)=\bigcap_{y\in A}\ker M(y)^{\mathsf T}$. These are additive under block diagonal sums, and since $M$ is linear they may be computed on any spanning set of $A$.
 
@@ -326,7 +372,7 @@ The matrix $R_z$ depends linearly on $z$ and is injective for $z\ne0$. Since $\w
 
 For $y_0=1$ the kernel of $\widehat D(1,z)$ consists of the vectors $(v,R_zv,0)$ with $v\in\ker D(1,z)$, and the kernel of $\widehat D(1,z)^{\mathsf T}$ consists of the vectors $(\lambda,0,R_z\lambda)$ with $\lambda\in\ker D(1,z)^{\mathsf T}$. For $y_0=0$ and $z\ne0$, the kernel of $\widehat D(0,z)$ is $\{(0,w,v'):R_z^{\mathsf T}v'=0\}$ and the kernel of its transpose is $\{(0,w,v'):R_z^{\mathsf T}w=0\}$; neither depends on $D$. Finally $\widehat D(0,0)=0$.
 
-(a) Here $\pr_E(A)=\{0,(1,z)\}$, so the common kernels are those of $\widehat D(1,z)$, of dimension $\out(1,z)$ by Lemma~\ref{lem:program}.
+(a) Here $\pr_E(A)=\{0,(1,z)\}$, so the common kernels are those of $\widehat D(1,z)$, of dimension $\out(1,z)$ by \Cref{lem:program}.
 
 (b) If $\pr_E(A)$ contains a vector with first coordinate $1$, it contains two distinct such vectors $(1,z)$ and $(1,z')$, since it is not a line. A common kernel vector has the form $(v,R_zv,0)=(v,R_{z'}v,0)$, so $R_{z+z'}v=0$ and $v=0$; similarly for the left kernels. Thus both common kernels vanish. Otherwise $\pr_E(A)\subseteq\{y_0=0\}$, and the common kernels are intersections of the $D$-independent spaces described above.
 \end{proof}
@@ -347,9 +393,9 @@ Consider a program that starts from register~$0$ and applies the guarded tests $
 \end{lemma}
 
 \begin{proof}
-For $y=(1,z,f)\in A_1$ we have $\out(y)=\lambda(z)\prod_t\bigl(1+\chi^{(t)}(z)f_{c_t}(y)\bigr)$. If $\lambda(z)=0$, all these matrices are invertible. If $\chi^{(t)}(z)=1$ and $f_{c_t}$ does not vanish on $A$, then it does not vanish on the spanning set $A_1$, so $\out(y)=0$ for some $y\in A_1$ and $G(y)$ is invertible. In both cases the common kernels are zero by Lemma~\ref{lem:program}.
+For $y=(1,z,f)\in A_1$ we have $\out(y)=\lambda(z)\prod_t\bigl(1+\chi^{(t)}(z)f_{c_t}(y)\bigr)$. If $\lambda(z)=0$, all these matrices are invertible. If $\chi^{(t)}(z)=1$ and $f_{c_t}$ does not vanish on $A$, then it does not vanish on the spanning set $A_1$, so $\out(y)=0$ for some $y\in A_1$ and $G(y)$ is invertible. In both cases the common kernels are zero by \Cref{lem:program}.
 
-Assume now that $\lambda(z)=1$ and that the vanishing conditions hold. Then $\out(y)=1$ for all $y\in A_1$, and by Lemma~\ref{lem:program} it suffices to show that $\pi(y)$ and $\pi^*(y)$ do not depend on $y\in A_1$. Let $G^\circ$ be the program obtained by replacing every coefficient $f_{c_t}$ by $0$; its values $\pi^\circ,\pi^{\circ*}$ depend only on $z$. In the $t$-th test the register $\varrho_p$ is used only by $\varsigma_0$, and $\varsigma_0$ is used only through the chain $\varsigma_1,\dots,\varsigma_p$, which ends in $\varrho'$. Hence
+Assume now that $\lambda(z)=1$ and that the vanishing conditions hold. Then $\out(y)=1$ for all $y\in A_1$, and by \Cref{lem:program} it suffices to show that $\pi(y)$ and $\pi^*(y)$ do not depend on $y\in A_1$. Let $G^\circ$ be the program obtained by replacing every coefficient $f_{c_t}$ by $0$; its values $\pi^\circ,\pi^{\circ*}$ depend only on $z$. In the $t$-th test the register $\varrho_p$ is used only by $\varsigma_0$, and $\varsigma_0$ is used only through the chain $\varsigma_1,\dots,\varsigma_p$, which ends in $\varrho'$. Hence
 \[
 \pi_{\varsigma_0}=f_{c_t}\,\pi_{\varrho_p}=f_{c_t}\chi^{(t)}\pi_{\varrho},\qquad
 \pi^*_{\varrho_p}=f_{c_t}\,\pi^*_{\varsigma_0}=f_{c_t}\chi^{(t)}\pi^*_{\varrho'} .
@@ -357,25 +403,13 @@ Assume now that $\lambda(z)=1$ and that the vanishing conditions hold. Then $\ou
 Under our assumption $f_{c_t}(y)\chi^{(t)}(z)=0$ for all $y\in A_1$. So the coefficient $f_{c_t}$ contributes nothing to the forward values (induction on the register index) nor to the backward values (downward induction), and $\pi(y)=\pi^\circ(z)$, $\pi^*(y)=\pi^{\circ*}(z)$ for all $y\in A_1$. Hence $\cK(G,A)=\F_2\pi^\circ(z)$ and $\cK'(G,A)=\F_2\pi^{\circ*}(z)$.
 \end{proof}
 
-\section{Two lattice lemmas}\label{sec:lattice}
-
-\begin{lemma}\label{lem:gauss}
-For $0\le i\le j$ we have $2^{i(j-i)}\le\gb ji\le4\cdot2^{i(j-i)}$. Consequently:
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item for $a\in\{0,1,2\}$ and $j\ge0$, $\tfrac12\,2^{(j+a)^2/4}\le\Phi_j(2^a)\le16\cdot2^{(j+a)^2/4}$;
-\item if $l\le d$, then $2^{dl}\le\Phi_l(2^d)\le4\cdot2^{dl}$; if moreover $d-l\ge4$, then $\Phi_l(2^d)\le2\cdot2^{dl}$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-We have $\gb ji=2^{i(j-i)}\prod_{r=0}^{i-1}\frac{1-2^{r-j}}{1-2^{r-i}}$; each factor of the numerator is at most $1$ and at least the corresponding factor of the denominator, and $\prod_{r\ge1}(1-2^{-r})>1/4$. For (a), write $i(j-i)+ai=(j+a)^2/4-(i-(j+a)/2)^2$; the lower bound follows from the term with $i$ closest to $(j+a)/2$ in $[0,j]$, at distance at most $1$, and the upper bound from $\sum_{i\in\Z}2^{-(i-c)^2}\le 2\sum_{t\ge0}2^{-t^2}<4$ for every real $c$. For (b), $\Phi_l(2^d)/2^{dl}=\sum_{t=0}^{l}\gb lt2^{-dt}$, whose $t=0$ term is $1$ and whose remaining terms are at most $4\cdot2^{t(l-t)-dt}\le4\cdot2^{-t^2}$, respectively at most $4\cdot2^{-t(d-l)}$.
-\end{proof}
+\section{Representations with bounded coefficients}\label{sec:lattice}
 
 For integers $m\ge1$ and $j\ge0$ define
 \[
 \bv_j=(\xi_j,\psi_j)=\bigl(2^{m-1-j}\,\Phi_j(4),\ \Phi_j(2)\bigr).
 \]
-By Lemma~\ref{lem:gauss}(a) there are absolute constants with
+By \Cref{lem:gauss}(a) there are absolute constants with
 \begin{equation}\label{eq:sizes}
 \xi_j\asymp2^{m+j^2/4},\qquad \psi_j\asymp2^{(j+1)^2/4},\qquad \xi_j/\psi_j\asymp2^{m-j/2}.
 \end{equation}
@@ -407,20 +441,20 @@ Let $b,I$ be positive integers with $b-I\ge4$, and put $\omega_i=\Phi_i(2^b)^2$ 
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:gauss}(b), $2^{2bi}\le\omega_i\le4\cdot2^{2bi}$, so $\omega_0=1$, $\omega_I\ge2^{2bI}>|c|$ and $\omega_{i+1}/\omega_i\le4\cdot2^{2b}<2^{4b}$. Expand $|c|$ greedily: $e_I=0$, and successively $e_i=\lfloor c_i/\omega_i\rfloor$ for the current remainder $c_i<\omega_{i+1}$, so that $0\le e_i<\omega_{i+1}/\omega_i$. Then attach the sign of $c$ to all digits.
+By \Cref{lem:gauss}(b), $2^{2bi}\le\omega_i\le4\cdot2^{2bi}$, so $\omega_0=1$, $\omega_I\ge2^{2bI}>|c|$ and $\omega_{i+1}/\omega_i\le4\cdot2^{2b}<2^{4b}$. Expand $|c|$ greedily: $e_I=0$, and successively $e_i=\lfloor c_i/\omega_i\rfloor$ for the current remainder $c_i<\omega_{i+1}$, so that $0\le e_i<\omega_{i+1}/\omega_i$. Then attach the sign of $c$ to all digits.
 \end{proof}
 
 \section{A family of groups with prescribed normal subgroup sums}\label{sec:family}
 
 \subsection{Parameters and coordinates}
 
-Let $q,c_0,J_0$ be as in Lemma~\ref{lem:lattice}. Let $n$ be a large even integer and put
+Let $q,c_0,J_0$ be as in \Cref{lem:lattice}. Let $n$ be a large even integer and put
 \[
 m=n^3,\quad b=n^2,\quad h=10b,\quad k=n-10,\quad J=kb=m-h,\quad L=4b,\quad I=\lceil(c_0+1)n\rceil .
 \]
-Let $\mu$ be the integer given by Lemma~\ref{lem:lattice} for $m$ and $J$; thus $h-1\le\mu<h-1+q$. Let $C$ be a positive integer, depending only on $c_0$, to be fixed in Section~\ref{subsec:merge}, and put $d=Cb$, $d_0=d$ and $d_1=d+1$.
+Let $\mu$ be the integer given by \Cref{lem:lattice} for $m$ and $J$; thus $h-1\le\mu<h-1+q$. Let $C$ be a positive integer, depending only on $c_0$, to be fixed in \Cref{subsec:merge}, and put $d=Cb$, $d_0=d$ and $d_1=d+1$.
 
-We use the coordinates of Section~\ref{sec:gadgets} on $Y^*=\F_2^m$, with $\dim E=h$ and $F=F_1\oplus\dots\oplus F_k$, $F_\ell=\F_2^b$; we write $f=(f_{\ell,c})$ with $1\le\ell\le k$ and $1\le c\le b$. The $h-1$ coordinates of $z$ are labelled
+We use the coordinates of \Cref{sec:gadgets} on $Y^*=\F_2^m$, with $\dim E=h$ and $F=F_1\oplus\dots\oplus F_k$, $F_\ell=\F_2^b$; we write $f=(f_{\ell,c})$ with $1\le\ell\le k$ and $1\le c\le b$. The $h-1$ coordinates of $z$ are labelled
 \[
 \gamma,\ \epsilon,\ \lambda_1,\dots,\lambda_k,\ \sA_0,\dots,\sA_k,\ \sB_0,\dots,\sB_{b-1},\ \sC_0,\dots,\sC_I,\ \sT_0,\dots,\sT_{L-1},\ \sz_0,\dots,\sz_{L-1},
 \]
@@ -443,9 +477,9 @@ Such $A$ correspond to pairs consisting of a subspace $F_1\le F'$, of dimension 
 
 \subsection{The groups}
 
-Let $\varrho_\eta=(1+2^{d_\eta})^2-1$ and $\Theta_\eta=\varrho_\eta^{k+1}$ for $\eta\in\{0,1\}$. A \emph{table} is a family of integers $e=(e_{\eta ji})$ indexed by $\eta\in\{0,1\}$, $0\le j\le J$, $0\le i\le I$, with $|e_{\eta ji}|<2^L$. For a nonnegative integer $a$ let $\bit_t(a)$ denote its $t$-th binary digit, the least significant digit being $\bit_0$. For a table $e$ we apply Construction~\ref{con:B} with the following index set $\cS$, dimensions $d_s$ and linear matrices $M_s$; every $M_s$ is a block sum of a matrix described below and the injectivity block $\Gamma$.
+Let $\varrho_\eta=(1+2^{d_\eta})^2-1$ and $\Theta_\eta=\varrho_\eta^{k+1}$ for $\eta\in\{0,1\}$. A \emph{table} is a family of integers $e=(e_{\eta ji})$ indexed by $\eta\in\{0,1\}$, $0\le j\le J$, $0\le i\le I$, with $|e_{\eta ji}|<2^L$. For a nonnegative integer $a$ let $\bit_t(a)$ denote its $t$-th binary digit, the least significant digit being $\bit_0$. For a table $e$ we apply \Cref{con:B} with the following index set $\cS$, dimensions $d_s$ and linear matrices $M_s$; every $M_s$ is a block sum of a matrix described below and the injectivity block $\Gamma$.
 
-\emph{Encoding groups} $s=(\eta,0)$, $\eta\in\{0,1\}$, with $d_s=d_\eta$ and $M_s=\widehat D_\eta^{e}\oplus\Gamma$, where $\widehat D^e_\eta$ is the isolation gadget of Lemma~\ref{lem:isolation} for the following program $\mathcal P^e_\eta$, whose coefficients depend only on $z$. Let $x$ denote register $0$.
+\emph{Encoding groups} $s=(\eta,0)$, $\eta\in\{0,1\}$, with $d_s=d_\eta$ and $M_s=\widehat D_\eta^{e}\oplus\Gamma$, where $\widehat D^e_\eta$ is the isolation gadget of \Cref{lem:isolation} for the following program $\mathcal P^e_\eta$, whose coefficients depend only on $z$. Let $x$ denote register $0$.
 \begin{enumerate}[label=(\roman*)]
 \item For $0\le a\le k$, $0\le i'\le I$ and $v\in\{0,1\}$, compute $X_{a,i',v}=(1+\epsilon+v)\,\sC_{i'}\,\sA_a\,x$.
 \item For $0\le t'<L$ compute
@@ -467,7 +501,7 @@ For valid $z$, step (i) gives $X_{a,i',v}=[a=\alpha][i'=i][v=\epsilon]\,x$, so s
 \end{cases}
 \end{equation}
 
-\emph{Switch groups} $s=(\eta,\ell)$, $\eta\in\{0,1\}$, $1\le\ell\le k$, with $d_s=d_\eta$ and $M_s=G_{\eta,\ell}\oplus\Gamma$, where $G_{\eta,\ell}$ is the program matrix of the following program, of the form considered in Lemma~\ref{lem:zerotest}: for $c=1,\dots,b$ apply the guarded tests
+\emph{Switch groups} $s=(\eta,\ell)$, $\eta\in\{0,1\}$, $1\le\ell\le k$, with $d_s=d_\eta$ and $M_s=G_{\eta,\ell}\oplus\Gamma$, where $G_{\eta,\ell}$ is the program matrix of the following program, of the form considered in \Cref{lem:zerotest}: for $c=1,\dots,b$ apply the guarded tests
 \[
 \mathrm{test}\Bigl(\sum_{a\ge\ell}\sA_a,\ f_{\ell,c}\Bigr)\quad\text{and}\quad\mathrm{test}\Bigl(\sA_{\ell-1}\cdot\sum_{a\ge c}\sB_a,\ f_{\ell,c}\Bigr),
 \]
@@ -490,9 +524,9 @@ where $0$ denotes the zero table and $\omega_i=\Phi_i(2^b)^2$.
 \end{proposition}
 
 \begin{proof}
-We compare the weights $W_e(A)$ and $W_0(A)$ in \eqref{eq:ST}; only the encoding groups depend on $e$. If $A$ lies over no $z$, the common kernels of $\widehat D^e_\eta$ and $\widehat D^0_\eta$ coincide by Lemma~\ref{lem:isolation}(b), so $W_e(A)=W_0(A)$. If $A\in\cA_z$, then $\Gamma$ contributes nothing to the common kernels, and the encoding groups contribute $\out\mathcal P^e_\eta(1,z)$ by Lemma~\ref{lem:isolation}(a). For invalid $z$ these outputs vanish for every table, so again $W_e(A)=W_0(A)$.
+We compare the weights $W_e(A)$ and $W_0(A)$ in \eqref{eq:ST}; only the encoding groups depend on $e$. If $A$ lies over no $z$, the common kernels of $\widehat D^e_\eta$ and $\widehat D^0_\eta$ coincide by \Cref{lem:isolation}(b), so $W_e(A)=W_0(A)$. If $A\in\cA_z$, then $\Gamma$ contributes nothing to the common kernels, and the encoding groups contribute $\out\mathcal P^e_\eta(1,z)$ by \Cref{lem:isolation}(a). For invalid $z$ these outputs vanish for every table, so again $W_e(A)=W_0(A)$.
 
-Let $z$ be valid, with parameters $(\gamma,\epsilon,\lambda,j,i,t,\sz)$, and let $A\in\cA_z$. By Lemma~\ref{lem:zerotest}, the switch group $(\eta,\ell)$ has common kernels of dimension $\lambda_\ell\chi_\ell(A)$ if $\eta=\gamma$ and $0$ otherwise, where $\chi_\ell(A)\in\{0,1\}$ indicates that $f_\ell$ vanishes on $A$ if $\alpha\ge\ell$, and that $f_{\ell,c}$ vanishes on $A$ for $c\le\delta$ if $\alpha=\ell-1$. Thus $\prod_\ell\chi_\ell(A)=1$ if and only if $\pr_F(A)\subseteq F'(z)$. The diagonal group has common kernels of dimension $i$ on both sides and contributes $\omega_i$, and the order group contributes $1$. A group whose common kernels both have dimension $1$ contributes $\Phi_1(Q_s)^2=1+\varrho_\eta$. Writing $\tau_0=\epsilon+k+\sum_\ell\lambda_\ell$ and $\mathfrak b=\bit_t(\max(0,(-1)^\epsilon e_{\gamma,j,i}))$, we obtain from \eqref{eq:out}
+Let $z$ be valid, with parameters $(\gamma,\epsilon,\lambda,j,i,t,\sz)$, and let $A\in\cA_z$. By \Cref{lem:zerotest}, the switch group $(\eta,\ell)$ has common kernels of dimension $\lambda_\ell\chi_\ell(A)$ if $\eta=\gamma$ and $0$ otherwise, where $\chi_\ell(A)\in\{0,1\}$ indicates that $f_\ell$ vanishes on $A$ if $\alpha\ge\ell$, and that $f_{\ell,c}$ vanishes on $A$ for $c\le\delta$ if $\alpha=\ell-1$. Thus $\prod_\ell\chi_\ell(A)=1$ if and only if $\pr_F(A)\subseteq F'(z)$. The diagonal group has common kernels of dimension $i$ on both sides and contributes $\omega_i$, and the order group contributes $1$. A group whose common kernels both have dimension $1$ contributes $\Phi_1(Q_s)^2=1+\varrho_\eta$. Writing $\tau_0=\epsilon+k+\sum_\ell\lambda_\ell$ and $\mathfrak b=\bit_t(\max(0,(-1)^\epsilon e_{\gamma,j,i}))$, we obtain from \eqref{eq:out}
 \[
 W_e(A)=\bigl(1+\varrho_\gamma\,[\tau_0+\mathfrak b\equiv1]\bigr)\prod_{\ell=1}^k\bigl(1+\varrho_\gamma\lambda_\ell\chi_\ell(A)\bigr)\,\omega_i,
 \]
@@ -504,7 +538,7 @@ Fix $(\gamma,\epsilon,j,i,t)$ and $\sz$, and let $\lambda$ vary. Via the bijecti
 \[
 \sum_{\lambda\in\{0,1\}^k}(-1)^{k+\sum_\ell\lambda_\ell}\prod_{\ell=1}^k\bigl(1+\varrho_\gamma\lambda_\ell\chi_\ell\bigr)=\prod_{\ell=1}^k\bigl(-1+1+\varrho_\gamma\chi_\ell\bigr)=\varrho_\gamma^k\prod_{\ell=1}^k\chi_\ell
 \]
-and Lemma~\ref{lem:vj}, the total change contributed by these $2^k$ values of $z$ is $\mathfrak b(-1)^\epsilon\Theta_\gamma\omega_i\bv_j$. There are $2^t$ choices of $\sz$, and
+and \Cref{lem:vj}, the total change contributed by these $2^k$ values of $z$ is $\mathfrak b(-1)^\epsilon\Theta_\gamma\omega_i\bv_j$. There are $2^t$ choices of $\sz$, and
 \[
 \sum_{\epsilon\in\{0,1\}}(-1)^\epsilon\sum_{t=0}^{L-1}2^t\,\bit_t\bigl(\max(0,(-1)^\epsilon e)\bigr)=\max(0,e)-\max(0,-e)=e
 \]
@@ -524,13 +558,13 @@ Moreover $\log K=m^2/4+O(n^5)$, and $S_e/K\to0$, $T_e/K\to0$ as $n\to\infty$, un
 \end{proposition}
 
 \begin{proof}
-We have $\varrho_\eta=2^{d_\eta+1}(1+2^{d_\eta-1})$, and $1+2^{d-1}$ and $1+2^d$ are coprime since $2(1+2^{d-1})-(1+2^d)=1$. Hence $\gcd(\Theta_0,\Theta_1)=2^{(d+1)(k+1)}=2^r$, and there are integers $a_0,a_1$ with $a_0\Theta_0+a_1\Theta_1=2^r$ and $|a_\eta|\le\max(\Theta_0,\Theta_1)=2^{O(n^3)}$. For each $\eta$, the vector $a_\eta(2^\mu x,y)$ lies in $2^\mu\Z\times\Z$, and its coordinates are at most $2^{J^2/4-n^4+O(n^3)}\le2^{J^2/4-m}$. By Lemma~\ref{lem:lattice} we can write $a_\eta(2^\mu x,y)=\sum_jc_{\eta j}\bv_j$ with $|c_{\eta j}|\le2^{c_0m}<2^{2bI}$, and by Lemma~\ref{lem:digits} (note $b-I\ge4$) we can write $c_{\eta j}=\sum_ie_{\eta ji}\omega_i$ with $|e_{\eta ji}|<2^{4b}=2^L$. By Proposition~\ref{prop:table} this table changes $(S,T)$ by $\sum_\eta\Theta_\eta a_\eta(2^\mu x,y)=2^r(2^\mu x,y)$.
+We have $\varrho_\eta=2^{d_\eta+1}(1+2^{d_\eta-1})$, and $1+2^{d-1}$ and $1+2^d$ are coprime since $2(1+2^{d-1})-(1+2^d)=1$. Hence $\gcd(\Theta_0,\Theta_1)=2^{(d+1)(k+1)}=2^r$, and there are integers $a_0,a_1$ with $a_0\Theta_0+a_1\Theta_1=2^r$ and $|a_\eta|\le\max(\Theta_0,\Theta_1)=2^{O(n^3)}$. For each $\eta$, the vector $a_\eta(2^\mu x,y)$ lies in $2^\mu\Z\times\Z$, and its coordinates are at most $2^{J^2/4-n^4+O(n^3)}\le2^{J^2/4-m}$. By \Cref{lem:lattice} we can write $a_\eta(2^\mu x,y)=\sum_jc_{\eta j}\bv_j$ with $|c_{\eta j}|\le2^{c_0m}<2^{2bI}$, and by \Cref{lem:digits} (note $b-I\ge4$) we can write $c_{\eta j}=\sum_ie_{\eta ji}\omega_i$ with $|e_{\eta ji}|<2^{4b}=2^L$. By \Cref{prop:table} this table changes $(S,T)$ by $\sum_\eta\Theta_\eta a_\eta(2^\mu x,y)=2^r(2^\mu x,y)$.
 
 For the estimates, let $\nu=\sum_s2d_sl_s$. There are $2k+4$ groups; the $2k+2$ encoding and switch groups have $d_s,l_s=O(b)$, the diagonal group has $d_sl_s=O(b^2)$, and the order group has $d_sl_s=O(m^{3/2})$; hence $\nu=O(n^5)$. Since $2^{d^2-2}\le|\GL_d(\F_2)|\le2^{d^2}$,
 \[
 \log K=\nu+\sum_s\log|\GL_{d_s}(\F_2)|=\Bigl(\frac m2+10\Bigr)^2+O(n^5)=\frac{m^2}4+O(n^5).
 \]
-For $A\ne0$, Lemma~\ref{lem:gauss}(b) and $r_s(A),r'_s(A)\le l_s\le d_s$ give $W(A)\le\prod_s16\,Q_s^{2l_s}=2^{\nu+O(n)}$. The number of subspaces of $Y^*$ is $\Phi_m(1)\le16\cdot2^{m^2/4}$ by Lemma~\ref{lem:gauss}(a), and $K\ge2^\nu|\GL_{m/2+10}(\F_2)|\ge2^{\nu+(m/2+10)^2-2}$. Hence the terms with $A\ne0$ contribute to $S/K$ and to $T/K$ at most
+For $A\ne0$, \Cref{lem:gauss}(b) and $r_s(A),r'_s(A)\le l_s\le d_s$ give $W(A)\le\prod_s16\,Q_s^{2l_s}=2^{\nu+O(n)}$. The number of subspaces of $Y^*$ is $\Phi_m(1)\le16\cdot2^{m^2/4}$ by \Cref{lem:gauss}(a), and $K\ge2^\nu|\GL_{m/2+10}(\F_2)|\ge2^{\nu+(m/2+10)^2-2}$. Hence the terms with $A\ne0$ contribute to $S/K$ and to $T/K$ at most
 \[
 2^{m+m^2/4+\nu+O(n)-\nu-(m/2+10)^2}=2^{-9m+O(n)}\longrightarrow0 .
 \]
@@ -543,7 +577,7 @@ and the corresponding contributions $2^mW(0)/K$ and $W(0)/K$ tend to $0$ since $
 
 \section{Odd numbers with prescribed abundancy}\label{sec:abundancy}
 
-We use two results of Matom\"aki, Merikoski and Ter\"av\"ainen~\cite[Theorems~1.1 and~1.2]{MMT24}: if $Q$ is sufficiently large, then every residue class modulo $Q$ coprime to $Q$ contains a prime $p\le Q^{350}$; and if $X$ is sufficiently large, the interval $(X-X^{39/40},X]$ contains a prime. With $\vartheta=39/40$ and $X=x+3x^\vartheta$, the second result shows that for all sufficiently large $x$ there is a prime $p$ with
+Put $\vartheta=39/40$. Applying \Cref{thm:short} with $X=x+3x^\vartheta$ shows that for all sufficiently large $x$ there is a prime $p$ with
 \begin{equation}\label{eq:shortinterval}
 x+x^\vartheta<p\le x+3x^\vartheta .
 \end{equation}
@@ -570,16 +604,19 @@ It is positive because $p-1>x$ implies $(p+1)/p^2<1/x$, and it is at most $(p-x)
 0<\varrho-\rho(t^2)\le\rho(t^2)\,2^{-\Omega-2}\le2^{-\Omega-1}.
 \]
 
-Finally, $\rho(t^2)$ is a $2$-adic unit, and $\varrho/\rho(t^2)-1$ is a $2$-adic unit because $\varrho$ has even numerator. Choose an odd residue class modulo $2^{2\Omega}$ that reduces modulo $2^\Lambda$ to the inverse of $\varrho/\rho(t^2)-1$ and whose least positive representative exceeds $2^{2\Omega-1}$; this is possible since $\Lambda\le\Omega$. For large $n$, the first result above gives a prime $q'\le2^{700\Omega}$ in this class. Then $q'>2^{2\Omega-1}$ exceeds every prime dividing $t$. Put $u=t^2q'$. Then $\rho(u)=\rho(t^2)(1+1/q')\equiv\rho(t^2)\cdot\varrho/\rho(t^2)=\varrho\pmod{2^\Lambda}$, and $0<\rho(u)-\rho(t^2)=\rho(t^2)/q'\le2^{2-2\Omega}\le2^{-\Omega-1}$. Hence $|\rho(u)-\varrho|\le2^{-\Omega}$ and $\log u=2\log t+\log q'=O(\Omega)$.
+Finally, $\rho(t^2)$ is a $2$-adic unit, and $\varrho/\rho(t^2)-1$ is a $2$-adic unit because $\varrho$ has even numerator. Choose an odd residue class modulo $2^{2\Omega}$ that reduces modulo $2^\Lambda$ to the inverse of $\varrho/\rho(t^2)-1$ and whose least positive representative exceeds $2^{2\Omega-1}$; this is possible since $\Lambda\le\Omega$. For large $n$, \Cref{thm:linnik} gives a prime $q'\le2^{700\Omega}$ in this class. Then $q'>2^{2\Omega-1}$ exceeds every prime dividing $t$. Put $u=t^2q'$. Then $\rho(u)=\rho(t^2)(1+1/q')\equiv\rho(t^2)\cdot\varrho/\rho(t^2)=\varrho\pmod{2^\Lambda}$, and $0<\rho(u)-\rho(t^2)=\rho(t^2)/q'\le2^{2-2\Omega}\le2^{-\Omega-1}$. Hence $|\rho(u)-\varrho|\le2^{-\Omega}$ and $\log u=2\log t+\log q'=O(\Omega)$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+\section{Proof of \Cref{thm:main}}\label{sec:proof}
 
-Let $n$ be a large even integer, and let $B_0$ be the group of Section~\ref{sec:family} for the zero table, with invariants $|B_0|=2^mK$, $S_0$, $T_0$. By Proposition~\ref{prop:ST}, every group $B_e$ satisfies the hypothesis of Proposition~\ref{prop:dihedral}. By Corollary~\ref{cor:parity}, $K$ is even and $S_0,T_0$ are odd, since $m=n^3$ is even; by Proposition~\ref{prop:family}, $S_0/K\to0$ and $T_0/K\to0$. Put
+\mainThm*
+
+\begin{proof}
+Let $n$ be a large even integer, and let $B_0$ be the group of \Cref{sec:family} for the zero table, with invariants $|B_0|=2^mK$, $S_0$, $T_0$. By \Cref{prop:ST}, every group $B_e$ satisfies the hypothesis of \Cref{prop:dihedral}. By \Cref{cor:parity}, $K$ is even and $S_0,T_0$ are odd, since $m=n^3$ is even; by \Cref{prop:family}, $S_0/K\to0$ and $T_0/K\to0$. Put
 \[
 \varrho_n=\frac{2^{m+1}(K-T_0)}{2^mK+S_0},\qquad \Omega_n=\lceil n^{11/2}\rceil,\qquad \Lambda_n=m+1+r .
 \]
-Then $\varrho_n<2$, $\varrho_n\to2$, and $\varrho_n$ has odd denominator and numerator divisible by $2^{m+1}$. Since $r=O(n^3)$, we have $\Lambda_n\le\Omega_n$ for large $n$. Let $u$ be given by Lemma~\ref{lem:abundancy}. Since $\rho(u)\equiv\varrho_n\equiv0\pmod{2^{m+1}}$ and $u$ is odd, $a=\sigma(u)/2^{m+1}$ is an integer. Put
+Then $\varrho_n<2$, $\varrho_n\to2$, and $\varrho_n$ has odd denominator and numerator divisible by $2^{m+1}$. Since $r=O(n^3)$, we have $\Lambda_n\le\Omega_n$ for large $n$. Let $u$ be given by \Cref{lem:abundancy}. Since $\rho(u)\equiv\varrho_n\equiv0\pmod{2^{m+1}}$ and $u$ is odd, $a=\sigma(u)/2^{m+1}$ is an integer. Put
 \[
 \Delta_0=u(K-T_0)-a(2^mK+S_0)=\frac{u(2^mK+S_0)}{2^{m+1}}\bigl(\varrho_n-\rho(u)\bigr).
 \]
@@ -597,10 +634,11 @@ Here $\log u=O(n^{11/2})$, $a\le\sigma(u)\le u^2$ and $\mu=O(n^2)$, so $|x|$ and
 \[
 \frac{J^2}4-n^4=\frac{(n^3-10n^2)^2}4-n^4=\frac{m^2}4-5n^5+24n^4 .
 \]
-Hence $|x|,|y|\le2^{J^2/4-n^4}$ for large $n$, and Proposition~\ref{prop:family} provides a table $e$ with $(S_e,T_e)=(S_0+2^{r+\mu}x,\ T_0+2^ry)$ and $|B_e|=2^mK$. By \eqref{eq:final} and Corollary~\ref{cor:linear}, $B_e\times\Dih_u$ is a Leinster group. It is nonabelian and has order at least $2^m=2^{n^3}$. Since this holds for every sufficiently large even $n$, there are infinitely many Leinster groups. \qed
+Hence $|x|,|y|\le2^{J^2/4-n^4}$ for large $n$, and \Cref{prop:family} provides a table $e$ with $(S_e,T_e)=(S_0+2^{r+\mu}x,\ T_0+2^ry)$ and $|B_e|=2^mK$. By \eqref{eq:final} and \Cref{cor:linear}, $B_e\times\Dih_u$ is a Leinster group. It is nonabelian and has order at least $2^m=2^{n^3}$. Since this holds for every sufficiently large even $n$, there are infinitely many Leinster groups.
+\end{proof}
 
-\subsection*{Use of AI tools}
-This work was carried out with LLM assistance.
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
