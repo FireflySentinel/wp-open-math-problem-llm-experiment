@@ -34,7 +34,7 @@ sources:
     relationship: "formalizes"
     note: >-
       The explicit construction of n, c, K and the complete proofs of ℓ(n) ≤ c + K
-      (Proposition 2.1) and ℓ(2^n - 1) > n - 1 + c + K (Theorem 2.2) are formalized here.
+      (Proposition 3.1) and ℓ(2^n - 1) > n - 1 + c + K (Theorem 4.1) are formalized here.
     author_endorsement: "participated"
   - title: "Aufgabe 253"
     authors:
