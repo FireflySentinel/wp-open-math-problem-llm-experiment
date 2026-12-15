@@ -94,7 +94,7 @@ There are planar shifts of finite type $X,Y$ and an integer $\lambda>1$ such tha
 For every $a,b\ge1$ and every finite nonempty alphabet $C$, the subshift $X^{[a,b]}\times\F_C$ is not conjugate to any full shift.
 \end{restatable}
 
-In particular, counting points on rectangular tori gives exactly the answer one would expect from two full shifts on $\lambda$ symbols. Cutting the torus open in one direction changes the question. We may now prescribe a word on each boundary and ask how many fillings have a given vertical period. For our example the count factors into a function of each word separately. The obstruction lies in how these functions depend on the period. A conjugacy to a full shift would give a factorization valid for all periods, with each factor the trace of a product of rational matrices of fixed size. In our construction the two factors are reduced traces in a quaternion algebra which splits over $\R$ and is a division algebra over $\Q$.
+In particular, counting points on rectangular tori gives exactly the answer one would expect from two full shifts on $\lambda$ symbols. Cutting the torus open in one direction changes the question. We may now prescribe a word on each boundary and ask how many fillings have a given vertical period. For our example the count factors into a function of each word separately. The obstruction lies in how these functions depend on the period. A conjugacy to a full shift would give a factorization valid for all periods, with each factor the trace of a product of rational matrices of fixed size. In our construction the two factors are reduced traces in a quaternion algebra which splits over $\R$ and is a division algebra over $\Q$. The public repository \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/reversible-cellular-automata} contains a Lean formalization of the proof and the latest version of this manuscript.
 
 \section{Planar subshifts and periodic points}\label{sec:planar}
 
@@ -550,7 +550,7 @@ and hence, on removing repetitions, all $x_z$ for $-p\le z<2p$ and all $y_z$ for
 By \Cref{thm:factors} this is never conjugate to a full shift, contrary to \Cref{prop:slab} if $F$ were locally reversible.
 \end{proof}
 
-The function \texttt{local\_rule} implements both updates. The \href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/reversible-cellular-automata/lean}{Lean~4 formalization} of the existence assertion in \Cref{thm:ca} is included with the paper. The statement is in \texttt{Challenge.lean} and the proof in \texttt{Solution.lean}.
+The function \texttt{local\_rule} implements both updates.
 
 \subsection*{AI Declaration}
 The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
