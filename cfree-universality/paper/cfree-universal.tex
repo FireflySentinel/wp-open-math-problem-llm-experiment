@@ -10,34 +10,27 @@
 \usepackage{cite}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{enumitem}
-
+\usepackage{thm-restate}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\theoremstyle{plain}
 
-\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
-\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
-\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
-\AddToHook{env/observation/begin}{\crefalias{theorem}{observation}}
-\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
-\AddToHook{env/question/begin}{\crefalias{theorem}{question}}
-\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\theoremstyle{plain}
 
 \Crefname{theorem}{Theorem}{Theorems}
 \Crefname{lemma}{Lemma}{Lemmas}
 \Crefname{proposition}{Proposition}{Propositions}
 \Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{observation}{Observation}{Observations}
-\Crefname{definition}{Definition}{Definitions}
 \Crefname{question}{Question}{Questions}
+\Crefname{definition}{Definition}{Definitions}
 \Crefname{remark}{Remark}{Remarks}
 \Crefname{section}{Section}{Sections}
 \Crefname{subsection}{Section}{Sections}
@@ -58,7 +51,6 @@
 \newcommand{\code}[1]{\ulcorner #1\urcorner}
 \newcommand{\Cf}{\cC_{\mathrm{fin}}}
 \newcommand{\Cinf}{\cC_{\infty}}
-\newcommand{\q}[1]{\textquotedblleft#1\textquotedblright}
 \newcommand{\inc}{\mathrm{inc}}
 \newcommand{\dec}{\mathrm{dec}}
 \newcommand{\zero}{\mathrm{zero}}
@@ -78,17 +70,20 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 For a finite set $\cC$ of graphs, a graph is $\cC$-free if it contains no member of $\cC$ as a subgraph, not necessarily induced. We determine for which finite sets $\cC$ the class of countable $\cC$-free graphs has a strongly universal member, that is, a member containing every countable $\cC$-free graph as an induced subgraph. From $\cC$ we effectively construct a tree $B_\cC$ of finite sequences of natural numbers such that a strongly universal $\cC$-free graph exists if and only if $B_\cC$ has no infinite branch; no connectivity assumption on $\cC$ is needed. Conversely, for every recursive tree $D$ we construct a finite set $\cC_D$ of finite connected graphs such that a countable strongly universal $\cC_D$-free graph exists if $D$ is well founded, while not even a weakly universal one exists if $D$ has an infinite branch. Consequently, the existence of a countable strongly universal $\cC$-free graph is a $\Pi^1_1$-complete property of $\cC$, already for finite sets of finite connected graphs, and the existence of a weakly universal one is $\Pi^1_1$-hard. In particular both problems are undecidable, which answers a question of Cherlin and Shelah. We also give a criterion for finite sets $\cC$ that contain countably infinite graphs, and we treat the convention in which countable means countably infinite.
 \end{abstract}
 
+
 \section{Introduction}
+
+Countable universal graphs with forbidden subgraphs were studied systematically by Cherlin, Shelah and Shi~\cite{CSS99} and by Cherlin and Shelah~\cite{CS07}; the subject is surveyed in~\cite{Che11}. Such universal graphs are rare, and the general problem is to determine which finite constraints allow them.
 
 All graphs in this paper are simple and undirected, and their vertex sets may be empty. A \emph{weak embedding} of a graph $F$ into a graph $G$ is an injective map $V(F)\to V(G)$ that sends edges to edges, and a \emph{strong embedding} is a weak embedding that also sends non-edges to non-edges, so that its image induces a copy of $F$. We say that $F$ \emph{occurs} in $G$ if $F$ has a weak embedding into $G$. For a set $\cC$ of graphs, a graph is \emph{$\cC$-free} if no member of $\cC$ occurs in it. Unless stated otherwise, \emph{countable} means finite or countably infinite, and $\cK(\cC)$ denotes the class of countable $\cC$-free graphs. A graph $U\in\cK(\cC)$ is \emph{strongly universal} if every graph in $\cK(\cC)$ has a strong embedding into $U$, and \emph{weakly universal} if every graph in $\cK(\cC)$ has a weak embedding into $U$.
 
-Countable universal graphs with forbidden subgraphs were studied systematically by Cherlin, Shelah and Shi~\cite{CSS99} and by Cherlin and Shelah~\cite{CS07}; the subject is surveyed in~\cite{Che11}. Such universal graphs are rare, and the general problem is to determine which finite constraints allow them. Cherlin and Shelah~\cite[p.~295]{CS07} stated it as a decision problem, asking whether there is an effective procedure to decide whether a given finite constraint allows a corresponding universal countable graph, and wrote that \q{the problem is very much open}.
+Cherlin and Shelah~\cite[p.~295]{CS07} stated the problem as a decision problem, asking whether there is an effective procedure to decide whether a given finite constraint allows a corresponding universal countable graph, and wrote that ``the problem is very much open''.
 
-\begin{question}\label{q:main}
+\begin{question}[Cherlin and Shelah~{\cite[p.~295]{CS07}}]\label{q:main}
 For which finite sets $\cC$ of graphs does $\cK(\cC)$ have a strongly universal member? Is this property of $\cC$ decidable?
 \end{question}
 
-For a finite set $\cC$ of finite connected graphs, Cherlin, Shelah and Shi~\cite[Theorem~2]{CSS99} showed that a universal $\cC$-free graph exists if and only if the model companion $T^*_\cC$ of the theory of $\cC$-free graphs has only countably many $n$-types for every $n$. The case of a single forbidden tree was settled in~\cite{CS07}. In the direction of undecidability, Cherlin and Shi~\cite{CS01} proposed to prove undecidability first for a more general class of structures and then to encode the general problem in graphs; they reduced the problem for finite relational languages to graphs with a vertex colouring by two colours, while the reduction to ordinary graphs and the undecidability itself remained open. If finitely many \emph{induced} subgraphs are forbidden, the existence of a universal graph is undecidable, by an encoding of tiling problems~\cite[Theorem~4]{Che11}; for forbidden subgraphs, Cherlin~\cite{Che11} remained \q{completely uncertain whether the problem is decidable for an arbitrary finite set of constraints}.
+For a finite set $\cC$ of finite connected graphs, Cherlin, Shelah and Shi~\cite[Theorem~2]{CSS99} showed that a universal $\cC$-free graph exists if and only if the model companion $T^*_\cC$ of the theory of $\cC$-free graphs has only countably many $n$-types for every $n$. The case of a single forbidden tree was settled in~\cite{CS07}. In the direction of undecidability, Cherlin and Shi~\cite{CS01} proposed to prove undecidability first for a more general class of structures and then to encode the general problem in graphs; they reduced the problem for finite relational languages to graphs with a vertex colouring by two colours, while the reduction to ordinary graphs and the undecidability itself remained open. If finitely many \emph{induced} subgraphs are forbidden, the existence of a universal graph is undecidable, by an encoding of tiling problems~\cite[Theorem~4]{Che11}; for forbidden subgraphs, Cherlin~\cite{Che11} remained ``completely uncertain whether the problem is decidable for an arbitrary finite set of constraints''.
 
 We answer \Cref{q:main}. Finite sets of finite graphs and decision procedures are coded by natural numbers in the usual way; a tree is a set $D\subseteq\Seq$ of finite sequences of natural numbers closed under initial segments, and it is \emph{well founded} if it has no infinite branch.
 
@@ -100,7 +95,7 @@ The tree $B_\cC$ is only bookkeeping. The substance lies in a family of trees $T
 
 \begin{theorem}\label{thm:B}
 There is an algorithm which, given a decision procedure for a tree $D\subseteq\Seq$, outputs a finite set $\cC_D$ of finite connected graphs with the following properties.
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
 \item If $D$ is well founded, then $\cK(\cC_D)$ has a strongly universal member.
 \item If $D$ has an infinite branch, then $\cK(\cC_D)$ has no weakly universal member.
 \end{enumerate}
@@ -114,11 +109,11 @@ A $\Pi^1_1$-complete set is not $\Sigma^1_1$, so it is not arithmetical; thus th
 
 \Cref{q:main} only requires $\cC$ to be finite, so its members may be infinite graphs. Uncountable members can be discarded, as they do not occur in countable graphs. For finite sets $\cC$ containing countably infinite graphs, \Cref{thm:infinite,cor:infinite} give a necessary and sufficient condition, expressed by finite graphs labelled with countable ordinals: an amalgamation class of such labelled graphs that covers all finite graphs avoiding the finite members of $\cC$ and for which certain countable trees are well founded. Finally, \Cref{prop:infinite-countable} treats the convention in which countable means countably infinite; \Cref{thm:A,thm:B} and \Cref{cor:C} hold verbatim in that setting. Together these results answer \Cref{q:main} in full.
 
-\subsection*{Outline}
-The proof of \Cref{thm:A} starts from a simple observation. Suppose that $F\in\cC$ has a separation $V(F)=L\cup S\cup R$ with $L,R$ nonempty and no edges between $L$ and $R$, put $P=F[L\cup S]$ and $Q=F[S\cup R]$, and fix a copy of $F[S]$ in a $\cC$-free graph $G$. Every copy of $Q$ extending it must meet, outside the fixed copy of $S$, every copy of $P$ extending it, for otherwise the two copies would together contain a copy of $F$. Thus the copies of $R$ are transversals of the hypergraph formed by the copies of $L$, and we record the inclusion-minimal transversals of size at most $|R|$ (\Cref{sec:rows}). These tables are finite, and in graphs that are saturated in a suitable sense (stable graphs, \Cref{sec:stable}) they do not change under extensions. Closing a finite set of vertices under the tables yields an increasing sequence of finite sets, and the isomorphism types of these sets with their tables form the levels of the trees $T_n$. A form of the identification argument in the proof of~\cite[Lemma~1]{CSS99} shows that each stable table is already determined, and stays stable, in an explicitly bounded finite subgraph (\Cref{lem:witness}), which makes the levels computable. Two stable graphs in which two tuples have the same branch can be freely amalgamated over the closures (\Cref{lem:amalgam}), and the criterion follows by a back-and-forth argument.
+We now describe the proofs. The proof of \Cref{thm:A} starts from a simple observation. Suppose that $F\in\cC$ has a separation $V(F)=L\cup S\cup R$ with $L,R$ nonempty and no edges between $L$ and $R$, put $P=F[L\cup S]$ and $Q=F[S\cup R]$, and fix a copy of $F[S]$ in a $\cC$-free graph $G$. Every copy of $Q$ extending it must meet, outside the fixed copy of $S$, every copy of $P$ extending it, for otherwise the two copies would together contain a copy of $F$. Thus the copies of $R$ are transversals of the hypergraph formed by the copies of $L$, and we record the inclusion-minimal transversals of size at most $|R|$ (\Cref{sec:rows}). These tables are finite, and in graphs that are saturated in a suitable sense (stable graphs, \Cref{sec:stable}) they do not change under extensions. Closing a finite set of vertices under the tables yields an increasing sequence of finite sets, and the isomorphism types of these sets with their tables form the levels of the trees $T_n$. A form of the identification argument in the proof of~\cite[Lemma~1]{CSS99} shows that each stable table is already determined, and stays stable, in an explicitly bounded finite subgraph (\Cref{lem:witness}), which makes the levels computable. Two stable graphs in which two tuples have the same branch can be freely amalgamated over the closures (\Cref{lem:amalgam}), and the criterion follows by a back-and-forth argument.
 
 For \Cref{thm:B} we encode runs of a nondeterministic counter machine. Forbidden subgraphs can only forbid and never demand: a $\cC_D$-free graph may contain arbitrary fragments of computations, and its registers may hold nonstandard values on two-way infinite chains or on cycles. The machine is designed so that this does no harm. Each round of the machine begins by emptying all registers, which cannot be completed from a nonstandard value; it then guesses a number, appends it to the sequence coded in the main register, checks that the new sequence lies in $D$, and makes a free binary choice. If $D$ is well founded, every run makes only finitely many choices, there are only countably many runs, and one countable system of transition records contains a copy of every consistent system. If $D$ has an infinite branch, continuum many runs start from the same configuration and must be placed at distinct starting points. Transition records are encoded by complete graphs of a fixed order whose edges to outside vertices have prescribed multiplicities, and every consistency condition involves only two records, so that it becomes a finite list of forbidden connected subgraphs (\Cref{sec:encoding}).
 
+The paper is organized as follows. \Cref{sec:prelim} contains the terminology on graphs and trees and the classical fact that well-foundedness of recursive trees is $\Pi^1_1$-complete. In \Cref{sec:criterion} we introduce rows, tables, stable graphs and the trees $T_n(\cC)$, prove the criterion (\Cref{thm:criterion}), and deduce \Cref{thm:A}. \Cref{sec:machines,sec:records,sec:encoding} contain the proof of \Cref{thm:B}: \Cref{sec:machines} constructs the counter machine $M_D$, \Cref{sec:records} contains the countable container for record systems when $D$ is well founded and the obstruction when $D$ has a branch, and \Cref{sec:encoding} encodes record systems in graphs and proves \Cref{thm:B} and \Cref{cor:C}. \Cref{sec:infinite} treats finite sets $\cC$ with countably infinite members, and \Cref{sec:countably-infinite} the convention in which countable means countably infinite.
 \section{Preliminaries}\label{sec:prelim}
 
 \subsection{Graphs}
@@ -209,7 +204,7 @@ Let $G\in\cK$. A row $(\sigma,a)$ of $G$ is \emph{stable in $G$} if for every ex
 
 \begin{lemma}\label{lem:stable}
 Let $G\in\cK$.
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
 \item If a row $(\sigma,a)$ of $G$ is stable in $G$ and $G'$ is an extension of $G$, then $\tau_{G'}(\sigma,a)=\tau_G(\sigma,a)$ and $(\sigma,a)$ is stable in $G'$.
 \item A row $(\sigma,a)$ of $G$ is stable in $G$ if and only if the condition of \Cref{def:stable} holds for all extensions $G'$ with $|V(G')\setminus V(G)|\le k$.
 \item $G$ has a countable stable extension.
@@ -223,7 +218,9 @@ Let $G\in\cK$.
 
 (b) Suppose that an extension $G'$ of $G$ admits a weak embedding $f$ of $P_\sigma$ extending $a$ such that $f(L)$ is disjoint from some $A\in\tau_G(\sigma,a)$. Then $G'[V(G)\cup f(L)]$ is an extension of $G$ with at most $|L|\le k$ new vertices, and $f$ is a weak embedding into it.
 
-(c) A \emph{query} for a graph $H$ is a triple $(\sigma,a,A)$ where $(\sigma,a)$ is a row of $H$ and $A\subseteq V(H)\setminus a(S)$ has at most $r_\sigma$ elements; a countable graph has countably many queries. For a countable $H\in\cK$ and a query $(\sigma,a,A)$ for $H$, \emph{treating} the query means the following: if some extension $H'$ of $H$ admits a weak embedding $f$ of $P_\sigma$ extending $a$ with $f(L)\cap A=\varnothing$, replace $H$ by $H'[V(H)\cup f(L)]$, and otherwise leave $H$ unchanged. Starting from $G_0=G$, obtain $G_{t+1}$ from $G_t$ by enumerating the queries for $G_t$, treating them one after the other, each in the graph obtained so far, and taking the union of the resulting chain. Let $G^+=\bigcup_tG_t$. It is countable, belongs to $\cK$, and has $G$ as an induced subgraph. Let $(\sigma,a)$ be a row of $G^+$ and $A\in\tau_{G^+}(\sigma,a)$, and suppose that some extension $G''$ of $G^+$ admits a weak embedding $f$ of $P_\sigma$ extending $a$ with $f(L)\cap A=\varnothing$. The finite set $a(S)\cup A$ is contained in some $G_t$, so $(\sigma,a,A)$ is a query for $G_t$ and was treated in some graph $H$ with $G_t\subseteq H\subseteq G_{t+1}$. Since $G''$ is an extension of $H$, the treatment added a weak embedding of $P_\sigma$ into $G_{t+1}\subseteq G^+$ extending $a$ whose image of $L$ avoids $A$, contradicting that $A$ is a transversal in $G^+$. Hence $G^+$ is stable.
+(c) A \emph{query} for a graph $H$ is a triple $(\sigma,a,A)$ where $(\sigma,a)$ is a row of $H$ and $A\subseteq V(H)\setminus a(S)$ has at most $r_\sigma$ elements; a countable graph has countably many queries. For a countable $H\in\cK$ and a query $(\sigma,a,A)$ for $H$, \emph{treating} the query means the following: if some extension $H'$ of $H$ admits a weak embedding $f$ of $P_\sigma$ extending $a$ with $f(L)\cap A=\varnothing$, replace $H$ by $H'[V(H)\cup f(L)]$, and otherwise leave $H$ unchanged. Starting from $G_0=G$, obtain $G_{t+1}$ from $G_t$ by enumerating the queries for $G_t$, treating them one after the other, each in the graph obtained so far, and taking the union of the resulting chain. Let $G^+=\bigcup_tG_t$. It is countable, belongs to $\cK$, and has $G$ as an induced subgraph.
+
+We show that $G^+$ is stable. Let $(\sigma,a)$ be a row of $G^+$ and $A\in\tau_{G^+}(\sigma,a)$, and suppose that some extension $G''$ of $G^+$ admits a weak embedding $f$ of $P_\sigma$ extending $a$ with $f(L)\cap A=\varnothing$. The finite set $a(S)\cup A$ is contained in some $G_t$, so $(\sigma,a,A)$ is a query for $G_t$ and was treated in some graph $H$ with $G_t\subseteq H\subseteq G_{t+1}$. Since $G''$ is an extension of $H$, the treatment added a weak embedding of $P_\sigma$ into $G_{t+1}\subseteq G^+$ extending $a$ whose image of $L$ avoids $A$, contradicting that $A$ is a transversal in $G^+$. Hence $G^+$ is stable.
 
 (d) The union $G_\infty$ belongs to $\cK$. The root of a row of $G_\infty$ lies in some $G_t$, so the row is a row of $G_t$; as $G_\infty$ is an extension of $G_t$, it is stable in $G_\infty$ by (a).
 
@@ -239,11 +236,15 @@ Let $H\in\cK$ be stable and let $(\sigma,a)$ be a row of $H$. There is a set $Y\
 \begin{proof}
 Write $\sigma=(F,L,S,R)$, $P=P_\sigma$ and $\tau=\tau_H(\sigma,a)$.
 
-\emph{Preserving the table.} Apply \Cref{lem:hitting} to $\cE_H(\sigma,a)$ and $r=r_\sigma$, and let $Y_0=\bigcup\cE_0$; then $|Y_0|\le hk$ and $\bigcup\tau\subseteq Y_0$. Let $H'$ be an induced subgraph of $H$ containing $a(S)\cup Y_0$. Every weak embedding into $H'$ is one into $H$, so $\cE_{H'}(\sigma,a)\subseteq\cE_H(\sigma,a)$; and $\cE_0\subseteq\cE_{H'}(\sigma,a)$, since a weak embedding $f$ of $P$ into $H$ with $f(L)\in\cE_0$ has its image in $a(S)\cup Y_0$ and is therefore a weak embedding into the induced subgraph $H'$. By the choice of $\cE_0$, a set $B\subseteq V(H')\setminus a(S)$ with $|B|\le r_\sigma$ is a transversal in $H'$ if and only if it is a transversal in $H$. As the members of $\tau$ are contained in $Y_0\subseteq V(H')$, it follows that $\tau_{H'}(\sigma,a)=\tau$.
+\emph{Step 1: preserving the table.} Apply \Cref{lem:hitting} to $\cE_H(\sigma,a)$ and $r=r_\sigma$, and let $Y_0=\bigcup\cE_0$; then $|Y_0|\le hk$ and $\bigcup\tau\subseteq Y_0$. Let $H'$ be an induced subgraph of $H$ containing $a(S)\cup Y_0$. Every weak embedding into $H'$ is one into $H$, so $\cE_{H'}(\sigma,a)\subseteq\cE_H(\sigma,a)$; and $\cE_0\subseteq\cE_{H'}(\sigma,a)$, since a weak embedding $f$ of $P$ into $H$ with $f(L)\in\cE_0$ has its image in $a(S)\cup Y_0$ and is therefore a weak embedding into the induced subgraph $H'$. By the choice of $\cE_0$, a set $B\subseteq V(H')\setminus a(S)$ with $|B|\le r_\sigma$ is a transversal in $H'$ if and only if it is a transversal in $H$. As the members of $\tau$ are contained in $Y_0\subseteq V(H')$, it follows that $\tau_{H'}(\sigma,a)=\tau$.
 
-\emph{Blocking.} Fix $A\in\tau$. We define a finite rooted tree $\Theta_A$ whose nodes are injective maps $\varphi$ defined on $S\cup L_\varphi$ for some $L_\varphi\subseteq L$, with $\varphi|_S=a$ and $\varphi(L_\varphi)\subseteq V(H)\setminus(A\cup a(S))$; the root is $a$. A node $\varphi$ is \emph{blocked} if some edge of $P[S\cup L_\varphi]$ is not mapped to an edge of $H$; blocked nodes are leaves. Let $\varphi$ be a node that is not blocked. Then $L_\varphi\neq L$, for otherwise $\varphi$ would be a weak embedding of $P$ into $H$ extending $a$ with $\varphi(L)\cap A=\varnothing$, although $A$ is a transversal. Let $H_\varphi$ be the graph obtained from $H$ by adding a new vertex $n_l$ for every $l\in L\setminus L_\varphi$, and joining $n_l$ to $n_{l'}$ whenever $ll'\in E(P)$, and $n_l$ to $\varphi(z)$ whenever $z\in S\cup L_\varphi$ and $lz\in E(P)$. Then $H$ is an induced subgraph of $H_\varphi$, and $\varphi$ together with $l\mapsto n_l$ is a weak embedding of $P$ into $H_\varphi$ extending $a$ whose image of $L$ avoids $A$. As $(\sigma,a)$ is stable in $H$, the graph $H_\varphi$ is not $\cC$-free; choose $F'\in\cC$ and a weak embedding $\psi$ of $F'$ into $H_\varphi$, and let $O_\varphi=\psi(V(F'))\cap V(H)$, a set of at most $k$ vertices. The children of $\varphi$ are the maps $\varphi\cup\{(l,y)\}$ with $l\in L\setminus L_\varphi$ and $y\in O_\varphi\setminus(A\cup a(S)\cup\varphi(L_\varphi))$. Every node has at most $k^2$ children and the depth is at most $|L|\le k$, so $\Theta_A$ has at most $\sum_{i=0}^kk^{2i}$ nodes. Let $Y_A$ be the union of the sets $O_\varphi$ over the nodes $\varphi$ of $\Theta_A$ that are not blocked; then $|Y_A|\le k\sum_{i=0}^{k}k^{2i}$. Note that $Y_A$ contains $\varphi(L_\varphi)$ for every node $\varphi$, since the values of $\varphi$ on $L_\varphi$ were chosen in the sets $O$ of its ancestors.
+\emph{Step 2: the trees $\Theta_A$.} Fix $A\in\tau$. We define a finite rooted tree $\Theta_A$ whose nodes are injective maps $\varphi$ defined on $S\cup L_\varphi$ for some $L_\varphi\subseteq L$, with $\varphi|_S=a$ and $\varphi(L_\varphi)\subseteq V(H)\setminus(A\cup a(S))$; the root is $a$. A node $\varphi$ is \emph{blocked} if some edge of $P[S\cup L_\varphi]$ is not mapped to an edge of $H$; blocked nodes are leaves. Let $\varphi$ be a node that is not blocked. Then $L_\varphi\neq L$, for otherwise $\varphi$ would be a weak embedding of $P$ into $H$ extending $a$ with $\varphi(L)\cap A=\varnothing$, although $A$ is a transversal.
 
-Let $Y=Y_0\cup\bigcup_{A\in\tau}Y_A$. As $|\tau|\le h$ by \Cref{lem:hitting}, we have $|Y|\le b$. Let $H'$ be an induced subgraph of $H$ containing $a(S)\cup Y$; we know that $\tau_{H'}(\sigma,a)=\tau$. Let $H''$ be an extension of $H'$ and $A\in\tau$, and suppose for a contradiction that $f$ is a weak embedding of $P$ into $H''$ extending $a$ with $f(L)\cap A=\varnothing$. We show that if $f$ extends a node $\varphi$ of $\Theta_A$, then it extends a child of $\varphi$; as $f$ extends the root and $\Theta_A$ is finite, this is absurd. So let $f$ extend $\varphi$. The image of $\varphi$ lies in $a(S)\cup Y\subseteq V(H')$, and $H'$ is an induced subgraph of both $H$ and $H''$. If $\varphi$ were blocked, $f$ would map an edge of $P$ to a non-edge of $H''$; hence $\varphi$ is not blocked. Define $\theta$ on $V(F')$ by $\theta(x)=\psi(x)$ if $\psi(x)\in V(H)$, and $\theta(x)=f(l)$ if $\psi(x)=n_l$. Then $\theta$ maps edges of $F'$ to edges of $H''$. Indeed, an edge between two vertices of $O_\varphi\subseteq V(H')$ in $H_\varphi$ is an edge of $H$, hence of $H'$ and of $H''$; and every edge of $H_\varphi$ at a new vertex is of the form $n_ln_{l'}$ with $ll'\in E(P)$, mapped by $\theta$ to the edge $f(l)f(l')$, or of the form $n_l\varphi(z)$ with $lz\in E(P)$, mapped to $f(l)f(z)$. Since $H''$ is $\cC$-free, $\theta$ is not injective. It is injective on $\psi^{-1}(V(H))$ and, as $f$ is injective, on the remaining vertices; hence $f(l)=y$ for some $l\in L\setminus L_\varphi$ and $y\in O_\varphi$. Since $f$ is injective and extends $\varphi$, and $f(L)\cap A=\varnothing$, we have $y\notin A\cup a(S)\cup\varphi(L_\varphi)$. Thus $\varphi\cup\{(l,y)\}$ is a child of $\varphi$ extended by $f$.
+Let $H_\varphi$ be the graph obtained from $H$ by adding a new vertex $n_l$ for every $l\in L\setminus L_\varphi$, and joining $n_l$ to $n_{l'}$ whenever $ll'\in E(P)$, and $n_l$ to $\varphi(z)$ whenever $z\in S\cup L_\varphi$ and $lz\in E(P)$. Then $H$ is an induced subgraph of $H_\varphi$, and $\varphi$ together with $l\mapsto n_l$ is a weak embedding of $P$ into $H_\varphi$ extending $a$ whose image of $L$ avoids $A$. As $(\sigma,a)$ is stable in $H$, the graph $H_\varphi$ is not $\cC$-free; choose $F'\in\cC$ and a weak embedding $\psi$ of $F'$ into $H_\varphi$, and let $O_\varphi=\psi(V(F'))\cap V(H)$, a set of at most $k$ vertices. The children of $\varphi$ are the maps $\varphi\cup\{(l,y)\}$ with $l\in L\setminus L_\varphi$ and $y\in O_\varphi\setminus(A\cup a(S)\cup\varphi(L_\varphi))$. Every node has at most $k^2$ children and the depth is at most $|L|\le k$, so $\Theta_A$ has at most $\sum_{i=0}^kk^{2i}$ nodes. Let $Y_A$ be the union of the sets $O_\varphi$ over the nodes $\varphi$ of $\Theta_A$ that are not blocked; then $|Y_A|\le k\sum_{i=0}^{k}k^{2i}$. Note that $Y_A$ contains $\varphi(L_\varphi)$ for every node $\varphi$, since the values of $\varphi$ on $L_\varphi$ were chosen in the sets $O$ of its ancestors.
+
+\emph{Step 3: stability in $H'$.} Let $Y=Y_0\cup\bigcup_{A\in\tau}Y_A$. As $|\tau|\le h$ by \Cref{lem:hitting}, we have $|Y|\le b$. Let $H'$ be an induced subgraph of $H$ containing $a(S)\cup Y$; we know that $\tau_{H'}(\sigma,a)=\tau$. Let $H''$ be an extension of $H'$ and $A\in\tau$, and suppose for a contradiction that $f$ is a weak embedding of $P$ into $H''$ extending $a$ with $f(L)\cap A=\varnothing$. We show that if $f$ extends a node $\varphi$ of $\Theta_A$, then it extends a child of $\varphi$; as $f$ extends the root and $\Theta_A$ is finite, this is absurd. 
+
+Let $f$ extend $\varphi$. The image of $\varphi$ lies in $a(S)\cup Y\subseteq V(H')$, and $H'$ is an induced subgraph of both $H$ and $H''$. If $\varphi$ were blocked, $f$ would map an edge of $P$ to a non-edge of $H''$; hence $\varphi$ is not blocked. Define $\theta$ on $V(F')$ by $\theta(x)=\psi(x)$ if $\psi(x)\in V(H)$, and $\theta(x)=f(l)$ if $\psi(x)=n_l$. Then $\theta$ maps edges of $F'$ to edges of $H''$. Indeed, an edge between two vertices of $O_\varphi\subseteq V(H')$ in $H_\varphi$ is an edge of $H$, hence of $H'$ and of $H''$; and every edge of $H_\varphi$ at a new vertex is of the form $n_ln_{l'}$ with $ll'\in E(P)$, mapped by $\theta$ to the edge $f(l)f(l')$, or of the form $n_l\varphi(z)$ with $lz\in E(P)$, mapped to $f(l)f(z)$. Since $H''$ is $\cC$-free, $\theta$ is not injective. It is injective on $\psi^{-1}(V(H))$ and, as $f$ is injective, on the remaining vertices; hence $f(l)=y$ for some $l\in L\setminus L_\varphi$ and $y\in O_\varphi$. Since $f$ is injective and extends $\varphi$, and $f(L)\cap A=\varnothing$, we have $y\notin A\cup a(S)\cup\varphi(L_\varphi)$. Thus $\varphi\cup\{(l,y)\}$ is a child of $\varphi$ extended by $f$.
 
 Consequently every member of $\tau=\tau_{H'}(\sigma,a)$ meets every member of $\cE_{H''}(\sigma,a)$ for every extension $H''$ of $H'$, that is, $(\sigma,a)$ is stable in $H'$.
 \end{proof}
@@ -269,11 +270,11 @@ Here $(\sigma,c)\mapsto(\sigma,\pi\circ c)$ is a bijection from $\cR_d$ onto $\c
 Let $n\ge0$. Put $x_0=n$, $x_{i+1}=x_i+s(x_i+1)^khk$ and $M(n,d)=x_d+s(x_d+1)^kb$. A section of depth $d$ of an $n$-tuple is \emph{admissible} if it is isomorphic to $\Sec^W_d(\bar a)$ for some finite $W\in\cK$ with $|W|\le M(n,d)$ and some $n$-tuple $\bar a$ of distinct vertices of $W$ such that every row in $\cR_d$ is stable in $W$. The levelled tree $T_n=T_n(\cC)$ has as nodes of level $d$ the isomorphism classes of admissible sections of depth $d$ of $n$-tuples, and the parent of the class of a section is the class of its truncation.
 \end{definition}
 
-That the parent is well defined, that is, that truncations of admissible sections are admissible, is part of \Cref{lem:realize}(a). By \Cref{lem:stable}(b), stability of a row of a finite graph $W$ is decided by inspecting the finitely many graphs obtained from $W$ by adding at most $k$ vertices. Hence each level of $T_n$ is a finite set which can be computed from $\cC$, $n$ and $d$, and so can the parent map.
+That the parent is well defined, that is, that truncations of admissible sections are admissible, is part of \Cref{lem:realize}\,(a). By \Cref{lem:stable}\,(b), stability of a row of a finite graph $W$ is decided by inspecting the finitely many graphs obtained from $W$ by adding at most $k$ vertices. Hence each level of $T_n$ is a finite set which can be computed from $\cC$, $n$ and $d$, and so can the parent map.
 
 \begin{lemma}\label{lem:realize}
 Let $n\ge0$.
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
 \item A section of depth $d$ is admissible if and only if it is isomorphic to $\Sec^G_d(\bar a)$ for some countable stable $G$ and some $n$-tuple $\bar a$ of distinct vertices of $G$. Consequently $T_n$ is a levelled tree with finite levels; for every such $(G,\bar a)$ the classes of $\Sec^G_d(\bar a)$, $d\in\N$, form a branch $\beta_G(\bar a)$ of $T_n$; and every node of $T_n$ lies on a branch of this form.
 \item Every branch of $T_n$ is of the form $\beta_G(\bar a)$.
 \item Let $G,G'$ be countable stable graphs with $n$-tuples $\bar a,\bar a'$. Then $\beta_G(\bar a)=\beta_{G'}(\bar a')$ if and only if there is a bijection $\pi\colon X_\infty\to X'_\infty$ whose restriction to $X_d$ is an isomorphism from $\Sec^G_d(\bar a)$ to $\Sec^{G'}_d(\bar a')$ for every $d$.
@@ -283,7 +284,7 @@ Let $n\ge0$.
 \begin{proof}
 (a) Let $G$ be countable and stable, and $\bar a$ an $n$-tuple. By induction, $|X_i|\le x_i$: the rows with root in $X_i$ are at most $s(|X_i|+1)^k$ in number, and each table has at most $h$ members of size at most $k$. For each $\varrho\in\cR_d$ choose $Y_\varrho$ by \Cref{lem:witness}, and let $W=G[X_d\cup\bigcup_{\varrho\in\cR_d}Y_\varrho]$. Then $|W|\le x_d+s(x_{d-1}+1)^kb\le M(n,d)$. Each $\varrho\in\cR_d$ is a row of $W$, as its root lies in $X_{d-1}$; by \Cref{lem:witness}, it is stable in $W$ and $\tau_W(\varrho)=\tau_G(\varrho)$. By induction on $i\le d$, the sets $X_i$ computed in $W$ and in $G$ coincide: the rows of $W$ with root in $X_i$, $i<d$, are exactly the rows of $G$ with root in $X_i$, they belong to $\cR_d$, and they have the same tables. Hence $\Sec^W_d(\bar a)=\Sec^G_d(\bar a)$, and this section is admissible.
 
-Conversely, let $W$ and $\bar a$ be as in \Cref{def:Tn}, and let $G$ be a countable stable extension of $W$ (\Cref{lem:stable}(c)). By \Cref{lem:stable}(a) and the same induction, $\Sec^G_d(\bar a)=\Sec^W_d(\bar a)$.
+Conversely, let $W$ and $\bar a$ be as in \Cref{def:Tn}, and let $G$ be a countable stable extension of $W$ (\Cref{lem:stable}\,(c)). By \Cref{lem:stable}\,(a) and the same induction, $\Sec^G_d(\bar a)=\Sec^W_d(\bar a)$.
 
 Since the truncation of $\Sec^G_{d+1}(\bar a)$ is $\Sec^G_d(\bar a)$, truncations of admissible sections are admissible, and the remaining assertions follow; the levels are finite since there are finitely many graphs $W$ of bounded size up to isomorphism.
 
@@ -291,7 +292,7 @@ Since the truncation of $\Sec^G_{d+1}(\bar a)$ is $\Sec^G_d(\bar a)$, truncation
 
 Good sequences of every length exist. Given $j$, choose by (a) a countable stable $G$ and $\bar a$ with $\Sec^G_j(\bar a)\in\beta_j$; then $\Sec^G_i(\bar a)\in\beta_i$ for all $i\le j$. For $i\le j$ let $V_i=X_i\cup\bigcup_{\varrho\in\cR_i}Y_\varrho$ as in the proof of (a), where $X_i$ and $\cR_i$ are computed in $G$, and let $C_i=G[V_0\cup\dots\cup V_i]$. By \Cref{lem:witness}, every $\varrho\in\cR_i$ is stable in $C_i$ with the same table as in $G$, so as in (a) the sets $X_l$, $l\le i$, and the rows in $\cR_i$ are the same in $C_i$ as in $G$, and $\Sec^{C_i}_i(\bar a)=\Sec^G_i(\bar a)$.
 
-The isomorphism types of good sequences, ordered by the relation of being an initial part, form a finitely branching tree with nodes of every depth. By K\H{o}nig's lemma it has an infinite path, and choosing representatives inductively we obtain graphs $C_0\subseteq C_1\subseteq\cdots$, each an induced subgraph of the next, and an $n$-tuple $\bar a$ such that every initial part is good. Let $G$ be a countable stable extension of $\bigcup_iC_i\in\cK$. For each $i$, the rows in $\cR_i$ are stable in $C_i$ and $G$ is an extension of $C_i$, so by \Cref{lem:stable}(a) these rows have the same tables in $G$ as in $C_i$, and therefore $\Sec^G_i(\bar a)=\Sec^{C_i}_i(\bar a)\in\beta_i$. Thus $\beta_G(\bar a)=(\beta_d)_d$.
+The isomorphism types of good sequences, ordered by the relation of being an initial part, form a finitely branching tree with nodes of every depth. By K\H{o}nig's lemma it has an infinite path, and choosing representatives inductively we obtain graphs $C_0\subseteq C_1\subseteq\cdots$, each an induced subgraph of the next, and an $n$-tuple $\bar a$ such that every initial part is good. Let $G$ be a countable stable extension of $\bigcup_iC_i\in\cK$. For each $i$, the rows in $\cR_i$ are stable in $C_i$ and $G$ is an extension of $C_i$, so by \Cref{lem:stable}\,(a) these rows have the same tables in $G$ as in $C_i$, and therefore $\Sec^G_i(\bar a)=\Sec^{C_i}_i(\bar a)\in\beta_i$. Thus $\beta_G(\bar a)=(\beta_d)_d$.
 
 (c) If $\pi$ exists, the branches coincide. Conversely, for each $d$ the set $I_d$ of isomorphisms from $\Sec^G_d(\bar a)$ to $\Sec^{G'}_d(\bar a')$ is finite and nonempty, and restriction to $X_d$ maps $I_{d+1}$ into $I_d$. By K\H{o}nig's lemma there are $\pi_d\in I_d$ with $\pi_{d+1}|_{X_d}=\pi_d$ for all $d$, and $\pi=\bigcup_d\pi_d$ is as required.
 \end{proof}
@@ -299,21 +300,21 @@ The isomorphism types of good sequences, ordered by the relation of being an ini
 \subsection{Free amalgamation}\label{sec:amalgam}
 
 \begin{lemma}\label{lem:amalgam}
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
 \item Let $G$ be stable and let $H$ be an extension of $G$. Then $\Sec^H_d(\bar a)=\Sec^G_d(\bar a)$ for every tuple $\bar a$ of distinct vertices of $G$ and every $d$. In particular, if $G_1$ and $G_2$ are countable stable induced subgraphs of a graph in $\cK$ and $\bar a$ is a tuple of distinct vertices of $G_1$ and of $G_2$, then $\beta_{G_1}(\bar a)=\beta_{G_2}(\bar a)$.
-\item Let $G_1,G_2$ be countable stable graphs with $n$-tuples $\bar a_1,\bar a_2$ such that $\beta_{G_1}(\bar a_1)=\beta_{G_2}(\bar a_2)$, and let $\pi\colon X^1_\infty\to X^2_\infty$ be as in \Cref{lem:realize}(c). Let $H$ be the graph obtained from the disjoint union of $G_1$ and $G_2$ by identifying each $x\in X^1_\infty$ with $\pi(x)$. Then $H\in\cK$, and $G_1$ and $G_2$ are induced subgraphs of $H$.
+\item Let $G_1,G_2$ be countable stable graphs with $n$-tuples $\bar a_1,\bar a_2$ such that $\beta_{G_1}(\bar a_1)=\beta_{G_2}(\bar a_2)$, and let $\pi\colon X^1_\infty\to X^2_\infty$ be as in \Cref{lem:realize}\,(c). Let $H$ be the graph obtained from the disjoint union of $G_1$ and $G_2$ by identifying each $x\in X^1_\infty$ with $\pi(x)$. Then $H\in\cK$, and $G_1$ and $G_2$ are induced subgraphs of $H$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) By \Cref{lem:stable}(e), $\Delta_H$ and $\Delta_G$ agree on subsets of $V(G)$, so the sets $X_i$ are the same in $H$ and in $G$, and the rows of $H$ with root in $X_{d-1}$ are the rows of $G$ with root in $X_{d-1}$, with the same tables. Hence the sections agree. For the second statement, let $H\in\cK$ contain $G_1$ and $G_2$ as induced subgraphs; then $\Sec^{G_1}_d(\bar a)=\Sec^H_d(\bar a)=\Sec^{G_2}_d(\bar a)$ for all $d$.
+(a) By \Cref{lem:stable}\,(e), $\Delta_H$ and $\Delta_G$ agree on subsets of $V(G)$, so the sets $X_i$ are the same in $H$ and in $G$, and the rows of $H$ with root in $X_{d-1}$ are the rows of $G$ with root in $X_{d-1}$, with the same tables. Hence the sections agree. For the second statement, let $H\in\cK$ contain $G_1$ and $G_2$ as induced subgraphs; then $\Sec^{G_1}_d(\bar a)=\Sec^H_d(\bar a)=\Sec^{G_2}_d(\bar a)$ for all $d$.
 
 (b) The map $\pi$ is an isomorphism from $G_1[X^1_\infty]$ to $G_2[X^2_\infty]$, so $H$ is well defined and $G_1,G_2$ are induced subgraphs of $H$. We regard $G_1,G_2$ as subgraphs of $H$ with $V(G_1)\cap V(G_2)=X$, where $X=X^1_\infty=X^2_\infty$; there are no edges between $V(G_1)\setminus X$ and $V(G_2)\setminus X$. As $\pi$ preserves the tables, $\tau_{G_1}(\sigma,c)=\tau_{G_2}(\sigma,c)$ for every row $(\sigma,c)$ of $G_1$ (equivalently, of $G_2$) with root in $X$.
 
 Suppose that $\psi$ is a weak embedding of some $F\in\cC$ into $H$. Its image is contained neither in $V(G_1)$ nor in $V(G_2)$, as these induce $\cC$-free graphs. Let $L=\psi^{-1}(V(G_1)\setminus X)$, $S=\psi^{-1}(X)$ and $R=\psi^{-1}(V(G_2)\setminus X)$. Then $L$ and $R$ are nonempty and $F$ has no edge between them, so $\sigma=(F,L,S,R)$ is a separation, and with $c=\psi|_S$ the pair $(\sigma,c)$ is a row of $G_1$ and of $G_2$ with root in $X$. Since $\psi|_{S\cup R}$ is a weak embedding of $Q_\sigma=P_{\sigma^*}$ into $G_2$ extending $c$, we have $\tau_{G_2}(\sigma^*,c)\neq\{\varnothing\}$, hence $\tau_{G_1}(\sigma^*,c)\neq\{\varnothing\}$; that is, there is a weak embedding $g$ of $Q_\sigma$ into $G_1$ extending $c$. By \Cref{lem:crossing}, $g(R)$ contains some $A\in\tau_{G_1}(\sigma,c)$. The finite root $c(S)$ lies in some $X^1_i$, so $A\subseteq X^1_{i+1}\subseteq X$. But $\psi|_{L\cup S}$ is a weak embedding of $P_\sigma$ into $G_1$ extending $c$, so the transversal $A$ meets $\psi(L)\subseteq V(G_1)\setminus X$, a contradiction.
 \end{proof}
 
-\subsection{The criterion}\label{sec:criterion-proof}
+\subsection{The criterion and the proof of \Cref{thm:A}}\label{sec:criterion-proof}
 
 For a tuple $\bar a=(a_1,\dots,a_{n+1})$ write $\bar a^-=(a_1,\dots,a_n)$.
 
@@ -322,34 +323,34 @@ Let $G,G'$ be countable stable graphs with $(n+1)$-tuples $\bar a,\bar a'$ of di
 \end{lemma}
 
 \begin{proof}
-Let $X_i,X'_i$ be the sets defined from $\bar a,\bar a'$, and $Y_i,Y'_i$ those defined from $\bar a^-,\bar a'^-$. By monotonicity of $\Delta$, $Y_i\subseteq X_i$ and $Y'_i\subseteq X'_i$. Let $\pi$ be as in \Cref{lem:realize}(c). By induction on $i$ we have $\pi(Y_i)=Y'_i$: this holds for $i=0$, and if it holds for $i$, then $\pi$ maps the rows of $G$ with root in $Y_i\subseteq X_i$ bijectively to the rows of $G'$ with root in $Y'_i$ and maps their tables to each other, so that $\pi(\Delta_G(Y_i))=\Delta_{G'}(Y'_i)$. Hence the restriction of $\pi$ to $Y_d$ is an isomorphism from $\Sec^G_d(\bar a^-)$ to $\Sec^{G'}_d(\bar a'^-)$ for every $d$. By \Cref{lem:realize}(b), every branch of $T_{n+1}$ is of the form $\beta_G(\bar a)$, so $p_n$ is well defined.
+Let $X_i,X'_i$ be the sets defined from $\bar a,\bar a'$, and $Y_i,Y'_i$ those defined from $\bar a^-,\bar a'^-$. By monotonicity of $\Delta$, $Y_i\subseteq X_i$ and $Y'_i\subseteq X'_i$. Let $\pi$ be as in \Cref{lem:realize}\,(c). By induction on $i$ we have $\pi(Y_i)=Y'_i$: this holds for $i=0$, and if it holds for $i$, then $\pi$ maps the rows of $G$ with root in $Y_i\subseteq X_i$ bijectively to the rows of $G'$ with root in $Y'_i$ and maps their tables to each other, so that $\pi(\Delta_G(Y_i))=\Delta_{G'}(Y'_i)$. Hence the restriction of $\pi$ to $Y_d$ is an isomorphism from $\Sec^G_d(\bar a^-)$ to $\Sec^{G'}_d(\bar a'^-)$ for every $d$. By \Cref{lem:realize}\,(b), every branch of $T_{n+1}$ is of the form $\beta_G(\bar a)$, so $p_n$ is well defined.
 \end{proof}
 
 \begin{theorem}\label{thm:criterion}
 Let $\cC$ be a finite set of finite graphs. Then $\cK(\cC)$ has a strongly universal member if and only if
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=3em]
 \item $T_0(\cC)$ has exactly one node on each level, and
 \item for every $n\ge0$, the tree $T_n(\cC)$ contains no subdivided binary tree.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Suppose that $U\in\cK$ is strongly universal. By \Cref{lem:stable}(c), $U$ has a countable stable extension, which is again strongly universal; so we may assume that $U$ is stable. Let $\beta$ be a branch of $T_n$. By \Cref{lem:realize}(b), $\beta=\beta_G(\bar a)$ for some countable stable $G$ and some $\bar a$. Let $e$ be a strong embedding of $G$ into $U$. Then $U$ is an extension of the stable graph $e(G)\cong G$, so by \Cref{lem:amalgam}(a), $\beta=\beta_{e(G)}(e(\bar a))=\beta_U(e(\bar a))$. Hence every branch of $T_n$ has the form $\beta_U(\bar u)$ for an $n$-tuple $\bar u$ of vertices of $U$, and $T_n$ has only countably many branches. By \Cref{lem:perfect}, (ii) holds. For $n=0$ there is only the empty tuple, so $T_0$ has exactly one branch; as every node of $T_0$ lies on a branch (\Cref{lem:realize}(a)), (i) holds.
+Suppose that $U\in\cK$ is strongly universal. By \Cref{lem:stable}\,(c), $U$ has a countable stable extension, which is again strongly universal; so we may assume that $U$ is stable. Let $\beta$ be a branch of $T_n$. By \Cref{lem:realize}\,(b), $\beta=\beta_G(\bar a)$ for some countable stable $G$ and some $\bar a$. Let $e$ be a strong embedding of $G$ into $U$. Then $U$ is an extension of the stable graph $e(G)\cong G$, so by \Cref{lem:amalgam}\,(a), $\beta=\beta_{e(G)}(e(\bar a))=\beta_U(e(\bar a))$. Hence every branch of $T_n$ has the form $\beta_U(\bar u)$ for an $n$-tuple $\bar u$ of vertices of $U$, and $T_n$ has only countably many branches. By \Cref{lem:perfect}, (ii) holds. For $n=0$ there is only the empty tuple, so $T_0$ has exactly one branch; as every node of $T_0$ lies on a branch (\Cref{lem:realize}\,(a)), (i) holds.
 
 Conversely, assume (i) and (ii). Then $\cK\neq\varnothing$, since level $0$ of $T_0$ is nonempty, and $T_0$ has exactly one branch. By \Cref{lem:perfect}, each $T_n$ has only countably many branches.
 
-Let $G$ be countable and stable. A \emph{demand} for $G$ is a pair $(\bar u,\gamma)$ where $\bar u$ is an $n$-tuple of distinct vertices of $G$ for some $n$, and $\gamma$ is a branch of $T_{n+1}$ with $p_n(\gamma)=\beta_G(\bar u)$. A countable stable extension $G'$ of $G$ \emph{meets} the demand if there is $v\in V(G')$, not in $\bar u$, with $\beta_{G'}(\bar uv)=\gamma$. By \Cref{lem:amalgam}(a), $\beta_{G'}(\bar u)=\beta_G(\bar u)$ for every countable stable extension $G'$ of $G$, so a demand for $G$ is a demand for $G'$; and if $G'$ meets it, so does every countable stable extension of $G'$.
+Let $G$ be countable and stable. A \emph{demand} for $G$ is a pair $(\bar u,\gamma)$ where $\bar u$ is an $n$-tuple of distinct vertices of $G$ for some $n$, and $\gamma$ is a branch of $T_{n+1}$ with $p_n(\gamma)=\beta_G(\bar u)$. A countable stable extension $G'$ of $G$ \emph{meets} the demand if there is $v\in V(G')$, not in $\bar u$, with $\beta_{G'}(\bar uv)=\gamma$. By \Cref{lem:amalgam}\,(a), $\beta_{G'}(\bar u)=\beta_G(\bar u)$ for every countable stable extension $G'$ of $G$, so a demand for $G$ is a demand for $G'$; and if $G'$ meets it, so does every countable stable extension of $G'$.
 
-\emph{Every demand $(\bar u,\gamma)$ for $G$ is met by some countable stable extension of $G$.} By \Cref{lem:realize}(b), there are a countable stable $G''$ and a tuple $\bar u''v''$ with $\beta_{G''}(\bar u''v'')=\gamma$; then $\beta_{G''}(\bar u'')=p_n(\gamma)=\beta_G(\bar u)$. Let $H$ be the graph given by \Cref{lem:amalgam}(b), in which $X^G_\infty(\bar u)$ is identified with $X^{G''}_\infty(\bar u'')$, in particular $\bar u''$ with $\bar u$, and let $G'$ be a countable stable extension of $H$. The image $v$ of $v''$ in $G'$ is not in $\bar u$. As $G'$ is an extension of $G''$, \Cref{lem:amalgam}(a) gives $\beta_{G'}(\bar uv)=\beta_{G''}(\bar u''v'')=\gamma$.
+We claim that every demand $(\bar u,\gamma)$ for $G$ is met by some countable stable extension of $G$. Indeed, by \Cref{lem:realize}\,(b), there are a countable stable $G''$ and a tuple $\bar u''v''$ with $\beta_{G''}(\bar u''v'')=\gamma$; then $\beta_{G''}(\bar u'')=p_n(\gamma)=\beta_G(\bar u)$. Let $H$ be the graph given by \Cref{lem:amalgam}\,(b), in which $X^G_\infty(\bar u)$ is identified with $X^{G''}_\infty(\bar u'')$, in particular $\bar u''$ with $\bar u$, and let $G'$ be a countable stable extension of $H$. The image $v$ of $v''$ in $G'$ is not in $\bar u$. As $G'$ is an extension of $G''$, \Cref{lem:amalgam}\,(a) gives $\beta_{G'}(\bar uv)=\beta_{G''}(\bar u''v'')=\gamma$.
 
-Let $G_0$ be a countable stable extension of the graph without vertices. Given $G_t$, enumerate the demands for $G_t$, of which there are countably many, as $\delta_0,\delta_1,\dots$; let $H_0=G_t$, let $H_{j+1}$ be a countable stable extension of $H_j$ meeting $\delta_j$, and let $G_{t+1}=\bigcup_jH_j$, which is stable by \Cref{lem:stable}(d). Let $U=\bigcup_tG_t$; it is countable, belongs to $\cK$, and is stable. Every demand for $U$ involves a tuple of some $G_t$, is a demand for $G_t$, and is therefore met by $G_{t+1}$ and by $U$.
+Let $G_0$ be a countable stable extension of the graph without vertices. Given $G_t$, enumerate the demands for $G_t$, of which there are countably many, as $\delta_0,\delta_1,\dots$; let $H_0=G_t$, let $H_{j+1}$ be a countable stable extension of $H_j$ meeting $\delta_j$, and let $G_{t+1}=\bigcup_jH_j$, which is stable by \Cref{lem:stable}\,(d). Let $U=\bigcup_tG_t$; it is countable, belongs to $\cK$, and is stable. Every demand for $U$ involves a tuple of some $G_t$, is a demand for $G_t$, and is therefore met by $G_{t+1}$ and by $U$.
 
 Let $G\in\cK$, let $G^+$ be a countable stable extension of $G$, and enumerate $V(G^+)$ as $g_0,g_1,\dots$. We choose distinct vertices $u_0,u_1,\dots$ of $U$ with $\beta_U(u_0,\dots,u_{j-1})=\beta_{G^+}(g_0,\dots,g_{j-1})$ for all $j$. For $j=0$ both sides are the unique branch of $T_0$. Given $u_0,\dots,u_{j-1}$, the pair $((u_0,\dots,u_{j-1}),\beta_{G^+}(g_0,\dots,g_j))$ is a demand for $U$ by \Cref{lem:projection}, and since it is met, there is $u_j$ as required. The section of depth $0$ of a tuple records the subgraph induced on it, with its order, so $g_i\mapsto u_i$ is a strong embedding of $G^+$ into $U$. Its restriction to $V(G)$ is a strong embedding of $G$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:A}]
 Fix computable codings of finite sets of nodes and of pairs. Let $B_\cC$ consist of the empty sequence and of the following finite sequences $(z_0,\dots,z_l)$, $l\ge0$:
-\begin{itemize}
+\begin{itemize}[leftmargin=2em]
 \item $z_0$ codes the pair $(0,d)$, level $d$ of $T_0$ does not consist of exactly one node, and $z_1=\dots=z_l=0$;
 \item $z_0$ codes the pair $(1,n)$, and for $1\le i\le l$ the number $z_i$ codes a family $(p_s)_{s\in2^{i-1}}$ of nodes of $T_n$ such that, for $2\le i\le l$ and every $s\in2^{i-2}$, the nodes $p_{s0}$ and $p_{s1}$ coded in $z_i$ are incomparable proper descendants of the node $p_s$ coded in $z_{i-1}$.
 \end{itemize}
@@ -376,7 +377,7 @@ If all registers are standard, a counter machine acts on the represented numbers
 
 \begin{lemma}\label{lem:machine}
 From a decision procedure for $D$ one can compute a counter machine $M_D$ with a distinguished register $A$ and distinguished states $E$, $c$, $q_b$, with the following properties.
-\begin{enumerate}[label=(M\arabic*)]
+\begin{enumerate}[label=\textup{(M\arabic*)},leftmargin=3em]
 \item All states other than $c$ and $q_b$ are deterministic. The arrows with source $c$ are an arrow with operation $\inc_V$, for a register $V$, and target $c$, and an arrow $\varepsilon$ with operation $\nop$. The arrows with source $q_b$ are two arrows $\beta_0,\beta_1$ with operation $\nop$ and target $E$.
 \item In every run, between any two occurrences of $\varepsilon$ there is a configuration with state $E$.
 \item If a run has configurations with state $E$ at positions $j<j'$ and none in between, then $A$ is standard at position $j$, representing $\code\sigma$ say, and $A$ is standard at position $j'$, representing $\code{\sigma^\frown v}$ for some $v$ with $\sigma^\frown v\in D$.
@@ -386,7 +387,7 @@ From a decision procedure for $D$ one can compute a counter machine $M_D$ with a
 
 \begin{proof}
 Let $T$ and $V$ be registers other than $A$; further registers serve as working registers. The program is as follows.
-\begin{enumerate}[label=\arabic*.]
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
 \item From $E$: for each register other than $A$, in a fixed order, repeatedly test it for zero and decrement it until it is zero. Then repeatedly test $A$ for zero, and while it is not zero decrement $A$ and increment $T$; then repeatedly test $T$ for zero, and while it is not zero decrement $T$ and increment $A$. Then go to $c$.
 \item At $c$: the arrow with operation $\inc_V$ returns to $c$, and $\varepsilon$ goes to step~3.
 \item Deterministically replace the content $a$ of $A$ by $2^v(2a+1)$, where $v$ is the content of $V$, and decide whether the sequence coded by the new content of $A$ belongs to $D$, leaving $A$ unchanged. If not, go to a state without arrows; if so, go to $q_b$.
@@ -422,7 +423,7 @@ Let $M_D$ be the machine of \Cref{lem:machine}, with registers $1,\dots,\rho$ an
 For an arrow $\alpha$ of $M_D$, the list of \emph{fields} of $\alpha$ consists of two \emph{time fields} $t$ (the source time) and $u$ (the target time), followed, for $i=1,\dots,\rho$, by a field $x_i$ and, if the operation of $\alpha$ is $\inc_i$ or $\dec_i$, a further field $y_i$; the fields $x_i$ and $y_i$ are the \emph{value fields of register $i$}. The \emph{arity} $r_\alpha$ is the number of fields. If $\alpha$ does not change register $i$, we put $y_i=x_i$, so that the $x_i$ and the $y_i$ give the register values at the source time and at the target time.
 
 A \emph{record system} $Z$ is a set, also denoted $Z$, together with a set $\Rec(Z)$ of \emph{records}; a record is a pair $(\alpha,\bar z)$ where $\alpha$ is an arrow and $\bar z=(z_f)_f$ is a tuple of pairwise distinct elements of $Z$ indexed by the fields of $\alpha$. The record $(\alpha,\bar z)$ \emph{attaches} to $z_t$ the source state of $\alpha$ and the register values $(z_{x_i})_i$, and to $z_u$ the target state of $\alpha$ and the register values $(z_{y_i})_i$. It \emph{declares} $(z_{x_i},z_{y_i})$ a successor pair of register $i$ if the operation of $\alpha$ is $\inc_i$, declares $(z_{y_i},z_{x_i})$ a successor pair of register $i$ if it is $\dec_i$, and declares $z_{x_i}$ zero for register $i$ if it is $\zero_i$. The record system is \emph{compatible} if the following hold.
-\begin{enumerate}[label=(C\arabic*)]
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=3em]
 \item No element is in a time field of one record and in a value field of another, or in a value field of register $i$ of one record and in a value field of register $i'\neq i$ of another.
 \item All records that attach a state and register values to an element attach the same state and the same register values to it, and any two records with the same element in the source time field are equal.
 \item For each $i$, the successor pairs of register $i$ declared by the records form the graph of an injective partial function, and no element declared zero for register $i$ is the second entry of a declared successor pair of register $i$.
@@ -431,7 +432,7 @@ A \emph{record-preserving injection} from $Z$ to $Z'$ is an injective map $\pi\c
 
 \begin{observation}\label{obs:two-records}
 A record has pairwise distinct entries and makes at most one declaration for each register. Hence a record system is compatible if and only if there is no pair of records $(\alpha,\bar z)$, $(\alpha',\bar z')$ with one of the following properties, where $f,g$ denote fields of $\alpha$ and $f',g'$ fields of $\alpha'$:
-\begin{enumerate}[label=(V\arabic*)]
+\begin{enumerate}[label=\textup{(V\arabic*)},leftmargin=3em]
 \item $z_f=z'_{f'}$, where $f$ and $f'$ are neither both time fields nor both value fields of the same register;
 \item $z_f=z'_{f'}$ for time fields $f,f'$, and either the records attach different states to this element, or $z_g\neq z'_{g'}$, where $g$ and $g'$ are the fields giving the value of some register $i$ at $f$ and at $f'$, respectively;
 \item $z_t=z'_t$, and either $\alpha\neq\alpha'$ or $z_g\neq z'_g$ for some field $g$;
@@ -449,19 +450,23 @@ If $D$ is well founded, there is a countable compatible record system $Z^*$ such
 \end{lemma}
 
 \begin{proof}
-\emph{Construction.} We build a set $\mathbf T$ of \emph{time points}, disjoint from the sets $V_i$, a configuration $\kappa(t)$ for each $t\in\mathbf T$, and a set of \emph{transitions} $t\to t'$ between time points, each labelled by an arrow of $M_D$ which is applicable at $\kappa(t)$ and leads to $\kappa(t')$, such that each time point is the source of at most one transition. First, for each of the following \emph{objects} we add countably infinitely many disjoint copies, consisting of new time points:
-\begin{itemize}
+\emph{Step 1: the record system $Z^*$.} We build a set $\mathbf T$ of \emph{time points}, disjoint from the sets $V_i$, a configuration $\kappa(t)$ for each $t\in\mathbf T$, and a set of \emph{transitions} $t\to t'$ between time points, each labelled by an arrow of $M_D$ which is applicable at $\kappa(t)$ and leads to $\kappa(t')$, such that each time point is the source of at most one transition. First, for each of the following \emph{objects} we add countably infinitely many disjoint copies, consisting of new time points:
+\begin{itemize}[leftmargin=2em]
 \item a finite run $c_0,\alpha_1,\dots,\alpha_l,c_l$ with $l\ge0$, realized as a path $t_0\to\dots\to t_l$ with $\kappa(t_j)=c_j$, the transition $t_{j-1}\to t_j$ being labelled $\alpha_j$, where $t_l$ is the source of no transition;
 \item a finite run $c_0,\alpha_1,\dots,\alpha_l,c_l$ with $l\ge2$ and $c_l=c_0$, realized in the same way as a directed cycle $t_0\to\dots\to t_{l-1}\to t_0$;
 \item an infinite run, realized as an infinite path $t_0\to t_1\to\cdots$.
 \end{itemize}
-By \Cref{lem:countable-runs} there are only countably many objects. Next, in rounds $1,2,\dots$, for every time point $t$ present at the beginning of the round and every configuration $c$ and arrow $\alpha$ such that $\alpha$ is applicable at $c$ and leads to $\kappa(t)$, we add countably infinitely many new time points $t'$ with $\kappa(t')=c$ and a transition $t'\to t$ labelled $\alpha$. Transitions from existing time points are never added. Let $Z^*$ be the union of $\mathbf T$, of $V_1,\dots,V_\rho$, and of a countably infinite set of further elements, and let $\Rec(Z^*)$ consist of the transition records $(\alpha,\bar z)$ from $\kappa(t)$ to $\kappa(t')$ with $z_t=t$ and $z_u=t'$, for all transitions $t\to t'$ labelled $\alpha$. The entries of such a record are distinct, since $t\neq t'$, the sets $V_i$ are disjoint from each other and from $\mathbf T$, and $s_i$ has no fixed points. Condition (C1) holds by construction; (C2) holds since all records attach $\kappa(t)$ to a time point $t$ and each time point is the source of at most one transition; (C3) holds since the declared successor pairs of register $i$ are pairs $(x,s_i(x))$ and the declared zeros are zeros, which are not in the image of $s_i$.
+By \Cref{lem:countable-runs} there are only countably many objects.
 
-\emph{Embedding.} Let $Z$ be a countable compatible record system. By (C1), each element of $Z$ that occurs in a record is either a \emph{time} (it occurs only in time fields) or a \emph{value of register $i$} for a unique $i$.
+Next, in rounds $1,2,\dots$, for every time point $t$ present at the beginning of the round and every configuration $c$ and arrow $\alpha$ such that $\alpha$ is applicable at $c$ and leads to $\kappa(t)$, we add countably infinitely many new time points $t'$ with $\kappa(t')=c$ and a transition $t'\to t$ labelled $\alpha$. Transitions from existing time points are never added. Let $Z^*$ be the union of $\mathbf T$, of $V_1,\dots,V_\rho$, and of a countably infinite set of further elements, and let $\Rec(Z^*)$ consist of the transition records $(\alpha,\bar z)$ from $\kappa(t)$ to $\kappa(t')$ with $z_t=t$ and $z_u=t'$, for all transitions $t\to t'$ labelled $\alpha$. The entries of such a record are distinct, since $t\neq t'$, the sets $V_i$ are disjoint from each other and from $\mathbf T$, and $s_i$ has no fixed points. Condition (C1) holds by construction; (C2) holds since all records attach $\kappa(t)$ to a time point $t$ and each time point is the source of at most one transition; (C3) holds since the declared successor pairs of register $i$ are pairs $(x,s_i(x))$ and the declared zeros are zeros, which are not in the image of $s_i$.
+
+\emph{Step 2: embedding a countable compatible record system.} Let $Z$ be a countable compatible record system. By (C1), each element of $Z$ that occurs in a record is either a \emph{time} (it occurs only in time fields) or a \emph{value of register $i$} for a unique $i$.
 
 We first map the values. Fix $i$. By (C3), the declared successor pairs of register $i$ form an injective partial function without fixed points on the values of register $i$. Each connected component of its graph is a finite directed path (possibly a single vertex), an infinite directed path with a first vertex, an infinite directed path with a last vertex, a two-way infinite directed path, or a directed cycle of some length $l\ge2$. Map these components injectively into $V_i$, each into a separate copy, so that declared successor pairs go to pairs $(x,s_i(x))$: components with a first vertex into copies of $\N$ with the first vertex at the origin, infinite components without a first vertex into copies of $\Z$, and cycles of length $l$ onto copies of $\Z/l\Z$. Let $\iota$ be the union of these maps for $i=1,\dots,\rho$, and map the elements of $Z$ occurring in no record injectively to the further elements of $Z^*$. By (C3), an element declared zero for register $i$ has no declared predecessor, so it is the first vertex of its component and is mapped to a zero. If $(\alpha,\bar z)$ is a record with operation $\dec_i$, then $z_{x_i}$ has the declared predecessor $z_{y_i}$, so $\iota(z_{x_i})$ is not zero and $s_i^{-1}(\iota(z_{x_i}))=\iota(z_{y_i})$. For a time $t$ of $Z$, let $\kappa(t)$ be the configuration consisting of the state attached to $t$ and the images under $\iota$ of the register values attached to $t$; by (C2) it is well defined. It follows that every record $(\alpha,\bar z)$ of $Z$, with its value entries replaced by their images under $\iota$, is a transition record from $\kappa(z_t)$ to $\kappa(z_u)$.
 
-Next we map the times. Let $\Gamma$ be the directed graph on the times of $Z$ with an arc $z_t\to z_u$, labelled $\alpha$, for each record $(\alpha,\bar z)$. By (C2), every vertex of $\Gamma$ is the source of at most one arc; let $\nu(t)$ be the head of the arc leaving $t$, if it exists. For vertices $t,t'$, the relation that the sequences $t,\nu(t),\nu^2(t),\dots$ and $t',\nu(t'),\nu^2(t'),\dots$ have a common element is an equivalence relation, because each such sequence continues uniquely after a common element; it relates the two ends of every arc, so it relates any two vertices of a weakly connected component $K$ of $\Gamma$. Consequently $K$ contains at most one directed cycle and at most one vertex without outgoing arc, and not both. Let $\Sigma_K$ be the directed cycle if there is one, else the vertex without outgoing arc if there is one, and else the forward orbit $\{t,\nu(t),\nu^2(t),\dots\}$ of an arbitrary vertex $t$ of $K$, whose elements are then distinct. In each case $\Sigma_K$ is closed under $\nu$, and every vertex $t$ of $K$ has $\nu^{\delta}(t)\in\Sigma_K$ for a least $\delta=\delta(t)\in\N$. Arcs have distinct ends, so a cycle has length at least $2$. With the configurations $\kappa$ and the labels of $\Gamma$, the set $\Sigma_K$ is thus a realization of an object of the construction, and we map it onto an unused copy of this object in $\mathbf T$. Then we map the vertices $t$ of $K$ with $\delta(t)=1,2,\dots$, in this order. The vertex $\nu(t)$ has already been mapped to a time point $\pi(\nu(t))$, present at the beginning of some round. The label $\alpha$ of the arc $t\to\nu(t)$ is applicable at $\kappa(t)$ and leads to $\kappa(\nu(t))=\kappa(\pi(\nu(t)))$, so in that round countably infinitely many time points $t'$ with $\kappa(t')=\kappa(t)$ and a transition $t'\to\pi(\nu(t))$ labelled $\alpha$ were added; we map $t$ to one of them not used before.
+Next we map the times. Let $\Gamma$ be the directed graph on the times of $Z$ with an arc $z_t\to z_u$, labelled $\alpha$, for each record $(\alpha,\bar z)$. By (C2), every vertex of $\Gamma$ is the source of at most one arc; let $\nu(t)$ be the head of the arc leaving $t$, if it exists. For vertices $t,t'$, the relation that the sequences $t,\nu(t),\nu^2(t),\dots$ and $t',\nu(t'),\nu^2(t'),\dots$ have a common element is an equivalence relation, because each such sequence continues uniquely after a common element; it relates the two ends of every arc, so it relates any two vertices of a weakly connected component $K$ of $\Gamma$. Consequently $K$ contains at most one directed cycle and at most one vertex without outgoing arc, and not both. Let $\Sigma_K$ be the directed cycle if there is one, else the vertex without outgoing arc if there is one, and else the forward orbit $\{t,\nu(t),\nu^2(t),\dots\}$ of an arbitrary vertex $t$ of $K$, whose elements are then distinct. In each case $\Sigma_K$ is closed under $\nu$, and every vertex $t$ of $K$ has $\nu^{\delta}(t)\in\Sigma_K$ for a least $\delta=\delta(t)\in\N$. Arcs have distinct ends, so a cycle has length at least $2$.
+
+With the configurations $\kappa$ and the labels of $\Gamma$, the set $\Sigma_K$ is thus a realization of an object of the construction, and we map it onto an unused copy of this object in $\mathbf T$. Then we map the vertices $t$ of $K$ with $\delta(t)=1,2,\dots$, in this order. The vertex $\nu(t)$ has already been mapped to a time point $\pi(\nu(t))$, present at the beginning of some round. The label $\alpha$ of the arc $t\to\nu(t)$ is applicable at $\kappa(t)$ and leads to $\kappa(\nu(t))=\kappa(\pi(\nu(t)))$, so in that round countably infinitely many time points $t'$ with $\kappa(t')=\kappa(t)$ and a transition $t'\to\pi(\nu(t))$ labelled $\alpha$ were added; we map $t$ to one of them not used before.
 
 Together with $\iota$, this defines an injective map $\pi\colon Z\to Z^*$. For every record $(\alpha,\bar z)$ of $Z$ there is a transition $\pi(z_t)\to\pi(z_u)$ labelled $\alpha$, and $\kappa(\pi(z_t))=\kappa(z_t)$ and $\kappa(\pi(z_u))=\kappa(z_u)$; hence $(\alpha,\pi\bar z)\in\Rec(Z^*)$.
 \end{proof}
@@ -489,13 +494,13 @@ N=10(p+\ell+1)^2,\qquad m=N+2.
 For $j=1,\dots,\ell$ define $w^j=(w^j_1,\dots,w^j_{r_j})$ by $w^j_f=f$ for $f\le r_j-2$, $w^j_{r_j-1}=r_j-1+j$, and $w^j_{r_j}=N-\sum_{f<r_j}w^j_f$. Since $\sum_{f<r_j}w^j_f\le p^2/2+p+\ell<N/2$, we have $w^j_{r_j}>N/2>w^j_{r_j-1}$. Thus each $w^j$ is a strictly increasing sequence of positive integers with sum $N$, and the multisets $\{w^j_1,\dots,w^j_{r_j}\}$ are pairwise distinct, as $r_j$ and the second largest entry $r_j-1+j$ determine $j$. We identify the fields of $\alpha^j$, in the order of \Cref{sec:records}, with $1,\dots,r_j$.
 
 In a graph $G$, a \emph{clique} is the vertex set of a complete subgraph with exactly $m$ vertices. For a clique $Q$ and a vertex $z\notin Q$ let $d_Q(z)=|N(z)\cap Q|$; the vertex $z$ is an \emph{out-neighbour} of $Q$ if $d_Q(z)>0$. A vertex is an \emph{endpoint} if it is an out-neighbour of some clique, and $\Ep(G)$ denotes the set of endpoints. We consider the following rules.
-\begin{enumerate}[label=(R\arabic*)]
+\begin{enumerate}[label=\textup{(R\arabic*)},leftmargin=3em]
 \item Distinct cliques are disjoint, and there is no edge between distinct cliques.
 \item Every vertex of a clique $Q$ has at most one neighbour outside $Q$, and at most $N$ vertices of $Q$ have a neighbour outside $Q$.
 \item The set $\Ep(G)$ is independent, and every vertex of $G$ is adjacent to at most one endpoint.
 \end{enumerate}
 A clique $Q$ \emph{reads} the record $(\alpha^j,\bar z)$ if $\bar z=(z_1,\dots,z_{r_j})$ consists of distinct vertices outside $Q$ with $d_Q(z_f)=w^j_f$ for every $f$, and $d_Q(z)=0$ for every other vertex $z\notin Q$. A clique reads at most one record, since the multisets $w^j$ are distinct and their entries strictly increase. Let $\Rec(G)$ be the set of records read by the cliques of $G$. Their entries are endpoints, so $(\Ep(G),\Rec(G))$ is a record system. The last rule is:
-\begin{enumerate}[label=(R\arabic*),resume]
+\begin{enumerate}[label=\textup{(R\arabic*)},leftmargin=3em,resume]
 \item The record system $(\Ep(G),\Rec(G))$ is compatible.
 \end{enumerate}
 
@@ -514,7 +519,7 @@ If $\mu$ is a realization, let $x\sim y$ if $\mu(x)=\mu(y)$. No pair in $I_\Pi$ 
 \end{proof}
 
 We use the following building blocks. A \emph{clique block} on variables $u_1,\dots,u_m$ requires all edges $u_fu_{f'}$, $f\neq f'$. A variable $z$ is \emph{outside} the block if the inequalities $z\neq u_f$ are required for all $f$. A \emph{reading block} $\mathrm{Read}_j(u;z_1,\dots,z_{r_j})$ consists of a clique block on $u_1,\dots,u_m$ and variables $z_1,\dots,z_{r_j}$ outside it and pairwise required to be unequal, together with the required edges $u_qz_f$ for $q\in J_f$, where $J_1,\dots,J_{r_j}$ are the consecutive intervals of $\{1,\dots,N\}$ of lengths $w^j_1,\dots,w^j_{r_j}$. We consider the following patterns.
-\begin{enumerate}[label=($\Pi$\arabic*)]
+\begin{enumerate}[label=\textup{($\Pi$\arabic*)},leftmargin=3em]
 \item Clique blocks on $u_1,\dots,u_m$ and on $u_1,v_2,\dots,v_m$, with the inequalities $u_2\neq v_f$ for $2\le f\le m$.
 \item Clique blocks on $u_1,\dots,u_m$ and on $v_1,\dots,v_m$, with all inequalities $u_f\neq v_{f'}$ and the required edge $u_1v_1$.
 \item A clique block on $u_1,\dots,u_m$ and variables $z_1,\dots,z_{N+1}$ outside it, with the required edges $u_fz_f$ for $f\le N+1$.
@@ -546,31 +551,42 @@ The image $\varphi(Q)$ of a clique $Q$ of $G$ is a clique of $G'$, and out-neigh
 
 \subsection{Realizing record systems}
 
+The graphs constructed in the next lemma are recognized by the following lemma.
+
+\begin{lemma}\label{lem:cliques}
+Let $J$ be a graph containing an independent set $Z_0$ and pairwise disjoint sets $Q_\gamma$, $\gamma\in\Gamma$, disjoint from $Z_0$ and inducing complete graphs on $m$ vertices, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=3em]
+\item There are no edges between different sets $Q_\gamma$.
+\item Every vertex of $Q_\gamma$ has at most one neighbour outside $Q_\gamma$, which then lies in $Z_0$, and at most $N$ vertices of each $Q_\gamma$ have such a neighbour.
+\item Every vertex outside $Z_0\cup\bigcup_\gamma Q_\gamma$ has no neighbour in $\bigcup_\gamma Q_\gamma$ and at most one neighbour in $Z_0$.
+\item The vertices outside $Z_0\cup\bigcup_\gamma Q_\gamma$ induce no complete graph on $m$ vertices, and no $m-1$ of them that induce a complete graph have a common neighbour in $Z_0$.
+\end{enumerate}
+Then the cliques of $J$ are exactly the sets $Q_\gamma$, the graph $J$ satisfies \textup{(R1)--(R3)}, and $\Ep(J)$ is the set of vertices of $Z_0$ with a neighbour in some $Q_\gamma$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be a clique of $J$. If $Q$ meets some $Q_\gamma$ but $Q\neq Q_\gamma$, then $Q\setminus Q_\gamma$ consists of neighbours of vertices of $Q_\gamma$ outside $Q_\gamma$, so it is contained in the independent set $Z_0$ and consists of a single vertex, which is adjacent to the $m-1>N$ vertices of $Q\cap Q_\gamma$; this is impossible. If $Q$ meets no $Q_\gamma$, then it has at most one vertex in $Z_0$ and its other vertices lie outside $Z_0\cup\bigcup_\gamma Q_\gamma$, which contradicts (iv). Hence the cliques of $J$ are exactly the sets $Q_\gamma$, the graph $J$ satisfies (R1)--(R3), and $\Ep(J)$ is the set of vertices of $Z_0$ with a neighbour in some $Q_\gamma$.
+\end{proof}
+
 \begin{lemma}\label{lem:J}
 Let $Z$ be a countable compatible record system.
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
 \item There is a countable graph $G(Z)\in\cK(\cC_D)$ such that $\Ep(G(Z))$ is the set of elements of $Z$ occurring in records, and $\Rec(G(Z))=\Rec(Z)$.
 \item There is a countable graph $J(Z)\in\cK(\cC_D)$ with the following property: if $G\in\cK(\cC_D)$ and the record system $(\Ep(G),\Rec(G))$ has a record-preserving injection into $Z$, then $G$ has a strong embedding into $J(Z)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We first note a general fact. Let $J$ be a graph containing an independent set $Z_0$ and pairwise disjoint sets $Q_\gamma$, $\gamma\in\Gamma$, disjoint from $Z_0$ and inducing complete graphs on $m$ vertices, such that there are no edges between different sets $Q_\gamma$, every vertex of $Q_\gamma$ has at most one neighbour outside $Q_\gamma$, which then lies in $Z_0$, at most $N$ vertices of each $Q_\gamma$ have such a neighbour, and every vertex outside $Z_0\cup\bigcup_\gamma Q_\gamma$ has no neighbour in $\bigcup_\gamma Q_\gamma$ and at most one neighbour in $Z_0$. Assume moreover:
-\begin{enumerate}[label=($*$)]
-\item the vertices outside $Z_0\cup\bigcup_\gamma Q_\gamma$ induce no complete graph on $m$ vertices, and no $m-1$ of them that induce a complete graph have a common neighbour in $Z_0$.
-\end{enumerate}
-Let $Q$ be a clique of $J$. If $Q$ meets some $Q_\gamma$ but $Q\neq Q_\gamma$, then $Q\setminus Q_\gamma$ consists of neighbours of vertices of $Q_\gamma$ outside $Q_\gamma$, so it is contained in the independent set $Z_0$ and consists of a single vertex, which is adjacent to the $m-1>N$ vertices of $Q\cap Q_\gamma$; this is impossible. If $Q$ meets no $Q_\gamma$, then it has at most one vertex in $Z_0$ and its other vertices lie outside $Z_0\cup\bigcup_\gamma Q_\gamma$, which contradicts ($*$). Hence the cliques of $J$ are exactly the sets $Q_\gamma$, the graph $J$ satisfies (R1)--(R3), and $\Ep(J)$ is the set of vertices of $Z_0$ with a neighbour in some $Q_\gamma$.
-
-(a) Let $G(Z)$ consist of the elements of $Z$ occurring in records, forming an independent set, and, for each record $(\alpha^j,\bar z)\in\Rec(Z)$, a new complete graph $Q$ on $m$ vertices in which, for each field $f$, exactly $w^j_f$ vertices are joined to $z_f$, all these $N$ vertices being distinct. The general fact applies, with ($*$) holding vacuously. Each added complete graph reads its record, so $\Rec(G(Z))=\Rec(Z)$, which is compatible. By \Cref{lem:rules}, $G(Z)\in\cK(\cC_D)$.
+(a) Let $G(Z)$ consist of the elements of $Z$ occurring in records, forming an independent set, and, for each record $(\alpha^j,\bar z)\in\Rec(Z)$, a new complete graph $Q$ on $m$ vertices in which, for each field $f$, exactly $w^j_f$ vertices are joined to $z_f$, all these $N$ vertices being distinct. \Cref{lem:cliques} applies, condition (iv) holding vacuously. Each added complete graph reads its record, so $\Rec(G(Z))=\Rec(Z)$, which is compatible. By \Cref{lem:rules}, $G(Z)\in\cK(\cC_D)$.
 
 (b) A \emph{distribution} is a function $d$ from a finite subset of $Z$ to the positive integers with $\sum d\le N$. It \emph{encodes} the record $(\alpha^j,\bar z)$ if its domain is $\{z_1,\dots,z_{r_j}\}$ and $d(z_f)=w^j_f$ for all $f$, and it is \emph{usable} if it encodes no record or encodes a record in $\Rec(Z)$. The graph $J(Z)$ consists of three parts. The first is the set $Z$, which is independent. The second consists, for every usable distribution $d$, of countably infinitely many new complete graphs on $m$ vertices, in each of which, for every $z$ in the domain of $d$, exactly $d(z)$ vertices are joined to $z$, all these vertices being distinct, and no other edges leave the complete graph. The third is a graph $W$ whose vertices carry colours in $Z\cup\{\bot\}$; a vertex of colour $z\in Z$ is adjacent to $z$ and to no other vertex of the first two parts, and a vertex of colour $\bot$ has no neighbour in the first two parts. Every distribution with a single value $1$ is usable, so every element of $Z$ is an endpoint.
 
 Call a coloured graph \emph{admissible} if it contains no complete graph on $m$ vertices and no complete graph on $m-1$ vertices all of the same colour $z\in Z$. We choose $W$ admissible and such that every countable admissible coloured graph has a colour-preserving strong embedding into $W$. To construct $W$, start with the empty coloured graph and, in rounds $1,2,\dots$, for every finite set $F$ of vertices present at the beginning of the round, every colour $\kappa$ and every set $F'\subseteq F$ such that adding to $W[F]$ a vertex of colour $\kappa$ adjacent exactly to $F'$ yields an admissible coloured graph, add a new vertex of colour $\kappa$ whose neighbours among the old vertices are exactly the vertices of $F'$; vertices added in the same round are pairwise non-adjacent. A complete subgraph containing a new vertex contains no other vertex of its round, so it consists of the new vertex and vertices of the corresponding set $F'$; hence $W$ remains admissible. There are countably many rounds, each adding countably many vertices. Given a countable admissible coloured graph with vertices $g_0,g_1,\dots$, we embed it vertex by vertex: the images of $g_0,\dots,g_{i-1}$ are present after some round, and in the next round a vertex was added with the colour of $g_i$ whose neighbours among these images are exactly the images of the neighbours of $g_i$ among $g_0,\dots,g_{i-1}$.
 
-The general fact applies to $J(Z)$ with $Z_0=Z$ and the complete graphs of the second part as the sets $Q_\gamma$, condition ($*$) holding because $W$ is admissible. So $J(Z)$ satisfies (R1)--(R3), its cliques are the complete graphs of the second part, and $\Ep(J(Z))=Z$. A clique added for the distribution $d$ reads a record if and only if $d$ encodes it, so $\Rec(J(Z))\subseteq\Rec(Z)$; conversely, every record of $Z$ is encoded by a usable distribution. Hence $\Rec(J(Z))=\Rec(Z)$ is compatible, and $J(Z)\in\cK(\cC_D)$ by \Cref{lem:rules}.
+\Cref{lem:cliques} applies to $J(Z)$ with $Z_0=Z$ and the complete graphs of the second part as the sets $Q_\gamma$, condition (iv) holding because $W$ is admissible. So $J(Z)$ satisfies (R1)--(R3), its cliques are the complete graphs of the second part, and $\Ep(J(Z))=Z$. A clique added for the distribution $d$ reads a record if and only if $d$ encodes it, so $\Rec(J(Z))\subseteq\Rec(Z)$; conversely, every record of $Z$ is encoded by a usable distribution. Hence $\Rec(J(Z))=\Rec(Z)$ is compatible, and $J(Z)\in\cK(\cC_D)$ by \Cref{lem:rules}.
 
 Now let $G\in\cK(\cC_D)$ and let $\eta\colon\Ep(G)\to Z$ be a record-preserving injection. By \Cref{lem:rules}, $G$ satisfies (R1)--(R4); in particular no endpoint lies in a clique. Let $O$ be the set of vertices of $G$ that are neither endpoints nor in cliques; no vertex of $O$ is adjacent to a vertex of a clique. We define a map $e\colon V(G)\to V(J(Z))$ as follows.
-\begin{itemize}
+\begin{itemize}[leftmargin=2em]
 \item On $\Ep(G)$, let $e=\eta$.
 \item Let $Q$ be a clique of $G$. By (R2), the restriction of $d_Q$ to the out-neighbours of $Q$ is a distribution on $\Ep(G)$, and transporting it by $\eta$ gives a distribution $d$ on $Z$. It is usable: if $d$ encodes a record $(\alpha^j,\eta\bar z)$, then $Q$ reads $(\alpha^j,\bar z)$, so $(\alpha^j,\bar z)\in\Rec(G)$ and $(\alpha^j,\eta\bar z)\in\Rec(Z)$. Choose for different cliques of $G$ different cliques $Q'$ of $J(Z)$ added for the corresponding distributions, and map $Q$ bijectively onto $Q'$ so that, for each out-neighbour $z$ of $Q$, the $d_Q(z)$ vertices of $Q$ adjacent to $z$ are mapped to the vertices of $Q'$ adjacent to $\eta(z)$.
 \item Colour each $v\in O$ by $\eta(z)$ if $v$ is adjacent to an endpoint $z$, which is unique by (R3), and by $\bot$ otherwise. The coloured graph $G[O]$ is admissible: a complete graph on $m$ vertices in $G[O]$ would be a clique of $G$, and $m-1$ vertices of colour $\eta(z)$ inducing a complete graph would form, together with $z$, a clique of $G$ containing the endpoint $z$. Let $e$ be a colour-preserving strong embedding of $G[O]$ into $W$.
@@ -583,9 +599,9 @@ The map $e$ is injective, and it preserves edges and non-edges within each part.
 \begin{proof}[Proof of \Cref{thm:B}]
 The set $\cC_D$ of \Cref{lem:rules} is a finite set of finite connected graphs computable from the decision procedure for $D$.
 
-(a) Suppose that $D$ is well founded, and let $Z^*$ be as in \Cref{lem:container}. Let $G\in\cK(\cC_D)$. By \Cref{lem:rules}, $(\Ep(G),\Rec(G))$ is a countable compatible record system, so it has a record-preserving injection into $Z^*$, and by \Cref{lem:J}(b) $G$ has a strong embedding into $J(Z^*)\in\cK(\cC_D)$. Thus $J(Z^*)$ is strongly universal.
+(a) Suppose that $D$ is well founded, and let $Z^*$ be as in \Cref{lem:container}. Let $G\in\cK(\cC_D)$. By \Cref{lem:rules}, $(\Ep(G),\Rec(G))$ is a countable compatible record system, so it has a record-preserving injection into $Z^*$, and by \Cref{lem:J}\,(b) $G$ has a strong embedding into $J(Z^*)\in\cK(\cC_D)$. Thus $J(Z^*)$ is strongly universal.
 
-(b) Suppose that $D$ has a branch. Let $Z_y$ and $t_y$, $y\in2^\omega$, be as in \Cref{lem:obstruction}, and let $G_y=G(Z_y)\in\cK(\cC_D)$ be given by \Cref{lem:J}(a); thus $\Ep(G_y)=Z_y$ and $\Rec(G_y)=\Rec(Z_y)$. Suppose that $U\in\cK(\cC_D)$ is weakly universal, and choose weak embeddings $\varphi_y$ of $G_y$ into $U$. By \Cref{lem:preserve}, each $\varphi_y$ restricts to a record-preserving injection from $Z_y$ into the record system $(\Ep(U),\Rec(U))$, which is compatible by \Cref{lem:rules}. By \Cref{lem:obstruction}, the vertices $\varphi_y(t_y)$, $y\in2^\omega$, are pairwise distinct, so $U$ is uncountable, a contradiction.
+(b) Suppose that $D$ has a branch. Let $Z_y$ and $t_y$, $y\in2^\omega$, be as in \Cref{lem:obstruction}, and let $G_y=G(Z_y)\in\cK(\cC_D)$ be given by \Cref{lem:J}\,(a); thus $\Ep(G_y)=Z_y$ and $\Rec(G_y)=\Rec(Z_y)$. Suppose that $U\in\cK(\cC_D)$ is weakly universal, and choose weak embeddings $\varphi_y$ of $G_y$ into $U$. By \Cref{lem:preserve}, each $\varphi_y$ restricts to a record-preserving injection from $Z_y$ into the record system $(\Ep(U),\Rec(U))$, which is compatible by \Cref{lem:rules}. By \Cref{lem:obstruction}, the vertices $\varphi_y(t_y)$, $y\in2^\omega$, are pairwise distinct, so $U$ is uncountable, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{cor:C}]
@@ -614,7 +630,7 @@ For $F\in\Cinf$, the prefix embeddings of $F$ into $G$, ordered by extension, fo
 
 \begin{definition}\label{def:L}
 Let $\alpha$ be a nonzero countable ordinal and $\cA$ a set of finite $\alpha$-labelled graphs with vertex sets of the form $[n]$. A countable $\alpha$-labelled graph $(G,\lambda)$ is an \emph{$\cA$-lift} of $G$ if all its finite restrictions belong to $\cA$, and $G$ is \emph{$\cA$-liftable} if it has an $\cA$-lift. We consider the following conditions.
-\begin{enumerate}[label=(L\arabic*)]
+\begin{enumerate}[label=\textup{(L\arabic*)},leftmargin=3em]
 \item All restrictions of members of $\cA$ belong to $\cA$; exactly one member of $\cA$ has the empty vertex set; and every finite $\Cf$-free graph is $\cA$-liftable.
 \item For all $A,B_1,B_2\in\cA$ and labelled embeddings $f_1\colon A\to B_1$, $f_2\colon A\to B_2$, there are $C\in\cA$ and labelled embeddings $g_1\colon B_1\to C$, $g_2\colon B_2\to C$ with $g_1\circ f_1=g_2\circ f_2$.
 \item Every countably infinite $\cC$-free graph is $\cA$-liftable.
@@ -642,7 +658,7 @@ Let $\Omega$ be the union of the graphs $\Omega_t$ with the union of their label
 \subsection{Failure trees}
 
 Condition (L3) quantifies over all countably infinite graphs. We now express it by countable trees built from finite data. Let $\alpha$ and $\cA$ satisfy (L1), and fix an injective enumeration $A_0,A_1,\dots$ of the members of $\cA$ (finite if $\cA$ is finite). For a nonzero countable ordinal $\beta$, the \emph{failure tree} $D(\cA,\beta)$ is the levelled tree whose nodes of level $n$ are the pairs $(B,\mu)$ such that
-\begin{itemize}
+\begin{itemize}[leftmargin=2em]
 \item $B=(H_n,\lambda_n)$ is a $\beta$-labelled graph with vertex set $[n]$, and
 \item $\mu$ assigns an ordinal $\mu(e)<\beta$ to every $e<n$ such that $A_e$ has a vertex set $[j]$ with $j\le n$ and underlying graph $H_n[[j]]$; and $\mu(e')<\mu(e)$ whenever both are defined, $A_e$ has vertex set $[j]$, $A_{e'}$ has vertex set $[j']$ with $j<j'$, and $A_e$ is the restriction of $A_{e'}$ to $[j]$.
 \end{itemize}
@@ -674,7 +690,7 @@ Under the convention that \emph{countable} means countably infinite, the questio
 
 \begin{proposition}\label{prop:infinite-countable}
 Let $\cC$ be a finite set of countable graphs.
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=3em]
 \item If some member of $\cC$ has no edges, then $\cK^\infty(\cC)=\varnothing$.
 \item Suppose that every member of $\cC$ is finite and has an edge, and let $\cC'$ be obtained by deleting all isolated vertices from every member of $\cC$. Then $\cK^\infty(\cC)$ has a strongly universal member if and only if $\cK(\cC')$ has one. If every member of $\cC$ is connected, then $\cC'=\cC$, and \Cref{thm:B} holds with $\cK^\infty(\cC_D)$ in place of $\cK(\cC_D)$.
 \item Suppose that every member of $\cC$ has an edge and that $\Cinf\neq\varnothing$. Then $\cK^\infty(\cC)$ has a strongly universal member if and only if there are $\alpha$ and $\cA$ as in \Cref{thm:infinite} satisfying \textup{(L2)}, \textup{(L3)}, and the first two requirements of \textup{(L1)}.
