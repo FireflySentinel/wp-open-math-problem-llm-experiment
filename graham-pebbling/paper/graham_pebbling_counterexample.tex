@@ -5,7 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{url}
+\usepackage[hyphens]{url}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{cite,xcolor}
@@ -38,6 +38,7 @@
 \Crefname{example}{Example}{Examples}
 \Crefname{section}{Section}{Sections}
 \Crefname{figure}{Figure}{Figures}
+\Crefname{observation}{Observation}{Observations}
 
 \numberwithin{equation}{section}
 
@@ -64,12 +65,12 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-A pebbling step on a graph removes two pebbles from a vertex and places one pebble on an adjacent vertex, and the pebbling number $\pi(G)$ of a connected graph $G$ is the least $k$ such that from every distribution of $k$ pebbles a pebble can be moved to any given vertex. Graham's pebbling conjecture, recorded by Chung in 1989, asserts that $\pi(G\cart H)\le\pi(G)\,\pi(H)$ for the Cartesian product of any two connected graphs. We disprove this conjecture by constructing a connected graph $H$ and an integer $D$ such that $\pi(H)=2^D$ and $\pi(K_2\cart H)>2^{D+1}=\pi(K_2)\,\pi(H)$. The graph $H$ consists of levels between two vertices $x$ and $s$ at distance $D$. In $H$, pebbles next to $x$ which lie off the shortest path in use can still replace pebbles of $x$, by a step inside a level. In $K_2\cart H$ we distribute these pebbles over the two copies of $H$, and then every step that is not along a shortest path can be replaced by pebbles of the vertex $(0,x)$.
+A pebbling move on a graph removes two pebbles from a vertex and places one pebble on an adjacent vertex, and the pebbling number $\pi(G)$ of a connected graph $G$ is the least $k$ such that from every distribution of $k$ pebbles a pebble can be moved to any given vertex. Graham's pebbling conjecture, recorded by Chung in 1989, asserts that $\pi(G\cart H)\le\pi(G)\,\pi(H)$ for the Cartesian product of any two connected graphs. We disprove this conjecture by constructing a connected graph $H$ and an integer $D$ such that $\pi(H)=2^D$ and $\pi(K_2\cart H)>2^{D+1}=\pi(K_2)\,\pi(H)$. The graph $H$ consists of levels between two vertices $x$ and $s$ at distance $D$. In $H$, pebbles next to $x$ which do not lie on the chosen shortest path from $x$ to $s$ can still replace pebbles of $x$, by a move inside a level. In $K_2\cart H$ we distribute these pebbles over the two copies of $H$, and then every move that is not along a shortest path can be replaced by pebbles of the vertex $(0,x)$.
 \end{abstract}
 
 \section{Introduction}
 
-Graph pebbling is a game played with pebbles on the vertices of a connected graph $G$. A \emph{pebbling step} removes two pebbles from a vertex and places one pebble on an adjacent vertex. The \emph{pebbling number} $\pi(G)$ is the least integer $k$ such that, for every distribution of $k$ pebbles on the vertices of $G$ and every vertex $v$, a pebble can be moved to $v$ by a sequence of pebbling steps. The game was suggested by Lagarias and Saks in connection with an addition theorem of Lemke and Kleitman, and Chung~\cite{Chu89} proved that the pebbling number of the $n$-dimensional cube $Q_n$ is $2^n$.
+Graph pebbling is a game played with pebbles on the vertices of a connected graph $G$. A \emph{pebbling move} removes two pebbles from a vertex and places one pebble on an adjacent vertex. The \emph{pebbling number} $\pi(G)$ is the least integer $k$ such that, for every distribution of $k$ pebbles on the vertices of $G$ and every vertex $v$, a pebble can be moved to $v$ by a sequence of pebbling moves. The game was suggested by Lagarias and Saks in connection with an addition theorem of Lemke and Kleitman, and Chung~\cite{Chu89} proved that the pebbling number of the $n$-dimensional cube $Q_n$ is $2^n$.
 
 The cube $Q_n$ is the Cartesian product of $n$ copies of $K_2$, and $\pi(K_2)=2$. Here the \emph{Cartesian product} $G\cart H$ of two graphs $G$ and $H$ has vertex set $V(G)\times V(H)$, and $(g,h)$ is adjacent to $(g',h')$ if $g=g'$ and $hh'\in E(H)$, or $h=h'$ and $gg'\in E(G)$. More generally, Chung determined the pebbling numbers of all products of paths and of all products of complete graphs~\cite{Chu89}; in both cases the pebbling number of the product is the product of the pebbling numbers of the factors. The following conjecture of Graham, which appears as Question~3 in~\cite{Chu89}, asserts that one of the two inequalities holds for all graphs.
 
@@ -97,6 +98,8 @@ The graph $H$ is given by explicit formulas in \Cref{sec:graph}; for this graph,
 \begin{question}
 What is the smallest $\beta$ such that $\pi(G\cart H)\le\beta\,\pi(G)\,\pi(H)$ for all connected graphs $G$ and $H$?
 \end{question}
+
+The proof of \Cref{thm:main} has been formalized in Lean~4 with Mathlib; the formalization is available at \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/graham-pebbling/lean}. It proves the negation of \Cref{conj:graham} as stated in the Formal Conjectures project, and the existence of a connected finite graph $H$ with $\pi(K_2\cart H)>\pi(K_2)\,\pi(H)$. It contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 We now describe the graph $H$ and the proof of \Cref{thm:main}. The graph $H$ has two vertices $x$ and $s$ at distance $D$, and every vertex lies on a shortest path from $x$ to $s$. The \emph{level} of a vertex is its distance from $x$. Since $2^D-1$ pebbles on $x$ cannot move a pebble to $s$, we have $\pi(H)\ge2^D$, and one half of the proof shows that $2^D$ pebbles always suffice. The main case is that of the vertex $s$ and a distribution which has all but a small number $M$ of its pebbles on $x$. When pebbles are moved from $x$ to $s$ along a shortest path, a pebble on a vertex of level $j$ of this path replaces $2^j$ pebbles of $x$. The $M$ pebbles outside $x$ have to replace $M$ pebbles of $x$ between them, and only pebbles on shortest paths with a common upper part can be used in this way.
 
@@ -152,9 +155,9 @@ Level~$1$ of $H$ is the union of three sets $P$, $R$ and $Z$ with $|P|=n$, $|R|=
 \label{fig:H}
 \end{figure}
 
-The vertices of $K_2\cart H$ are the pairs $(\varepsilon,v)$ with $\varepsilon\in\{0,1\}$ and $v\in V(H)$. Let $C^*$ be the distribution on $K_2\cart H$ which has $2^{D+1}-2r$ pebbles on $(0,x)$, one pebble on $(0,v)$ for each $v\in P\cup R$, and one pebble on $(1,v)$ for each $v\in R\cup Z$. It has $2^{D+1}$ pebbles, and we show that it cannot move a pebble to $(1,s)$, a vertex at distance $D+1$ from $(0,x)$. The $2r$ pebbles outside $(0,x)$ would have to replace $2r$ pebbles of $(0,x)$. On a shortest path from $(0,x)$, a pebble on $(0,v)$ with $v$ in level~$1$ replaces two pebbles of $(0,x)$, and a pebble on $(1,v)$ replaces four. If the last step is made inside the copy $\{1\}\times H$, then the two pebbles removed by it have come through the path of one triple $(A,I,B)$, and the pebbles of $C^*$ on shortest paths through this triple replace at most $2|A|+6|I|+4|B|\le 2r-2$ pebbles of $(0,x)$. If the last step leads from $(0,s)$ to $(1,s)$, then two triples are involved, only the pebbles in the copy $\{0\}\times H$ can be used, and they replace at most $2|A\cup A'|+2|I\cup I'|\le 2r-2$ pebbles. Hence $C^*$ cannot move a pebble to $(1,s)$ by steps each of which increases the distance from $(0,x)$. In \Cref{sec:product} we show that other steps do not help: the pebble produced by a step which does not increase the distance from $(0,x)$ can be produced from pebbles of $(0,x)$ alone, using no more of them.
+The vertices of $K_2\cart H$ are the pairs $(\varepsilon,v)$ with $\varepsilon\in\{0,1\}$ and $v\in V(H)$. Let $C^*$ be the distribution on $K_2\cart H$ which has $2^{D+1}-2r$ pebbles on $(0,x)$, one pebble on $(0,v)$ for each $v\in P\cup R$, and one pebble on $(1,v)$ for each $v\in R\cup Z$. It has $2^{D+1}$ pebbles, and we show that it cannot move a pebble to $(1,s)$, a vertex at distance $D+1$ from $(0,x)$. The $2r$ pebbles outside $(0,x)$ would have to replace $2r$ pebbles of $(0,x)$. On a shortest path from $(0,x)$, a pebble on $(0,v)$ with $v$ in level~$1$ replaces two pebbles of $(0,x)$, and a pebble on $(1,v)$ replaces four. If the last move is made inside the copy $\{1\}\times H$, then the two pebbles removed by it have come through the path of one triple $(A,I,B)$, and the pebbles of $C^*$ on shortest paths through this triple replace at most $2|A|+6|I|+4|B|\le 2r-2$ pebbles of $(0,x)$. If the last move leads from $(0,s)$ to $(1,s)$, then two triples are involved, only the pebbles in the copy $\{0\}\times H$ can be used, and they replace at most $2|A\cup A'|+2|I\cup I'|\le 2r-2$ pebbles. Hence $C^*$ cannot move a pebble to $(1,s)$ by moves each of which increases the distance from $(0,x)$. In \Cref{sec:product} we show that other moves do not help: the pebble produced by a move which does not increase the distance from $(0,x)$ can be produced from pebbles of $(0,x)$ alone, using no more of them.
 
-In $H$ itself, steps inside a level do help, and this is why $2^D$ pebbles suffice. Suppose that a vertex $q\in R$ carries two pebbles and a vertex $p\in P$ carries one. With two pebbles of $x$ we obtain a second pebble on $p$, then one pebble on the first vertex $w$ of $W_{q,p}$ from each of $p$ and $q$, and then, by a step inside level~$2$, a pebble on any other vertex of level~$2$; see \Cref{fig:three}. A pebble of level~$2$ replaces four pebbles of $x$, so the three pebbles have replaced two pebbles of $x$, and the shortest path in use need not pass through $q$ or $p$. In $K_2\cart H$ the two pebbles of $C^*$ over $q$ lie in different copies of $H$. To make the same steps in the copy $\{1\}\times H$, the pebble on $(0,q)$ has to be moved to $(1,q)$, which takes two pebbles of $(0,x)$, and the pebble on $(0,p)$ has to be made into a pebble on $(1,w)$, which takes six. This is as much as the eight pebbles of $(0,x)$ that a pebble of level~$2$ in $\{1\}\times H$ replaces.
+In $H$ itself, moves inside a level do help, and this is why $2^D$ pebbles suffice. Suppose that a vertex $q\in R$ carries two pebbles and a vertex $p\in P$ carries one. With two pebbles of $x$ we obtain a second pebble on $p$, then one pebble on the first vertex $w$ of $W_{q,p}$ from each of $p$ and $q$, and then, by a move inside level~$2$, a pebble on any other vertex of level~$2$; see \Cref{fig:three}. A pebble of level~$2$ replaces four pebbles of $x$, so the three pebbles have replaced two pebbles of $x$, and the shortest path along which the pebbles are moved need not pass through $q$ or $p$. In $K_2\cart H$ the two pebbles of $C^*$ over $q$ lie in different copies of $H$. To make the same moves in the copy $\{1\}\times H$, the pebble on $(0,q)$ has to be moved to $(1,q)$, which takes two pebbles of $(0,x)$, and the pebble on $(0,p)$ has to be made into a pebble on $(1,w)$, which takes six. This is as much as the eight pebbles of $(0,x)$ that a pebble of level~$2$ in $\{1\}\times H$ replaces.
 
 \begin{figure}[ht]
 \centering
@@ -171,17 +174,19 @@ In $H$ itself, steps inside a level do help, and this is why $2^D$ pebbles suffi
  \draw[arr] (p) -- (w);
  \draw[arr] (w) -- (u);
 \end{tikzpicture}
-\caption{Two pebbles on $q\in R$, one pebble on $p\in P$ and two pebbles of $x$ give a pebble on an arbitrary vertex $u$ of level~$2$. Each arrow is a pebbling step, and $w$ is the common neighbour of $q$ and $p$ in level~$2$.}
+\caption{Two pebbles on $q\in R$, one pebble on $p\in P$ and two pebbles of $x$ give a pebble on an arbitrary vertex $u$ of level~$2$. Each arrow is a pebbling move, and $w$ is the common neighbour of $q$ and $p$ in level~$2$.}
 \label{fig:three}
 \end{figure}
 
-The proof that $\pi(H)\le2^D$ is given in \Cref{sec:upper,sec:savings,sec:choice}. Vertices other than $s$ are treated in \Cref{sec:upper}, where we also show that a distribution of $2^D$ pebbles which cannot move a pebble to $s$ has fewer than $2^{L-1}$ pebbles outside $x$, all of them below level $L-1$. For such a distribution we choose a triple of $\cG$ depending on the positions of these pebbles. \Cref{sec:savings} reduces the choice to an inequality between a few parameters of the distribution and of the triple (\Cref{lem:ineq}), and \Cref{sec:choice} chooses the triple. The family $\cG$ contains triples of two kinds: those in which $I$ is a small part of $R$ and $A$ may be almost all of $P$, and those in which $A$ is less than half of $P$ and $I$ may be large. \Cref{sec:prelim} contains the facts on pebbling that we use, and \Cref{sec:graph} the definition of $H$.
+For the upper bound $\pi(H)\le2^D$ we show that a distribution of $2^D$ pebbles which cannot move a pebble to $s$ has fewer than $2^{L-1}$ pebbles outside $x$, all of them below level $L-1$. For such a distribution we choose a triple of $\cG$ depending on the positions of these pebbles, and use the pebbles outside $x$ to replace pebbles of $x$ on the shortest paths through this triple. The family $\cG$ contains triples of two kinds: those in which $I$ is a small part of $R$ and $A$ may be almost all of $P$, and those in which $A$ is less than half of $P$ and $I$ may be large.
+
+The paper is organized as follows. \Cref{sec:prelim} contains the facts on pebbling that we use, and \Cref{sec:graph} the definition of $H$. In \Cref{sec:outline} we state the two bounds on which \Cref{thm:main} rests, \Cref{thm:product,thm:piH}, and deduce \Cref{thm:main} from them. \Cref{thm:product} is proved in \Cref{sec:product}. \Cref{thm:piH} is proved in \Cref{sec:upper,sec:savings,sec:choice}: \Cref{sec:upper} treats the vertices other than $s$ and reduces the case of $s$ to \Cref{prop:roots}, \Cref{sec:savings} reduces the choice of the triple to an inequality between a few parameters of the distribution and of the triple (\Cref{lem:ineq}), and \Cref{sec:choice} chooses the triple.
 
 \section{Preliminaries}\label{sec:prelim}
 
 All graphs are finite and simple. We write $\dist_G(v,w)$ for the distance between two vertices of a connected graph $G$, and $\Z_{\ge0}$ for the set of nonnegative integers. The vertices of $K_2$ are $0$ and $1$.
 
-A \emph{configuration} on a graph $G$ is a function $C\colon V(G)\to\Z_{\ge0}$. We say that $C$ has $C(v)$ pebbles on $v$, and we call $|C|=\sum_{v}C(v)$ the \emph{size} of $C$. For a vertex $v$ we write $\delta_v$ for the configuration which consists of one pebble on $v$. Configurations are added, multiplied by nonnegative integers and compared pointwise. If $v$ and $w$ are adjacent vertices and $C(v)\ge2$, the \emph{pebbling step} from $v$ to $w$ replaces $C$ by $C-2\delta_v+\delta_w$. A configuration $C'$ is \emph{reachable} from $C$ if it is obtained from $C$ by a sequence of pebbling steps, which may be empty. Let $v_1,\dots,v_k$ be vertices of $G$, not necessarily distinct. We say that $C$ \emph{can move pebbles to $v_1,\dots,v_k$} if some configuration $C'\ge\delta_{v_1}+\dots+\delta_{v_k}$ is reachable from $C$. For $k=1$ we say that $C$ can move a pebble to $v_1$, and if $v_1=\dots=v_k=v$ we say that $C$ can move $k$ pebbles to $v$. The pebbling number $\pi(G)$ of a connected graph $G$ is the least integer $k$ such that every configuration of size $k$ on $G$ can move a pebble to every vertex of $G$.
+A \emph{configuration} on a graph $G$ is a function $C\colon V(G)\to\Z_{\ge0}$. We say that $C$ has $C(v)$ pebbles on $v$, and we call $|C|=\sum_{v}C(v)$ the \emph{size} of $C$. For a vertex $v$ we write $\delta_v$ for the configuration which consists of one pebble on $v$. Configurations are added, multiplied by nonnegative integers and compared pointwise. If $v$ and $w$ are adjacent vertices and $C(v)\ge2$, the \emph{pebbling move} from $v$ to $w$ replaces $C$ by $C-2\delta_v+\delta_w$. A configuration $C'$ is \emph{reachable} from $C$ if it is obtained from $C$ by a sequence of pebbling moves, which may be empty. Let $v_1,\dots,v_k$ be vertices of $G$, not necessarily distinct. We say that $C$ \emph{can move pebbles to $v_1,\dots,v_k$} if some configuration $C'\ge\delta_{v_1}+\dots+\delta_{v_k}$ is reachable from $C$. For $k=1$ we say that $C$ can move a pebble to $v_1$, and if $v_1=\dots=v_k=v$ we say that $C$ can move $k$ pebbles to $v$. The pebbling number $\pi(G)$ of a connected graph $G$ is the least integer $k$ such that every configuration of size $k$ on $G$ can move a pebble to every vertex of $G$.
 
 \begin{lemma}\label{lem:super}
 Let $C$, $C^+$ and $C_1,\dots,C_k$ be configurations on a graph $G$.
@@ -193,7 +198,7 @@ Let $C$, $C^+$ and $C_1,\dots,C_k$ be configurations on a graph $G$.
 \end{lemma}
 
 \begin{proof}
-For (i), the sequence of pebbling steps which leads from $C$ to $C'$ can be performed starting from $C^+$. For (ii), we apply (i) $k$ times: starting from $C_1+\dots+C_k$, we perform for $i=1,\dots,k$ in turn the steps by which $C_i$ moves pebbles to $v_{i,1},\dots,v_{i,k_i}$; the pebbles obtained for smaller indices are not touched. Part (iii) follows from (i).
+For (i), the sequence of pebbling moves which leads from $C$ to $C'$ can be performed starting from $C^+$. For (ii), we apply (i) $k$ times: starting from $C_1+\dots+C_k$, we perform for $i=1,\dots,k$ in turn the moves by which $C_i$ moves pebbles to $v_{i,1},\dots,v_{i,k_i}$; the pebbles obtained for smaller indices are not touched. Part (iii) follows from (i).
 \end{proof}
 
 \begin{lemma}\label{lem:path}
@@ -205,7 +210,7 @@ pebbles to $v_j$.
 \end{lemma}
 
 \begin{proof}
-We use induction on $j$. For $j=0$ there is nothing to prove. Let $j\ge1$ and put $\Sigma=\sum_{i=0}^{j}2^{i}C(v_i)$. We perform $\lfloor C(v_0)/2\rfloor$ pebbling steps from $v_0$ to $v_1$ and obtain a configuration $C_1$ with $C_1(v_1)=C(v_1)+\lfloor C(v_0)/2\rfloor$ and $C_1(v_i)=C(v_i)$ for $i\ge2$. Then $\sum_{i=1}^{j}2^{i-1}C_1(v_i)=\lfloor\Sigma/2\rfloor$, because $\sum_{i\ge1}2^iC(v_i)$ is even. By induction, applied to the path $v_1\dots v_j$, the configuration $C_1$ can move $\lfloor\lfloor\Sigma/2\rfloor/2^{j-1}\rfloor=\lfloor\Sigma/2^{j}\rfloor$ pebbles to $v_j$.
+We use induction on $j$. For $j=0$ there is nothing to prove. Let $j\ge1$ and put $\Sigma=\sum_{i=0}^{j}2^{i}C(v_i)$. We perform $\lfloor C(v_0)/2\rfloor$ pebbling moves from $v_0$ to $v_1$ and obtain a configuration $C_1$ with $C_1(v_1)=C(v_1)+\lfloor C(v_0)/2\rfloor$ and $C_1(v_i)=C(v_i)$ for $i\ge2$. Then $\sum_{i=1}^{j}2^{i-1}C_1(v_i)=\lfloor\Sigma/2\rfloor$, because $\sum_{i\ge1}2^iC(v_i)$ is even. By induction, applied to the path $v_1\dots v_j$, the configuration $C_1$ can move $\lfloor\lfloor\Sigma/2\rfloor/2^{j-1}\rfloor=\lfloor\Sigma/2^{j}\rfloor$ pebbles to $v_j$.
 \end{proof}
 
 \begin{lemma}\label{lem:weight}
@@ -213,7 +218,7 @@ Let $a$ and $w$ be vertices of a connected graph $G$ and let $d=\dist_G(a,w)$. T
 \end{lemma}
 
 \begin{proof}
-A pebbling step from $v$ to $v'$ does not increase the number $\sum_{u}C(u)\,2^{-\dist_G(u,w)}$, because $\dist_G(v',w)\ge\dist_G(v,w)-1$. This number is at least $1$ for every configuration with a pebble on $w$, and it is $(2^d-1)2^{-d}<1$ for $(2^d-1)\delta_a$.
+A pebbling move from $v$ to $v'$ does not increase the number $\sum_{u}C(u)\,2^{-\dist_G(u,w)}$, because $\dist_G(v',w)\ge\dist_G(v,w)-1$. This number is at least $1$ for every configuration with a pebble on $w$, and it is $(2^d-1)2^{-d}<1$ for $(2^d-1)\delta_a$.
 \end{proof}
 
 In \Cref{sec:product} we shall need a record of the way in which a pebble has been produced. Let $C$ be a configuration on $G$ and let $a$ be a vertex. A \emph{derivation tree} for $a$ with respect to $C$ is a finite rooted tree $\cT$ together with a map $\loc$ from the nodes of $\cT$ to $V(G)$ such that
@@ -222,16 +227,16 @@ In \Cref{sec:product} we shall need a record of the way in which a pebble has be
 \item every node $\nu$ which is not a leaf has exactly two children $\nu',\nu''$, and $\loc(\nu')=\loc(\nu'')$ is a neighbour of $\loc(\nu)$;
 \item for every vertex $v$, the number of leaves $\lambda$ of $\cT$ with $\loc(\lambda)=v$ is at most $C(v)$.
 \end{enumerate}
-A leaf $\lambda$ stands for a pebble of $C$ on $\loc(\lambda)$, and by (D3) different leaves stand for different pebbles. A node $\nu$ which is not a leaf stands for a pebbling step to $\loc(\nu)$ from the vertex at which its two children are located.
+A leaf $\lambda$ stands for a pebble of $C$ on $\loc(\lambda)$, and by (D3) different leaves stand for different pebbles. A node $\nu$ which is not a leaf stands for a pebbling move to $\loc(\nu)$ from the vertex at which its two children are located.
 
 \begin{lemma}\label{lem:tree}
 A configuration $C$ on $G$ can move a pebble to a vertex $a$ if and only if there is a derivation tree for $a$ with respect to $C$.
 \end{lemma}
 
 \begin{proof}
-Suppose that there is a derivation tree $\cT$ for $a$ with respect to $C$; we show by induction on the number of nodes that $C$ can move a pebble to $a$. If the root is a leaf, then $C(a)\ge1$. Otherwise let $\nu',\nu''$ be the children of the root, located at a neighbour $v$ of $a$. The subtrees of $\cT$ rooted at $\nu'$ and $\nu''$ are derivation trees for $v$ with respect to configurations $C'$ and $C''$ with $C'+C''\le C$, where $C'(u)$ and $C''(u)$ are the numbers of leaves of the two subtrees located at $u$. By induction and by \Cref{lem:super}, $C$ can move two pebbles to $v$, and one pebbling step from $v$ to $a$ gives a pebble on $a$.
+Suppose that there is a derivation tree $\cT$ for $a$ with respect to $C$; we show by induction on the number of nodes that $C$ can move a pebble to $a$. If the root is a leaf, then $C(a)\ge1$. Otherwise let $\nu',\nu''$ be the children of the root, located at a neighbour $v$ of $a$. The subtrees of $\cT$ rooted at $\nu'$ and $\nu''$ are derivation trees for $v$ with respect to configurations $C'$ and $C''$ with $C'+C''\le C$, where $C'(u)$ and $C''(u)$ are the numbers of leaves of the two subtrees located at $u$. By induction and by \Cref{lem:super}, $C$ can move two pebbles to $v$, and one pebbling move from $v$ to $a$ gives a pebble on $a$.
 
-Conversely, suppose that a configuration with a pebble on $a$ is reached from $C$ by $T$ pebbling steps; we use induction on $T$. If $T=0$, then the tree with a single node located at $a$ is a derivation tree. Let $T\ge1$, let the first step lead from $v$ to $w$, and let $C_1=C-2\delta_v+\delta_w$. By induction there is a derivation tree $\cT_1$ for $a$ with respect to $C_1$. If at most $C(w)$ leaves of $\cT_1$ are located at $w$, then $\cT_1$ is a derivation tree with respect to $C$. Otherwise exactly $C(w)+1$ leaves of $\cT_1$ are located at $w$. We attach two children, both located at $v$, to one of these leaves. The new tree has at most $C_1(v)+2=C(v)$ leaves located at $v$ and $C(w)$ leaves located at $w$, so it is a derivation tree for $a$ with respect to $C$.
+Conversely, suppose that a configuration with a pebble on $a$ is reached from $C$ by $T$ pebbling moves; we use induction on $T$. If $T=0$, then the tree with a single node located at $a$ is a derivation tree. Let $T\ge1$, let the first move lead from $v$ to $w$, and let $C_1=C-2\delta_v+\delta_w$. By induction there is a derivation tree $\cT_1$ for $a$ with respect to $C_1$. If at most $C(w)$ leaves of $\cT_1$ are located at $w$, then $\cT_1$ is a derivation tree with respect to $C$. Otherwise exactly $C(w)+1$ leaves of $\cT_1$ are located at $w$. We attach two children, both located at $v$, to one of these leaves. The new tree has at most $C_1(v)+2=C(v)$ leaves located at $v$ and $C(w)$ leaves located at $w$, so it is a derivation tree for $a$ with respect to $C$.
 \end{proof}
 
 \section{The graph $H$}\label{sec:graph}
@@ -322,6 +327,24 @@ The number $N=|V(H)|$ of vertices of $H$ satisfies
 We have $|\cG|\le2^{|P|+|R|+|Z|}\le2^{3n}$, and therefore $N\le2+3n+L(2n+ny)+D\,2^{3n}<2^{4n}$. Hence $3N^2<2^{8n+2}\le2^{L-1}$.
 \end{proof}
 
+\section{Structure of the proof}\label{sec:outline}
+
+From now on, $H$ is the graph defined in \Cref{sec:graph}. It is finite, and it is connected by \Cref{lem:levels}. \Cref{thm:main} follows from the next two theorems.
+
+\begin{theorem}\label{thm:product}
+$\pi(K_2\cart H)\ge2^{D+1}+1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:piH}
+The pebbling number of $H$ is $\pi(H)=2^{D}$.
+\end{theorem}
+
+\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{thm:product,thm:piH}]
+By \Cref{thm:piH} we have $\pi(H)=2^{D}$, and by \Cref{thm:product} we have $\pi(K_2\cart H)\ge2^{D+1}+1$. Since $\pi(K_2)=2$, this is greater than $\pi(K_2)\,\pi(H)=2^{D+1}$.
+\end{proof}
+
+\Cref{thm:product} is proved in \Cref{sec:product}, where we exhibit a configuration of $2^{D+1}$ pebbles on $K_2\cart H$ which cannot move a pebble to $(1,s)$. In \Cref{thm:piH}, the lower bound $\pi(H)\ge2^{D}$ holds because $\dist_H(x,s)=D$; the upper bound is proved in \Cref{sec:upper,sec:savings,sec:choice}.
+
 \section{A configuration on $K_2\cart H$}\label{sec:product}
 
 The vertices of $K_2\cart H$ are the pairs $(\varepsilon,v)$ with $\varepsilon\in\{0,1\}$ and $v\in V(H)$. We put $\eta(\varepsilon,v)=\varepsilon+\ell(v)$. By \Cref{lem:levels}, $\eta(a)$ is the distance of the vertex $a$ from $(0,x)$, and $\eta(1,s)=D+1$. Let
@@ -330,9 +353,11 @@ The vertices of $K_2\cart H$ are the pairs $(\varepsilon,v)$ with $\varepsilon\i
 \]
 Since $|C^*_1|=(n+y)+(y+z)=2r$, the configuration $C^*$ has size $2Q=2^{D+1}$.
 
-\begin{theorem}\label{thm:product}
-The configuration $C^*$ cannot move a pebble to the vertex $(1,s)$. Consequently, $\pi(K_2\cart H)\ge2^{D+1}+1$.
-\end{theorem}
+\begin{proposition}\label{prop:product}
+The configuration $C^*$ cannot move a pebble to the vertex $(1,s)$.
+\end{proposition}
+
+Since $|C^*|=2^{D+1}$, \Cref{prop:product} implies \Cref{thm:product}.
 
 The proof uses the derivation trees of \Cref{sec:prelim}. Adjacent vertices $a,a'$ of $K_2\cart H$ satisfy $|\eta(a)-\eta(a')|\le1$. A path $a_0a_1\dots a_k$ in $K_2\cart H$ is \emph{ascending} if $\eta(a_i)=\eta(a_0)+i$ for $0\le i\le k$. A derivation tree is \emph{ascending} if every node $\nu$ which is not a leaf satisfies $\eta(\loc(\nu'))=\eta(\loc(\nu))-1$ for its children $\nu'$. The \emph{cost} of a node $\nu$ is $2^{\eta(\loc(\nu))}$.
 
@@ -389,25 +414,21 @@ Suppose first that $a_1=(1,g^{D-1})$ for some $g=(A,I,B)\in\cG$. From the locati
 The only other neighbour of $(1,s)$ is $a_1=(0,s)$. In this case all nodes of the two subtrees rooted at the children of the root are located in $\{0\}\times V(H)$, by \Cref{lem:ascending}(iii). Neither of the two children is a leaf, because $C^*$ has no pebble on $(0,s)$. So the children of these two nodes are located at vertices $(0,g_1^{D-1})$ and $(0,g_2^{D-1})$ with $g_i=(A_i,I_i,B_i)\in\cG$. As in the first case, every leaf which is not located at $(0,x)$ is located at a vertex $(0,v')$ with $v'\in(A_1\cup I_1)\cup(A_2\cup I_2)$, and has cost $2$. By \Cref{lem:pairs} the total cost of these leaves is at most $2|A_1\cup A_2|+2|I_1\cup I_2|\le2(r-1)$.
 \end{proof}
 
-\begin{proof}[Proof of \Cref{thm:product}]
-If $C^*$ could move a pebble to $(1,s)$, then by \Cref{lem:tree} there would be a derivation tree for $(1,s)$ with respect to $C^*$, and by \Cref{lem:asctree} an ascending one, contrary to \Cref{lem:noasc}. Since $|C^*|=2^{D+1}$, it follows that $\pi(K_2\cart H)>2^{D+1}$.
+\begin{proof}[Proof of \Cref{prop:product}]
+If $C^*$ could move a pebble to $(1,s)$, then by \Cref{lem:tree} there would be a derivation tree for $(1,s)$ with respect to $C^*$, and by \Cref{lem:asctree} an ascending one, contrary to \Cref{lem:noasc}.
 \end{proof}
 
 \section{The pebbling number of $H$}\label{sec:upper}
 
-\begin{theorem}\label{thm:piH}
-The pebbling number of $H$ is $\pi(H)=2^{D}$.
-\end{theorem}
+In this section we prove \Cref{thm:piH}. Since $\dist_H(x,s)=D$, \Cref{lem:weight} gives $\pi(H)\ge2^{D}$. For the upper bound we have to show that every configuration of size $Q=2^D$ on $H$ can move a pebble to every vertex $a$. This is done in \Cref{lem:interior} for $a\notin\{x,s\}$, in \Cref{lem:rootx} for $a=x$, and in \Cref{prop:roots} for $a=s$; the proof of \Cref{prop:roots} occupies \Cref{sec:savings,sec:choice}.
 
-Since $\dist_H(x,s)=D$, \Cref{lem:weight} gives $\pi(H)\ge2^{D}$. For the upper bound we have to show that every configuration of size $Q=2^D$ on $H$ can move a pebble to every vertex $a$. This is done in \Cref{lem:interior} for $a\notin\{x,s\}$, in \Cref{lem:rootx} for $a=x$, and in \Cref{prop:roots} for $a=s$; the proof of \Cref{prop:roots} occupies \Cref{sec:savings,sec:choice}.
-
-Let $C$ be a configuration on $H$ and let $\Pi=v_0v_1\dots v_D$ be a monotone path from $x$ to $s$, so that $\ell(v_j)=j$. We shall move pebbles of $C$ onto $\Pi$ by the following pebbling steps, which are made for every vertex $v$ outside $\Pi$.
+Let $C$ be a configuration on $H$ and let $\Pi=v_0v_1\dots v_D$ be a monotone path from $x$ to $s$, so that $\ell(v_j)=j$. We shall move pebbles of $C$ onto $\Pi$ by the following pebbling moves, which are made for every vertex $v$ outside $\Pi$.
 \begin{enumerate}[label=\textup{(M\arabic*)}]
-\item If $2\le\ell(v)\le D-1$ and $j=\ell(v)$, make $\lfloor C(v)/2\rfloor$ steps from $v$ to $v_j$.
-\item If $\ell(v)=1$, choose a neighbour $v'$ of $v$ in level $2$, make $2\lfloor C(v)/4\rfloor$ steps from $v$ to $v'$ and then, if $v'\ne v_2$, make $\lfloor C(v)/4\rfloor$ steps from $v'$ to $v_2$.
-\item If $\ell(v)=1$, make $\lfloor C(v)/2\rfloor$ steps from $v$ to $x$.
+\item If $2\le\ell(v)\le D-1$ and $j=\ell(v)$, make $\lfloor C(v)/2\rfloor$ moves from $v$ to $v_j$.
+\item If $\ell(v)=1$, choose a neighbour $v'$ of $v$ in level $2$, make $2\lfloor C(v)/4\rfloor$ moves from $v$ to $v'$ and then, if $v'\ne v_2$, make $\lfloor C(v)/4\rfloor$ moves from $v'$ to $v_2$.
+\item If $\ell(v)=1$, make $\lfloor C(v)/2\rfloor$ moves from $v$ to $x$.
 \end{enumerate}
-We always use (M1) together with one of (M2) and (M3). The steps in (M1) are possible by (E8), and every vertex of level $1$ has a neighbour in level $2$ by (E3). We say that a pebble of $C$ is \emph{used} if it lies on $\Pi$ or is removed by one of these steps. At most three pebbles on each vertex outside $\Pi$ are not used, so more than $|C|-3N$ pebbles of $C$ are used. Every pebble placed on $\Pi$ by (M1) or (M3) comes from two used pebbles, and every pebble placed on $v_2$ by (M2) comes from at most four.
+We always use (M1) together with one of (M2) and (M3). The moves in (M1) are possible by (E8), and every vertex of level $1$ has a neighbour in level $2$ by (E3). We say that a pebble of $C$ is \emph{used} if it lies on $\Pi$ or is removed by one of these moves. At most three pebbles on each vertex outside $\Pi$ are not used, so more than $|C|-3N$ pebbles of $C$ are used. Every pebble placed on $\Pi$ by (M1) or (M3) comes from two used pebbles, and every pebble placed on $v_2$ by (M2) comes from at most four.
 
 \begin{lemma}\label{lem:interior}
 Let $a$ be a vertex of $H$ with $1\le\ell(a)\le D-1$. Then every configuration of size $Q$ on $H$ can move a pebble to $a$.
@@ -490,10 +511,15 @@ To prove \Cref{prop:roots} we have to find a triple $g\in\cG$ and configurations
 \begin{equation}\label{eq:balance}
  \sum_{i=1}^{k}\sigma_i-|C'|=\sum_{i=1}^{k}\big(\sigma_i-|S_i|\big)-\Big|C'-\sum_{i=1}^{k}S_i\Big| .
 \end{equation}
-The next two lemmas list the configurations $S_i$ that we use. We write $u_*^{j}=u_{\ps}^{j}$. For every $g\in\cG$ the vertices $\ps$ and $u_*^{j}$ belong to $V_g$. By (E2) every vertex of $P\cup Z$ is equal or adjacent to $\ps$, and by (E8) every vertex of level $j$ with $2\le j\le L-1$ is equal or adjacent to $u_*^{j}$. Hence, for every $g\in\cG$:
-\begin{equation}\label{eq:star}
-\parbox{0.86\textwidth}{if $S+\rho\,\delta_x$ can move two pebbles to a vertex of $P\cup Z$, or to a vertex of level $j$ with $2\le j\le L-1$, then $S$ saves $2-\rho$, respectively $2^{j}-\rho$, with respect to $g$.}
-\end{equation}
+The next two lemmas list the configurations $S_i$ that we use. We write $u_*^{j}=u_{\ps}^{j}$, and we shall often use the following observation.
+
+\begin{observation}\label{obs:star}
+Let $g\in\cG$, let $S$ be a configuration on $H$, and let $\rho\ge0$ be an integer. If $S+\rho\,\delta_x$ can move two pebbles to a vertex of $P\cup Z$, then $S$ saves $2-\rho$ with respect to $g$. If $S+\rho\,\delta_x$ can move two pebbles to a vertex of level $j$, where $2\le j\le L-1$, then $S$ saves $2^{j}-\rho$ with respect to $g$.
+\end{observation}
+
+\begin{proof}
+The vertices $\ps$ and $u_*^{j}$ belong to $V_g$ by \Cref{lem:levels}(iii), because $\ps\in A$ for every $(A,I,B)\in\cG$; their levels are $1$ and $j$. By (E2) every vertex of $P\cup Z$ is equal or adjacent to $\ps$, and by (E8) every vertex of level $j$ with $2\le j\le L-1$ is equal or adjacent to $u_*^{j}$. So two pebbles on such a vertex give a pebble on $\ps$, respectively on $u_*^{j}$, by at most one further pebbling move, and the observation follows from \Cref{lem:super}.
+\end{proof}
 
 \begin{lemma}\label{lem:pieces}
 The following holds with respect to every $g\in\cG$.
@@ -508,19 +534,19 @@ The following holds with respect to every $g\in\cG$.
 \end{lemma}
 
 \begin{proof}
-We use \eqref{eq:star} throughout.
+We use \Cref{obs:star} throughout.
 
 (i) Let $j_1\le j_2$ be the levels of $a$ and $a'$, and let $v_1$ be a neighbour in level $1$ of the first vertex of the path. The path from $x$ to $v_1$ and then along $U_v$ or $W_{q,p}$ to $a'$ has length $j_2$ and contains $a$ at distance $j_1$ from $x$. By \Cref{lem:path}, the configuration $\delta_a+\delta_{a'}+(2^{j_2}-2^{j_1})\,\delta_x$ can move $\lfloor(2^{j_2}-2^{j_1}+2^{j_1}+2^{j_2})/2^{j_2}\rfloor=2$ pebbles to $a'$. So $\delta_a+\delta_{a'}$ saves $2^{j_2}-(2^{j_2}-2^{j_1})=2^{j_1}\ge4$.
 
-(ii) This is \eqref{eq:star} with $\rho=0$.
+(ii) This is \Cref{obs:star} with $\rho=0$.
 
-(iii) Two steps from $q$ to $w_{q,\ps}^{2}$ show that $4\delta_q$ can move two pebbles to a vertex of level $2$, so it saves $4$. One step from $x$ to $q$ leads from $3\delta_q+2\delta_x$ to $4\delta_q$, so $3\delta_q$ saves $4-2=2$.
+(iii) Two moves from $q$ to $w_{q,\ps}^{2}$ show that $4\delta_q$ can move two pebbles to a vertex of level $2$, so it saves $4$. One move from $x$ to $q$ leads from $3\delta_q+2\delta_x$ to $4\delta_q$, so $3\delta_q$ saves $4-2=2$.
 
 (iv) Let $j$ be the level of $a$. By \Cref{lem:path}, applied to the path from $x$ to $v$ and along $U_v$ to $a$, the configuration $\delta_v+\delta_a+(2^{j}-2)\,\delta_x$ can move $\lfloor(2^{j}-2+2+2^{j})/2^{j}\rfloor=2$ pebbles to $a$. So $\delta_v+\delta_a$ saves $2$.
 
 (v) Let $j$ be the level of $a$. By \Cref{lem:path}, applied to the path from $x$ to $q$ and along $W_{q,p}$ to $a$, the configurations $\delta_q+\delta_a+(2^{j}-2)\,\delta_x$ and $2\delta_q+\delta_a+(2^{j}-4)\,\delta_x$ can move two pebbles to $a$.
 
-(vi) From $2\delta_q+\delta_p+2\delta_x$, a step from $x$ to $p$, a step from $p$ to $w_{q,p}^{2}$ and a step from $q$ to $w_{q,p}^{2}$ give two pebbles on $w_{q,p}^{2}$. So $2\delta_q+\delta_p$ saves $4-2=2$.
+(vi) From $2\delta_q+\delta_p+2\delta_x$, a move from $x$ to $p$, a move from $p$ to $w_{q,p}^{2}$ and a move from $q$ to $w_{q,p}^{2}$ give two pebbles on $w_{q,p}^{2}$. So $2\delta_q+\delta_p$ saves $4-2=2$.
 \end{proof}
 
 \begin{lemma}\label{lem:gpieces}
@@ -533,7 +559,7 @@ Let $g=(A,I,B)\in\cG$. The following holds with respect to $g$.
 \end{lemma}
 
 \begin{proof}
-In (i) and (ii) the vertex belongs to $V_g$ by \Cref{lem:levels}(iii), and we take $\rho=0$. For (iii), one step from $q$ to $w_{q,\ps}^{2}$ gives a pebble on a vertex of $V_g$ of level $2$.
+In (i) and (ii) the vertex belongs to $V_g$ by \Cref{lem:levels}(iii), and we take $\rho=0$. For (iii), one move from $q$ to $w_{q,\ps}^{2}$ gives a pebble on a vertex of $V_g$ of level $2$.
 \end{proof}
 
 \subsection{Reduction}
@@ -649,7 +675,7 @@ which is nonnegative by \eqref{eq:ineq}.
 
 We keep the notation of \Cref{sec:savings} and complete the proof of \Cref{prop:reduced} by choosing the sets $A$ and $I$ and the map $\varphi$ in \Cref{lem:ineq}. The case not covered by \Cref{lem:firstcase} splits into two: in \Cref{lem:manyP} many vertices of $P$ carry pebbles and we use triples with \textup{(G1)}, and in \Cref{lem:fewP} we use triples with \textup{(G2)}.
 
-\subsection{A choice of rows}
+\subsection{A choice of the set $I$}
 For $I\subseteq J$ let
 \[
  T(I)=\sum_{q\in I}k_q,\qquad P_0(I)=\{p\in P_0:(q,p)\in\Km\text{ for some }q\in I\},\qquad\omega_0(I)=|P_0(I)|,
@@ -809,23 +835,10 @@ where we used $b=y-m$, $K=E+l$ and $E\ge l$.
 One of \Cref{lem:firstcase,lem:manyP,lem:fewP} applies to every configuration $C''$.
 \end{proof}
 
-\subsection{Proof of the main theorem}
-With \Cref{prop:reduced}, the proofs of \Cref{prop:roots} and of \Cref{thm:piH} are complete.
-
-\mainThm*
-
-\begin{proof}
-Let $H$ be the graph defined in \Cref{sec:graph}. It is connected by \Cref{lem:levels}, and $\pi(H)=2^{D}$ by \Cref{thm:piH}. By \Cref{thm:product}, $\pi(K_2\cart H)\ge2^{D+1}+1$. Since $\pi(K_2)=2$, this is greater than $\pi(K_2)\,\pi(H)=2^{D+1}$.
-\end{proof}
-
-\section{Lean formalization}\label{sec:lean}
-
-The main result has been formalized in Lean~4 with Mathlib. The development is available at
-\url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/graham-pebbling/lean}.
-The file \texttt{Challenge.lean} states the negation of Graham's conjecture as stated in the Formal Conjectures project (\path{PebblingNumberConjecture.not_pebbling_number_conjecture}) and the existence of a connected finite graph $H$ with $\pi(K_2\,\square\,H)>\pi(K_2)\,\pi(H)$ (\path{PebblingNumberConjecture.exists_counterexample_K2}), and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+This completes the proofs of \Cref{prop:roots} and of \Cref{thm:piH}, and hence of \Cref{thm:main}.
 
 \subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Fable~5.2. The author takes full responsibility for the content.
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
