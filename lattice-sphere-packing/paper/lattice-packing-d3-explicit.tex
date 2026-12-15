@@ -10,6 +10,7 @@
 \usepackage{cite}
 \usepackage{tikz}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
+\urlstyle{same}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{thm-restate}
 \widowpenalty=10000
@@ -90,8 +91,6 @@ where
 
 In particular $\Xi(H)$ may be replaced by $1$ for large $H$, since the negative term dominates the remaining corrections. For each $\varepsilon>0$ the bound exceeds $2^{-d}d^{3-\varepsilon}$ in all sufficiently large dimensions.
 
-The lattice bound in \Cref{thm:main} is formalized in Lean as \href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/blob/f3703e1a2297969b72e8f1d9490e8ef38e5d12d1/lattice-sphere-packing/lean/SpherePack/MainX.lean#L25}{\texttt{SpherePack.X.main\_explicit}}.
-
 There is a difficulty in making use of a large group of symmetries. Each orbit imposes just one condition on an invariant ellipsoid, but requiring invariance can greatly reduce the number of ellipsoids available. Consider, for example, an abelian group $G$ of odd order $M$ acting by translations on the coordinates of $\R^G$. The matrix of an invariant quadratic form has entries $a_{x-y}$ with $a_z=a_{-z}$. Hence there are only $(M+1)/2$ independent entries, compared with $M(M+1)/2$ for an arbitrary form.
 
 Now adjoin a space of dimension $m$ on which $G$ acts trivially. Already the forms on this space give $m(m+1)/2$ parameters. There is a price for this increase. Every lattice vector in the new space is fixed by $G$, and even one short vector there can prevent a deformation in many of the new directions. In an orthogonal sum of two unimodular lattices the problem is particularly apparent. If both summands have dimension $m$, a ball of volume one in dimension $2m$ cuts out a ball of volume
@@ -124,7 +123,7 @@ To prove \Cref{thm:main} we construct a lattice satisfying \eqref{eq:criterion} 
 \[
        \log(d/M)+2\log(d/m)+O(1).
 \]
-The choice of the factors in \Cref{sec:mult} makes the first term negligible. The second term determines the constant in \Cref{thm:main}, which we compute in \Cref{sec:density}.
+The choice of the factors in \Cref{sec:mult} makes the first term negligible. The second term determines the constant in \Cref{thm:main}, which we compute in \Cref{sec:density}. The public repository \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/lattice-sphere-packing} contains a Lean formalization of the proof and the latest version of this manuscript.
 
 \section{Lattice sections and averaging}\label{sec:average}
 
