@@ -5,431 +5,396 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{cite}
+\usepackage{thmtools,thm-restate}
+\usepackage[hidelinks,pdfauthor={Qiyuan (Alex) Gu},
+  pdftitle={A counterexample to Lander's conjecture on abelian difference sets}]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage{enumitem}
-\usepackage{booktabs}
-\usepackage{thm-restate}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{question}[theorem]{Question}
 
-\theoremstyle{plain}
-
-\Crefname{theorem}{Theorem}{Theorems}
-\Crefname{lemma}{Lemma}{Lemmas}
-\Crefname{proposition}{Proposition}{Propositions}
-\Crefname{corollary}{Corollary}{Corollaries}
-\Crefname{conjecture}{Conjecture}{Conjectures}
-\Crefname{definition}{Definition}{Definitions}
-\Crefname{remark}{Remark}{Remarks}
+\declaretheorem[numberwithin=section]{theorem}
+\declaretheorem[sibling=theorem]{lemma,proposition,corollary,conjecture}
+\declaretheorem[sibling=theorem,style=remark]{question,remark,example}
 \Crefname{question}{Question}{Questions}
-\Crefname{section}{Section}{Sections}
-\Crefname{table}{Table}{Tables}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{example}{Example}{Examples}
 
-\numberwithin{equation}{section}
-
-\newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
-\newcommand{\C}{\mathbb C}
-\newcommand{\I}{\mathcal I}
-\newcommand{\xor}{\oplus}
-\newcommand{\cs}[2]{[#1,#2]}
-\newcommand{\pul}[3]{\delta^{#1}_{#2,#3}}
+\newcommand{\Z}{\mathbb Z}
 
-\title{A Hadamard difference set in $C_9\times C_8^3\times C_2^5$:\\ a counterexample to Lander's conjecture}
-\author{Alex Gu\thanks{%
-University of Chicago,
-Chicago, IL, USA.
-Email: \texttt{phoenix1203@uchicago.edu}.}
-}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\grp}[1]{\underline{#1}}
+\newcommand{\pt}[1]{\langle #1\rangle}
+\newcommand{\lift}[1]{[\widetilde{#1}]}
+\newcommand{\At}{\widehat A}
+
+\title{A counterexample to Lander's conjecture\\ on abelian difference sets}
+\author{Qiyuan (Alex) Gu\thanks{University of Chicago, Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
+
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Lander conjectured in 1983 that if an abelian group $G$ of order $v$ contains a difference set of order $n$, and $p$ is a prime dividing both $v$ and $n$, then the Sylow $p$-subgroup of $G$ is not cyclic. We disprove this conjecture by constructing a Hadamard difference set with parameters $(147456,73536,36672)$ in the abelian group $C_9\times C_8^3\times C_2^5$. Its order $n=2^{12}\cdot3^2$ is divisible by $3$, while the Sylow $3$-subgroup $C_9$ is cyclic. This answers a question of Feng, Leung, Schmidt and Smith from 2014, and direct products with groups of order $4$ give infinitely many further counterexamples. The construction decomposes the $\pm1$-valued indicator function of the difference set into the isotypic components for the translation action of an elementary abelian subgroup of order $2^8$, and prescribes each component separately. One family of components rests on the identity $-1+2\xi+2\xi^3=(1+\xi+\xi^3)^2$ for primitive eighth roots of unity $\xi$.
+Lander conjectured in 1983 that whenever a prime $p$ divides both the order of an abelian group and the order of a difference set in it, the Sylow $p$-subgroup is noncyclic. We disprove the conjecture by constructing a $(147456,73536,36672)$ difference set in $C_9\times C_8^3\times C_2^5$. The difference set has order $192^2$ and the Sylow $3$-subgroup is cyclic. More generally, for every $a\geq7$ there is an abelian group $H$ of order $2^{2a}$ such that $C_9\times H$ contains a Hadamard difference set. This answers a question of Feng, Leung, Schmidt and Smith. The construction pairs points of $C_4^3$ by reflection and assigns characters of an elementary abelian subgroup to the pairs.
 \end{abstract}
 
 \section{Introduction}
 
-Difference sets are the group-theoretic counterpart of symmetric designs. Let $G$ be a finite group of order $v$. A $k$-subset $D\subseteq G$ is a \emph{$(v,k,\lambda)$ difference set} if every nonidentity element of $G$ has exactly $\lambda$ representations $d_1d_2^{-1}$ with $d_1,d_2\in D$. Equivalently, the translates $Dg$, $g\in G$, are the blocks of a symmetric $(v,k,\lambda)$ design on the point set $G$, on which $G$ acts regularly. As usual we assume $1<k<v/2$, and the positive integer $n=k-\lambda$ is called the \emph{order} of $D$. If $G$ is abelian, then $D$ is a difference set if and only if $|\chi(D)|^2=n$ for every nontrivial character $\chi$ of $G$, where $\chi(D)=\sum_{d\in D}\chi(d)$. The existence problem thus becomes a problem on algebraic integers of absolute value $\sqrt n$ in cyclotomic fields, and the arithmetic of these numbers is the main source of nonexistence results for abelian difference sets. This approach was developed systematically in Lander's monograph~\cite{Lan83}, where the following conjecture was proposed~\cite[p.~224]{Lan83}.
+Which groups can act regularly on the points of a symmetric design? If we identify the points with the elements of an abelian group $G$ acting regularly, the translates of a single block $D$ give all the blocks. The design condition then says that every nonzero element of $G$ occurs equally often as a difference of two elements of $D$. In this way a question about automorphisms of designs becomes a question about subsets of a group~\cite{Lan83}.
 
-\begin{conjecture}[Lander~\cite{Lan83}]\label{conj:lander}
-Let $G$ be an abelian group of order $v$ containing a difference set of order $n$. If $p$ is a prime dividing both $v$ and $n$, then the Sylow $p$-subgroup of $G$ is not cyclic.
+More precisely, a $k$-element subset $D$ of a group $G$ of order $v$, written additively, is a \emph{$(v,k,\lambda)$ difference set} if
+\[
+  |D\cap(D+g)|=\lambda \qquad\text{for all }g\in G\setminus\{0\}.
+\]
+We consider abelian groups, write $C_m$ for the cyclic group of order $m$, and assume $1<k<v/2$. The \emph{order} of the difference set is $n=k-\lambda$. This parameter has a simple interpretation in terms of the characters of $G$. For every nonprincipal character $\chi$,
+\[
+  \left|\sum_{d\in D}\chi(d)\right|^2
+    = k+\lambda\sum_{g\ne0}\chi(g)=n.
+\]
+Thus the prime divisors of $n$ constrain the character sums of $D$. Lander proposed the following restriction on the group itself.
+
+\begin{conjecture}[Lander~{\cite[p.~224]{Lan83}}]\label{conj:lander}
+If an abelian group of order $v$ contains a difference set of order $n$ and $p$ is a prime dividing both $v$ and $n$, then its Sylow $p$-subgroup is noncyclic.
 \end{conjecture}
 
-Leung, Ma and Schmidt~\cite{LMS04} proved \Cref{conj:lander} when $n$ is a power of a prime $p>3$. Feng, Leung, Schmidt and Smith~\cite{FLSS14} observed that for orders $n$ which are not prime powers there was little reason to believe the conjecture, and that \emph{Hadamard difference sets}, that is, difference sets with parameters
+Leung, Ma and Schmidt~\cite{LMS04} proved \Cref{conj:lander} when $n$ is a power of a prime greater than~$3$. For orders with several prime divisors, Feng, Leung, Schmidt and Smith~\cite{FLSS14} singled out the \emph{Hadamard difference sets} as possible counterexamples. Their parameters are
 \[
-(v,k,\lambda,n)=(4u^2,\;2u^2-u,\;u^2-u,\;u^2)
+ (v,k,\lambda)=(4u^2,\,2u^2-u,\,u^2-u)
 \]
-for a positive integer $u$, are promising candidates for counterexamples. They studied the case $u=2^m3^b$ in groups $C_{3^{2b}}\times H$ with $H$ an abelian $2$-group, proved the necessary condition $2^m>3^b$, and excluded the groups $C_9\times C_8\times C_8$, $C_9\times C_{16}\times C_4$ and $C_9\times C_{16}\times C_2\times C_2$. Together with earlier results this shows that no group $C_9\times H$ with $H$ an abelian $2$-group of order at most $64$ contains a Hadamard difference set, and that \Cref{conj:lander} holds for all Hadamard difference sets of order at most $529$. They asked the following question.
+and their order is $u^2$. For $u=2^m3^b$ with $b\geq1$, Feng, Leung, Schmidt and Smith proved that a cyclic Sylow $3$-subgroup forces $2^m>3^b$~\cite{FLSS14}.
+
+Consider the case $u=3\cdot2^{a-1}$. Here the Sylow $3$-subgroup has order $9$, so \Cref{conj:lander} predicts that it is $C_3^2$. For $a=3$, Feng, Leung, Schmidt and Smith~\cite{FLSS14} ruled out $C_9\times C_8^2$, $C_9\times C_{16}\times C_4$ and $C_9\times C_{16}\times C_2^2$. Together with the earlier nonexistence results discussed there, this excludes a cyclic Sylow $3$-subgroup for $a\leq3$. They asked the following question.
 
 \begin{question}[Feng, Leung, Schmidt and Smith~{\cite[Question~6.8]{FLSS14}}]\label{q:flss}
-Does there exist a Hadamard difference set in any group $C_9\times H$, where $H$ is an abelian group of order $2^{2a}$, $a\ge4$?
+Does $C_9\times H$ contain a Hadamard difference set for some abelian group $H$ of order $2^{2a}$ with $a\geq4$?
 \end{question}
 
-We answer \Cref{q:flss} in the affirmative and thereby disprove \Cref{conj:lander}.
+We give an affirmative answer for $a=7$.
 
-\begin{restatable}{theorem}{mainThm}\label{thm:main}
-The abelian group $C_9\times C_8^3\times C_2^5$ contains a Hadamard difference set with $u=192$, that is, a difference set with parameters
+\begin{restatable}{theorem}{mainTheorem}\label{thm:main}
+There is a $(147456,73536,36672)$ difference set in
 \[
-(v,k,\lambda,n)=(147456,\;73536,\;36672,\;36864).
+ G=C_9\times C_8^3\times C_2^5.
 \]
-In particular, \Cref{conj:lander} is false.
+In particular, Lander's conjecture is false.
 \end{restatable}
 
-Indeed, $v=2^{14}\cdot3^2$ and $n=2^{12}\cdot3^2$ are both divisible by $3$, while the Sylow $3$-subgroup $C_9$ of the group is cyclic. Direct products with groups of order $4$ give infinitely many counterexamples.
+Indeed, this is a Hadamard difference set with $u=192$. Both $|G|=2^{14}\cdot3^2$ and $n=2^{12}\cdot3^2$ are divisible by $3$, whereas the Sylow $3$-subgroup of $G$ is $C_9$. Taking direct products gives the following consequence.
 
-\begin{restatable}{corollary}{familyCor}\label{cor:family}
-Let $c\ge0$ and let $K$ be a direct product of $c$ abelian groups of order $4$. Then $C_9\times C_8^3\times C_2^5\times K$ contains a Hadamard difference set with $u=192\cdot2^c$. Its order $u^2$ is divisible by $3$, and the Sylow $3$-subgroup of the group is $C_9$. In particular, \Cref{q:flss} has an affirmative answer for every $a\ge7$.
+\begin{restatable}{corollary}{familyCorollary}\label{cor:family}
+For any $r,s\geq0$, the group $C_9\times C_8^3\times C_4^r\times C_2^{5+2s}$ contains a Hadamard difference set with $u=192\cdot2^{r+s}$. Thus \Cref{q:flss} has an affirmative answer for every $a\geq7$.
 \end{restatable}
 
-By the results of~\cite{FLSS14} quoted above, no group $C_9\times H$ with $|H|=2^{2a}$ and $a\le3$ contains a Hadamard difference set. This leaves the following question.
+This leaves three values between the nonexistence result and our construction.
 
 \begin{question}
-Let $a\in\{4,5,6\}$. Is there an abelian group $H$ of order $2^{2a}$ such that $C_9\times H$ contains a Hadamard difference set?
+For which $a\in\{4,5,6\}$ does there exist an abelian group $H$ of order $2^{2a}$ such that $C_9\times H$ contains a Hadamard difference set?
 \end{question}
 
-We now describe the construction. Write $G=\Z_9\times H$ with $H=\Z_8^3\times\F_2^5$, and let $A=4\Z_8^3\times\F_2^5$, an elementary abelian subgroup of $H$ of order $2^8$. Instead of $D$ we construct the function $F=2(1-2\cdot\mathbf 1_D)$, which takes the values $\pm2$; for $D$ to be a Hadamard difference set it suffices that the Fourier transform of $F$ has constant modulus $768$. The translations by $A$ decompose the space of functions on $G$ into $256$ isotypic components, one for each character $\mu$ of $A$, and the Fourier transform of a function in the component of $\mu$ vanishes outside the characters $\rho\otimes\chi$ of $G$ with $\chi|_A=\mu$. We prescribe the $256$ components of $F$ separately. Each of them is supported on three or six cosets of $A$, and its Fourier transform has modulus $768$ at the characters $\rho\otimes\chi$ with $\chi|_A=\mu$. Two kinds of components use the third roots of unity in the $\Z_9$-coordinate. The third kind is supported on the three cosets of $A$ containing $(t,g)$, $(t,g+z)$ and $(t,g+3z)$ for suitable $t\in\Z_9$ and $g,z\in H$, and rests on the identity
-\begin{equation}\label{eq:identity}
--1+2\xi+2\xi^3=(1+\xi+\xi^3)^2,\qquad |1+\xi+\xi^3|^2=3,
+What role do the factors of order eight play? Feng, Leung, Schmidt and Smith~\cite[Remark~5.2]{FLSS14} observed that a counterexample at $p=3$ must admit a nonprincipal character whose sum on $D$ is not divisible by $1-\zeta_3$, where $\zeta_3$ is a primitive cube root of unity. For a primitive eighth root $\xi$ we have
+\begin{equation}\label{eq:eighth}
+ (1+\xi+\xi^3)^2=-1+2\xi+2\xi^3=-1\pm2\sqrt{-2}.
 \end{equation}
-which holds for every primitive eighth root of unity $\xi$. It remains to choose the components so that they add up to a function with values $\pm2$. This is achieved coset by coset: on each of the $9\cdot64$ cosets of $A$ in $G$, either exactly one component is nonzero and takes the values $\pm2$, or exactly four components are nonzero, take the values $\pm1$, and satisfy a parity condition. For six of the nine elements of $\Z_9$ we make this choice by means of the field $\F_8$.
+The two conjugates on the right have absolute value $3$ and sum to $-2$. Thus neither is divisible by $1-\zeta_3$, as we explain in \Cref{rem:characters}. The coefficients in \eqref{eq:eighth} also have a geometric interpretation. Modulo the $2$-torsion subgroup, the two translates corresponding to $\xi$ and $\xi^3$ are reflections of one another. The main step in the proof is to choose such pairs simultaneously for the different characters so that the resulting group ring element has coefficients $1$ and $-1$.
 
-The paper is organized as follows. \Cref{sec:prelim} contains the notation, the character criterion which we use, and the subgroup $A$. In \Cref{sec:components} we study the isotypic components and introduce the three kinds of functions from which $F$ is built. In \Cref{sec:proof} we choose these functions and prove \Cref{thm:main}. \Cref{sec:further} contains the proof of \Cref{cor:family} and a remark on the character values of the difference set.
 
-\section{Preliminaries}\label{sec:prelim}
+\section{Hadamard difference sets and the integral group ring}\label{sec:ring}
 
-All groups are written additively, and $\Z_m=\Z/m\Z$. We identify $G=C_9\times C_8^3\times C_2^5$ with $\Z_9\times H$, where $H=\Z_8^3\times\F_2^5$. For a finite abelian group $X$ let $\widehat X$ be its group of complex characters. For $f\colon X\to\C$ and $\psi\in\widehat X$ we put $\widehat f(\psi)=\sum_{x\in X}f(x)\psi(x)$, and for $D\subseteq X$ we write $\psi(D)=\sum_{d\in D}\psi(d)$. The trivial character is denoted by $1$. The characters of $G$ are the functions $\rho\otimes\chi\colon(t,h)\mapsto\rho(t)\chi(h)$ with $\rho\in\widehat{\Z_9}$ and $\chi\in\widehat H$. Every $t\in\Z_9$ can be written uniquely as $t=i+3j$ with $i,j\in\{0,1,2\}$.
+For a finite abelian group $X$, write $[x]$ for the basis element of $\Z[X]$ corresponding to $x\in X$, so that $[x][y]=[x+y]$ and $[0]=1$. For a subset $S$ of $X$ put $\grp S=\sum_{x\in S}[x]$. We use the involution $[x]^*=[-x]$ and write $\aug Y$ for the sum of the coefficients of $Y\in\Z[X]$. We extend characters linearly to $\Z[X]$ and abbreviate $\chi(\grp D)$ to $\chi(D)$.
 
-Let $V=\F_2^3$. We identify $\F_2^m$ with $\{0,1,\dots,2^m-1\}$ via $(x_0,\dots,x_{m-1})\leftrightarrow\sum_k x_k2^k$. Addition in $\F_2^m$ is written $\xor$, and $x\cdot y=\sum_kx_ky_k\in\F_2$ is the standard dot product. When a vector $x\in V$ is used inside $\Z_8^3$ or $\Z_4^3$, it stands for the integer vector $(x_0,x_1,x_2)\in\{0,1\}^3$.
+Suppose $|X|=4u^2$. A set $D$ of size $2u^2-u$ is a Hadamard difference set if and only if
+\[
+ \grp D\,\grp D^*=u^2+(u^2-u)\grp X,
+\]
+since the coefficient of $[g]$ on the left is the number of ordered pairs in $D$ with difference $g$. Equivalently, $f=\grp X-2\grp D$ satisfies
+\begin{equation}\label{eq:hadamard}
+ ff^*=4u^2,\qquad \aug f=2u.
+\end{equation}
+Indeed, $ff^*=4\grp D\,\grp D^*+(|X|-4|D|)\grp X$. Thus any element with coefficients in $\{1,-1\}$ satisfying \eqref{eq:hadamard} gives the desired set by taking the positions of its negative coefficients.
 
-We use the following form of the standard character criterion for difference sets.
+In the group $G$ of \Cref{thm:main} let
+\[
+ H=C_8^3\times\F_2^5,\qquad A=H[2]=4C_8^3\times\F_2^5,\qquad U=H/A\cong C_4^3.
+\]
+We identify $H$ with the second factor of $G=C_9\times H$. In particular $|A|=256$ and $G/A=C_9\times U$. For each character $\nu$ of $A$ put
+\[
+ E_\nu=\sum_{a\in A}\nu(a)[a]\in\Z[G].
+\]
+All the characters take values in $\{1,-1\}$. We write $\At$ additively, so that $(\nu+\mu)(a)=\nu(a)\mu(a)$. By character orthogonality,
+\begin{equation}\label{eq:orthogonality}
+ E_\nu^*=E_\nu,\qquad E_\nu E_\mu=
+ \begin{cases}
+  |A|E_\nu&\text{if }\nu=\mu,\\
+  0&\text{otherwise},
+ \end{cases}
+ \qquad\sum_{\nu\in\At} E_\nu=|A|.
+\end{equation}
+Moreover, $[a]E_\nu=\nu(a)E_\nu$ for $a\in A$.
 
-\begin{lemma}\label{lem:criterion}
-Let $X$ be a finite abelian group, let $u\ge1$ be an integer, and let $f\colon X\to\{1,-1\}$ satisfy $|\widehat f(\psi)|=2u$ for all $\psi\in\widehat X$ and $\widehat f(1)=2u$. Then $|X|=4u^2$, the set $D=f^{-1}(-1)$ has $2u^2-u$ elements, and every nonzero $g\in X$ has exactly $u^2-u$ representations $g=d_1-d_2$ with $d_1,d_2\in D$. In particular, if $u\ge2$, then $D$ is a Hadamard difference set in $X$.
+The ratio $2u/|A|=3/2$ for $u=192$ suggests constructing $2f$ as a sum of translates of the $E_\nu$. The factor $3$ then amounts to the following quadratic identity for each character separately.
+
+\begin{lemma}\label{lem:sum}
+For each $\nu\in\At$ let $Y_\nu\in\Z[G]$ satisfy
+\begin{equation}\label{eq:norm}
+ E_\nu Y_\nu Y_\nu^*=9E_\nu.
+\end{equation}
+If $\aug Y_0=3$ and every coefficient of $F=\sum_{\nu\in\At}E_\nu Y_\nu$ is $2$ or $-2$, then the positions of the negative coefficients of $F$ form a Hadamard difference set with $u=192$.
 \end{lemma}
 
 \begin{proof}
-By Parseval, $\sum_\psi|\widehat f(\psi)|^2=|X|\sum_x|f(x)|^2=|X|^2$, so $4u^2|X|=|X|^2$. Since $\mathbf 1_D=(1-f)/2$, we get $|D|=(|X|-\widehat f(1))/2=2u^2-u$, and $\psi(D)=-\widehat f(\psi)/2$ for $\psi\ne1$, so $|\psi(D)|^2=u^2$. Let $R(g)=\sum_{x}\mathbf 1_D(x)\mathbf 1_D(x-g)$ be the number of representations $g=d_1-d_2$. Then $\widehat R(\psi)=|\psi(D)|^2$, and Fourier inversion gives, for $g\ne0$,
+By \eqref{eq:orthogonality} and \eqref{eq:norm},
 \[
-R(g)=\frac1{|X|}\sum_{\psi}|\psi(D)|^2\,\overline{\psi(g)}
-=\frac{(2u^2-u)^2+u^2\sum_{\psi\ne1}\overline{\psi(g)}}{4u^2}
-=\frac{(2u^2-u)^2-u^2}{4u^2}=u^2-u .
+ FF^*=|A|\sum_{\nu\in\At} E_\nu Y_\nu Y_\nu^*
+       =9|A|\sum_{\nu\in\At}E_\nu=9|A|^2.
 \]
-For $u\ge2$ we have $1<2u^2-u<2u^2=|X|/2$.
+Only the principal character contributes to $\aug F$, giving $3|A|$. Hence $f=F/2$ satisfies \eqref{eq:hadamard} with $2u=3|A|/2=384$.
 \end{proof}
 
-The construction takes place on the cosets of the subgroup
-\[
-A=\{(4h,y):h\in V,\ y\in\F_2^5\}\le H,
-\]
-where $4h=(4h_0,4h_1,4h_2)\in\Z_8^3$. Then $A$ is elementary abelian of order $2^8$, and reduction modulo $4$ of the $\Z_8^3$-coordinate induces an isomorphism $H/A\cong\Z_4^3$. In particular $4z\in A$ for every $z\in H$. Every element of $\Z_4^3$ can be written uniquely as $x+2b$ with $x,b\in V$. We write $\cs xb\in H/A$ for the coset of the elements of $H$ whose $\Z_8^3$-coordinate is congruent to $x+2b$ modulo $4$. For $\kappa=\cs xb$ we put $g(\kappa)=g\cs xb=(x+2b,\,0)\in H$; this is the representative of $\kappa$ whose $\Z_8$-coordinates $x_k+2b_k$ lie in $\{0,1,2,3\}$.
+Two elementary identities provide the summands we need. Let $B=\{0,3,6\}\leq C_9$ and $T=\grp B$, regarding $B$ also as a subgroup of $G$.
 
-Let $\Lambda=V\times\F_2^5$, a group of order $256$ under $\xor$. For $\nu=(\tau,s)\in\Lambda$ let
-\[
-\mu_\nu(4h,y)=(-1)^{\tau\cdot h+s\cdot y}.
-\]
-Then $\nu\mapsto\mu_\nu$ is an isomorphism $\Lambda\to\widehat A$, and all $\mu_\nu$ take values $\pm1$. For $\chi\in\widehat H$ we denote by $\nu(\chi)$ the unique element of $\Lambda$ with $\chi|_A=\mu_{\nu(\chi)}$.
-
-We identify $A$ with the subgroup $\{0\}\times A$ of $G$. Its cosets are the sets $(t,\kappa)=\{t\}\times\kappa$ with $t\in\Z_9$ and $\kappa\in H/A$, and there are $9\cdot64=576$ of them.
-
-\section{Isotypic components for the action of $A$}\label{sec:components}
-
-The group $A$ acts on functions $f\colon G\to\C$ by translation in the second coordinate. For $\nu\in\Lambda$ let $\I_\nu$ be the space of functions $f\colon G\to\C$ with
-\[
-f(t,h+a)=\mu_\nu(a)\,f(t,h)\qquad\text{for all }(t,h)\in G\text{ and }a\in A.
-\]
-By the orthogonality relations for the characters of $A$, the space of all functions on $G$ is the direct sum of the spaces $\I_\nu$, $\nu\in\Lambda$. A function in $\I_\nu$ is determined by its values at one point of each coset of $A$. For $t\in\Z_9$, $g\in H$ and $\nu\in\Lambda$ let $\pul t\nu g\in\I_\nu$ be the function which is supported on the coset $(t,g+A)$ and takes the value $1$ at $(t,g)$, that is,
-\[
-\pul t\nu g(t',h)=\begin{cases}\mu_\nu(h-g)&\text{if }t'=t\text{ and }h\in g+A,\\0&\text{otherwise}.\end{cases}
-\]
-
-\begin{lemma}\label{lem:isotypic}
-Let $\nu\in\Lambda$ and $\psi=\rho\otimes\chi\in\widehat G$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item If $f\in\I_\nu$ and $\nu(\chi)\ne\nu$, then $\widehat f(\psi)=0$.
-\item If $t\in\Z_9$, $g\in H$ and $g'\in g+A$, then $\pul t\nu{g'}=\mu_\nu(g'-g)\,\pul t\nu g$.
-\item If $t\in\Z_9$, $g\in H$, $f=\pul t\nu g$ and $\nu(\chi)=\nu$, then $\widehat f(\psi)=256\,\rho(t)\chi(g)$.
+\begin{lemma}\label{lem:identities}
+The following choices of $Y$ satisfy $E_\nu YY^*=9E_\nu$.
+\begin{enumerate}
+\item[(i)] $Y=\varepsilon[g]T+\delta[h](3-T)$ for any $g,h\in G$ and $\varepsilon,\delta\in\{1,-1\}$.
+\item[(ii)] $Y=[g](-1+2[z]+2[3z])$ for $g\in G$ and $z\in H$ with $\nu(4z)=-1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) For $a\in A$ the substitution $(t,h)\mapsto(t,h+a)$ gives $\widehat f(\psi)=\sum_{(t,h)\in G}f(t,h+a)\psi(t,h+a)=\mu_\nu(a)\chi(a)\,\widehat f(\psi)$. Since $\mu_\nu=\mu_\nu^{-1}$ and $\chi|_A\ne\mu_\nu$, the character $a\mapsto\mu_\nu(a)\chi(a)$ of $A$ is nontrivial, and hence $\widehat f(\psi)=0$.
+For (i), $T^*=T$ and $T^2=3T$, so $T(3-T)=0$ and $YY^*=3T+3(3-T)=9$.
 
-(b) For $h\in g+A$ we have $\mu_\nu(h-g')=\mu_\nu(h-g)\mu_\nu(g-g')$, and $\mu_\nu(g-g')=\mu_\nu(g'-g)$ because $\mu_\nu$ takes values $\pm1$.
-
-(c) The transform equals $\sum_{a\in A}\mu_\nu(a)\rho(t)\chi(g+a)=\rho(t)\chi(g)\sum_{a\in A}\mu_\nu(a)\chi(a)$. Since $\chi|_A=\mu_\nu=\mu_\nu^{-1}$, the last sum is $|A|=256$.
+For (ii) write $Z=[z]$. Since $E_\nu(Z^4+1)=0$, we may calculate modulo $Z^4+1$ before multiplying by $E_\nu$. In this quotient $S=Z+Z^3$ satisfies $S^*=-S$ and $S^2=-2$. Thus
+\[
+ -1+2S=(1+S)^2,\qquad (1+S)^2(1-S)^2=(1-S^2)^2=9.
+\]
+This proves (ii).
 \end{proof}
 
-The function $F$ will be a sum of functions of the following three kinds.
+Every character takes $T$ to $0$ or $3$, so the first identity alone would give character sums divisible by $3$. To combine the two identities we exploit the shape of their supports in the quotient by $A$.
 
-\begin{definition}\label{def:LNQ}
-Let $\nu\in\Lambda$.
-\begin{enumerate}[leftmargin=3em]
-\item[(L)] For $i,j\in\{0,1,2\}$ and $\kappa\in H/A$ let
+\section{Reflections in the quotient group}\label{sec:reflections}
+
+We refer to elements of $G/A=C_9\times U$ as points. Above each point $P$ fix a representative $\widetilde P$ in $G$, using the same representative of $x\in U$ for all $(t,x)$. A translate $\lift P E_\nu$ has coefficient $\nu(a)$ at $\widetilde P+a$, for $a\in A$. Changing the representative can only change the sign of this translate.
+
+Consider the following use of \Cref{lem:identities}(i). On the triple $P+B$ we may take
+\begin{equation}\label{eq:one}
+  Y_\nu=\lift P(3-2T).
+\end{equation}
+At the chosen representatives the coefficients are $1$ at $P$ and $-2$ at the other two points. We mark $P$. We may also use two distinct triples $P+B$ and $Q+B$ by taking
+\begin{equation}\label{eq:two}
+  Y_\nu=\lift P(T-3)+\varepsilon\lift Q T.
+\end{equation}
+Now the coefficients on $P+B$ are $-2$ at $P$ and $1$ at the other two points, both of which we mark. On $Q+B$ the coefficient is everywhere $\varepsilon$. We use the same auxiliary triple $Q+B$ for four choices of $\nu$, with the four characters summing to $0$ and the four signs having product $-1$.
+
+Why group four characters together? For any $\nu_0+\nu_1+\nu_2+\nu_3=0$ and $\varepsilon_0\varepsilon_1\varepsilon_2\varepsilon_3=-1$,
+\begin{equation}\label{eq:four}
+ \sum_{j=0}^3\varepsilon_j\nu_j(a)\in\{2,-2\}\qquad (a\in A),
+\end{equation}
+since the four summands have product $-1$. This settles the coefficients above an auxiliary triple. At a marked point we already have a term with sign $+1$. We will add three terms with sign $-1$, each of which gives two further points with coefficient of absolute value $2$.
+
+For this purpose take $M=(t,x)$ and let $d\in U$ have order four. The pair
 \[
-L_\nu(i,j;\kappa)=\pul{i+3j}\nu{g(\kappa)}-2\sum_{j'\ne j}\pul{i+3j'}\nu{g(\kappa)},
+    (t,x+d),\quad (t,x-d)
 \]
-where $j'$ runs over $\{0,1,2\}\setminus\{j\}$.
-\item[(N)] For $i\in\{0,1\}$, $\varepsilon\in\{1,-1\}$ and $\kappa\in H/A$ let
+is interchanged by reflection about $M$. Choose a lift $z\in H$ of $d$. If $\nu(4z)=-1$, take
+\begin{equation}\label{eq:pair}
+  Y_\nu=\lift M(-1+2[z]+2[3z]).
+\end{equation}
+The term of coefficient $-1$ lies at the chosen representative of $M$. The other terms lie above the two points of the pair, since $3d=-d$. The value $4z$ is independent of the lift, and is unchanged if $d$ is replaced by $-d$.
+
+For later use, put $V=\F_2^3$ and identify
 \[
-N_\nu(i,\varepsilon;\kappa)=\varepsilon\sum_{j=0}^{2}\pul{i+3j}\nu0-2\pul2\nu{g(\kappa)}+\pul5\nu{g(\kappa)}+\pul8\nu{g(\kappa)}.
+ \At= V\times\F_2^5,\qquad
+ (\tau,s)(4h,y)=(-1)^{\tau\cdot h+s\cdot y}.
 \]
-\item[(Q)] For $t\in\Z_9$ and $g,z\in H$ with $\mu_\nu(4z)=-1$ let
-\[
-Q_\nu(t;g,z)=-\pul t\nu g+2\pul t\nu{g+z}+2\pul t\nu{g+3z}.
-\]
+Here and below the dot products are taken over $\F_2$. We write $\pt{x,b}=x+2b\in U$ for $x,b\in V$, using the entries $0,1$ as integers on the right. The \emph{direction} of a pair is $v=d\bmod 2\in V\setminus\{0\}$. For a point with $U$-coordinate $\pt{x,b}$ the possible pairs of direction $v$ in its copy of $U$ are precisely
+\begin{equation}\label{eq:reflection}
+ \big\{\pt{w,y},\pt{w,y+v}\big\},\qquad w=x+v,\quad y\in V.
+\end{equation}
+Indeed, the first point determines $d=\pt{w,y}-\pt{x,b}$ and the second differs from the first by $-2d=2v$ in $U$. Since $4z=(4v,0)$, the condition on the character $\nu=(\tau,s)$ in \eqref{eq:pair} is simply
+\begin{equation}\label{eq:direction}
+ \tau\cdot v=1.
+\end{equation}
+
+\begin{example}\label{ex:nine}
+Let $a,b,e$ be the standard basis of $V$. Mark $M=(t,\pt{0,h})$ on $M+B$ and take the pairs $\{\pt{v,0},\pt{v,v}\}$ at $t$ for $v=a,b,e$. For any fixed $s\in\F_2^5$ assign $(v,s)$ to the pair of direction $v$ and $(a+b+e,s)$ to the triple. These four characters sum to zero, and $v\cdot v=1$ for each basis vector. Thus \eqref{eq:one} and three uses of \eqref{eq:pair} give coefficients $\pm2$ above all nine points.
+\end{example}
+
+\begin{proposition}\label{prop:partition}
+Suppose some of the triples in $G/A$ are assigned characters as in \eqref{eq:one} and \eqref{eq:two}, with distinct triples except for the prescribed four uses of each auxiliary triple. At each marked point choose three pairs interchanged by reflection about that point. Suppose that
+\begin{enumerate}
+\item[(i)] the pairs partition the complement of the chosen triples,
+\item[(ii)] each pair is assigned a character satisfying \eqref{eq:direction}, and the three characters at a marked point sum to the character of its triple,
+\item[(iii)] the assignments in \eqref{eq:one}, \eqref{eq:two} and \eqref{eq:pair} use each character of $A$ once.
 \end{enumerate}
-\end{definition}
-
-All three functions lie in $\I_\nu$. The function $L_\nu(i,j;\kappa)$ is supported on the three cosets $(i+3j',\kappa)$, $j'\in\{0,1,2\}$. Since $0=g\cs00$, the function $N_\nu(i,\varepsilon;\kappa)$ is supported on the three cosets $(i+3j,\cs00)$ and on the three cosets $(2+3j,\kappa)$, $j\in\{0,1,2\}$.
-
-\begin{lemma}\label{lem:spectra}
-Let $\nu\in\Lambda$, let $\Phi\in\I_\nu$ be one of the functions of \Cref{def:LNQ}, and let $\psi=\rho\otimes\chi\in\widehat G$ with $\nu(\chi)=\nu$. Then $|\widehat\Phi(\psi)|=768$. Moreover, if $\Phi=N_0(i,\varepsilon;\kappa)$, then $\widehat\Phi(1)=768\,\varepsilon$.
-\end{lemma}
-
-\begin{proof}
-Put $\theta=\rho(1)$ and $\omega=\theta^3$, so that $\omega^3=1$ and $\rho(i+3j)=\theta^i\omega^j$. If $\omega\ne1$, then $1+\omega+\omega^2=0$. We use \Cref{lem:isotypic}(c).
-
-If $\Phi=L_\nu(i,j;\kappa)$, then
-\[
-\widehat\Phi(\psi)=256\,\chi(g(\kappa))\,\theta^i\Bigl(\omega^j-2\sum_{j'\ne j}\omega^{j'}\Bigr).
-\]
-If $\omega=1$, the bracket is $-3$. Otherwise $\sum_{j'\ne j}\omega^{j'}=-\omega^j$, and the bracket is $3\omega^j$.
-
-If $\Phi=N_\nu(i,\varepsilon;\kappa)$, then
-\[
-\widehat\Phi(\psi)=256\bigl(\varepsilon\,\theta^i(1+\omega+\omega^2)+\theta^2\chi(g(\kappa))(-2+\omega+\omega^2)\bigr).
-\]
-If $\omega=1$, this is $768\,\varepsilon\,\theta^i$, and otherwise it is $-768\,\theta^2\chi(g(\kappa))$. For the trivial character, $\theta=1$ and $\widehat\Phi(1)=768\,\varepsilon$.
-
-If $\Phi=Q_\nu(t;g,z)$, put $\xi=\chi(z)$. Then $\xi^4=\chi(4z)=\mu_\nu(4z)=-1$, so $\xi$ is a primitive eighth root of unity, and
-\[
-\widehat\Phi(\psi)=256\,\rho(t)\chi(g)\,(-1+2\xi+2\xi^3).
-\]
-Using $\xi^4=-1$ we get $(1+\xi+\xi^3)^2=1+\xi^2+\xi^6+2\xi+2\xi^3+2\xi^4=-1+2\xi+2\xi^3$. Moreover $\xi^3=-\xi^{-1}=-\overline\xi$, so $\xi+\xi^3=\xi-\overline\xi$ is purely imaginary with square $\xi^2-2+\overline\xi^{2}=-2$, because $\xi^2=\pm i$. Hence $|1+\xi+\xi^3|^2=1+2=3$, which proves \eqref{eq:identity}, and $|\widehat\Phi(\psi)|=256\cdot3$.
-\end{proof}
-
-The functions $Q$ which we use have the following form.
-
-\begin{lemma}\label{lem:translate}
-Let $x,b,y\in V$, let $v\in V\setminus\{0\}$ and $w=x\xor v$, and let $\nu=(\tau,s)\in\Lambda$ with $\tau\cdot v=1$. Put $g=g\cs xb$ and $z=g\cs wy-g\cs xb\in H$. Then $\mu_\nu(4z)=-1$, $g+z\in\cs wy$ and $g+3z\in\cs w{y\xor v}$. Consequently, for every $t\in\Z_9$ the function $Q_\nu(t;g,z)$ is the sum of the term $-\pul t\nu{g\cs xb}$, which is supported on $(t,\cs xb)$, and of the terms $2\pul t\nu{g+z}$ and $2\pul t\nu{g+3z}$, which are supported on $(t,\cs wy)$ and $(t,\cs w{y\xor v})$, respectively. These three cosets are distinct.
-\end{lemma}
-
-\begin{proof}
-The $\F_2^5$-coordinate of $z$ is $0$, and its $\Z_8^3$-coordinate is the reduction modulo $8$ of the integer vector $(w+2y)-(x+2b)$. Since $w-x\equiv x\xor w=v\pmod 2$ coordinatewise, $4z=(4v,0)$, so $\mu_\nu(4z)=(-1)^{\tau\cdot v}=-1$. Clearly $g+z=g\cs wy\in\cs wy$. Next, $g+3z=g\cs wy+2z$, and $2z\equiv2(w-x)\equiv2v\pmod4$, so the $\Z_8^3$-coordinate of $g+3z$ is congruent to $w+2y+2v\equiv w+2(y\xor v)\pmod4$. The three cosets are distinct because $w\ne x$ and $y\ne y\xor v$.
-\end{proof}
-
-We denote this function by $Q_\nu\bigl(t;\cs xb\to\cs wy,\cs w{y\xor v}\bigr)$.
-
-\begin{proposition}\label{prop:assembly}
-For every $\nu\in\Lambda$ let $\Phi_\nu\in\I_\nu$ be one of the functions of \Cref{def:LNQ}, and let $F=\sum_{\nu\in\Lambda}\Phi_\nu$. Then $|\widehat F(\psi)|=768$ for every $\psi\in\widehat G$. Expanding each $\Phi_\nu$ as in \Cref{def:LNQ} writes $F$ as a sum of terms $c\,\pul t\nu g$ with $c\in\{\pm1,\pm2\}$, each of which is supported on a single coset of $A$. If every coset of $A$ in $G$ satisfies one of the following two conditions, then $F$ takes only the values $2$ and $-2$:
-\begin{enumerate}[label=\textup{(C\arabic*)}]
-\item\label{C1} exactly one term is supported on the coset, and its coefficient is $\pm2$;
-\item\label{C2} exactly four terms $c_k\,\pul t{\nu_k}g$, $k=1,2,3,4$, with the same $g$ are supported on the coset, and $c_k\in\{1,-1\}$, $\nu_1\xor\nu_2\xor\nu_3\xor\nu_4=0$ and $c_1c_2c_3c_4=-1$.
-\end{enumerate}
+If the principal character occurs in \eqref{eq:two} with $\varepsilon=1$, then $G$ contains a Hadamard difference set with $u=192$.
 \end{proposition}
 
 \begin{proof}
-Let $\psi=\rho\otimes\chi$. By \Cref{lem:isotypic}(a), $\widehat F(\psi)=\widehat{\Phi}_{\nu(\chi)}(\psi)$, which has modulus $768$ by \Cref{lem:spectra}. On a coset satisfying \ref{C1}, $F$ equals $c\,\mu_\nu(\,\cdot-g)$ with $c=\pm2$, and hence takes values $\pm2$. On a coset satisfying \ref{C2}, at the point $(t,g+a)$ with $a\in A$ we have $F=\sum_kc_k\mu_{\nu_k}(a)$. The four summands are $\pm1$, and their product is $c_1c_2c_3c_4\,\mu_{\nu_1\xor\cdots\xor\nu_4}(a)=-1$. So an odd number of them equals $-1$, and their sum is $\pm2$.
+Each assigned character gives an element $Y_\nu$ satisfying \eqref{eq:norm} by \Cref{lem:identities}. In $\sum_\nu E_\nu Y_\nu$, the coefficients above a marked point have absolute value $2$ by \eqref{eq:four} with signs $(1,-1,-1,-1)$. The same holds above the auxiliary triples by the choice of their signs. Every other point has a single term with coefficient of absolute value $2$. Finally \eqref{eq:two} gives $\aug Y_0=3$, so \Cref{lem:sum} applies.
 \end{proof}
 
-\section{Counterexample to Lander's conjecture}\label{sec:proof}
+\section{A counterexample to Lander's conjecture}\label{sec:construction}
 
-In this section we define $\Phi_\nu$ for every $\nu\in\Lambda$, verify the hypotheses of \Cref{prop:assembly}, and deduce \Cref{thm:main}. We write $\nu=(\tau,s)$ with $\tau\in V$ and $s\in\F_2^5=\{0,1,\dots,31\}$.
-
-\subsection{The functions $N$}\label{sec:N}
-
-For $s\in\{0,1,\dots,7\}$ put $\varepsilon_s=-1$ if $s\in\{3,7\}$ and $\varepsilon_s=1$ otherwise, and
-\begin{equation}\label{eq:N}
-\Phi_{(0,s)}=N_{(0,s)}\bigl(\lfloor s/4\rfloor,\varepsilon_s;\cs0s\bigr).
-\end{equation}
-Here $s$ is regarded as an element of $\F_2^5$ in the index and as an element of $V$ in the coset $\cs0s$. Thus the first three terms of $\Phi_{(0,s)}$ are supported on the cosets $(3j,\cs00)$ if $s\le3$ and on the cosets $(1+3j,\cs00)$ if $s\ge4$, and the last three terms on the cosets $(2+3j,\cs0s)$.
-
-\subsection{The elements $t\not\equiv2\pmod 3$}\label{sec:rows01}
-
-We identify $V$ with the field $\F_8=\F_2[\alpha]/(\alpha^3+\alpha+1)$ via the basis $1,\alpha,\alpha^2$, so that the integers $1,2,4$ encode $1,\alpha,\alpha^2$. Field multiplication is written by juxtaposition, and addition in $\F_8$ is $\xor$. The dot product on $V$ is still the standard one. For $c\in\F_8^*$ let
+A triple in \eqref{eq:one} together with the pairs at its marked point accounts for $3+6=9$ points. A triple $P+B$ in \eqref{eq:two} has two marked points, so it accounts for $3+12=15$ points, apart from the auxiliary triple. Now $G/A$ is the disjoint union of the three sets
 \[
-\kappa_0(c)=\cs0c,\qquad \kappa_1(c)=\cs c0,\qquad \kappa_2(c)=\cs cc,
+ X_i=(i+B)\times U,\qquad i=0,1,2,
 \]
-and let $x_j(c)$ be the first coordinate of $\kappa_j(c)$, that is, $x_0(c)=0$ and $x_1(c)=x_2(c)=c$. These $21$ cosets are distinct and different from $\cs00$. For $i\in\{0,1\}$ the coset $(i+3j,\kappa_j(c))$ will carry one term of a function $L$ and the first terms of three functions $Q$. The other terms of these functions $Q$ are determined by the following triples.
-
-For $j\in\{0,1,2\}$, $c\in\F_8^*$ and $k\in\{1,2,3\}$ we define $(w_k,y_k,v_k)\in V^3$, depending on $j$ and $c$, as follows. For $j=0$ let $(d_1,p_1)=(1,\alpha)$, $(d_2,p_2)=(\alpha,\alpha^2)$ and $(d_3,p_3)=(\alpha^2,\alpha+\alpha^2)$, and put
+each of size $192$. The equalities
 \[
-w_k=cd_k,\qquad y_k=cd_kp_k,\qquad v_k=cd_k .
+ 192=21\cdot9+3,\qquad 192=8\cdot9+8\cdot15
 \]
-For $j\in\{1,2\}$ let $(p_1,p'_1)=(\alpha,\alpha^2)$, $(p_2,p'_2)=(1+\alpha,\alpha+\alpha^2)$ and $(p_3,p'_3)=(1+\alpha^2,1+\alpha+\alpha^2)$, let $d_k=p_k+p'_k$, that is, $d_1=\alpha+\alpha^2$, $d_2=1+\alpha^2$ and $d_3=\alpha$, and put
+suggest using $21$ triples of \eqref{eq:one} in each of $X_0$ and $X_1$, leaving one auxiliary triple in each. These two auxiliary triples allow us to use \eqref{eq:two} eight times in $X_2$, where we also use \eqref{eq:one} eight times.
+
+The characters split accordingly. We regard $V$ as the subspace of $\F_2^5$ with last two coordinates zero. Choose distinct $s_0,s_1,s_2\in\F_2^5\setminus V$ and put
 \[
-w_k=\frac{c}{1+d_k},\qquad y_k=w_kp_k,\qquad v_k=w_kd_k .
+  S=\F_2^5\setminus\bigl(V\cup\{s_0,s_1,s_2\}\bigr).
 \]
+Then $|S|=21$. Each $s\in S$ provides eight characters $(\tau,s)$, four for a triple and its pairs in $X_0$ and four for the corresponding triple and its pairs in $X_1$.
 
-\begin{lemma}\label{lem:triples}
-Fix $j\in\{0,1,2\}$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item For every $c\in\F_8^*$ we have $v_k=x_j(c)\xor w_k$ for $k=1,2,3$, and $v_1,v_2,v_3$ are distinct and nonzero.
-\item As $c$ runs over $\F_8^*$ and $k$ over $\{1,2,3\}$, the $42$ cosets $\cs{w_k}{y_k}$ and $\cs{w_k}{y_k\xor v_k}$ are distinct, and they are exactly the cosets $\cs wy$ with $w\ne0$ and $y\notin\{0,w\}$.
-\end{enumerate}
-\end{lemma}
+\subsection{Reflections and slopes over the field of eight elements}
 
-\begin{proof}
-(a) For $j=0$ we have $x_0(c)=0$ and $v_k=w_k$, and $c,c\alpha,c\alpha^2$ are distinct and nonzero. For $j\in\{1,2\}$ we have $w_k+v_k=w_k(1+d_k)=c=x_j(c)$, and $v_k=c\,d_k/(1+d_k)$. The map $d\mapsto d/(1+d)$ is injective on $\F_8\setminus\{1\}$, since $d(1+d')=d'(1+d)$ implies $d=d'$, and it vanishes only at $d=0$; hence $v_1,v_2,v_3$ are distinct and nonzero.
+The following observation permits us to choose the pairs before assigning characters to them.
 
-(b) Fix $w\in\F_8^*$. For $j=0$, the triples with $w_k=w$ are those with $c=w/d_k$, one for each $k$, and their cosets are $\cs w{wp_k}$ and $\cs w{wp_k+w}=\cs w{w(p_k+1)}$. The three pairs $\{p_k,p_k+1\}$, namely $\{\alpha,1+\alpha\}$, $\{\alpha^2,1+\alpha^2\}$ and $\{\alpha+\alpha^2,1+\alpha+\alpha^2\}$, partition $\F_8\setminus\{0,1\}$. For $j\in\{1,2\}$, the triples with $w_k=w$ are those with $c=w(1+d_k)$, one for each $k$, and their cosets are $\cs w{wp_k}$ and $\cs w{wp_k+wd_k}=\cs w{wp'_k}$. The three pairs $\{p_k,p'_k\}$ again partition $\F_8\setminus\{0,1\}$. In both cases the six cosets with first coordinate $w$ are the cosets $\cs wy$ with $y\in w(\F_8\setminus\{0,1\})=\F_8\setminus\{0,w\}$, each exactly once.
-\end{proof}
-
-\begin{lemma}\label{lem:hall}
-Let $v_1,v_2,v_3\in V$ be distinct and nonzero, let $d_0\in V\setminus\{0,v_1,v_2,v_3\}$ and $i\in\{0,1\}$, and let $T=\{\tau\in V:\tau\cdot d_0=i\}$. Then $|T|=4$, the four elements of $T$ add up to $0$, and $T$ can be ordered as $\tau_0,\tau_1,\tau_2,\tau_3$ so that $\tau_k\cdot v_k=1$ for $k=1,2,3$.
-\end{lemma}
-
-\begin{proof}
-The set $T$ is the subspace $W=d_0^\perp$ of dimension $2$ if $i=0$, and its nontrivial coset if $i=1$. The elements of $W$ add up to $0$, and so do those of any coset $\tau'\xor W$, since $\tau'$ is added four times. For $k=1,2,3$ let $S_k=\{\tau\in T:\tau\cdot v_k=1\}$. As $d_0$ and $v_k$ are linearly independent, $|S_k|=2$. Suppose that $S_k=S_l$ for some $k\ne l$. Then $e=v_k\xor v_l\ne0$ satisfies $\tau\cdot e=0$ for all $\tau\in T$. If $i=0$, this gives $e\in W^\perp=\{0,d_0\}$, so $e=d_0$. If $i=1$, then $e\perp\tau'$ and $e\perp W$ for some $\tau'\in T$, so $e\in\{0,d_0\}$, and $e\ne d_0$ because $\tau'\cdot d_0=1$; this is impossible. Hence $S_1=S_2=S_3$ would force $v_1\xor v_2=d_0=v_1\xor v_3$, contradicting $v_2\ne v_3$. Therefore $|S_1\cup S_2\cup S_3|\ge3$, and any two of the $2$-sets $S_k$ have a union of size at least $2$. By Hall's theorem there are distinct $\tau_k\in S_k$ for $k=1,2,3$, and $\tau_0$ is the remaining element of $T$.
-\end{proof}
-
-Let $i\in\{0,1\}$, $j\in\{0,1,2\}$ and $c\in\F_8^*$. Let $\sigma=\sigma(j,c)=10+7j+c\in\{11,\dots,31\}$, where $c$ is read as an integer in $\{1,\dots,7\}$, and regard $\sigma$ as an element of $\F_2^5$. Let $(w_k,y_k,v_k)_{k=1,2,3}$ be the triples of $j$ and $c$, choose $d_0=d_0(j,c)\in V\setminus\{0,v_1,v_2,v_3\}$, and let $\tau_0,\dots,\tau_3$ be as in \Cref{lem:hall} for $v_1,v_2,v_3,d_0$ and $i$. We put
-\begin{equation}\label{eq:rows01}
-\begin{aligned}
-\Phi_{(\tau_0,\sigma)}&=L_{(\tau_0,\sigma)}\bigl(i,j;\kappa_j(c)\bigr),\\
-\Phi_{(\tau_k,\sigma)}&=Q_{(\tau_k,\sigma)}\bigl(i+3j;\,\kappa_j(c)\to\cs{w_k}{y_k},\cs{w_k}{y_k\xor v_k}\bigr)\qquad(k=1,2,3).
-\end{aligned}
-\end{equation}
-The functions $Q$ in \eqref{eq:rows01} are defined by \Cref{lem:translate}, because $v_k=x_j(c)\xor w_k$ by \Cref{lem:triples}(a) and $\tau_k\cdot v_k=1$.
-
-\subsection{The elements $t\equiv2\pmod 3$}\label{sec:row2}
-
-Let $E=V\setminus\{0,4\}=\{1,2,3,5,6,7\}$. For $t=2$ we define, for every $b\in V$, one function $L$ and three functions $Q$ whose first terms are supported on $(2,\cs4b)$. For $t\in\{5,8\}$ we define, for every $s\in V$, three functions $Q$ whose first terms are supported on $(t,\cs0s)$.
-
-We begin with $t=2$. For $b\in V$, \Cref{tab:col0} lists elements $\nu_0(b),\dots,\nu_3(b)$ of $\Lambda$ and elements $v_1(b),v_2(b),v_3(b)$ of $E$. We put
-\begin{equation}\label{eq:col0}
-\begin{aligned}
-\Phi_{\nu_0(b)}&=L_{\nu_0(b)}\bigl(2,0;\cs4b\bigr),\\
-\Phi_{\nu_k(b)}&=Q_{\nu_k(b)}\bigl(2;\,\cs4b\to\cs{w}{y},\cs{w}{y\xor v_k(b)}\bigr)\qquad(k=1,2,3),
-\end{aligned}
-\end{equation}
-where $w=4\xor v_k(b)$ and $y=y_k(b)\in V$ is chosen in \Cref{lem:row2}. In closed form, $\nu_k(b)=(4,4b+k)$ and $(v_1,v_2,v_3)=(5,6,7)$ for $b\in\{0,1\}$; for $b=2+2m+p$ with $m\in\{0,1,2\}$ and $p\in\{0,1\}$ we have $\nu_k(b)=(4p+k,8+m)$, and $(v_1,v_2,v_3)=(6,5,7)$ if $p=1$ and $m<2$, and $(v_1,v_2,v_3)=(1,3,2)$ otherwise.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{cccc}
-\toprule
-$b$ & $\nu_0(b)$ & $\nu_1(b),\nu_2(b),\nu_3(b)$ & $v_1(b),v_2(b),v_3(b)$\\
-\midrule
-$0$ & $(4,0)$ & $(4,1),(4,2),(4,3)$ & $5,6,7$\\
-$1$ & $(4,4)$ & $(4,5),(4,6),(4,7)$ & $5,6,7$\\
-$2$ & $(0,8)$ & $(1,8),(2,8),(3,8)$ & $1,3,2$\\
-$3$ & $(4,8)$ & $(5,8),(6,8),(7,8)$ & $6,5,7$\\
-$4$ & $(0,9)$ & $(1,9),(2,9),(3,9)$ & $1,3,2$\\
-$5$ & $(4,9)$ & $(5,9),(6,9),(7,9)$ & $6,5,7$\\
-$6$ & $(0,10)$ & $(1,10),(2,10),(3,10)$ & $1,3,2$\\
-$7$ & $(4,10)$ & $(5,10),(6,10),(7,10)$ & $1,3,2$\\
-\bottomrule
-\end{tabular}
-\caption{The indices $\nu_k(b)$ and the elements $v_k(b)$ in \eqref{eq:col0}.}\label{tab:col0}
-\end{table}
-
-Next let $t=2+3j$ with $j=1+q$ and $q\in\{0,1\}$, and let $s\in V$. Write $s=r+2e+4l$ with $r,e,l\in\{0,1\}$, and put $s'=q+2e+4l$ and $\beta=q\xor r$. For each of the three rows $(\nu,v)$ of \Cref{tab:col12} we put
-\begin{equation}\label{eq:col12}
-\Phi_\nu=Q_\nu\bigl(2+3j;\,\cs0s\to\cs vy,\cs v{y\xor v}\bigr),
-\end{equation}
-where $y\in V$ is chosen in \Cref{lem:row2}.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{cc}
-\toprule
-$\nu$ & $v$\\
-\midrule
-$(1+4q,\ s)$ & $1+2e$\\
-$(2+4\beta,\ s')$ & $6$ if $\beta=0$, \ $5$ if $\beta=1$\\
-$(3+4r,\ s')$ & $2$ if $r=0$, \ $7$ if $r=1$\\
-\bottomrule
-\end{tabular}
-\caption{The indices $\nu$ and the elements $v$ in \eqref{eq:col12}, for $t=2+3j$, $j=1+q$.}\label{tab:col12}
-\end{table}
-
-\begin{lemma}\label{lem:row2}
-Let $j\in\{0,1,2\}$ and $t=2+3j$, and let $x^{(j)}=4$ if $j=0$ and $x^{(j)}=0$ otherwise.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item Every pair $\nu=(\tau,s)$, $v$ which occurs together in \Cref{tab:col0} or \Cref{tab:col12} satisfies $\tau\cdot v=1$ and $v\in E$.
-\item There are $24$ functions $Q$ in \eqref{eq:col0} or \eqref{eq:col12} with first argument $t$, and each $v\in E$ occurs for exactly four of them.
-\item The elements $y$ can be chosen so that the second and third terms of these $24$ functions are supported on the cosets $(t,\cs wy)$ with $w\in E$ and $y\in V$, each of these cosets occurring once.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) In \Cref{tab:col0}: $4\cdot5=4\cdot6=4\cdot7=1$; $1\cdot1=2\cdot3=3\cdot2=1$; $5\cdot6=6\cdot5=7\cdot7=1$; and $5\cdot1=6\cdot3=7\cdot2=1$. In \Cref{tab:col12}: $(1+4q)\cdot(1+2e)=1$; $2\cdot6=1$ and $6\cdot5=1$; $3\cdot2=1$ and $7\cdot7=1$. Thus all functions $Q$ in \eqref{eq:col0} and \eqref{eq:col12} are defined by \Cref{lem:translate}.
-
-(b) For $t=2$ there are $8\cdot3=24$ functions $Q$. By \Cref{tab:col0}, the triple $(5,6,7)$, in some order, occurs for $b\in\{0,1,3,5\}$, and the triple $(1,3,2)$ for $b\in\{2,4,6,7\}$, so each $v\in E$ occurs four times. For $t=2+3j$ with $j=1+q$ there are again $8\cdot3=24$ functions $Q$. As $s$ runs over $V$, each of $r$, $e$ and $\beta=q\xor r$ takes each value in $\{0,1\}$ exactly four times, so each of the elements $1,3$ (first row of \Cref{tab:col12}), $6,5$ (second row) and $2,7$ (third row) occurs four times.
-
-(c) The first terms of these functions are supported on cosets $(t,\kappa)$ whose first coordinate is $x^{(j)}$, so by \Cref{lem:translate} a function with the element $v$ has its second and third terms on cosets with first coordinate $w=x^{(j)}\xor v$, and $v\mapsto x^{(j)}\xor v$ permutes $E$. Fix $w\in E$ and let $v=x^{(j)}\xor w$. By (b), exactly four of the functions have the element $v$, and the eight elements of $V$ split into the four pairs $\{y,y\xor v\}$. Assigning these four pairs bijectively to the four functions gives the claim.
-\end{proof}
-
-\subsection{Proof of \Cref{thm:main}}\label{sec:mainproof}
-
-\begin{lemma}\label{lem:indices}
-Every $\nu\in\Lambda$ occurs exactly once as the index of a function $\Phi_\nu$ in \eqref{eq:N}, \eqref{eq:rows01}, \eqref{eq:col0} and \eqref{eq:col12}.
-\end{lemma}
-
-\begin{proof}
-Write $\nu=(\tau,s)$. The map $(j,c)\mapsto\sigma(j,c)=10+7j+c$ is a bijection from $\{0,1,2\}\times\F_8^*$ onto $\{11,\dots,31\}$, and for fixed $(j,c)$ the sets $T$ of \Cref{lem:hall} for $i=0$ and $i=1$ partition $V$. Hence \eqref{eq:rows01} uses each of the $168$ elements $(\tau,s)$ with $s\ge11$ exactly once. By \Cref{tab:col0}, the elements $b=2+2m+p$ use the indices $(4p+k,8+m)$ with $k\in\{0,1,2,3\}$, that is, each of the $24$ elements with $s\in\{8,9,10\}$ exactly once, and the elements $b\in\{0,1\}$ use the $8$ indices $(4,s)$ with $s\le7$. The definition \eqref{eq:N} uses the $8$ indices $(0,s)$ with $s\le7$. It remains to consider the $48$ elements $(\tau,s)$ with $s\le7$ and $\tau\in E$, which are the indices in \eqref{eq:col12}. The first row of \Cref{tab:col12} uses $(1,s)$ and $(5,s)$ for $q=0$ and $q=1$, respectively, and all $s\in V$. In the second row, $(q,s)\mapsto(\beta,s')$ is a bijection of $\{0,1\}\times V$, with inverse given by $q=s'_0$, $(e,l)=(s'_1,s'_2)$ and $r=\beta\xor q$; so the second row uses every $(2+4\beta,s')$ exactly once. In the same way $(q,s)\mapsto(r,s')$ is a bijection, so the third row uses every $(3+4r,s')$ exactly once. These $168+24+8+8+48=256$ indices are distinct and exhaust $\Lambda$.
-\end{proof}
-
-\begin{lemma}\label{lem:cosets}
-Let $F=\sum_{\nu\in\Lambda}\Phi_\nu$ with the functions $\Phi_\nu$ of \eqref{eq:N}, \eqref{eq:rows01}, \eqref{eq:col0} and \eqref{eq:col12}. Then every coset of $A$ in $G$ satisfies \ref{C1} or \ref{C2}.
-\end{lemma}
-
-\begin{proof}
-All terms of a function $L_\nu(i,j;\kappa)$ are supported on cosets $(i+3j',\kappa)$, and all terms of a function $Q_\nu(t;\dots)$ on cosets $(t,\kappa')$. A function $N_\nu(i,\varepsilon;\kappa)$ contributes the terms $\varepsilon\,\pul{i+3j}\nu0$ to the cosets $(i+3j,\cs00)$ and the terms $-2\pul2\nu{g(\kappa)}$, $\pul5\nu{g(\kappa)}$, $\pul8\nu{g(\kappa)}$ to $(2,\kappa)$, $(5,\kappa)$, $(8,\kappa)$. The terms of the functions $L$ and $N$, and the first terms of the functions $Q$, have the form $c\,\pul t\nu{g(\kappa)}$, where $(t,\kappa)$ is the coset on which they are supported.
-
-First let $i\in\{0,1\}$, $j\in\{0,1,2\}$ and $t=i+3j$. The $64$ elements of $H/A$ are $\cs00$, the $7$ cosets $\kappa_j(c)$, the $14$ cosets $\kappa_{j'}(c)$ with $j'\ne j$, and the $42$ cosets $\cs wy$ with $w\ne0$ and $y\notin\{0,w\}$. On $(t,\cs00)$ exactly the four terms $\varepsilon_s\,\pul t{(0,s)}0$ with $s\in\{4i,\dots,4i+3\}$ are supported. Their indices add up to $(0,4i\xor(4i+1)\xor(4i+2)\xor(4i+3))=0$, and $\prod_s\varepsilon_s=-1$, since exactly one of $4i,\dots,4i+3$ lies in $\{3,7\}$; so \ref{C2} holds. On $(t,\kappa_j(c))$ the function $L$ of \eqref{eq:rows01} contributes $+\pul t{(\tau_0,\sigma)}{g(\kappa_j(c))}$, and the three functions $Q$ contribute $-\pul t{(\tau_k,\sigma)}{g(\kappa_j(c))}$. The indices add up to $(\tau_0\xor\tau_1\xor\tau_2\xor\tau_3,0)=0$ by \Cref{lem:hall}, and the product of the coefficients is $-1$; so \ref{C2} holds. On $(t,\kappa_{j'}(c))$ with $j'\ne j$ only the term with coefficient $-2$ of the function $L$ of \eqref{eq:rows01} for $i$, $j'$ and $c$ is supported, and \ref{C1} holds. On $(t,\cs wy)$ with $w\ne0$ and $y\notin\{0,w\}$, by \Cref{lem:triples}(b) exactly one term with coefficient $2$ of the functions $Q$ of \eqref{eq:rows01} for $i$ and $j$ is supported, and no other term; so \ref{C1} holds.
-
-Next let $t=2$. The elements of $H/A$ are the cosets $\cs0s$, $\cs4b$, and $\cs wy$ with $w\in E$. On $(2,\cs0s)$ only the term $-2\pul2{(0,s)}{g\cs0s}$ of $\Phi_{(0,s)}$ is supported, and \ref{C1} holds. On $(2,\cs4b)$ the function $L$ of \eqref{eq:col0} contributes $+\pul2{\nu_0(b)}{g\cs4b}$, and the three functions $Q$ contribute $-\pul2{\nu_k(b)}{g\cs4b}$. In each row of \Cref{tab:col0} the four indices add up to $0$, because their first components are $\tau,\tau\xor1,\tau\xor2,\tau\xor3$ for some $\tau\in\{0,4\}$ and their second components are either four equal elements or $4b,\dots,4b+3$. The product of the coefficients is $-1$, and \ref{C2} holds. On $(2,\cs wy)$ with $w\in E$ exactly one term with coefficient $2$ is supported, by \Cref{lem:row2}(c), and \ref{C1} holds.
-
-Finally let $t=2+3j$ with $j\in\{1,2\}$. On $(t,\cs0s)$ the function $\Phi_{(0,s)}$ contributes $+\pul t{(0,s)}{g\cs0s}$, and the three functions $Q$ of \eqref{eq:col12} contribute $-\pul t\nu{g\cs0s}$. Their indices add up to
+\begin{lemma}\label{lem:planes}
+Let $v_1,v_2,v_3$ be distinct nonzero vectors in $V$ and choose $d\in V\setminus\{0,v_1,v_2,v_3\}$. For either $i\in\F_2$, the affine plane $\{\tau\in V:\tau\cdot d=i\}$ can be ordered as $\tau_0,\tau_1,\tau_2,\tau_3$ so that
 \[
-(0,s)\xor(1+4q,s)\xor(2+4\beta,s')\xor(3+4r,s')=\bigl(4(q\xor\beta\xor r),0\bigr)=0,
+ \tau_0+\tau_1+\tau_2+\tau_3=0,\qquad
+ \tau_k\cdot v_k=1\quad (1\leq k\leq3).
 \]
-since $1\xor2\xor3=0$ and $\beta=q\xor r$. The product of the coefficients is $-1$, and \ref{C2} holds. On $(t,\cs4b)$ only the term with coefficient $-2$ of the function $L$ of \eqref{eq:col0} for $b$ is supported, and \ref{C1} holds. On $(t,\cs wy)$ with $w\in E$ exactly one term with coefficient $2$ is supported, by \Cref{lem:row2}(c), and \ref{C1} holds. This covers all $9\cdot 64$ cosets.
-\end{proof}
-
-We can now prove the main theorem, which we restate.
-
-\mainThm*
+\end{lemma}
 
 \begin{proof}
-By \Cref{lem:indices}, $F=\sum_{\nu\in\Lambda}\Phi_\nu$ is a sum as in \Cref{prop:assembly}, with exactly one function $\Phi_\nu\in\I_\nu$ for each $\nu\in\Lambda$. By \Cref{prop:assembly,lem:cosets}, $F$ takes only the values $\pm2$, and $|\widehat F(\psi)|=768$ for all $\psi\in\widehat G$. The trivial character satisfies $\nu(1)=0$, and $\Phi_{0}=N_0(0,\varepsilon_0;\cs00)$ with $\varepsilon_0=1$, so $\widehat F(1)=768$ by \Cref{lem:spectra}. We apply \Cref{lem:criterion} to $f=F/2$ with $u=192$: the set $D=\{x\in G:F(x)=-2\}$ is a Hadamard difference set in $G$ with parameters $(4u^2,2u^2-u,u^2-u)=(147456,73536,36672)$ and order $n=u^2=36864$. Since $3$ divides $|G|=2^{14}\cdot3^2$ and $n=2^{12}\cdot3^2$, and the Sylow $3$-subgroup $C_9$ of $G$ is cyclic, \Cref{conj:lander} is false.
+The four elements of an affine plane over $\F_2$ sum to zero. On this plane the equation $\tau\cdot v_k=1$ defines a line $L_k$ of two points, since $v_k$ and $d$ are linearly independent. If $L_k=L_\ell$, the linear forms given by $v_k$ and $v_\ell$ agree on the plane, so $v_k+v_\ell$ is orthogonal to $d^\perp$. For $k\ne\ell$ this forces $v_k+v_\ell=d$. Consequently the three lines cannot all coincide.
+
+Choose $\tau_1\in L_1$ and $\tau_2\in L_2\setminus\{\tau_1\}$. If these exhaust $L_3$, one of $L_1,L_2$ contains a point outside $L_3$. Move its chosen point there. We can now take an unused point of $L_3$ as $\tau_3$, leaving the fourth point for $\tau_0$.
 \end{proof}
 
-\begin{remark}\label{rem:explicit}
-The set $D$ depends on the choice of $d_0$ and of the ordering in \Cref{lem:hall} for each $i$, $j$ and $c$, and on the bijections in \Cref{lem:row2}(c). The ancillary file \texttt{D.txt} lists the $73536$ elements of $D$ for the following choices. In \eqref{eq:rows01}, $d_0$ is the smallest admissible element of $\{1,\dots,7\}$. With $S_k=\{\tau\in T:\tau\cdot v_k=1\}$ as in the proof of \Cref{lem:hall}, we take $\tau_1=\min S_1$, $\tau_2=\min(S_2\setminus\{\tau_1\})$, and $\tau_3=\min(S_3\setminus\{\tau_1,\tau_2\})$ if this set is nonempty; otherwise $S_3=\{\tau_1,\tau_2\}$, and $\tau_3$ takes the value $\tau_1$ while $\tau_1$ is replaced by $\min(S_1\setminus S_3)$ if $S_1\ne S_3$, and else $\tau_3$ takes the value $\tau_2$ while $\tau_2$ is replaced by $\min(S_2\setminus S_3)$. In \Cref{lem:row2}(c), the four functions $Q$ whose second and third terms lie on cosets with first coordinate $w$ are ordered by the second coordinate ($b$ or $s$) of the coset carrying their first term, and they are matched in this order with the pairs $\{y,y\xor v\}$, $y<y\xor v$, in increasing order of $y$. An element $(t,x_0,x_1,x_2,y)$ of $\Z_9\times\Z_8^3\times\F_2^5$, with $t\in\{0,\dots,8\}$, $x_k\in\{0,\dots,7\}$ and $y\in\{0,\dots,31\}$, is encoded by the integer $\bigl(((8t+x_0)\cdot8+x_1)\cdot8+x_2\bigr)\cdot32+y\in\{0,\dots,147455\}$. The ancillary program \texttt{construct.py} carries out the construction with these choices and writes \texttt{D.txt}. The program \texttt{verify.py} reads only \texttt{D.txt} and computes $|D\cap(D+g)|=36672$ for each of the $147455$ nonzero $g\in G$.
+Identify $V$ with $\F_8=\F_2[\alpha]$, where $\alpha^3=\alpha+1$, in the basis $1,\alpha,\alpha^2$. This gives a multiplication on the coordinates $x,b$ of $\pt{x,b}$ separately. The three lines $x=0$, $b=0$ and $x=b$ in $\F_8^2$ meet at the origin. Their nonzero points are
+\[
+  P_0(c)=\pt{0,c},\qquad P_1(c)=\pt{c,0},\qquad
+  P_2(c)=\pt{c,c},\qquad c\in\F_8^*.
+\]
+In each $X_i$, $i=0,1$, use \eqref{eq:one} on the $21$ triples $(i+B)\times\{P_j(c)\}$, marking $(i+3j,P_j(c))$. Reserve $(i+B)\times\{0\}$ as an auxiliary triple. In each copy of $U$ the remaining $42$ points have the form
+\begin{equation}\label{eq:slopes}
+  \pt{w,wp},\qquad w\in\F_8^*,\quad p\in\F_8\setminus\{0,1\}.
+\end{equation}
+
+\begin{lemma}\label{lem:slopes}
+For each $j=0,1,2$ the points in \eqref{eq:slopes} can be partitioned into pairs, three about each $P_j(c)$, so that the three directions at each point $P_j(c)$ are distinct.
+\end{lemma}
+
+\begin{proof}
+Fix $w\ne0$. Pairing the slopes $p,q$ gives direction $v=w(p+q)$ by \eqref{eq:reflection}. The first coordinate of a center of reflection must therefore be $w+v=w(1+p+q)$.
+
+For $j=0$ this coordinate must vanish. We pair $p$ with $p+1$ for
+\[
+ p=\alpha,\ \alpha^2,\ \alpha+\alpha^2.
+\]
+These pairs use all six slopes. All three have direction $w$, and we assign them in the indicated order to $P_0(w)$, $P_0(w/\alpha)$ and $P_0(w/\alpha^2)$. Thus as $w$ varies the directions at $P_0(c)$ are $c,\alpha c,\alpha^2c$.
+
+For $j=1,2$ we use the three pairs of slopes
+\[
+  (\alpha,\alpha^2),\qquad (1+\alpha,\alpha+\alpha^2),\qquad
+  (1+\alpha^2,1+\alpha+\alpha^2).
+\]
+The sums $h=p+q$ are $\alpha+\alpha^2$, $1+\alpha^2$ and $\alpha$, all distinct and different from $0,1$. Assign the pair to $P_j(w(1+h))$. For each $h$ the map $w\mapsto w(1+h)$ permutes $\F_8^*$, so $P_j(c)$ receives one pair for each $h$, of direction $ch/(1+h)$. These three directions are distinct because $h\mapsto h/(1+h)$ is injective away from $1$.
+\end{proof}
+
+Choose a bijection $(j,c)\mapsto s(j,c)$ from $\{0,1,2\}\times\F_8^*$ to $S$. Use the same pairs from \Cref{lem:slopes} in both $X_0$ and $X_1$. For fixed $(j,c)$, choose $d$ as in \Cref{lem:planes} for the three directions at $P_j(c)$, again the same for both copies. In $X_i$ assign $(\tau_0,s(j,c))$ to the triple and $(\tau_k,s(j,c))$ to the pair of direction $v_k$ for $k=1,2,3$. Their sum is zero. The two parallel planes in \Cref{lem:planes} partition $V$, so this uses all the characters in $V\times S$ exactly once.
+
+\subsection{The remaining triples}
+
+With $a,b,e$ as in \Cref{ex:nine}, let $W$ be the span of $a,b$ and put
+\[
+ R=V\setminus\{0,e\}=W_0\ \cup\ (e+W_0),
+ \qquad W_0=W\setminus\{0\}.
+\]
+Here we use only the vector space structure. Take the eight triples with $U$-coordinate $\pt{e,x}$, $x\in V$, in \eqref{eq:one}, marking the point with first coordinate $2$. Take those with $U$-coordinate $\pt{0,s}$, $s\in V$, in \eqref{eq:two}, marking the points with first coordinates $5$ and $8$. Thus the remaining points in each of these three copies of $U$ are the $48$ points $\pt{w,y}$ with $w\in R$.
+
+For the triple at $\pt{0,s}$ use the character $(0,s)$ in \eqref{eq:two}. If $s\in W+ie$ use $(i+B)\times\{0\}$ as its auxiliary triple. Take $\varepsilon=-1$ for $s=a+b+ie$ and $+1$ otherwise. On each auxiliary triple the four characters sum to zero, and precisely one sign is negative. In particular, the principal character has positive sign.
+
+We now have to assign characters to the eight triples at $\pt{e,x}$ and to the pairs at all $24$ marked points in $X_2$. The use of a whole fiber $\{\pt{w,y}:y\in V\}$ for each $w\in R$ simplifies the choice of pairs.
+
+\begin{lemma}\label{lem:fibers}
+Fix $t\in\{2,5,8\}$ and assign three directions to each marked point at $t$. If each $v\in R$ occurs four times, there are pairs with the assigned centers and directions partitioning the $48$ remaining points at $t$.
+\end{lemma}
+
+\begin{proof}
+The first coordinate of $\pt{x,y}$ at a marked point in a fixed copy is constant, say $x=e$ or $x=0$. Translation by $x$ permutes $R$. For each $v\in R$ put $w=x+v$. By \eqref{eq:reflection}, the four pairs $\{y,y+v\}$ partitioning $V$ give the four required pairs in the fiber at $w$, in any order.
+\end{proof}
+
+At $t=2$ the eight triples and their pairs require eight sets of four characters. We assign to the triples, in any order, the eight affine planes
+\begin{equation}\label{eq:eightplanes}
+ \{e\}\times(W+ie)\quad(i=0,1),\qquad
+ (W+ie)\times\{s_m\}\quad(i=0,1,\ m=0,1,2).
+\end{equation}
+In each plane use the character with zero $W$-coordinate in the varying factor for the triple, and the other three for its pairs. Since the sum on each plane is zero, it remains to choose directions satisfying \eqref{eq:direction} with the multiplicities of \Cref{lem:fibers}.
+
+For the first two planes in \eqref{eq:eightplanes} the first component of every character is $e$, so we can use the three directions in $e+W_0$ in any order. To treat the other six planes, consider the two permutations of $W_0$ induced by
+\[
+ L(xa+yb)=(x+y)a+yb,\qquad J(xa+yb)=ya+xb.
+\]
+For $h=xa+yb\in W_0$ we have
+\[
+ h\cdot L(h)=x^2+xy+y^2=1,\qquad h\cdot J(h)=0.
+\]
+Thus a character with first component $h+ie$ can be given direction $L(h)$ for either $i$. When $i=1$ we can also use $e+J(h)$. Use this second choice on the two planes with $i=1$ and $m=0,1$, and the first choice on the other four. Each of $W_0$ and $e+W_0$ now occurs as the set of directions at four marked points, as required.
+
+It remains to use precisely the characters in $R\times V$ for the pairs at $t=5,8$. The two marked points of the triple at $\pt{0,s}$ both require three characters summing to $(0,s)$. We distinguish the two points by interchanging the index of the point with one coordinate of $s$.
+
+\begin{lemma}\label{lem:interchange}
+The characters of $R\times V$ can be assigned bijectively to the pairs at $t=5,8$ so as to satisfy \textup{(i)} and \textup{(ii)} of \Cref{prop:partition} on these two copies of $U$.
+\end{lemma}
+
+\begin{proof}
+Write $t=5+3q$ and $s=ra+hb+\ell e$, with $q,r,h,\ell\in\F_2$. Put $s'=qa+hb+\ell e$ and $\beta=q+r$. The three rows below give the characters and directions at $(t,\pt{0,s})$.
+\begin{equation}\label{eq:three}
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ \text{character} & \text{direction} & \text{possible directions}\\[2pt]
+ (a+qe,s)       & a+hb                & a,\ a+b\\
+ (b+\beta e,s') & e+b+\beta(a+b)      & e+b,\ e+a\\
+ (a+b+re,s')    & b+r(a+e)            & b,\ e+a+b .
+\end{array}
+\end{equation}
+The first components of the characters sum to $(q+\beta+r)e=0$, and the second components sum to $s$. The three dot products in \eqref{eq:direction} are $1$, $1+\beta+\beta$ and $1+r+r^2$, respectively, all equal to $1$ in $\F_2$. For fixed $q$, each of $h,\beta,r$ takes either value four times as $s$ varies. The last column of \eqref{eq:three} partitions $R$, so \Cref{lem:fibers} gives the desired pairs.
+
+Finally, the three rows have distinct nonzero $W$-components $a,b,a+b$ in the first factor. Each row determines $(q,s)$ uniquely. In the first row this is immediate. In the other two rows $s'$ recovers $q,h,\ell$, and the coefficient of $e$ in the first factor gives $\beta$ or $r$, either of which determines $r$. Thus the $48$ assigned characters are distinct and exhaust $R\times V$.
+\end{proof}
+
+\mainTheorem*
+
+\begin{proof}
+By \Cref{lem:planes,lem:slopes}, the construction on $X_0$ and $X_1$ outside the auxiliary triples uses $V\times S$. In $X_2$, \eqref{eq:two} accounts for both auxiliary triples and $\{0\}\times V$, including the principal character with positive sign. The planes in \eqref{eq:eightplanes} and the characters of \Cref{lem:interchange} exhaust the rest of $\At$, and \Cref{lem:fibers} supplies the pairs. Thus \Cref{prop:partition} gives a Hadamard difference set with $u=192$. Its order $192^2$ is divisible by $3$ and the Sylow $3$-subgroup of $G$ is $C_9$.
+\end{proof}
+
+\familyCorollary*
+
+\begin{proof}
+For a group $K$ of order $4$ the element $g=\grp K-2$ has coefficients $\pm1$ and satisfies $gg^*=4$ and $\aug g=2$. If $f\in\Z[G]$ satisfies \eqref{eq:hadamard} and has coefficients $\pm1$, then $f\otimes g\in\Z[G\times K]$ has the same properties with $u$ replaced by $2u$. Apply this $r$ times with $K=C_4$ and $s$ times with $K=C_2^2$. The resulting Sylow $2$-subgroup has order $2^{2(7+r+s)}$.
+\end{proof}
+
+\begin{remark}\label{rem:characters}
+We can now identify exactly which characters give the nondivisibility mentioned in the introduction. Let $\chi$ be a nonprincipal character of $G$ and let $\nu=\chi|_A$. By orthogonality,
+\[
+ \chi(D)=-\tfrac14\chi(F)=-64\chi(Y_\nu).
+\]
+In \eqref{eq:one} and \eqref{eq:two}, $\chi(Y_\nu)$ is $3$ times a root of unity. In \eqref{eq:pair}, $\chi(z)^4=-1$, so \eqref{eq:eighth} gives a root of unity times $\gamma=-1\pm2\sqrt{-2}$. If $1-\zeta_3$ divided $\gamma$ in $\Z[\zeta_{72}]$, it would also divide $\overline\gamma$, since $1-\zeta_3$ and its conjugate are associates. It would then divide $-2$ and $3$, which is impossible since $1-\zeta_3$ has absolute norm $3^{12}$. As $64$ is prime to $3$, precisely the characters restricting to one of the $3(42+24)=198$ characters assigned to pairs give sums not divisible by $1-\zeta_3$.
 \end{remark}
 
-\section{Further counterexamples}\label{sec:further}
-
-Direct products with the functions $1-2\cdot\mathbf 1_{\{0\}}$ on groups of order $4$ give the infinite family of \Cref{cor:family}, which we restate.
-
-\familyCor*
-
-\begin{proof}
-Let $K=K_1\times\dots\times K_c$ with $|K_r|=4$, and let $f_r=1-2\cdot\mathbf 1_{\{0\}}$ on $K_r$. Then $\widehat{f_r}(1)=2$ and $\widehat{f_r}(\psi)=-2\psi(0)=-2$ for $\psi\ne1$. Let $f=F/2$ be as in the proof of \Cref{thm:main}. The function $f\otimes f_1\otimes\dots\otimes f_c$ on $G\times K$ takes values $\pm1$, and its Fourier transform is the product of the transforms of the factors. So it has modulus $384\cdot2^c=2u$ with $u=192\cdot2^c$ at every character, and value $2u$ at the trivial character. By \Cref{lem:criterion}, its set of $-1$'s is a Hadamard difference set in $G\times K$. Its order $u^2=2^{12+2c}\cdot3^2$ is divisible by $3$, and the Sylow $3$-subgroup of $G\times K$ is $C_9$. Finally, $C_8^3\times C_2^5\times K$ is an abelian group of order $2^{14+2c}$, which answers \Cref{q:flss} for $a=7+c$.
-\end{proof}
-
-\begin{remark}
-Feng, Leung, Schmidt and Smith~\cite[Remark~5.2]{FLSS14} observed that every counterexample to \Cref{conj:lander} with a cyclic Sylow $p$-subgroup must have a nontrivial character $\chi$ with $\chi(D)\not\equiv0\pmod{1-\zeta_p}$. In the construction above these are the characters $\psi=\rho\otimes\chi$ for which $\Phi_{\nu(\chi)}$ is a function $Q$. Indeed, for $\psi\ne1$ we have $\psi(D)=-\widehat F(\psi)/4$. If $\Phi_{\nu(\chi)}$ is a function $L$ or $N$, then $\widehat F(\psi)$ is $768$ times a root of unity by the proof of \Cref{lem:spectra}, so $\psi(D)$ is divisible by $3$. If $\Phi_{\nu(\chi)}$ is a function $Q$, then $\psi(D)=-64\,\eta\,\gamma$ with a root of unity $\eta$ and $\gamma=(1+\xi+\xi^3)^2=(1\pm\sqrt{-2})^2=-1\pm2\sqrt{-2}$. Since $64$ is prime to $3$, and $3$ is divisible by $1-\zeta_3$, the element $1-\zeta_3$ divides $\psi(D)$ only if it divides $\gamma$. If $1-\zeta_3$ divided $\gamma$ in the ring of integers of $\mathbb Q(\zeta_{72})$, it would also divide $\overline\gamma$, because $\overline{1-\zeta_3}=-\zeta_3^{-1}(1-\zeta_3)$, and hence it would divide $\gamma+\overline\gamma=-2$. Taking norms to $\mathbb Q$ would give $3^{12}\mid 2^{24}$, which is false. There are $198$ indices $\nu$ for which $\Phi_\nu$ is a function $Q$.
+\begin{remark}\label{rem:set}
+An explicit set $D$ is available at \href{https://doi.org/10.5281/zenodo.25184584}{doi:10.5281/zenodo.25184584}. The program \texttt{construct.py} makes the choices of representatives, bijections and orderings in the construction. The file \texttt{D.txt} lists the $73536$ elements of $D$, encoding $(t,x_0,x_1,x_2,y)\in C_9\times C_8^3\times\F_2^5$ by
+\[
+  32\bigl(8^3 t+8^2 x_0+8x_1+x_2\bigr)+\sum_{j=0}^4 2^j y_j,
+\]
+with least nonnegative representatives in the cyclic factors. From this list alone, \texttt{verify.py} computes $|D\cap(D+g)|$ for every $g\in G$.
 \end{remark}
 
-\subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
