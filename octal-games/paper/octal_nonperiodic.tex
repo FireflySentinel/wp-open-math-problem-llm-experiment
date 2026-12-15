@@ -36,8 +36,8 @@
 \newcommand{\cC}{\mathcal C}
 \newcommand{\cH}{\mathcal H}
 \newcommand{\band}{\mathbin{\&}}
-\newcommand{\Smix}{S_{\mathrm{mix}}}
-\newcommand{\Strig}{S_{\mathrm{trig}}}
+\newcommand{\Smix}{S_{\Omega}}
+\newcommand{\Strig}{S_{\tau}}
 
 \title{A finite octal game whose nim-sequence\\ is not ultimately periodic}
 \author{Alex Gu\thanks{%
@@ -75,7 +75,7 @@ tokens has nim-value $2^{24}(n+1)$. In particular, the nim-sequence of $\Gamma$ 
 
 The game $\Gamma$ is given explicitly in \Cref{sec:construction}. Its code has the form $\cdot d_1d_2d_3\cdots$, that is, $d_0=0$, and $d_k=0$ for all $k\ge2^{26}\cdot10^{120}$. \Cref{thm:Geqg} below determines the nim-value of every heap of $\Gamma$.
 
-We now describe the construction. Put $h=2^{24}$ and index a heap of $m$ tokens by $j=m-1$. For most $j$ the nim-value will be $j\bmod h$. On $37$ arithmetic progressions $c_C+np$ $(n\ge0)$, called \emph{columns}, the nim-value will be $h(n+1)+\sigma_C$ for a fixed \emph{label} $0\le\sigma_C<h$, so that the quotient by $h$ grows along each column; we say that $c_C+np$ lies in \emph{layer}~$n$. Since $h$ is a power of~$2$, the nim-sum of such a value with a value below $h$ keeps the part $h(n+1)$ and changes only the part below~$h$. Splitting moves into a column position of an earlier layer and a heap of value below $h$ therefore supply, at every column position, all values which belong to earlier layers. The nim-sum of the values of two column positions of the same layer cancels the part $h(n+1)$. A few designated splitting moves, which we call \emph{triggers}, use this cancellation to supply at each column position the one value below $h$ which the other moves do not supply. All remaining digits are chosen so that no move reaches the value of the heap itself. The bookkeeping for this is carried out with the residues modulo~$h$ of the numbers of tokens removed by the splitting moves, and the proof that the prescribed values are the nim-values is an induction on the size of the heap.
+We now describe the construction. Put $h=2^{24}$ and index a heap of $m$ tokens by $j=m-1$. For most $j$ the nim-value will be $j\bmod h$. On $37$ arithmetic progressions $c_C+np$ $(n\ge0)$, called \emph{columns}, the nim-value will be $h(n+1)+\sigma_C$ for a fixed \emph{label} $0\le\sigma_C<h$, so that the quotient by $h$ grows along each column; we say that $c_C+np$ lies in \emph{layer}~$n$. Since $h$ is a power of~$2$, the nim-sum of such a value with a value below $h$ keeps the part $h(n+1)$ and changes only the part below~$h$. Splitting moves into a column position of an earlier layer and a heap of value below $h$ therefore supply, at every column position, all values which belong to earlier layers. The nim-sum of the values of two column positions of the same layer cancels the part $h(n+1)$. A few further splitting moves use this cancellation to supply at each column position the one value below $h$ which the other moves do not supply. All remaining digits are chosen so that no move reaches the value of the heap itself. This is verified by means of the residues modulo~$h$ of the numbers of tokens removed by the splitting moves, and the proof that the prescribed values are the nim-values is an induction on the size of the heap.
 
 The paper is organized as follows. \Cref{sec:prelim} recalls the definitions of octal games and nim-values, collects the elementary properties of nim-sums which we use, and describes the options of a heap in an octal game whose code is given by three finite sets of integers. The game $\Gamma$ is defined in \Cref{sec:construction}, where we also prove the arithmetic properties of its parameters. In \Cref{sec:outline} we define the function $g$ which turns out to be the nim-sequence of $\Gamma$, state two propositions which together say that $g$ satisfies the recursion for nim-values, and deduce \Cref{thm:main} from them. The two propositions are proved in \Cref{sec:notoption,sec:alloptions}.
 
@@ -208,7 +208,7 @@ where
   \Smix&=\{p/2+w: w\in\Omega\},\\
   \Strig&=\{\tau_{C,\ell}: C\in\cC,\ \ell\in\Lambda_C\}.
 \end{align*}
-The shifts in $\Strig$ are the \emph{trigger shifts}. The game of \Cref{thm:main} is $\Gamma=\Gamma(E,U,S)$.
+The game of \Cref{thm:main} is $\Gamma=\Gamma(E,U,S)$.
 
 \subsection{Arithmetic of the parameters}\label{sec:arith}
 
@@ -281,7 +281,7 @@ and define the set of \emph{high positions}
 \[
   \cH=\{np+r: n\ge0,\ r\in\Theta_n\}.
 \]
-For $x=np+r\in\cH$ with $r\in\Theta_n$ we call $n$ the \emph{layer} of $x$ and $r$ its \emph{in-layer coordinate}. The \emph{type} of $x$ is $C$ if $r=c_C$, and it is the type of $r$ if $r\in\Xi$. The label and the residue of a high position are those of its type. Thus the types of high positions are columns, and the extra positions have the types $P_0$ and $R_1$.
+For $x=np+r\in\cH$ with $r\in\Theta_n$ we call $n$ the \emph{layer} of $x$; by \Cref{lem:layout} below, $n$ and $r$ are determined by $x$. The \emph{type} of $x$ is $C$ if $r=c_C$, and it is the type of $r$ if $r\in\Xi$. The label and the residue of a high position are those of its type. Thus the types of high positions are columns, and the extra positions have the types $P_0$ and $R_1$.
 
 \begin{lemma}\label{lem:zpos}
 For $i,k\in I$ with $i>k$ we have $c_{R_{i-1}}+10h<z_{ik}<c_{P_i}-10h$, and $|z_{ik}-z_{ik'}|>10h$ for $k\neq k'$.
@@ -292,7 +292,7 @@ Since $c_{R_k}\ge c_{R_0}>13h>e+10h$, we have $z_{ik}<c_{P_i}-10h$. Since $k\le 
 \end{proof}
 
 \begin{lemma}\label{lem:layout}
-The elements of $\Theta_0$ are pairwise distinct and lie in $[h,c_T]$. Every high position has a unique layer and in-layer coordinate, and $x\bmod p\in(0,c_T]$ for every $x\in\cH$. Every high position $x$ of type $C$ satisfies $x\equiv b_C$. No high position lies in the interval $(6h+B,1000h)$, and any two distinct high positions larger than $6h+B$ differ by more than $10h$. Finally, $e,f\notin\cH$.
+The elements of $\Theta_0$ are pairwise distinct and lie in $[h,c_T]$. Every $x\in\cH$ can be written as $np+r$ with $r\in\Theta_n$ in only one way, and $x\bmod p\in(0,c_T]$. Every high position $x$ of type $C$ satisfies $x\equiv b_C$. No high position lies in the interval $(6h+B,1000h)$, and any two distinct high positions larger than $6h+B$ differ by more than $10h$. Finally, $e,f\notin\cH$.
 \end{lemma}
 
 \begin{proof}
@@ -354,11 +354,11 @@ By \Cref{lem:finite}, the sets $E$, $U$ and $S$ satisfy the assumptions of \Cref
 By \Cref{lem:finite} and~\eqref{eq:code}, $\Gamma$ is a finite octal game with code $\cdot d_1d_2d_3\cdots$, and $d_k=0$ for $k\ge4p=2^{26}\cdot10^{120}$. By \Cref{thm:Geqg}, a heap of $j+1$ tokens has nim-value $g(j)$. Let $n\ge0$ and take $j=c_{P_0}+np=2^{24}\cdot10^{3}+n\cdot2^{24}\cdot10^{120}$, the position of the column $P_0$ in layer $n$. Its value is $h(n+1)+\sigma_{P_0}=2^{24}(n+1)$, and the heap has $m_n=j+1$ tokens. This proves the formula in \Cref{thm:main}. An ultimately periodic sequence takes only finitely many values, whereas the nim-sequence of $\Gamma$ takes the values $2^{24}(n+1)$ for all $n\ge0$. Hence it is not ultimately periodic.
 \end{proof}
 
-\Cref{prop:notoption,prop:alloptions} are proved in \Cref{sec:notoption,sec:alloptions}, respectively. In these sections we write $\Opt$ for $\Opt_g$. An element of $\Opt(j)$ arises from a \emph{take-all move}, of value $0$, if $j\in E$; from a \emph{subtraction} $j\to j-u$ with $u\in U$, of value $g(j-u)$; or from a \emph{split} $j\to\{x,y\}$ with $x+y+s=j$ and $s\in S$, of value $g(x)\oplus g(y)$. The positions $x$ and $y$ are the \emph{inputs} of the split.
+\Cref{prop:notoption,prop:alloptions} are proved in \Cref{sec:notoption,sec:alloptions}, respectively. In these sections we write $\Opt$ for $\Opt_g$. An element of $\Opt(j)$ arises from a \emph{take-all move}, of value $0$, if $j\in E$; from a \emph{subtraction} $j\to j-u$ with $u\in U$, of value $g(j-u)$; or from a \emph{split} $j\to\{x,y\}$ with $x+y+s=j$ and $s\in S$, of value $g(x)\oplus g(y)$. The positions $x$ and $y$ are the \emph{components} of the split.
 
 \section{No option has the value of the heap}\label{sec:notoption}
 
-In this section we prove \Cref{prop:notoption}. We treat take-all moves and subtractions first, then splits from low positions, and finally splits from high positions, according to the number of high inputs.
+In this section we prove \Cref{prop:notoption}. We treat take-all moves and subtractions first, then splits from low positions, and finally splits from high positions, according to the number of high components.
 
 \subsection{Take-all moves and subtractions}\label{sec:subtraction}
 
@@ -373,7 +373,7 @@ Suppose that $u\in U$ and $g(j-u)=g(j)=:\gamma$. Suppose first that $\gamma<h$. 
 
 If $j$ is ordinary and $j-u=e$, then $j\bmod h=0$, so $u\equiv-B$. The elements of $U$ with residue $-B$ are $h-B$, $2h-B$ and the numbers $c_{P_i}-c_{R_k}$ with $i>k$; note that $3h-B\notin U$ and $4h-B\notin U$. The corresponding positions $j=e+u$ are $3h$, $4h$ and $z_{ik}$, which are high, a contradiction. If $j$ is ordinary and $j-u=f$, then $j\bmod h=B$, so $u\equiv B-(B+D)=-D$. The elements of $U$ with residue $-D$ are $h-D$, $2h-D$, $4h-D$, $c_{R_i}-f$ and $c_{R_i}+p-f$; note that $3h-D\notin U$, $2h-D\neq h+D$ and $4h-D\neq4h-B$. The corresponding positions $j$ are $3h+B$, $4h+B$, $6h+B$, $c_{R_i}$ and $c_{R_i}+p$, which are high, a contradiction. Finally, $e$ and $f$ have different values.
 
-Now suppose that $\gamma\ge h$. By \Cref{lem:values}, $j$ and $j-u$ are high positions of the same layer and the same label, and $u$ is the difference of their in-layer coordinates. If $j\equiv j-u$, then $h\mid u$, which is impossible. In particular, two extra positions of the same label are excluded, since those of label $0$ are congruent to $0$ and those of label $1$ are congruent to $B$. By \Cref{lem:layout}, every difference of two high positions of the same layer is congruent to $b_A-b_C\in[-V,V]$, where $A$ and $C$ are their types, whereas $-D\equiv h-D\in(V,h-V)$. So $u$ is not one of the numbers $c_{R_i}-f$ and $c_{R_i}+p-f$.
+Now suppose that $\gamma\ge h$. By \Cref{lem:values}, $j=np+r$ and $j-u=np+r'$, with $r,r'\in\Theta_n$, are high positions of the same layer $n$ and the same label, and $u=r-r'$. If $j\equiv j-u$, then $h\mid u$, which is impossible. In particular, two extra positions of the same label are excluded, since those of label $0$ are congruent to $0$ and those of label $1$ are congruent to $B$. By \Cref{lem:layout}, every difference of two high positions of the same layer is congruent to $b_A-b_C\in[-V,V]$, where $A$ and $C$ are their types, whereas $-D\equiv h-D\in(V,h-V)$. So $u$ is not one of the numbers $c_{R_i}-f$ and $c_{R_i}+p-f$.
 
 If both positions are column positions, of columns $A\neq C$ with $\sigma_A=\sigma_C$, then $u=c_A-c_C>900h$ by \Cref{lem:sizes}, so $u\in U_{\mathrm l}$. By the above, $u=c_{A_1}-c_{C_1}$ for one of the pairs $(A_1,C_1)$ which occur in the definition of $U_{\mathrm l}$, namely $(R_i,P_k)$ or $(P_i,R_k)$ with $i>k$, $(Z,P_k)$, or $(T,P_0)$. By \Cref{lem:baseA}, the combination $c_A-c_C-c_{A_1}+c_{C_1}$, which vanishes, must have all coefficients zero; as $A\neq C$ and $A_1\neq C_1$, this gives $(A,C)=(A_1,C_1)$. But each of these pairs consists of two columns with different labels, a contradiction.
 
@@ -427,11 +427,11 @@ The elements of this set which are congruent to $1$ modulo $16$ are $1$, $L+1$, 
 \end{proof}
 
 \begin{lemma}\label{lem:trig}
-The residues $B$, $-V$, $W$ and $V$ of the trigger shifts are not congruent to any of the numbers $-D-2d$ with $d\in\{0,1,L,L+1\}$. Each of them lies in $F$, and it arises as $(\sigma_A\oplus\sigma_C)-b_A-b_C$ from exactly one unordered pair of columns, namely from $\{P_1,Q\}$, $\{P_1,T\}$, $\{P_1,X\}$ and $\{P_1,Y\}$, respectively. Moreover, $-B\in F$, and no shift is congruent to $-B$.
+The residues $B$, $-V$, $W$ and $V$ of the shifts in $\Strig$ are not congruent to any of the numbers $-D-2d$ with $d\in\{0,1,L,L+1\}$. Each of them lies in $F$, and it arises as $(\sigma_A\oplus\sigma_C)-b_A-b_C$ from exactly one unordered pair of columns, namely from $\{P_1,Q\}$, $\{P_1,T\}$, $\{P_1,X\}$ and $\{P_1,Y\}$, respectively. Moreover, $-B\in F$, and no shift is congruent to $-B$.
 \end{lemma}
 
 \begin{proof}
-The numbers $B$, $\pm V$ and $W$ have absolute value at most $V<D$, which gives the first statement. By \Cref{lem:F}, the only values equal to $B$, $-V$, $W$ and $V$ are $L+i$ with $i=1$, $(i\oplus1)-V$ with $i=1$, $M+i$ with $i=1$, and $N+i$ with $i=1$, respectively. Next, $-B=(0\oplus0)-0-B$ comes from the pair $\{P_0,R_0\}$. By \Cref{lem:nontrig}, only a trigger shift could be congruent to an element of $F$, and the residues $B,-V,W,V$ of the trigger shifts differ from $-B$.
+The numbers $B$, $\pm V$ and $W$ have absolute value at most $V<D$, which gives the first statement. By \Cref{lem:F}, the only values equal to $B$, $-V$, $W$ and $V$ are $L+i$ with $i=1$, $(i\oplus1)-V$ with $i=1$, $M+i$ with $i=1$, and $N+i$ with $i=1$, respectively. Next, $-B=(0\oplus0)-0-B$ comes from the pair $\{P_0,R_0\}$. By \Cref{lem:nontrig}, only a shift in $\Strig$ could be congruent to an element of $F$, and the residues $B,-V,W,V$ of the shifts in $\Strig$ differ from $-B$.
 \end{proof}
 
 \subsection{Splits at low positions}\label{sec:lowsplit}
@@ -443,27 +443,27 @@ If $j$ is low, then no split from $j$ has value $g(j)$.
 \begin{proof}
 Let $x+y+s=j$ with $s\in S$, and put $\omega=g(x)\oplus g(y)$.
 
-If $j=e$, there is no split, because every shift exceeds $e$ by \Cref{lem:shifts}. If $j=f$, only $s_*$ is at most $f$, so $x+y=f-s_*=B+2<h$. Then both inputs are ordinary and $\omega=x\oplus y$. If $x\oplus y=B$, then $x\band y=1$ by~\eqref{eq:addxor}, so $x$ and $y$ are odd and $x\oplus y$ is even, whereas $B$ is odd.
+If $j=e$, there is no split, because every shift exceeds $e$ by \Cref{lem:shifts}. If $j=f$, only $s_*$ is at most $f$, so $x+y=f-s_*=B+2<h$. Then both components are ordinary and $\omega=x\oplus y$. If $x\oplus y=B$, then $x\band y=1$ by~\eqref{eq:addxor}, so $x$ and $y$ are odd and $x\oplus y$ is even, whereas $B$ is odd.
 
-Let now $j$ be ordinary. If exactly one input is high, then $\omega\ge h>g(j)$. If both inputs are high and of different layers, then $\omega\ge h$ by~\eqref{eq:xorsplit}.
+Let now $j$ be ordinary. If exactly one component is high, then $\omega\ge h>g(j)$. If both components are high and of different layers, then $\omega\ge h$ by~\eqref{eq:xorsplit}.
 
-Suppose that both inputs are high and of the same layer $m$, with types $A$ and $C$. Then $\omega=\sigma_A\oplus\sigma_C$ and $j\equiv b_A+b_C+s$, so $\omega=j\bmod h$ forces $s\equiv(\sigma_A\oplus\sigma_C)-b_A-b_C$. Since $s$ is odd and $h$ is even, this integer is odd, so $s$ is congruent to an element of $F$. By \Cref{lem:nontrig,lem:trig}, $s=\tau_{C_1,\ell}$ for some column $C_1$, and $\{A,C\}=\{P_1,C_1'\}$. No extra position has type $P_1$, $Q$, $T$, $X$ or $Y$, so $\{x,y\}=\{c_{P_1}+mp,\ c_{C_1'}+mp\}$ and
+Suppose that both components are high and of the same layer $m$, with types $A$ and $C$. Then $\omega=\sigma_A\oplus\sigma_C$ and $j\equiv b_A+b_C+s$, so $\omega=j\bmod h$ forces $s\equiv(\sigma_A\oplus\sigma_C)-b_A-b_C$. Since $s$ is odd and $h$ is even, this integer is odd, so $s$ is congruent to an element of $F$. By \Cref{lem:nontrig,lem:trig}, $s=\tau_{C_1,\ell}$ for some column $C_1$, and $\{A,C\}=\{P_1,C_1'\}$. No extra position has type $P_1$, $Q$, $T$, $X$ or $Y$, so $\{x,y\}=\{c_{P_1}+mp,\ c_{C_1'}+mp\}$ and
 \[
   j=c_{P_1}+c_{C_1'}+2mp+\tau_{C_1,\ell}=c_{C_1}+(2m+\ell)p\in\cH,
 \]
 a contradiction.
 
-Suppose finally that both inputs are low. If both are ordinary, then by~\eqref{eq:addxor} and \Cref{lem:values} we have $\omega\equiv x+y$ and $g(j)\equiv j=x+y+s\equiv x+y+1\pmod2$, so $\omega\neq g(j)$. If $\{x,y\}=\{e,y'\}$ with $y'$ ordinary, then $\omega=y'\bmod h$ and $j\bmod h=(e+y'+s)\bmod h$, so $\omega=j\bmod h$ forces $s\equiv-B$, which \Cref{lem:trig} excludes. If $\{x,y\}=\{f,y'\}$ with $y'$ ordinary, let $v=y'\bmod h$. Then $\omega=v\oplus B=v+B-2(v\band B)$ by~\eqref{eq:addxor}, while $j\bmod h=(B+D+v+s)\bmod h$. So $\omega=j\bmod h$ forces $s\equiv-D-2(v\band B)$ with $v\band B\in\{0,1,L,L+1\}$, which \Cref{lem:nontrig,lem:trig} exclude. Finally, if $x,y\in\{e,f\}$, the required residue of $s$ is $-2B$, $-B-D$ or $-2B-2D$, which is even, while $s$ is odd.
+Suppose finally that both components are low. If both are ordinary, then by~\eqref{eq:addxor} and \Cref{lem:values} we have $\omega\equiv x+y$ and $g(j)\equiv j=x+y+s\equiv x+y+1\pmod2$, so $\omega\neq g(j)$. If $\{x,y\}=\{e,y'\}$ with $y'$ ordinary, then $\omega=y'\bmod h$ and $j\bmod h=(e+y'+s)\bmod h$, so $\omega=j\bmod h$ forces $s\equiv-B$, which \Cref{lem:trig} excludes. If $\{x,y\}=\{f,y'\}$ with $y'$ ordinary, let $v=y'\bmod h$. Then $\omega=v\oplus B=v+B-2(v\band B)$ by~\eqref{eq:addxor}, while $j\bmod h=(B+D+v+s)\bmod h$. So $\omega=j\bmod h$ forces $s\equiv-D-2(v\band B)$ with $v\band B\in\{0,1,L,L+1\}$, which \Cref{lem:nontrig,lem:trig} exclude. Finally, if $x,y\in\{e,f\}$, the required residue of $s$ is $-2B$, $-B-D$ or $-2B-2D$, which is even, while $s$ is odd.
 \end{proof}
 
-\subsection{Splits with two high inputs at high positions}\label{sec:twohigh}
+\subsection{Splits with two high components at high positions}\label{sec:twohigh}
 
 \begin{lemma}\label{lem:twohigh}
-Let $j$ be high. No split from $j$ whose two inputs are both high has value $g(j)$.
+Let $j$ be high. No split from $j$ whose two components are both high has value $g(j)$.
 \end{lemma}
 
 \begin{proof}
-Let $j=np+r$ have layer $n$ and type $A$, and let the inputs $x=n_1p+r_1$ and $y=n_2p+r_2$ be high, with $r_1,r_2,r\in\Theta_0\subseteq(0,c_T]$. By~\eqref{eq:xorsplit},
+Let $j=np+r$ have layer $n$ and type $A$, and let the components $x=n_1p+r_1$ and $y=n_2p+r_2$ be high, with $r_1,r_2,r\in\Theta_0\subseteq(0,c_T]$. By~\eqref{eq:xorsplit},
 \[
   \omega=g(x)\oplus g(y)=h\bigl((n_1+1)\oplus(n_2+1)\bigr)+(\sigma_x\oplus\sigma_y),
 \]
@@ -477,19 +477,19 @@ By \Cref{lem:sizes,lem:shifts}, the only shifts in this interval are $\tau_{Z,1}
 \]
 Indeed, $s_*$, the elements of $S_Q\cup S_X\cup S_Y$, and $\tau_{Z,0},\tau_{T,0}$ are less than $c_T$; the elements of $\Smix$ are less than $p/2+h$; and $\tau_{C,\ell}>p+c_T$ for $\ell\ge2$.
 
-Suppose that $s=p+s_Z$. Then $r=r_1+r_2+s_Z>c_Z/2$, so $r\in\{c_Z,c_T\}$ by \Cref{lem:below}. If $r=c_T$, then $r_1+r_2=c_T-s_Z\in(c_T-c_Z,\,c_T)$; this is impossible, because if one of $r_1,r_2$ equals $c_T$, then the sum exceeds $c_T$, and otherwise both are at most $c_Z$ and the sum is at most $2c_Z<c_T-c_Z$. Hence $r=c_Z$ and $r_1+r_2=c_{P_1}+c_X$. We may assume that $r_1\ge r_2$. Then $r_1\in(c_X/2,\,c_{P_1}+c_X]$, and the only element of $\Theta_0$ in this interval is $c_X$. Thus $r_1=c_X$ and $r_2=c_{P_1}$, the inputs have types $X$ and $P_1$, and $\sigma_x\oplus\sigma_y=M\oplus1=W\neq16=\sigma_Z$.
+Suppose that $s=p+s_Z$. Then $r=r_1+r_2+s_Z>c_Z/2$, so $r\in\{c_Z,c_T\}$ by \Cref{lem:below}. If $r=c_T$, then $r_1+r_2=c_T-s_Z\in(c_T-c_Z,\,c_T)$; this is impossible, because if one of $r_1,r_2$ equals $c_T$, then the sum exceeds $c_T$, and otherwise both are at most $c_Z$ and the sum is at most $2c_Z<c_T-c_Z$. Hence $r=c_Z$ and $r_1+r_2=c_{P_1}+c_X$. We may assume that $r_1\ge r_2$. Then $r_1\in(c_X/2,\,c_{P_1}+c_X]$, and the only element of $\Theta_0$ in this interval is $c_X$. Thus $r_1=c_X$ and $r_2=c_{P_1}$, the components have types $X$ and $P_1$, and $\sigma_x\oplus\sigma_y=M\oplus1=W\neq16=\sigma_Z$.
 
 Suppose that $s=p+s_T$. Then $r>s_T>c_T/2$ forces $r=c_T$ and $r_1+r_2=c_{P_1}+c_Y$, and as before $\{r_1,r_2\}=\{c_{P_1},c_Y\}$. Then $\sigma_x\oplus\sigma_y=1\oplus N=V\neq1=\sigma_T$.
 \end{proof}
 
-\subsection{Splits with one high input at high positions}\label{sec:onehigh}
+\subsection{Splits with one high component at high positions}\label{sec:onehigh}
 
 \begin{lemma}\label{lem:onehigh}
-Let $j$ be high. No split from $j$ with exactly one high input has value $g(j)$.
+Let $j$ be high. No split from $j$ with exactly one high component has value $g(j)$.
 \end{lemma}
 
 \begin{proof}
-Let $j=np+r$ have type $A$, let $x$ be the high input, of layer $n_1$, type $C$ and in-layer coordinate $r_1$, and let $y$ be the low input. By~\eqref{eq:xorsplit}, $\omega=g(x)\oplus g(y)=h(n_1+1)+(\sigma_C\oplus g(y))$, so $\omega=g(j)$ requires $n_1=n$ and
+Let $j=np+r$ have type $A$, let $x=n_1p+r_1$ with $r_1\in\Theta_{n_1}$ be the high component, of type $C$, and let $y$ be the low component. By~\eqref{eq:xorsplit}, $\omega=g(x)\oplus g(y)=h(n_1+1)+(\sigma_C\oplus g(y))$, so $\omega=g(j)$ requires $n_1=n$ and
 \begin{equation}\label{eq:onehigh}
   \sigma_C\oplus g(y)=\sigma_A.
 \end{equation}
@@ -523,7 +523,7 @@ Finally, let $s=s_T=c_T-c_{P_1}-c_Y$. Since $r>s_T>c_T/2$, we have $r=c_T$, and 
 
 \subsection{Proof of \Cref{prop:notoption}}\label{sec:proofnotoption}
 
-Take-all moves and subtractions are covered by \Cref{lem:subtraction}, and splits from low positions by \Cref{lem:lowsplit}. Let $j$ be high, and consider a split from $j$. If both inputs are low, then its value is less than $h\le g(j)$. If both inputs are high, then \Cref{lem:twohigh} applies, and if exactly one input is high, then \Cref{lem:onehigh} applies. This proves \Cref{prop:notoption}. \qed
+Take-all moves and subtractions are covered by \Cref{lem:subtraction}, and splits from low positions by \Cref{lem:lowsplit}. Let $j$ be high, and consider a split from $j$. If both components are low, then its value is less than $h\le g(j)$. If both components are high, then \Cref{lem:twohigh} applies, and if exactly one component is high, then \Cref{lem:onehigh} applies. This proves \Cref{prop:notoption}. \qed
 
 \section{Every smaller value is an option}\label{sec:alloptions}
 
@@ -550,7 +550,7 @@ If $g(j)>0$, then $j\in E_0$, so $0\in\Opt(j)$. We go through the remaining valu
 
 Let $j\le10h$ be ordinary and $t\in[1,(j\bmod h)-1]$. Let $j'=j-(j\bmod h)+t$ be the position with residue $t$ in the same block $[kh,kh+h-1]$ as $j$, and let $\delta=j-j'\in[1,h-1]\subseteq U$. If $j'$ is ordinary, then it has value $t$. The positions $j'\le10h$ with $j'\bmod h\ge1$ which are not ordinary are $e$, $f$, $3h+B$, $4h+B$ and $6h+B$, and we treat them in turn.
 \begin{itemize}[leftmargin=2em]
-\item Let $j'=f$, so that $t=B+D$. If $\delta\neq D$, we subtract $h+\delta\in U$ and reach $f-h=h+B+D$, which is ordinary and has value $B+D$. If $\delta=D$, then $j=2h+B+2D$, and we use the shift $s_*$ with the inputs $1$ and $B+D+1$, whose sum is $j-s_*=B+D+2$. Both inputs are ordinary with values equal to themselves, and since $B+D+1$ is odd, $1\oplus(B+D+1)=B+D$.
+\item Let $j'=f$, so that $t=B+D$. If $\delta\neq D$, we subtract $h+\delta\in U$ and reach $f-h=h+B+D$, which is ordinary and has value $B+D$. If $\delta=D$, then $j=2h+B+2D$, and we use the shift $s_*$ with the components $1$ and $B+D+1$, whose sum is $j-s_*=B+D+2$. Both components are ordinary with values equal to themselves, and since $B+D+1$ is odd, $1\oplus(B+D+1)=B+D$.
 \item Let $j'=e$, so that $t=B$. Here $\delta\neq D$, since $\delta=D$ would give $j=f$, which is not ordinary. We subtract $h+\delta$ and reach $h+B$, which has value $B$.
 \item Let $j'=3h+B$ or $j'=4h+B$, so that $t=B$. Then $\delta=(j\bmod h)-B<h-B$, so $3h+\delta\in[3h+1,4h-B-1]\subseteq U$. Subtracting it, we reach $B$ or $h+B$, which have value $B$.
 \item Let $j'=6h+B$, so that $t=B$. If $\delta\neq D$, we subtract $h+\delta$ and reach $5h+B$. If $\delta=D$, we subtract $5h+D$ and reach $h+B$. Both have value $B$.
@@ -580,11 +580,11 @@ For every column $C$ and every $n\ge0$, $b_C\in\Opt(c_C+np)$.
 \begin{proof}
 If $b_C=0$ and $n\le1$, then $c_C+np\in E_1$. If $C=R_i$ and $n\le1$, we subtract $c_{R_i}+np-f\in U$ and reach $f$, which has value $B=b_{R_i}$.
 
-In all other cases, $n\ge2$ if $C\in\{P_i,R_i,Q,X,Y\}$, and $n\ge0$ is arbitrary if $C\in\{Z,T\}$. We choose $\ell\in\Lambda_C$ with $\ell\le n$ and $\ell\equiv n\pmod2$, and put $m=(n-\ell)/2$. We split with the shift $\tau_{C,\ell}$ and the inputs $c_{P_1}+mp$ and $c_{C'}+mp$; indeed,
+In all other cases, $n\ge2$ if $C\in\{P_i,R_i,Q,X,Y\}$, and $n\ge0$ is arbitrary if $C\in\{Z,T\}$. We choose $\ell\in\Lambda_C$ with $\ell\le n$ and $\ell\equiv n\pmod2$, and put $m=(n-\ell)/2$. We split with the shift $\tau_{C,\ell}$ and the components $c_{P_1}+mp$ and $c_{C'}+mp$; indeed,
 \[
   (c_{P_1}+mp)+(c_{C'}+mp)+\tau_{C,\ell}=c_C+np.
 \]
-Both inputs are high of layer $m$, so the value of this split is $\sigma_{P_1}\oplus\sigma_{C'}=b_C$ by~\eqref{eq:partner}.
+Both components are high of layer $m$, so the value of this split is $\sigma_{P_1}\oplus\sigma_{C'}=b_C$ by~\eqref{eq:partner}.
 \end{proof}
 
 \subsection{Values of earlier layers}\label{sec:earlier}
@@ -637,7 +637,7 @@ Let $C$ be a column, $n\ge1$, $0\le i<n$ and $t\in[0,h-1]$. Then $h(i+1)+t\in\Op
 \end{lemma}
 
 \begin{proof}
-Let $A$ and $w\in\Omega$ be as in \Cref{lem:choice}. We use the shift $p/2+w\in\Smix$ with the input $x=c_A+ip$, which is high of layer $i$ and has value $h(i+1)+\sigma_A$. The other input is
+Let $A$ and $w\in\Omega$ be as in \Cref{lem:choice}. We use the shift $p/2+w\in\Smix$ with the component $x=c_A+ip$, which is high of layer $i$ and has value $h(i+1)+\sigma_A$. The other component is
 \[
   y=c_C+np-x-(p/2+w)=(n-i-1)p+\rho,\qquad \rho=p/2+c_C-c_A-w.
 \]
@@ -657,7 +657,7 @@ Let $C$ be a column, $n\ge0$ and $0\le t<\sigma_C$. Then $h(n+1)+t\in\Opt(c_C+np
 \begin{proof}
 For $C=P_i$ we subtract $c_{P_i}-c_{R_t}\in U$ and reach $c_{R_t}+np$. For $C=R_i$ we subtract $c_{R_i}-c_{P_t}$ and reach $c_{P_t}+np$. For $C=Z$ we subtract $c_Z-c_{P_t}$, and for $C=T$, where $t=0$, we subtract $c_T-c_{P_0}$. In each case the target is high, of layer $n$ and label $t$.
 
-Let $C\in\{Q,X,Y\}$, and put $J=16\lfloor t/16\rfloor$. As $\sigma_C$ is a multiple of $16$, we have $J<\sigma_C$, and $s=c_C/2-v_J\in S_C$. Since $t$ and $v_J$ both lie in $J+I$, we have $k=t\oplus v_J\in I$. We split with the shift $s$ and the input $x=c_{P_k}+np$, which has value $h(n+1)+k$. The other input is
+Let $C\in\{Q,X,Y\}$, and put $J=16\lfloor t/16\rfloor$. As $\sigma_C$ is a multiple of $16$, we have $J<\sigma_C$, and $s=c_C/2-v_J\in S_C$. Since $t$ and $v_J$ both lie in $J+I$, we have $k=t\oplus v_J\in I$. We split with the shift $s$ and the component $x=c_{P_k}+np$, which has value $h(n+1)+k$. The other component is
 \[
   y=c_C/2+v_J-c_{P_k}\in(c_C/3,\,2c_C/3).
 \]
@@ -676,7 +676,7 @@ Let $\gamma<g(j)$. If $j\le10h$, then $\gamma\in\Opt(j)$ by \Cref{lem:initial}. 
 Since $g(z_{ik})=h$ and $g(c_C+np)=h(n+1)+\sigma_C$, these cases cover every $\gamma<g(j)$. This proves \Cref{prop:alloptions}. \qed
 
 \subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
