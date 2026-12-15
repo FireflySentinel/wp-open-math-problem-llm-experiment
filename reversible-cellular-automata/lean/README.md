@@ -6,7 +6,7 @@ Lean 4 formalization of a three-dimensional counterexample to local reversibilit
 
 Toffoli and Margolus (1990, Conjecture 8.1) conjectured that every reversible cellular automaton is structurally reversible: after grouping cells into blocks, one step can be written as a finite composition of invertible finite primitives without extra state variables. Kari (1996) formalized this via block permutations and partial shifts, proved it in dimensions one and two, and conjectured that it holds in all dimensions (Kari 1996, Conjecture 5.3; Kari 2018, Problem 3). This repository proves that the conjecture fails in dimension three.
 
-The paper is [revca.pdf](../paper/revca.pdf) (Alex Gu, *A three-dimensional reversible cellular automaton that is not locally reversible*); it is archived on Zenodo as [10.5281/zenodo.25152336](https://doi.org/10.5281/zenodo.25152336).
+Qiyuan (Alex) Gu, [*A three-dimensional reversible cellular automaton that is not locally reversible*](../paper/revca.pdf). [Zenodo](https://doi.org/10.5281/zenodo.25150493).
 
 ## Statement
 

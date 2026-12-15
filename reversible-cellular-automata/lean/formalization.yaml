@@ -32,12 +32,12 @@ classification:
 sources:
   - title: "A three-dimensional reversible cellular automaton that is not locally reversible"
     authors:
-      - "Alex Gu"
-    id: "doi:10.5281/zenodo.25152336"
+      - "Qiyuan (Alex) Gu"
+    id: "doi:10.5281/zenodo.25150493"
     type: "paper"
     location: "Zenodo (2026), Theorem 1.2"
     relationship: "formalizes"
-    note: "The construction of the 3D reversible cellular automaton, the 2D subshifts X and Y, the conjugacy X × Y ≃ F_T, the division-algebra obstruction, and the proof of Theorem 1.2 are formalized."
+    note: "The construction of the 3D reversible cellular automaton, the 2D subshifts X and Y, the conjugacy X × Y ≃ F_T, the division-algebra obstruction, and the proof of the existence assertion in Theorem 1.2 are formalized."
     author_endorsement: "participated"
   - title: "Invertible cellular automata: a review"
     authors:
@@ -107,15 +107,16 @@ fidelity:
     periods m : Fin 3 → ℕ, any finite fundamental domain D ⊂ ℤ³ whose translates
     by m ⊙ ℤ³ partition ℤ³, and any permutation of B^D. A partial shift allows
     any finite track index type ι, any bijection χ : B ≃ ∀ i, T i, and any
-    displacement vectors v : ι → ℤ³. This matches Definition 2.1 and Theorem 1.2
-    of the paper.
+    displacement vectors v : ι → ℤ³. This matches the definition in Section 5 and the
+    existence assertion in Theorem 1.2 of the paper.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Gemini 4 Neon"
   notes: >-
-    Challenge.lean was compared with Definition 2.1 and Theorem 1.2 of the paper,
+    Challenge.lean was compared with the paper’s definition of local reversibility
+    and the existence assertion in Theorem 1.2,
     Toffoli–Margolus (1990, Conjecture 8.1), and Kari (1996, Conjecture 5.3;
     2018, Problem 3). Lake comparator accepts Solution.lean against
     Challenge.lean using only propext, Quot.sound and Classical.choice.
