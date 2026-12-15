@@ -15,7 +15,7 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 | Collatz m-cycles | Every nontrivial cycle has at least 170 local minima | [paper](collatz-m-cycles/paper/collatz_m170.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217105) |
 | Leinster groups | There are infinitely many | [paper](leinster-groups/paper/leinster.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25152350) |
 | Toffoli–Margolus conjecture | False: a 3D reversible cellular automaton that is not locally reversible | [paper](reversible-cellular-automata/paper/revca.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217029) · [Lean](reversible-cellular-automata/lean) |
-| Periodicity of octal games | False: a finite octal game with unbounded nim-sequence | [paper](octal-games/paper/octal_nonperiodic.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217253) · [Lean](octal-games/lean) |
+| Periodicity of octal games | False: a finite octal game with unbounded nim-sequence | [paper](octal-games/paper/octal_nonperiodic.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217406) · [Lean](octal-games/lean) |
 | Lander's conjecture | False: a Hadamard difference set in C₉ × C₈³ × C₂⁵ | [paper](lander-conjecture/paper/lander_counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217082) · [Lean](lander-conjecture/lean) |
 | Universal C-free graphs | Existence is Π¹₁-complete, hence undecidable | [paper](cfree-universality/paper/cfree-universal.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25185070) · [Lean](cfree-universality/lean) |
 | Jacobson's conjecture | False: a counterexample in characteristic 5 | [paper](jacobson-conjecture/paper/jacobson-counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25165511) |

@@ -50,18 +50,12 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-Octal games are the impartial games of Guy and Smith played on heaps of tokens, in which a move removes a prescribed number of tokens from one heap and leaves the rest of that heap as at most two nonempty heaps. Guy and Smith showed in 1956 that the nim-sequence of a finite octal game is ultimately periodic as soon as it repeats over a stretch of explicitly bounded length. Whether every finite octal game is ultimately periodic has remained open; it is Problem~A2 in the list of unsolved problems in combinatorial games. We answer this question in the negative. We give an explicit finite octal game and determine the nim-value of every heap. Along an arithmetic progression of heap sizes the nim-values are $2^{24}(n+1)$ for $n=0,1,2,\dots$, so the nim-sequence is unbounded. Most heaps of the game have nim-values below $2^{24}$, while on $37$ arithmetic progressions of heap sizes the nim-value increases by $2^{24}$ at each step. A few splitting moves into two heaps on these progressions, whose nim-values cancel above $2^{24}$, supply the one value below $2^{24}$ which the other moves do not reach.
+Octal games are the impartial games on heaps of tokens introduced by Guy and Smith in 1956. Guy and Smith showed that the nim-sequence of a finite octal game is ultimately periodic as soon as it repeats over a stretch of explicitly bounded length, and Guy asked whether the nim-sequence of every finite octal game is ultimately periodic; this is Problem~A2 in the list of unsolved problems in combinatorial games. We answer this question in the negative. We construct an explicit finite octal game and determine the nim-value of every heap. Along an arithmetic progression of heap sizes the nim-values are $2^{24}(n+1)$ for $n=0,1,2,\dots$, so the nim-sequence is unbounded. Most heaps of the game have nim-values below $2^{24}$, while on $37$ arithmetic progressions of heap sizes the nim-value increases by $2^{24}$ at each step; on these progressions, a few splitting moves into two heaps whose nim-values cancel above $2^{24}$ supply the one value below $2^{24}$ which the other moves do not reach.
 \end{abstract}
 
 \section{Introduction}
 
-Octal games, introduced by Guy and Smith~\cite{GS56}, form a classical family of impartial games played on heaps of tokens; see also~\cite[Chapter~4]{WW}. Such a game is specified by a code
-\[
-  \mathbf d=d_0\cdot d_1d_2d_3\cdots,\qquad d_k\in\{0,1,\dots,7\}.
-\]
-Write $d_k=\sum_{i\in A_k}2^i$ with $A_k\subseteq\{0,1,2\}$. A move chooses one heap, removes $k$ tokens from it, and leaves the remaining tokens of that heap as exactly $i$ nonempty heaps for some $i\in A_k$; the other heaps are unchanged. The players move alternately, and a player who cannot move loses. The game is \emph{finite} if only finitely many digits $d_k$ are nonzero.
-
-By the theory of Sprague~\cite{Spr35} and Grundy~\cite{Gru39}, every position has a \emph{nim-value}, namely the least nonnegative integer which is not the nim-value of one of its options, and the nim-value of a disjoint union of positions is the bitwise exclusive or, the \emph{nim-sum}, of their nim-values. The \emph{nim-sequence} of an octal game is $(\G(m))_{m\ge0}$, where $\G(m)$ is the nim-value of a single heap of $m$ tokens. It is \emph{ultimately periodic} if there are $m_0\ge0$ and $q\ge1$ such that $\G(m+q)=\G(m)$ for all $m\ge m_0$.
+Octal games, introduced by Guy and Smith~\cite{GS56}, form a classical family of impartial games played on heaps of tokens; see also~\cite[Chapter~4]{WW}. A move in an octal game removes some tokens from one heap and leaves the rest of that heap as at most two nonempty heaps, and the \emph{code} of the game, a sequence of digits from $\{0,1,\dots,7\}$, prescribes which of these moves are allowed. By the theory of Sprague~\cite{Spr35} and Grundy~\cite{Gru39}, every position has a nim-value, and the nim-value of a disjoint union of positions is the nim-sum of their nim-values. An octal game is therefore described by its \emph{nim-sequence}, the sequence of the nim-values of single heaps. The game is \emph{finite} if only finitely many digits of its code are nonzero. The precise definitions are recalled in \Cref{sec:octal}.
 
 Guy and Smith~\cite{GS56} proved that the nim-sequence of a finite octal game is ultimately periodic as soon as it repeats over a stretch of explicitly bounded length; see also~\cite[Chapter~4]{WW}. Once a period has appeared, a particular game can therefore be settled by a finite computation. The general question has remained open.
 
@@ -69,25 +63,35 @@ Guy and Smith~\cite{GS56} proved that the nim-sequence of a finite octal game is
 Are all finite octal games ultimately periodic?
 \end{question}
 
-This was Problem~2 in Guy's original 1991 list of unsolved problems in combinatorial games, and it has been carried through every update of that list~\cite{Now25}. The same problem in~\cite{Now25} lists particular games, among them $\cdot6$ (Officers), $\cdot007$ (Treblecross) and Grundy's game, whose nim-sequences have been computed to great lengths without a period appearing. We answer \Cref{q:octal} in the negative.
+This was Problem~2 in Guy's original 1991 list of unsolved problems in combinatorial games, and it has been carried through every update of that list~\cite{Now25}. The same problem in~\cite{Now25} lists particular games, among them $\cdot6$ (Officers), $\cdot007$ (Treblecross) and Grundy's game, whose nim-sequences have been computed to great lengths without a period appearing. We answer \Cref{q:octal} in the negative:
 
-\begin{theorem}\label{thm:main}
+\begin{restatable}{theorem}{mainThm}\label{thm:main}
 There is a finite octal game $\Gamma$ such that for every $n\ge0$ the single heap of
 \[
   m_n=1+2^{24}\cdot10^{3}+n\cdot2^{24}\cdot10^{120}
 \]
 tokens has nim-value $2^{24}(n+1)$. In particular, the nim-sequence of $\Gamma$ is unbounded, and hence it is not ultimately periodic.
-\end{theorem}
+\end{restatable}
 
 The game $\Gamma$ is given explicitly in \Cref{sec:construction}. Its code has the form $\cdot d_1d_2d_3\cdots$, that is, $d_0=0$, and $d_k=0$ for all $k\ge2^{26}\cdot10^{120}$. \Cref{thm:Geqg} below determines the nim-value of every heap of $\Gamma$.
 
 We now describe the construction. Put $h=2^{24}$ and index a heap of $m$ tokens by $j=m-1$. For most $j$ the nim-value will be $j\bmod h$. On $37$ arithmetic progressions $c_C+np$ $(n\ge0)$, called \emph{columns}, the nim-value will be $h(n+1)+\sigma_C$ for a fixed \emph{label} $0\le\sigma_C<h$, so that the quotient by $h$ grows along each column; we say that $c_C+np$ lies in \emph{layer}~$n$. Since $h$ is a power of~$2$, the nim-sum of such a value with a value below $h$ keeps the part $h(n+1)$ and changes only the part below~$h$. Splitting moves into a column position of an earlier layer and a heap of value below $h$ therefore supply, at every column position, all values which belong to earlier layers. The nim-sum of the values of two column positions of the same layer cancels the part $h(n+1)$. A few designated splitting moves, which we call \emph{triggers}, use this cancellation to supply at each column position the one value below $h$ which the other moves do not supply. All remaining digits are chosen so that no move reaches the value of the heap itself. The bookkeeping for this is carried out with the residues modulo~$h$ of the numbers of tokens removed by the splitting moves, and the proof that the prescribed values are the nim-values is an induction on the size of the heap.
 
-The paper is organized as follows. In \Cref{sec:prelim} we collect the elementary properties of nim-sums which we use, and we describe the options of a heap in an octal game whose code is given by three finite sets of integers. The game $\Gamma$ is defined in \Cref{sec:construction}, where we also prove the arithmetic properties of its parameters. In \Cref{sec:values} we define the function $g$ which turns out to be the nim-sequence of $\Gamma$, state two propositions which together say that $g$ satisfies the recursion for nim-values, and deduce \Cref{thm:main} from them. The two propositions are proved in \Cref{sec:notoption,sec:alloptions}.
+The paper is organized as follows. \Cref{sec:prelim} recalls the definitions of octal games and nim-values, collects the elementary properties of nim-sums which we use, and describes the options of a heap in an octal game whose code is given by three finite sets of integers. The game $\Gamma$ is defined in \Cref{sec:construction}, where we also prove the arithmetic properties of its parameters. In \Cref{sec:outline} we define the function $g$ which turns out to be the nim-sequence of $\Gamma$, state two propositions which together say that $g$ satisfies the recursion for nim-values, and deduce \Cref{thm:main} from them. The two propositions are proved in \Cref{sec:notoption,sec:alloptions}.
 
 \section{Preliminaries}\label{sec:prelim}
 
 For integers $a\le b$ we write $[a,b]=\{a,a+1,\dots,b\}$. We write $x\oplus y$ for the bitwise exclusive or and $x\band y$ for the bitwise and of nonnegative integers, and $\mex A$ for the least nonnegative integer not in a set $A\subseteq\Z_{\ge0}$. Throughout the paper $h=2^{24}$. For an integer $x$ we write $x\bmod h$ for the residue of $x$ modulo $h$ in $[0,h-1]$, and congruences are modulo $h$ unless stated otherwise.
+
+\subsection{Octal games}\label{sec:octal}
+
+An octal game is specified by a code
+\[
+  \mathbf d=d_0\cdot d_1d_2d_3\cdots,\qquad d_k\in\{0,1,\dots,7\}.
+\]
+Write $d_k=\sum_{i\in A_k}2^i$ with $A_k\subseteq\{0,1,2\}$. A position is a finite collection of heaps of tokens. A move chooses one heap, removes $k$ tokens from it, and leaves the remaining tokens of that heap as exactly $i$ nonempty heaps for some $i\in A_k$; the other heaps are unchanged. The players move alternately, and a player who cannot move loses. The game is \emph{finite} if only finitely many digits $d_k$ are nonzero.
+
+Every position has a \emph{nim-value}, namely the least nonnegative integer which is not the nim-value of one of its options. By the theory of Sprague~\cite{Spr35} and Grundy~\cite{Gru39}, the nim-value of a disjoint union of positions is the bitwise exclusive or, the \emph{nim-sum}, of their nim-values. The \emph{nim-sequence} of an octal game is $(\G(m))_{m\ge0}$, where $\G(m)$ is the nim-value of a single heap of $m$ tokens. It is \emph{ultimately periodic} if there are $m_0\ge0$ and $q\ge1$ such that $\G(m+q)=\G(m)$ for all $m\ge m_0$.
 
 \subsection{Nim-sums}\label{sec:nimsums}
 
@@ -257,7 +261,7 @@ Let $\kappa_C$ $(C\in\cC)$ and $\kappa$ be integers, not all zero, with $\sum_C|
 The sum equals $hK+\beta$ with $K=\sum_C\kappa_Ca^{\nu_C}+\kappa a^{40}$ and $\beta=\sum_C\kappa_Cb_C$, so that $|\beta|\le6V<h$. The exponents $\nu_C$ $(C\in\cC)$ and $40$ are distinct and positive, and all coefficients have absolute value less than $a/2$. If $K=0$, consider the least exponent with a nonzero coefficient $\kappa_0$; reducing modulo the next power of $a$ shows that $a\mid\kappa_0$, which is impossible. Hence $K\neq0$. Since $a\mid K$, we have $|K|\ge1000$ and $|hK+\beta|\ge1000h-6V>999h$.
 \end{proof}
 
-\section{The nim-values}\label{sec:values}
+\section{Structure of the proof}\label{sec:outline}
 
 \subsection{High positions}\label{sec:high}
 
@@ -670,6 +674,9 @@ Let $\gamma<g(j)$. If $j\le10h$, then $\gamma\in\Opt(j)$ by \Cref{lem:initial}. 
 \item If $j=c_C+np$ and $q=n+1$, then $t<\sigma_C$, and \Cref{lem:current} applies.
 \end{itemize}
 Since $g(z_{ik})=h$ and $g(c_C+np)=h(n+1)+\sigma_C$, these cases cover every $\gamma<g(j)$. This proves \Cref{prop:alloptions}. \qed
+
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
