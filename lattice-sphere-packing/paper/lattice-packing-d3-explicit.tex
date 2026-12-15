@@ -69,7 +69,7 @@ Minkowski~\cite[\S15, (86)]{Min05} proved that $2^d\Delta_d^L\ge 2\zeta(d)$ for 
 
 Symmetries of the lattice can force short vectors to occur in large orbits. In dimensions divisible by four, Vance~\cite[(1.1)]{Van11} used the $24$ units of the Hurwitz integers to improve the asymptotic coefficient of $d$ from $2$ to $6/e$. Venkatesh~\cite[Theorem~1]{Ven13} proved that $2^d\Delta_d^L\ge65963d$ in all sufficiently large dimensions and obtained a lower bound of order $d\log\log d$ in infinitely many dimensions. In the latter construction a group of roots of unity acts freely on the nonzero vectors, and its order grows with the dimension.
 
-A different way of increasing the volume is to vary the shape of the ball. One can use any origin-centred ellipsoid in place of the ball, since a linear change of variables takes the ellipsoid to a ball and preserves packing density. Klartag~\cite{Kla26} used a stochastic deformation of the ellipsoid to obtain a lower bound of order $d^2$ for $2^d\Delta_d^L$. Gargava, Gr\"obner and Simkin~\cite[Theorem~1.1]{GGS26} combined deformation with cyclic symmetry and obtained a bound of order $d^2\log\log d$ in all sufficiently large dimensions.
+A different way of increasing the volume is to vary the shape of the ball. One can use any origin-centred ellipsoid in place of the ball, since a linear change of variables takes the ellipsoid to a ball and preserves packing density. Klartag~\cite{Kla26} used a stochastic deformation of the ellipsoid to obtain a lower bound of order $d^2$ for $2^d\Delta_d^L$. Combining this deformation with cyclotomic symmetries, Abuya, Gargava and Zhao~\cite[Theorem~1.1]{AGZ26} obtained a lower bound of order $d^2\log\log d$ in infinitely many dimensions. Gargava, Gr\"obner and Simkin~\cite[Theorem~1.1]{GGS26} extended this bound to all sufficiently large dimensions.
 
 All logarithms in the following theorem and throughout the paper are natural.
 
@@ -191,7 +191,7 @@ Indeed for $h=\min(|S|,|\mathcal I\setminus S|)\ge1$ there are at most $2d^h$ su
 
 We seek a matrix $A_x=I_d+\sqrt{2/q}\,x$ with $x\in Q_0$. Each lattice point $v$ outside the unit ball gives a linear constraint $v^\T A_xv\ge1$. We shall make $|x|$ large while keeping the operator norm of $\sqrt{2/q}\,x$ small. Since $\tr x=0$, the resulting gain in the logarithm of the volume is approximately $|x|^2/(2q)$. Here $\langle x,y\rangle=\tr(xy)$ and $|x|^2=\tr(x^2)$.
 
-The ellipsoid deformations of Klartag~\cite{Kla26} and Gargava, Gr\"obner and Simkin~\cite{GGS26} suggest assigning a larger cost to a constraint when its bounding hyperplane is close to the origin. For a standard normal variable $\xi$, let
+Since $A_x$ commutes with $G$, each orbit gives just one constraint, as in the count of contact orbits by Abuya, Gargava and Zhao~\cite[Lemma~3.3]{AGZ26}. The ellipsoid deformations of Klartag~\cite{Kla26} and Gargava, Gr\"obner and Simkin~\cite{GGS26} suggest assigning a larger cost to a constraint when its bounding hyperplane is close to the origin. For a standard normal variable $\xi$, let
 \[
    \phi_t(b)=2\Prob\{\sqrt{2t}\,\xi\ge b\},\qquad
    \Phi_t(b)=\int_0^t\phi_u(b)\,du
@@ -413,9 +413,9 @@ where $\rho>0$ and the other coefficients are nonnegative. For nonempty $I$ set
 Assume
 \begin{equation}\label{eq:margin}
  \min\left\{\sum_{j\in I}a_{j,I}-A_I,\             \sum_{j\in I}b_{j,I}-1\right\}\ge B_I+\rho,\qquad
- \sum_{I\ne\varnothing}w_I h_I\le\tfrac14\rho w_\varnothing .
+ \sum_{I\ne\varnothing}w_I h_I\le\tfrac14\rho w_\varnothing ,
 \end{equation}
-Then the lattice in \Cref{lem:product} satisfies, for $c=\dim V_S$,
+where the first inequality holds for every nonempty $I\subseteq[b]$. Then the lattice in \Cref{lem:product} satisfies, for $c=\dim V_S$,
 \begin{equation}\label{eq:gap}
      2\log\covol(\Lambda\cap V_S)\ge
         c\log\frac Wc+\frac{\rho}{8}\min(c,W-c).
@@ -511,7 +511,7 @@ The first inequality follows from integrality and the second from Hadamard's ine
 
 Normalize the rows to unit vectors $u_x=v_x/\sqrt\theta$. By \eqref{eq:minor} every basis of these rows has Gram determinant at least $e^{-D(S)}$.
 
-Suppose $0\notin S$. The rows lie on more than $b$ distinct lines. Indeed parallel rows coincide, since translations act orthogonally on the rows and have odd order. If there were only $b$ lines, the column space would consist of all functions constant on the $b$ classes of equal rows, including the constants. In any row basis we can therefore find a further row with two nonzero coefficients. Project orthogonally off the span of the other $b-2$ basis rows. In the remaining plane the two basis rows and the further row give three distinct lines. Two make an angle at most $\pi/3$. Together with the $b-2$ rows these give a basis of Gram determinant at most $\sin^2(\pi/3)=3/4$, by Gram--Schmidt. Hence $D(S)\ge\log(4/3)>1/4$.
+Suppose $0\notin S$. The rows lie on more than $b$ distinct lines. Indeed parallel rows coincide, since translations act orthogonally on the rows and have odd order. If there were only $b$ lines, the column space would consist of all functions constant on the $b$ classes of equal rows, including the constants. Fix a row basis and choose a further row parallel to none of its members. Its expansion in this basis has at least two nonzero coefficients. Choose two of them and project orthogonally off the span of the other $b-2$ basis rows. In the remaining plane the two chosen basis rows and the further row give three distinct lines. Two make an angle at most $\pi/3$. Together with the $b-2$ rows these give a basis of Gram determinant at most $\sin^2(\pi/3)=3/4$, by Gram--Schmidt. Hence $D(S)\ge\log(4/3)>1/4$.
 
 Now let $2P/p\le b\le P/2$. If $x\ne y$, summation of the characters on each punctured line gives
 \[
@@ -731,7 +731,7 @@ The inequality $h_b+r_b\ge\theta+s$ and \eqref{eq:carry} show that $\mathfrak b$
 
 Let $\mathfrak j$ be the ideal generated by $\mathfrak b$ and $p^{\theta-r_a}M_a$ for $a\in U$. The reason for choosing a common residue class is that if $a,c\in U$ and $a+b\equiv c\bmod (P-1)$, then $p^s-1\mid b$ since $s\mid k$. For $1\le b\le P-1$ this implies $r_b\ge s$. In fact, collect its digits by position modulo $s$ and carry cyclically in $s$ positions. The result is nonzero and divisible by $p^s-1$, hence has every digit $p-1$. Carrying did not increase the sum.
 
-Consequently for $c\in U$ the coefficient of $M_c$ in $\fm\mathfrak j$ is divisible by $p^{\theta-r_c+s}$, by \eqref{eq:carry}. The same holds in $\mathfrak b$. In $\mathfrak j$ the coefficient is divisible by $p^{\theta-r_c}$. Dividing by this power and reducing modulo $p^s$ for all $c\in U$ gives a surjection
+Consequently for $c\in U$ the coefficient of $M_c$ in $\fm\mathfrak j$ is divisible by $p^{\theta-r_c+s}$, by \eqref{eq:carry}. The same holds in $\mathfrak b$. In $\mathfrak j$ the coefficient is divisible by $p^{\theta-r_c}$. Since $\mathfrak R$ is free over $\Z/p^k\Z$, the quotient is determined modulo $p^{k-(\theta-r_c)}$. As $\theta-r_c+s\le\theta+s<k$, its reduction modulo $p^s$ is well defined. Taking these reductions for all $c\in U$ gives a surjection
 \[
          \mathfrak j\longrightarrow(\mathfrak R/p^s\mathfrak R)^U ,
 \]
@@ -909,7 +909,20 @@ Starting from $\xi_{b_*}<2h$, suppose $\xi_{l-1}\le2h$. Then $2\le s_l\le h$ and
 \[
  \mathsf a_l=s_l+\lambda_*+O((h\upsilon+\log L)/L)=s_l+\tfrac14+o(1).
 \]
-The difference $l(\xi_{l-1}-\xi_l)=\bar F_{l-1}-\mathsf a_l$ lies between $s_l/5$ and $2s_l$. Indeed $2s_l-2<\xi_{l-1}\le2s_l$, and for $s_l=2$ we use $\bar F_{l-1}>3$. Thus $\xi_l$ decreases, closing the induction and giving \eqref{eq:room} by the definition of $\delta_l$. Finally $\mathsf a_l\le\bar F_{l-1}/2+2$ gives $F_l\le(2l/(2l-1))F_{l-1}+2$. The expression $(K+3\varpi/L)P_l+16l$ in \eqref{eq:early} thus remains an upper bound by induction, since $16l-16(l-1)\cdot2l/(2l-1)>8$. This proves \eqref{eq:coarse}.
+The difference $l(\xi_{l-1}-\xi_l)=\bar F_{l-1}-\mathsf a_l$ lies between $s_l/5$ and $2s_l$. Indeed $2s_l-2<\xi_{l-1}\le2s_l$, and for $s_l=2$ we use $\bar F_{l-1}>3$. Thus $\xi_l$ decreases, closing the induction and giving \eqref{eq:room} by the definition of $\delta_l$.
+
+Finally, by \eqref{eq:late} and the estimate above, uniformly for $l>b_*$,
+\[
+ \mathsf a_l=s_l+\tfrac14+o(1)
+    \le \tfrac12\bar F_{l-1}+\tfrac54+o(1),
+\]
+since $s_l=\lceil\bar F_{l-1}/2+5/L\rceil$. Adding $F_{l-1}$ gives
+\[
+ F_l\le\frac{2l}{2l-1}F_{l-1}
+      +\frac{\bar F_{l-1}}{4l-2}+\frac54+o(1)
+     \le\frac{2l}{2l-1}F_{l-1}+2,
+\]
+where $\bar F_{l-1}/(4l-2)\le h/(2b_*+1)=O(h^3/K^2)=o(1)$. Since $P_l/P_{l-1}=2l/(2l-1)$ and $16l-\frac{2l}{2l-1}16(l-1)>8$, induction from \eqref{eq:early} gives $F_l\le(K+3\varpi/L)P_l+16l$. As $l\le n\asymp K^2$, this proves \eqref{eq:coarse}.
 \end{proof}
 
 \subsection{Integral multiplicities}
@@ -1105,6 +1118,11 @@ The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial directi
 \begingroup
 \small
 \begin{thebibliography}{BBLM05}
+
+\bibitem[AGZ26]{AGZ26}
+Elisha~B. Abuya, Nihar Gargava, and Yufei Zhao.
+\newblock Stochastically evolving ellipsoids with symmetries.
+\newblock arXiv:2606.05105, 2026.
 
 \bibitem[Bal92]{Bal92}
 Keith Ball.
