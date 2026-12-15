@@ -604,7 +604,7 @@ The ancillary file \texttt{verify\_revca.py} uses only the Python standard libra
 
 The main result has been formalized in Lean~4 with Mathlib. The development is available at
 \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/reversible-cellular-automata/lean}.
-The file \texttt{Challenge.lean} states that there are a finite nonempty alphabet and a reversible cellular automaton on its configurations over $\mathbb{Z}^3$ that is not locally reversible (\texttt{ReversibleCellularAutomata.exists\_non\_locally\_reversible\_3d\_ca}), with block permutations allowing arbitrary periods and fundamental domains, and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The file \texttt{Challenge.lean} states that there are a finite nonempty alphabet and a reversible cellular automaton on its configurations over $\mathbb{Z}^3$ that is not locally reversible (\path{ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca}), with block permutations allowing arbitrary periods and fundamental domains, and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection*{Use of AI tools}
 The results of this paper were obtained with an internal agent harness using GPT-6.3 Astra and Claude Opus 5.5.
