@@ -70,7 +70,7 @@ There is a connected graph $H$ of diameter $D=10^{32}$ such that
 \]
 \end{restatable}
 
-In particular, $H$ does not have the $2$-pebbling property. The graph has fewer than $2^{4\cdot10^{29}}$ vertices. A Lean~4 formalization of the counterexample is available with the paper.\footnote{\url{https://doi.org/10.5281/zenodo.25141603}. The statements and proofs are in \texttt{Challenge.lean} and \texttt{Solution.lean}, respectively.}
+In particular, $H$ does not have the $2$-pebbling property. The graph has fewer than $2^{4\cdot10^{29}}$ vertices.
 
 For arbitrary connected graphs, Asplund, Hurlbert and Kenter~\cite[Theorem~3.1]{AHK18} proved the bound $\pi(G\cart H)\le 2\pi(G)\pi(H)$. Together with \Cref{thm:main} this gives $1<\beta\le 2$ for the constant in the following question.
 
@@ -82,7 +82,7 @@ Our example combines the two extreme placements on the cube. Almost all the pebb
 
 Fix $x,s$ at distance $D$ in $H$. For each neighbour of $s$ we record the possible first steps of shortest $x$--$s$ paths through it. In the product we put the pile at $(0,x)$ and prescribe $(1,s)$. If every move increases distance from the pile, the last move uses either one neighbour of $s$ in copy~$1$ or two arrivals at $s$ in copy~$0$. We must therefore bound both an individual set and the union of two sets. Splitting the single pebbles between the two copies makes these bounds effective even for arbitrary moves.
 
-In $H$ itself, suppose two neighbours $p,q$ of $x$ carry one and two pebbles, respectively. Use two pebbles from $x$ to put a second pebble on $p$. Now $p$ and $q$ can each send a pebble to a common neighbour $w$, which in turn can send one to any neighbour of $w$. If the latter is at distance two from $x$, we have saved two of the four pebbles needed from $x$ alone. Providing such a $w$ for every pair $(q,p)$ in a complete bipartite graph allows us to match vertices carrying two pebbles with vertices carrying one.
+In $H$ itself, suppose two neighbours $p,q$ of $x$ carry one and two pebbles, respectively. Use two pebbles from $x$ to put a second pebble on $p$. Now $p$ and $q$ can each send a pebble to a common neighbour $w$, which in turn can send one to any neighbour of $w$. If the latter is at distance two from $x$, we have saved two of the four pebbles needed from $x$ alone. Providing such a $w$ for every pair $(q,p)$ in a complete bipartite graph allows us to match vertices carrying two pebbles with vertices carrying one. The public repository \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/graham-pebbling} contains a Lean formalization of the proof and the latest version of this manuscript.
 
 \section{Pebbling along shortest paths}\label{sec:prelim}
 
