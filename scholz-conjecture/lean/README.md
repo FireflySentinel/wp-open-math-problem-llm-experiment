@@ -10,7 +10,7 @@ for every positive integer $n$.
 
 This repository proves that the conjecture is false: there is an explicit positive integer $n$, together with integers $c$ and $K$, such that $\ell(n) \le c + K$ and $\ell(2^n - 1) > n - 1 + c + K$, hence $\ell(2^n - 1) > n - 1 + \ell(n)$.
 
-The paper is Alex Gu, *A counterexample to the Scholz conjecture on addition chains*, Zenodo record [10.5281/zenodo.25145212](https://doi.org/10.5281/zenodo.25145212) (also in [`../paper/`](../paper)).
+The paper is Qiyuan (Alex) Gu, *A counterexample to the Scholz conjecture on addition chains*, Zenodo [10.5281/zenodo.25144489](https://doi.org/10.5281/zenodo.25144489) (also in [`../paper/`](../paper)).
 
 ## Statements
 
@@ -33,19 +33,19 @@ All definitions appear in [`Scholz/Defs.lean`](Scholz/Defs.lean).
 
 ## Proof outline
 
-The development follows the paper section by section (with paper Sections 2–13 organized into `Scholz/S1/`, `Scholz/S2_4/`, `Scholz/S5_8/`, and `Scholz/S9_12/`):
+The following table matches the arguments in the paper with the Lean files by topic.
 
 | Step | Paper section | Lean source |
 |---|---|---|
-| Shared definitions (`IsAdditionChain`, `additionChainLength`, constants, $\mathrm{PG}(2, q)$, $n$, $c$, $K$) and fixed-decomposition chain model | §2 | `Scholz/Defs.lean`, `Scholz/Chain.lean` |
-| Finite projective plane $\mathrm{PG}(2, q)$, addition-program upper bound $\ell(n) \le c + K$, and conversion from list chains to `Chain` | §2 | `Scholz/S1/Plane.lean`, `Scholz/S1/AddProg.lean`, `Scholz/S1/Upper.lean`, `Scholz/S1/Facts.lean`, `Scholz/S1/ToChain.lean` |
-| Standing assumption $N \le n - 1 + c + K$; $\mathsf{F}/\mathsf{B}/\mathsf{G}$ gate classification, level heights, path selections, and exceptional-gate bounds | §3 | `Scholz/S2_4/Setting.lean`, `Scholz/S2_4/Nu.lean`, `Scholz/S2_4/Layers.lean`, `Scholz/S2_4/Exact.lean`, `Scholz/S2_4/Clean.lean`, `Scholz/S2_4/Upper.lean`, `Scholz/S2_4/Group.lean`, `Scholz/S2_4/Count*.lean`, `Scholz/S2_4/Heights.lean`, `Scholz/S2_4/Order.lean`, `Scholz/S2_4/Recover*.lean`, `Scholz/S2_4/Except.lean`, `Scholz/S2_4/Weighted.lean` |
-| Exact binomial multipliers $1 + 2^{-w}$ for almost all small slots | §4 | `Scholz/S2_4/Sec3a.lean`–`Sec3z.lean`, `Scholz/S2_4/Sec33a.lean`–`Sec33c.lean` |
-| Grouping interleaved ordinary segments, skeleton paths, scale separation, and chain-side bridge to `TruncData` and `PathData` | §5, §7, §9 | `Scholz/S2_4/Alt13*.lean`, `Scholz/S2_4/Avoid.lean`, `Scholz/S2_4/Sec4a.lean`–`Sec4f.lean`, `Scholz/S2_4/Sec6Chain.lean`, `Scholz/S2_4/Sec4Path*.lean` |
+| Shared definitions (`IsAdditionChain`, `additionChainLength`, constants, $\mathrm{PG}(2, q)$, $n$, $c$, $K$) and fixed-decomposition chain model | §§1–2, 4 | `Scholz/Defs.lean`, `Scholz/Chain.lean` |
+| Finite projective plane $\mathrm{PG}(2, q)$, addition-program upper bound $\ell(n) \le c + K$, and conversion from list chains to `Chain` | §2, §4 | `Scholz/S1/Plane.lean`, `Scholz/S1/AddProg.lean`, `Scholz/S1/Upper.lean`, `Scholz/S1/Facts.lean`, `Scholz/S1/ToChain.lean` |
+| Chain length assumption $N \le n - 1 + c + K$, $\mathsf{F}/\mathsf{B}/\mathsf{G}$ step classification, level heights, path selections, and bounds on exceptional steps | §4 | `Scholz/S2_4/Setting.lean`, `Scholz/S2_4/Nu.lean`, `Scholz/S2_4/Layers.lean`, `Scholz/S2_4/Exact.lean`, `Scholz/S2_4/Clean.lean`, `Scholz/S2_4/Upper.lean`, `Scholz/S2_4/Group.lean`, `Scholz/S2_4/Count*.lean`, `Scholz/S2_4/Heights.lean`, `Scholz/S2_4/Order.lean`, `Scholz/S2_4/Recover*.lean`, `Scholz/S2_4/Except.lean`, `Scholz/S2_4/Weighted.lean` |
+| Exact binomial multipliers $1 + 2^{-w}$ for almost all small arcs | §3.1, §5 | `Scholz/S2_4/Sec3a.lean`–`Sec3z.lean`, `Scholz/S2_4/Sec33a.lean`–`Sec33c.lean` |
+| Grouping interleaved ordinary segments, reduced paths, scale separation, and the construction of `TruncData` and `PathData` | §3.2, §5.3, §9 | `Scholz/S2_4/Alt13*.lean`, `Scholz/S2_4/Avoid.lean`, `Scholz/S2_4/Sec4a.lean`–`Sec4f.lean`, `Scholz/S2_4/Sec6Chain.lean`, `Scholz/S2_4/Sec4Path*.lean` |
 | Coordinate system with bounded heights, formal spaces, monomial independence, positivity, and low/high split | §6 | `Scholz/S5_8/Grouping.lean`, `Scholz/S5_8/FormalSpace.lean`, `Scholz/S5_8/Fractions.lean`, `Scholz/S5_8/Coords*.lean`, `Scholz/S5_8/Independence.lean`, `Scholz/S5_8/Space2.lean`, `Scholz/S5_8/MonomialIndep.lean`, `Scholz/S5_8/OneVar.lean`, `Scholz/S5_8/Pair.lean`, `Scholz/S5_8/Positivity.lean`, `Scholz/S5_8/Expansion.lean`, `Scholz/S5_8/Eq18*.lean`, `Scholz/S5_8/Vec18.lean`, `Scholz/S5_8/Sec52*.lean`, `Scholz/S5_8/Sec53*.lean` |
-| Paid slots, column flows via $M \to \infty$ limits, excursions and actual reading positions, and bridge to Sections 10–13 | §7–§9 | `Scholz/S5_8/PathIface.lean`, `Scholz/S5_8/Sec6a.lean`–`Sec6c.lean`, `Scholz/S5_8/Limits.lean`, `Scholz/S5_8/Balanced25.lean`, `Scholz/S5_8/Flow.lean`, `Scholz/S5_8/Sec7a.lean`–`Sec7d.lean`, `Scholz/S5_8/Sec8a.lean`, `Scholz/S5_8/Sec8b.lean`, `Scholz/S5_8/Sec1011.lean`, `Scholz/S5_8/ToInput912.lean` |
-| Recovering $\mathrm{PG}(2, q)$ letters, dimension comparison for central vs. non-central excursions, low-coordinate residues, excluding 4- and 6-cycles, and final Moore-bound contradiction | §10–§13 | `Scholz/S9_12/*.lean` |
-| Top-level assembly (`Scholz.lowerBound`, `Scholz.counterexample`, `Scholz.not_scholz`) | §1–§2 | `Scholz/Main.lean`, `Scholz.lean`, `Solution.lean` |
+| Omitted terminal segments, lattice paths, excursions and their endpoints | §7, §9 | `Scholz/S5_8/PathIface.lean`, `Scholz/S5_8/Sec6a.lean`–`Sec6c.lean`, `Scholz/S5_8/Limits.lean`, `Scholz/S5_8/Balanced25.lean`, `Scholz/S5_8/Flow.lean`, `Scholz/S5_8/Sec7a.lean`–`Sec7d.lean`, `Scholz/S5_8/Sec8a.lean`, `Scholz/S5_8/Sec8b.lean`, `Scholz/S5_8/Sec1011.lean`, `Scholz/S5_8/ToInput912.lean` |
+| Recovering $\mathrm{PG}(2, q)$ incidences, rank of excursion vectors, residues, and the exclusion of cycles of length four and six | §2.1, §§8–11 | `Scholz/S9_12/*.lean` |
+| Top-level assembly (`Scholz.lowerBound`, `Scholz.counterexample`, `Scholz.not_scholz`) | §1, §11 | `Scholz/Main.lean`, `Scholz.lean`, `Solution.lean` |
 
 ## Building and verifying
 

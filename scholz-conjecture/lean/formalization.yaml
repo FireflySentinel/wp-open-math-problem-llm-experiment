@@ -27,14 +27,14 @@ classification:
 sources:
   - title: "A counterexample to the Scholz conjecture on addition chains"
     authors:
-      - "Alex Gu"
-    id: "doi:10.5281/zenodo.25217709"
+      - "Qiyuan (Alex) Gu"
+    id: "doi:10.5281/zenodo.25144489"
     type: "paper"
-    location: "Zenodo (2026), Theorems 1.2 and 1.3"
+    location: "Zenodo (2026), Theorem 1.2"
     relationship: "formalizes"
     note: >-
       The explicit construction of n, c, K and the complete proofs of ℓ(n) ≤ c + K
-      (Proposition 3.1) and ℓ(2^n - 1) > n - 1 + c + K (Theorem 4.1) are formalized here.
+      (Proposition 2.1) and ℓ(2^n - 1) > n - 1 + c + K (Theorem 1.2) are formalized here.
     author_endorsement: "participated"
   - title: "Aufgabe 253"
     authors:
@@ -108,7 +108,7 @@ fidelity:
     ScholzConjecture.not_scholz_conjecture is the negation of Formal Conjectures'
     ScholzConjecture.scholz_conjecture, and ScholzConjecture.exists_counterexample
     existentially quantifies the positive integer n (witnessed in Scholz/Main.lean by
-    the explicit integer Scholz.n of Theorem 1.3 of the paper).
+    the explicit integer Scholz.n of Theorem 1.2 of the paper).
 
 review:
   status: "agent-reviewed"
@@ -134,7 +134,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: >-
-        Witnessed by the explicit Scholz.n of Scholz/Defs.lean (Theorem 1.3 of the paper),
+        Witnessed by the explicit Scholz.n of Scholz/Defs.lean (Theorem 1.2 of the paper),
         using Scholz.n_pos and Scholz.counterexample in Scholz/Main.lean (combining
         Scholz.additionChainLength_n_le and Scholz.lowerBound).
 
