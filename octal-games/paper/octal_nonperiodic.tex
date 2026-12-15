@@ -8,126 +8,110 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{cite}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\hypersetup{pdftitle={A finite octal game whose nim-sequence is not ultimately periodic},pdfauthor={Alex Gu}}
 \usepackage{enumitem}
-
-\usepackage{aliascnt}
+\usepackage{thm-restate}
 \newtheorem{theorem}{Theorem}[section]
-\newaliascnt{lemma}{theorem}
-\newtheorem{lemma}[lemma]{Lemma}
-\aliascntresetthe{lemma}
-\newaliascnt{proposition}{theorem}
-\newtheorem{proposition}[proposition]{Proposition}
-\aliascntresetthe{proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}[theorem]{Question}
 \theoremstyle{definition}
-\newaliascnt{definition}{theorem}
-\newtheorem{definition}[definition]{Definition}
-\aliascntresetthe{definition}
-\theoremstyle{remark}
-\newaliascnt{question}{theorem}
-\newtheorem{question}[question]{Question}
-\aliascntresetthe{question}
+\newtheorem{definition}[theorem]{Definition}
+
 \theoremstyle{plain}
 
 \Crefname{theorem}{Theorem}{Theorems}
 \Crefname{lemma}{Lemma}{Lemmas}
 \Crefname{proposition}{Proposition}{Propositions}
-\Crefname{definition}{Definition}{Definitions}
 \Crefname{question}{Question}{Questions}
+\Crefname{definition}{Definition}{Definitions}
 \Crefname{section}{Section}{Sections}
-\Crefname{subsection}{Section}{Sections}
-\Crefname{table}{Table}{Tables}
 
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
 \newcommand{\mex}{\operatorname{mex}}
 \newcommand{\Opt}{\operatorname{Opt}}
 \newcommand{\G}{\mathcal G}
 \newcommand{\cC}{\mathcal C}
 \newcommand{\cH}{\mathcal H}
-\newcommand{\res}[1]{\overline{#1}}
 \newcommand{\band}{\mathbin{\&}}
 \newcommand{\Smix}{S_{\mathrm{mix}}}
 \newcommand{\Strig}{S_{\mathrm{trig}}}
 
 \title{A finite octal game whose nim-sequence\\ is not ultimately periodic}
-\author{Alex Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\author{Alex Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
 \date{}
-
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Octal games are the impartial heap games of Guy and Smith in which a move removes a prescribed number of tokens from one heap and leaves the rest of that heap as a prescribed number of nonempty heaps, at most two. A long-standing question, Problem~A2 in the list of unsolved problems in combinatorial games, asks whether the nim-sequence of every finite octal game is ultimately periodic. We answer it in the negative. We give an explicit finite octal code and determine the nim-value of every heap. Along the arithmetic progression of heap sizes $1+2^{24}\cdot 10^{3}+n\cdot 2^{24}\cdot 10^{120}$ the nim-value equals $2^{24}(n+1)$, so the nim-sequence is unbounded.
+Octal games are the impartial games of Guy and Smith played on heaps of tokens, in which a move removes a prescribed number of tokens from one heap and leaves the rest of that heap as at most two nonempty heaps. Guy and Smith showed in 1956 that the nim-sequence of a finite octal game is ultimately periodic as soon as it repeats over a stretch of explicitly bounded length. Whether every finite octal game is ultimately periodic has remained open; it is Problem~A2 in the list of unsolved problems in combinatorial games. We answer this question in the negative. We give an explicit finite octal game and determine the nim-value of every heap. Along an arithmetic progression of heap sizes the nim-values are $2^{24}(n+1)$ for $n=0,1,2,\dots$, so the nim-sequence is unbounded. Most heaps of the game have nim-values below $2^{24}$, while on $37$ arithmetic progressions of heap sizes the nim-value increases by $2^{24}$ at each step. A few splitting moves into two heaps on these progressions, whose nim-values cancel above $2^{24}$, supply the one value below $2^{24}$ which the other moves do not reach.
 \end{abstract}
-
-\noindent\textbf{Mathematics Subject Classification (2020):} 91A46.
-
-\noindent\textbf{Keywords:} octal games, nim-sequence, periodicity, Sprague--Grundy theory.
 
 \section{Introduction}
 
-Octal games, introduced by Guy and Smith~\cite{GS56}, form a classical family of impartial heap games; see also \cite[Chapter~4]{WW}. Such a game is played on a finite collection of heaps of tokens and is specified by a code
+Octal games, introduced by Guy and Smith~\cite{GS56}, form a classical family of impartial games played on heaps of tokens; see also~\cite[Chapter~4]{WW}. Such a game is specified by a code
 \[
   \mathbf d=d_0\cdot d_1d_2d_3\cdots,\qquad d_k\in\{0,1,\dots,7\}.
 \]
-Write $d_k=\sum_{i\in A_k}2^i$ with $A_k\subseteq\{0,1,2\}$. A move chooses one heap, removes $k$ tokens from it, and leaves the remaining tokens of that heap as exactly $i$ nonempty heaps for some $i\in A_k$; the other heaps are unchanged. The players move alternately and a player who cannot move loses. The game is \emph{finite} if only finitely many digits $d_k$ are nonzero.
+Write $d_k=\sum_{i\in A_k}2^i$ with $A_k\subseteq\{0,1,2\}$. A move chooses one heap, removes $k$ tokens from it, and leaves the remaining tokens of that heap as exactly $i$ nonempty heaps for some $i\in A_k$; the other heaps are unchanged. The players move alternately, and a player who cannot move loses. The game is \emph{finite} if only finitely many digits $d_k$ are nonzero.
 
-By the theory of Sprague and Grundy~\cite{Spr35,Gru39}, every position has a nim-value, namely the least nonnegative integer that is not the nim-value of one of its options, and the nim-value of a disjoint union of positions is the bitwise exclusive or (the nim-sum) of their nim-values. The \emph{nim-sequence} of an octal game is $(\G(m))_{m\ge 0}$, where $\G(m)$ is the nim-value of a single heap of $m$ tokens. It is \emph{ultimately periodic} if there are $m_0\ge 0$ and $q\ge 1$ with $\G(m+q)=\G(m)$ for all $m\ge m_0$.
+By the theory of Sprague~\cite{Spr35} and Grundy~\cite{Gru39}, every position has a \emph{nim-value}, namely the least nonnegative integer which is not the nim-value of one of its options, and the nim-value of a disjoint union of positions is the bitwise exclusive or, the \emph{nim-sum}, of their nim-values. The \emph{nim-sequence} of an octal game is $(\G(m))_{m\ge0}$, where $\G(m)$ is the nim-value of a single heap of $m$ tokens. It is \emph{ultimately periodic} if there are $m_0\ge0$ and $q\ge1$ such that $\G(m+q)=\G(m)$ for all $m\ge m_0$.
 
 Guy and Smith~\cite{GS56} proved that the nim-sequence of a finite octal game is ultimately periodic as soon as it repeats over a stretch of explicitly bounded length; see also~\cite[Chapter~4]{WW}. Once a period has appeared, a particular game can therefore be settled by a finite computation. The general question has remained open.
 
-\begin{question}[{\cite[Problem~A2]{Now25}}]\label{q:octal}
+\begin{question}[Guy; see~{\cite[Problem~A2]{Now25}}]\label{q:octal}
 Are all finite octal games ultimately periodic?
 \end{question}
 
-\Cref{q:octal} was Problem~2 in Guy's original 1991 list of unsolved problems in combinatorial games and has been carried through every update of that list~\cite{Now25}. The same problem in~\cite{Now25} lists particular games, among them $\cdot 6$ (Officers), $\cdot 007$ (Treblecross) and Grundy's game, whose nim-sequences have been computed to great lengths without a period appearing.
-
-We answer \Cref{q:octal} in the negative.
+This was Problem~2 in Guy's original 1991 list of unsolved problems in combinatorial games, and it has been carried through every update of that list~\cite{Now25}. The same problem in~\cite{Now25} lists particular games, among them $\cdot6$ (Officers), $\cdot007$ (Treblecross) and Grundy's game, whose nim-sequences have been computed to great lengths without a period appearing. We answer \Cref{q:octal} in the negative.
 
 \begin{theorem}\label{thm:main}
-There is a finite octal game $\Gamma$, given explicitly in \Cref{sec:construction}, such that for every $n\ge 0$ the single heap of
+There is a finite octal game $\Gamma$ such that for every $n\ge0$ the single heap of
 \[
-  m_n=1+2^{24}\cdot 10^{3}+n\cdot 2^{24}\cdot 10^{120}
+  m_n=1+2^{24}\cdot10^{3}+n\cdot2^{24}\cdot10^{120}
 \]
 tokens has nim-value $2^{24}(n+1)$. In particular, the nim-sequence of $\Gamma$ is unbounded, and hence it is not ultimately periodic.
 \end{theorem}
 
-The code of $\Gamma$ has the form $\cdot d_1d_2d_3\cdots$ (that is, $d_0=0$), and $d_k=0$ for all $k\ge 2^{26}\cdot 10^{120}$. \Cref{thm:Geqg} below determines the nim-value of every heap of $\Gamma$.
+The game $\Gamma$ is given explicitly in \Cref{sec:construction}. Its code has the form $\cdot d_1d_2d_3\cdots$, that is, $d_0=0$, and $d_k=0$ for all $k\ge2^{26}\cdot10^{120}$. \Cref{thm:Geqg} below determines the nim-value of every heap of $\Gamma$.
 
-\subsection*{Idea of the construction}
+We now describe the construction. Put $h=2^{24}$ and index a heap of $m$ tokens by $j=m-1$. For most $j$ the nim-value will be $j\bmod h$. On $37$ arithmetic progressions $c_C+np$ $(n\ge0)$, called \emph{columns}, the nim-value will be $h(n+1)+\sigma_C$ for a fixed \emph{label} $0\le\sigma_C<h$, so that the quotient by $h$ grows along each column; we say that $c_C+np$ lies in \emph{layer}~$n$. Since $h$ is a power of~$2$, the nim-sum of such a value with a value below $h$ keeps the part $h(n+1)$ and changes only the part below~$h$. Splitting moves into a column position of an earlier layer and a heap of value below $h$ therefore supply, at every column position, all values which belong to earlier layers. The nim-sum of the values of two column positions of the same layer cancels the part $h(n+1)$. A few designated splitting moves, which we call \emph{triggers}, use this cancellation to supply at each column position the one value below $h$ which the other moves do not supply. All remaining digits are chosen so that no move reaches the value of the heap itself. The bookkeeping for this is carried out with the residues modulo~$h$ of the numbers of tokens removed by the splitting moves, and the proof that the prescribed values are the nim-values is an induction on the size of the heap.
 
-Put $h=2^{24}$ and index a heap of $m$ tokens by $j=m-1$. For most $j$ the nim-value will be $j\bmod h$. On $37$ arithmetic progressions $c_C+np$ $(n\ge0)$, called \emph{columns}, the nim-value will be $h(n+1)+\sigma_C$ for a fixed \emph{label} $0\le \sigma_C<h$, so that the quotient by $h$ grows along each column. Since $h$ is a power of~$2$, the nim-sum of such a value with a value below $h$ keeps the part $h(n+1)$ and changes only the part below~$h$. Splitting moves of this kind supply, at every column position, all values belonging to earlier layers. The nim-sum of two column values of the same layer cancels the part $h(n+1)$. A few designated splitting moves, which we call \emph{triggers}, use this cancellation to supply at each column position the one value below $h$ that the other moves do not supply. All remaining digits are chosen so that no move reaches the value of the heap itself; the bookkeeping for this is carried out with the residues of the splitting moves modulo~$h$.
-
-The proof that the prescribed values are the nim-values is an induction on the heap size; it is given in \Cref{sec:certificate,sec:notoption,sec:alloptions}.
+The paper is organized as follows. In \Cref{sec:prelim} we collect the elementary properties of nim-sums which we use, and we describe the options of a heap in an octal game whose code is given by three finite sets of integers. The game $\Gamma$ is defined in \Cref{sec:construction}, where we also prove the arithmetic properties of its parameters. In \Cref{sec:values} we define the function $g$ which turns out to be the nim-sequence of $\Gamma$, state two propositions which together say that $g$ satisfies the recursion for nim-values, and deduce \Cref{thm:main} from them. The two propositions are proved in \Cref{sec:notoption,sec:alloptions}.
 
 \section{Preliminaries}\label{sec:prelim}
 
-For integers $a\le b$ we write $[a,b]=\{a,a+1,\dots,b\}$. We write $x\oplus y$ for the bitwise exclusive or and $x\band y$ for the bitwise and of nonnegative integers, and $\mex A$ for the least nonnegative integer not in a set $A\subseteq\mathbb Z_{\ge0}$. Throughout, $h=2^{24}$; for an integer $x$ we write $\res x\in[0,h-1]$ for the residue of $x$ modulo $h$, and congruences are modulo $h$ unless stated otherwise.
+For integers $a\le b$ we write $[a,b]=\{a,a+1,\dots,b\}$. We write $x\oplus y$ for the bitwise exclusive or and $x\band y$ for the bitwise and of nonnegative integers, and $\mex A$ for the least nonnegative integer not in a set $A\subseteq\Z_{\ge0}$. Throughout the paper $h=2^{24}$. For an integer $x$ we write $x\bmod h$ for the residue of $x$ modulo $h$ in $[0,h-1]$, and congruences are modulo $h$ unless stated otherwise.
 
-\begin{lemma}\label{lem:bits}
-Let $x,y,n,n'\ge 0$ be integers.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $x+y=(x\oplus y)+2(x\band y)$; in particular $x\oplus y\equiv x+y\pmod 2$ and $x\oplus y\le x+y$.
-\item $x\oplus y\ge |x-y|$.
-\item If $x,y<2^k$, then $x\oplus y<2^k$.
-\item If $0\le\sigma,\sigma'<h$, then $(hn+\sigma)\oplus(hn'+\sigma')=h(n\oplus n')+(\sigma\oplus\sigma')$.
-\end{enumerate}
-\end{lemma}
+\subsection{Nim-sums}\label{sec:nimsums}
 
-\begin{proof}
-Part (a) is the binary addition rule. For (b), (a) gives $x=(x\oplus y)\oplus y\le (x\oplus y)+y$, and symmetrically. Parts (c) and (d) hold because $\oplus$ acts bitwise and $h$ is a power of $2$.
-\end{proof}
-
-\subsection*{Coordinates}
-
-Let $E\subseteq\mathbb Z_{\ge0}$, $U\subseteq\mathbb Z_{\ge1}$ and $S\subseteq\mathbb Z_{\ge2}$ be finite sets. Let $\Gamma(E,U,S)$ be the octal game whose code has digits
-\begin{equation}\label{eq:code}
-  d_k=\mathbf 1[k\ge1,\ k-1\in E]+2\cdot\mathbf 1[k\in U]+4\cdot\mathbf 1[k+1\in S]\qquad(k\ge 0).
+We use the following elementary properties of $\oplus$. Let $x,y\ge0$ be integers. The binary addition rule gives
+\begin{equation}\label{eq:addxor}
+  x+y=(x\oplus y)+2(x\band y);
 \end{equation}
-Since $0\notin U$ and $1\notin S$, we have $d_0=0$, and only finitely many digits are nonzero. For $j\ge0$ let $G(j)$ denote the nim-value of a single heap of $j+1$ tokens in $\Gamma(E,U,S)$; we call $j$ the \emph{coordinate} of this heap.
+in particular, $x\oplus y\equiv x+y\pmod2$ and $x\oplus y\le x+y$. Applied to $x=(x\oplus y)\oplus y$, this gives $x\le(x\oplus y)+y$, and symmetrically $y\le(x\oplus y)+x$, so that
+\begin{equation}\label{eq:xorge}
+  x\oplus y\ge|x-y|.
+\end{equation}
+Since $\oplus$ acts bitwise and $h$ is a power of $2$, we have
+\begin{gather}
+  x\oplus y<2^k\qquad\text{if }x,y<2^k,\label{eq:xorlt}\\
+  (hn+\sigma)\oplus(hn'+\sigma')=h(n\oplus n')+(\sigma\oplus\sigma')\qquad\text{if }n,n'\ge0\text{ and }0\le\sigma,\sigma'<h.\label{eq:xorsplit}
+\end{gather}
+
+\subsection{Octal games given by three sets}\label{sec:coordinates}
+
+Let $E\subseteq\Z_{\ge0}$, $U\subseteq\Z_{\ge1}$ and $S\subseteq\Z_{\ge2}$ be finite sets. Let $\Gamma(E,U,S)$ be the octal game whose code has the digits
+\begin{equation}\label{eq:code}
+  d_k=\mathbf 1[k\ge1,\ k-1\in E]+2\cdot\mathbf 1[k\in U]+4\cdot\mathbf 1[k+1\in S]\qquad(k\ge0).
+\end{equation}
+Since $0\notin U$ and $1\notin S$, we have $d_0=0$, and only finitely many digits are nonzero. For $j\ge0$ let $G(j)$ denote the nim-value of a single heap of $j+1$ tokens in $\Gamma(E,U,S)$; we call $j$ the \emph{coordinate} of this heap. The elements of $S$ are called \emph{shifts}. By~\eqref{eq:code}, a shift $s$ allows the removal of $s-1$ tokens from a heap with the rest left as two nonempty heaps.
 
 \begin{lemma}\label{lem:recursion}
 For every $j\ge0$ we have $G(j)=\mex\Opt(j)$, where
@@ -137,13 +121,13 @@ For every $j\ge0$ we have $G(j)=\mex\Opt(j)$, where
 \end{lemma}
 
 \begin{proof}
-Consider a heap of $j+1$ tokens. Removing all $j+1$ tokens and leaving no heap is legal if and only if bit $2^0$ of $d_{j+1}$ is set, that is, if and only if $j\in E$; the resulting position has value $0$. Removing $u\ge1$ tokens and leaving one nonempty heap is legal if and only if $u\in U$ and $u\le j$; the remaining heap has coordinate $j-u$. Removing $k\ge0$ tokens and leaving two nonempty heaps of $x+1$ and $y+1$ tokens is legal if and only if $k+1\in S$ and $(x+1)+(y+1)+k=j+1$, that is, $x+y+s=j$ with $s=k+1$; by the Sprague--Grundy theory the resulting position has value $G(x)\oplus G(y)$. As $d_0=0$ there are no further moves, and the value of the heap is the mex of the values of its options.
+Consider a heap of $j+1$ tokens. Removing all $j+1$ tokens and leaving no heap is legal if and only if bit $2^0$ of $d_{j+1}$ is set, that is, if and only if $j\in E$; the resulting position has value $0$. Removing $u\ge1$ tokens and leaving one nonempty heap is legal if and only if $u\in U$ and $u\le j$; the remaining heap has coordinate $j-u$. Removing $k\ge0$ tokens and leaving two nonempty heaps of $x+1$ and $y+1$ tokens is legal if and only if $k+1\in S$ and $(x+1)+(y+1)+k=j+1$, that is, $x+y+s=j$ with $s=k+1$; by the theory of Sprague and Grundy the resulting position has value $G(x)\oplus G(y)$. As $d_0=0$, there are no further moves, and the value of the heap is the mex of the values of its options.
 \end{proof}
 
-Given any function $g\colon\mathbb Z_{\ge0}\to\mathbb Z_{\ge0}$, define $\Opt_g(j)$ by the formula of \Cref{lem:recursion} with $G$ replaced by $g$.
+For a function $g\colon\Z_{\ge0}\to\Z_{\ge0}$ we define $\Opt_g(j)$ by the formula of \Cref{lem:recursion} with $G$ replaced by $g$.
 
 \begin{lemma}\label{lem:induction}
-Let $g\colon\mathbb Z_{\ge0}\to\mathbb Z_{\ge0}$ satisfy, for every $j\ge0$,
+Let $g\colon\Z_{\ge0}\to\Z_{\ge0}$ be a function such that for every $j\ge0$
 \[
   g(j)\notin\Opt_g(j)\qquad\text{and}\qquad [0,g(j)-1]\subseteq\Opt_g(j).
 \]
@@ -151,12 +135,12 @@ Then $G=g$.
 \end{lemma}
 
 \begin{proof}
-Every element of $U$ is positive and every element of $S$ is positive, so $\Opt_g(j)$ depends only on the values of $g$ on $[0,j-1]$. If $G$ and $g$ agree on $[0,j-1]$, then $\Opt(j)=\Opt_g(j)$, and the hypotheses say exactly that $\mex\Opt_g(j)=g(j)$; hence $G(j)=g(j)$ by \Cref{lem:recursion}. Induction on $j$ completes the proof.
+Every element of $U$ and every element of $S$ is positive, so $\Opt_g(j)$ depends only on the values of $g$ on $[0,j-1]$. If $G$ and $g$ agree on $[0,j-1]$, then $\Opt(j)=\Opt_g(j)$, and the hypotheses say exactly that $\mex\Opt_g(j)=g(j)$; hence $G(j)=g(j)$ by \Cref{lem:recursion}. Induction on $j$ completes the proof.
 \end{proof}
 
 \section{The construction}\label{sec:construction}
 
-\subsection{Parameters and columns}
+\subsection{Parameters and columns}\label{sec:columns}
 
 Fix
 \begin{gather*}
@@ -167,28 +151,16 @@ and $a=1000$. Let $I=[0,15]$. There are $37$ \emph{columns}, listed in the order
 \[
   P_0,\ R_0,\ P_1,\ R_1,\ \dots,\ P_{15},\ R_{15},\ Q,\ X,\ Y,\ Z,\ T.
 \]
-Let $\cC$ be the set of columns and, for $C\in\cC$, let $\nu_C\in[1,37]$ be the position of $C$ in this list; thus $\nu_{P_i}=2i+1$, $\nu_{R_i}=2i+2$ and $\nu_Q,\nu_X,\nu_Y,\nu_Z,\nu_T=33,34,35,36,37$. Each column $C$ has a \emph{residue} $b_C$ and a \emph{label} $\sigma_C$, given in \Cref{tab:columns}.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{c*{7}{>{$}c<{$}}}
-\toprule
-column $C$ & P_i & R_i & Q & X & Y & Z & T\\
-\midrule
-residue $b_C$ & 0 & B & 0 & 0 & 0 & W & V\\
-label $\sigma_C$ & i & i & L & M & N & 16 & 1\\
-\bottomrule
-\end{tabular}
-\caption{Residues and labels of the columns ($i\in I$).}\label{tab:columns}
-\end{table}
-
-Define
+Let $\cC$ be the set of columns and, for $C\in\cC$, let $\nu_C\in[1,37]$ be the position of $C$ in this list; thus $\nu_{P_i}=2i+1$ and $\nu_{R_i}=2i+2$, and $\nu_Q,\nu_X,\nu_Y,\nu_Z,\nu_T$ are $33,34,35,36,37$. Each column $C$ has a \emph{residue} $b_C$ and a \emph{label} $\sigma_C$. For $i\in I$ the columns $P_i$ and $R_i$ have label $i$, and they have residues $0$ and $B$, respectively. The columns $Q$, $X$ and $Y$ have residue $0$ and labels $L$, $M$ and $N$, respectively. The column $Z$ has residue $W$ and label $16$, and the column $T$ has residue $V$ and label $1$. Thus every label is at most $N$, and two distinct columns have the same label exactly for the pairs $\{P_i,R_i\}$ with $i\in I$, $\{P_1,T\}$ and $\{R_1,T\}$. Define
 \[
   c_C=h\,a^{\nu_C}+b_C\quad(C\in\cC),\qquad p=h\,a^{40},\qquad e=2h+B,\qquad f=e+D.
 \]
-For $n\ge0$, the integer $c_C+np$ is the \emph{position of column $C$ in layer $n$}.
+For $n\ge0$, the integer $c_C+np$ is the \emph{position of column $C$ in layer $n$}. Since $a$ is even, the numbers $c_C-b_C$, $p$ and $p/2=h\cdot a^{40}/2$ are multiples of $h$, and so is $c_C/2=h\cdot a^{\nu_C}/2$ if $b_C=0$. Hence
+\begin{equation}\label{eq:colres}
+  c_C\equiv b_C\quad(C\in\cC),\qquad p\equiv p/2\equiv0,\qquad c_C/2\equiv0\quad(C\in\{Q,X,Y\}).
+\end{equation}
 
-\subsection{Take-all and subtraction digits}
+\subsection{Take-all and subtraction digits}\label{sec:EU}
 
 Let $E=E_0\cup E_1$ and $U=U_{\mathrm s}\cup U_{\mathrm l}$, where
 \begin{align*}
@@ -199,34 +171,29 @@ Let $E=E_0\cup E_1$ and $U=U_{\mathrm s}\cup U_{\mathrm l}$, where
   &\qquad\cup\{c_{R_i}-f,\ c_{R_i}+p-f: i\in I\}.
 \end{align*}
 
-\subsection{Splitting digits}
+\subsection{Splitting digits}\label{sec:S}
 
-Elements of $S$ are called \emph{shifts}; by~\eqref{eq:code}, a shift $s$ allows the removal of $s-1$ tokens with the rest left as two nonempty heaps. Let $F$ be the set of \emph{odd} integers of the form
+Let $F$ be the set of \emph{odd} integers of the form
 \[
   (\sigma_A\oplus\sigma_C)-b_A-b_C\qquad(A,C\in\cC),
 \]
-computed in $\mathbb Z$, and let
+computed in $\Z$, and let
 \[
   F'=F\cup\{-D-2d: d\in\{0,1,L,L+1\}\}.
 \]
-Note that $\{0,1,L,L+1\}$ is the set of $d$ with $d\band B=d$. Let
+Note that $\{0,1,L,L+1\}$ is the set of integers $d\ge0$ with $d\band B=d$. Let
 \[
-  \Omega=\{w\in[1,h-1]: w\text{ odd and }w\not\equiv\varphi\pmod h\text{ for every }\varphi\in F'\}.
+  \Omega=\{w\in[1,h-1]: w\text{ is odd and }w\not\equiv\varphi\text{ for every }\varphi\in F'\}.
 \]
 For $J\in[0,N-1]$ divisible by $16$, let
 \[
   v_J=\begin{cases}J+3,& J\in\{0,\ L,\ 2L,\ M-16,\ M+L-16,\ M-L-16\},\\ J+1,&\text{otherwise.}\end{cases}
 \]
-To each column $C$ we attach a \emph{partner} $C'$ and a set $\Lambda_C\subseteq[0,3]$ as follows:
-\[
-\begin{array}{lll}
-  C=R_i\ (i\in I): & C'=Q, & \Lambda_C=\{2,3\};\\
-  b_C=0,\ \text{i.e. } C\in\{P_i,Q,X,Y\}: & C'=T, & \Lambda_C=\{2,3\};\\
-  C=Z: & C'=X, & \Lambda_C=\{0,1\};\\
-  C=T: & C'=Y, & \Lambda_C=\{0,1\}.
-\end{array}
-\]
-For $\ell\in\Lambda_C$ put $\tau_{C,\ell}=c_C-c_{P_1}-c_{C'}+\ell p$. Finally let
+To each column $C$ we attach a \emph{partner} $C'$ and a set $\Lambda_C\subseteq[0,3]$ as follows. For $C=R_i$ with $i\in I$ let $C'=Q$ and $\Lambda_C=\{2,3\}$. For the columns of residue $0$, that is, for $C\in\{P_i,Q,X,Y\}$, let $C'=T$ and $\Lambda_C=\{2,3\}$. Finally, let $Z'=X$, $T'=Y$ and $\Lambda_Z=\Lambda_T=\{0,1\}$. Since $1\oplus L=B$, $1\oplus1=0$, $1\oplus M=W$ and $1\oplus N=V$, we have
+\begin{equation}\label{eq:partner}
+  \sigma_{P_1}\oplus\sigma_{C'}=b_C\qquad(C\in\cC).
+\end{equation}
+For $C\in\cC$ and $\ell\in\Lambda_C$ put $\tau_{C,\ell}=c_C-c_{P_1}-c_{C'}+\ell p$. Finally, let
 \[
   S=\{s_*\}\cup S_Q\cup S_X\cup S_Y\cup\Smix\cup\Strig,
 \]
@@ -237,51 +204,62 @@ where
   \Smix&=\{p/2+w: w\in\Omega\},\\
   \Strig&=\{\tau_{C,\ell}: C\in\cC,\ \ell\in\Lambda_C\}.
 \end{align*}
-The game of \Cref{thm:main} is $\Gamma=\Gamma(E,U,S)$. We record the elementary facts about these numbers that will be used.
+The shifts in $\Strig$ are the \emph{trigger shifts}. The game of \Cref{thm:main} is $\Gamma=\Gamma(E,U,S)$.
 
-\begin{lemma}\label{lem:arith}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $c_C\equiv b_C$ for every column $C$; $p\equiv p/2\equiv 0$; and $c_C/2\equiv0$ for $C\in\{Q,X,Y\}$.
-\item If $\nu_C<\nu_{C'}$, then $900\,c_C<c_{C'}$. Moreover $c_{P_0}=1000h$ and $c_T<p/100$.
-\item $U\subseteq\mathbb Z_{\ge1}$, $U_{\mathrm s}\subseteq[1,5h+D]$ and $U_{\mathrm l}\subseteq[900h,\infty)$. No element of $U$ is divisible by $h$. The elements of $U_{\mathrm l}$ have residues $B$, $-B$, $W$, $V$, $-D$, $-D$ respectively, in the order in which they are listed.
-\item Every shift is odd. One has $e<s_*<f$, and every shift other than $s_*$ exceeds $c_Q/3$. The residues of the shifts are
-\[
-  \res{s_*}=D-2,\qquad c_C/2-v_J\equiv-v_J,\qquad p/2+w\equiv w,\qquad \tau_{C,\ell}\equiv b_C-b_{C'},
-\]
-and $b_C-b_{C'}$ equals $B$, $-V$, $W$, $V$ for $C=R_i$, $b_C=0$, $C=Z$, $C=T$ respectively.
-\item For every column $C$ one has $\sigma_{P_1}\oplus\sigma_{C'}=b_C$.
-\item $E$, $U$ and $S$ are finite, $E\subseteq\mathbb Z_{\ge0}$ and $S\subseteq\mathbb Z_{\ge3}$, and $d_k=0$ for $k\ge 4p$.
-\end{enumerate}
+\subsection{Arithmetic of the parameters}\label{sec:arith}
+
+We record the elementary facts about the numbers defined above which will be used.
+
+\begin{lemma}\label{lem:sizes}
+If $A$ and $C$ are columns with $\nu_A<\nu_C$, then $900\,c_A<c_C$. Moreover, $c_{P_0}=1000h$ and $c_T<p/100$.
 \end{lemma}
 
 \begin{proof}
-(a) Every $c_C-b_C$, $p$ and $p/2=h\cdot a^{40}/2$ is a multiple of $h$, and so is $c_C/2=h\cdot a^{\nu_C}/2$ when $b_C=0$, because $a$ is even.
+We have $c_C\ge ha^{\nu_A+1}=1000\,ha^{\nu_A}$ and $900\,c_A\le900\,ha^{\nu_A}+900V<1000\,ha^{\nu_A}$. Also $c_{P_0}=ha$, and $c_T=ha^{37}+V<2ha^{37}<p/100$.
+\end{proof}
 
-(b) We have $c_{C'}\ge h a^{\nu_C+1}=1000\,h a^{\nu_C}$ and $900\,c_C\le 900\,h a^{\nu_C}+900V<1000\,h a^{\nu_C}$. Also $c_{P_0}=ha$, and $c_T=ha^{37}+V<10^4\,ha^{37}=p/100$.
+\begin{lemma}\label{lem:U}
+We have $U_{\mathrm s}\subseteq[1,5h+D]$ and $U_{\mathrm l}\subseteq[900h,\infty)$, and no element of $U$ is divisible by $h$. The elements of $U_{\mathrm l}$ have residues $B$, $-B$, $W$, $V$, $-D$ and $-D$, respectively, in the order in which they are listed in the definition of $U_{\mathrm l}$.
+\end{lemma}
 
-(c) The first two inclusions are clear, and every element of $U_{\mathrm l}$ is at least $c_{R_0}-f>900h$. The residues of the elements of $U_{\mathrm s}$ are nonzero by inspection, and those of $U_{\mathrm l}$ follow from (a): for instance $c_{R_i}-f\equiv B-(B+D)=-D$. None of $B,-B,W,V,-D$ is divisible by $h$.
+\begin{proof}
+The first inclusion is clear, and every element of $U_{\mathrm l}$ is at least $c_{R_0}-f>900h$. The residues of the elements of $U_{\mathrm s}$ are nonzero by inspection, and the residues of the elements of $U_{\mathrm l}$ follow from~\eqref{eq:colres}; for instance, $c_{R_i}-f\equiv B-(B+D)=-D$. None of $B,-B,W,V,-D$ is divisible by $h$.
+\end{proof}
 
-(d) $s_*$ is odd as $D$ is odd, and $e=2h+B<2h+D-2<2h+B+D=f$. Each $c_C/2$ ($C\in\{Q,X,Y\}$) and $p/2$ is an even multiple of $h$, while each $v_J$ and each $w\in\Omega$ is odd. The residue of $\tau_{C,\ell}$ is $b_C-b_{P_1}-b_{C'}=b_C-b_{C'}$, which is one of the odd numbers $B-0$, $0-V$, $W-0$, $V-0$; as $h$ is even, $\tau_{C,\ell}$ is odd. For the sizes: $c_C/2-v_J\ge c_Q/2-L>c_Q/3$; $p/2+w>c_Q$; for $\ell\ge2$, $\tau_{C,\ell}\ge 2p-c_{P_1}-c_T>p$; and by (b), $\tau_{Z,\ell}\ge c_Z-c_{P_1}-c_X>c_Z/2$ and $\tau_{T,\ell}\ge c_T-c_{P_1}-c_Y>c_T/2$.
+\begin{lemma}\label{lem:shifts}
+Every shift is odd. We have $e<s_*<f$, and every shift other than $s_*$ exceeds $c_Q/3$. The residues of the shifts are given by
+\[
+  s_*\bmod h=D-2,\qquad c_C/2-v_J\equiv-v_J,\qquad p/2+w\equiv w,\qquad \tau_{C,\ell}\equiv b_C-b_{C'},
+\]
+and $b_C-b_{C'}$ equals $B$ if $C=R_i$, $-V$ if $b_C=0$, $W$ if $C=Z$, and $V$ if $C=T$.
+\end{lemma}
 
-(e) $1\oplus L=B$, $1\oplus1=0$, $1\oplus M=W$ and $1\oplus N=V$.
+\begin{proof}
+The shift $s_*$ is odd as $D$ is odd, and $e=2h+B<2h+D-2<2h+B+D=f$. Each $c_C/2$ with $C\in\{Q,X,Y\}$, and $p/2$, is an even multiple of $h$, while each $v_J$ and each $w\in\Omega$ is odd. By~\eqref{eq:colres}, the residue of $\tau_{C,\ell}$ is $b_C-b_{P_1}-b_{C'}=b_C-b_{C'}$, which is one of the odd numbers $B-0$, $0-V$, $W-0$, $V-0$; as $h$ is even, $\tau_{C,\ell}$ is odd. For the sizes, we have $c_C/2-v_J\ge c_Q/2-L>c_Q/3$ and $p/2+w>c_Q$; for $\ell\ge2$ we have $\tau_{C,\ell}\ge2p-c_{P_1}-c_T>p$; and by \Cref{lem:sizes}, $\tau_{Z,\ell}\ge c_Z-c_{P_1}-c_X>c_Z/2$ and $\tau_{T,\ell}\ge c_T-c_{P_1}-c_Y>c_T/2$.
+\end{proof}
 
-(f) Every element of $E$ is at most $c_Y+p$, every element of $U$ at most $c_{R_{15}}+p$, and every shift is less than $3p+c_T<4p$; all shifts are odd and exceed $e$, hence are at least $3$. By~\eqref{eq:code}, $d_k\neq0$ forces $k-1\in E$, $k\in U$ or $k+1\in S$.
+\begin{lemma}\label{lem:finite}
+The sets $E$, $U$ and $S$ are finite, $E\subseteq\Z_{\ge0}$, $S\subseteq\Z_{\ge3}$, and $d_k=0$ for $k\ge4p$.
+\end{lemma}
+
+\begin{proof}
+Every element of $E$ is at most $c_Y+p$, every element of $U$ is at most $c_{R_{15}}+p$, and every shift is less than $3p+c_T<4p$. All shifts are odd and exceed $e$ by \Cref{lem:shifts}, hence are at least $3$. By~\eqref{eq:code}, $d_k\neq0$ implies that $k-1\in E$, $k\in U$ or $k+1\in S$.
 \end{proof}
 
 \begin{lemma}\label{lem:baseA}
-Let $\kappa_C\in\mathbb Z$ $(C\in\cC)$ and $\kappa\in\mathbb Z$ be integers, not all zero, with $\sum_C|\kappa_C|\le 6$ and $|\kappa|\le 6$. Then
+Let $\kappa_C$ $(C\in\cC)$ and $\kappa$ be integers, not all zero, with $\sum_C|\kappa_C|\le6$ and $|\kappa|\le6$. Then
 \[
   \Bigl|\sum_{C\in\cC}\kappa_C\,c_C+\kappa\,p\Bigr|>999h.
 \]
 \end{lemma}
 
 \begin{proof}
-The sum equals $hK+\beta$ with $K=\sum_C\kappa_C a^{\nu_C}+\kappa a^{40}$ and $\beta=\sum_C\kappa_C b_C$, so $|\beta|\le 6V<h$. The exponents $\nu_C$ $(C\in\cC)$ and $40$ are distinct and positive, and all coefficients have absolute value less than $a/2$. If $K=0$, consider the least exponent with nonzero coefficient $\kappa_0$: reducing modulo the next power of $a$ shows $a\mid\kappa_0$, which is impossible. Hence $K\ne0$; since $a\mid K$, $|K|\ge1000$ and $|hK+\beta|\ge 1000h-6V>999h$.
+The sum equals $hK+\beta$ with $K=\sum_C\kappa_Ca^{\nu_C}+\kappa a^{40}$ and $\beta=\sum_C\kappa_Cb_C$, so that $|\beta|\le6V<h$. The exponents $\nu_C$ $(C\in\cC)$ and $40$ are distinct and positive, and all coefficients have absolute value less than $a/2$. If $K=0$, consider the least exponent with a nonzero coefficient $\kappa_0$; reducing modulo the next power of $a$ shows that $a\mid\kappa_0$, which is impossible. Hence $K\neq0$. Since $a\mid K$, we have $|K|\ge1000$ and $|hK+\beta|\ge1000h-6V>999h$.
 \end{proof}
 
-\section{The certificate}\label{sec:certificate}
+\section{The nim-values}\label{sec:values}
 
-\subsection{High positions}
+\subsection{High positions}\label{sec:high}
 
 For $i,k\in I$ with $i>k$ put
 \[
@@ -291,7 +269,7 @@ and let
 \[
   \Xi=\{h,\,2h,\,3h,\,4h\}\cup\{z_{ik}: i,k\in I,\ i>k\}\cup\{3h+B,\,4h+B,\,6h+B\}.
 \]
-The elements of $\Xi$ are called \emph{extra} positions. The extra positions in the first two sets have \emph{type} $P_0$, and those in the last set have type $R_1$. Let
+The elements of $\Xi$ are called \emph{extra positions}. The extra positions in the first two sets have \emph{type} $P_0$, and those in the last set have type $R_1$. Let
 \[
   \Theta_0=\{c_C: C\in\cC\}\cup\Xi,\qquad \Theta_n=\{c_C: C\in\cC\}\quad(n\ge1),
 \]
@@ -299,371 +277,355 @@ and define the set of \emph{high positions}
 \[
   \cH=\{np+r: n\ge0,\ r\in\Theta_n\}.
 \]
-For $x=np+r\in\cH$ with $r\in\Theta_n$ we call $n$ the \emph{layer} of $x$ and $r$ its \emph{in-layer coordinate}; the \emph{type} of $x$ is $C$ if $r=c_C$, and is the type of $r$ if $r\in\Xi$. The label and residue of a high position are those of its type.
+For $x=np+r\in\cH$ with $r\in\Theta_n$ we call $n$ the \emph{layer} of $x$ and $r$ its \emph{in-layer coordinate}. The \emph{type} of $x$ is $C$ if $r=c_C$, and it is the type of $r$ if $r\in\Xi$. The label and the residue of a high position are those of its type. Thus the types of high positions are columns, and the extra positions have the types $P_0$ and $R_1$.
+
+\begin{lemma}\label{lem:zpos}
+For $i,k\in I$ with $i>k$ we have $c_{R_{i-1}}+10h<z_{ik}<c_{P_i}-10h$, and $|z_{ik}-z_{ik'}|>10h$ for $k\neq k'$.
+\end{lemma}
+
+\begin{proof}
+Since $c_{R_k}\ge c_{R_0}>13h>e+10h$, we have $z_{ik}<c_{P_i}-10h$. Since $k\le i-1$, \Cref{lem:sizes} gives $c_{R_k}\le c_{R_{i-1}}<c_{P_i}/900$, so $z_{ik}>c_{P_i}-c_{R_{i-1}}>c_{R_{i-1}}+10h$. Finally, $|z_{ik}-z_{ik'}|=|c_{R_k}-c_{R_{k'}}|>10h$ by \Cref{lem:sizes}.
+\end{proof}
 
 \begin{lemma}\label{lem:layout}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item For $i>k$ we have $c_{R_{i-1}}+10h<z_{ik}<c_{P_i}-10h$, and $|z_{ik}-z_{ik'}|>10h$ for $k\ne k'$.
-\item The elements of $\Theta_0$ are pairwise distinct and lie in $[h,c_T]$. Every high position has a unique layer and in-layer coordinate, and $x\bmod p\in(0,c_T]$ for every $x\in\cH$. Every high position $x$ of type $C$ satisfies $x\equiv b_C$.
-\item No high position lies in the interval $(6h+B,\,1000h)$. Any two distinct high positions larger than $6h+B$ differ by more than $10h$.
-\item Every extra position is less than $c_{P_{15}}$. If $A\in\{Q,X,Y,Z,T\}$ and $r\in\Theta_0$ with $r<c_A$, then $r<c_A/900$.
-\item $e,f\notin\cH$.
-\end{enumerate}
+The elements of $\Theta_0$ are pairwise distinct and lie in $[h,c_T]$. Every high position has a unique layer and in-layer coordinate, and $x\bmod p\in(0,c_T]$ for every $x\in\cH$. Every high position $x$ of type $C$ satisfies $x\equiv b_C$. No high position lies in the interval $(6h+B,1000h)$, and any two distinct high positions larger than $6h+B$ differ by more than $10h$. Finally, $e,f\notin\cH$.
 \end{lemma}
 
 \begin{proof}
-(a) Since $c_{R_k}\ge c_{R_0}>13h>e+10h$, we get $z_{ik}<c_{P_i}-10h$. Since $k\le i-1$, \Cref{lem:arith}(b) gives $c_{R_k}\le c_{R_{i-1}}<c_{P_i}/900$, so $z_{ik}>c_{P_i}-c_{R_{i-1}}>c_{R_{i-1}}+10h$. Finally $|z_{ik}-z_{ik'}|=|c_{R_k}-c_{R_{k'}}|>10h$ by \Cref{lem:arith}(b).
-
-(b), (c), (d) By (a), the positions $z_{ik}$ lie in the gaps between consecutive columns, at distance more than $10h$ from the columns and from each other; consecutive column coordinates differ by more than $10h$ by \Cref{lem:arith}(b); and the remaining extra positions are at most $6h+B<1000h=c_{P_0}$. Thus all elements of $\Theta_0$ are distinct, lie in $[h,c_T]$, and those larger than $6h+B$ are at least $1000h$ and pairwise more than $10h$ apart. As $c_T<p/100$, every $x\in\cH$ is uniquely $np+r$ with $r\in\Theta_n\subseteq(0,c_T]$, and the largest high position of layer $n$ is more than $10h$ below the smallest one of layer $n+1$. The congruence $x\equiv b_C$ follows from \Cref{lem:arith}(a) for columns, and from $h\equiv0$, $z_{ik}\equiv0-B+B=0=b_{P_0}$ and $3h+B\equiv B=b_{R_1}$ for extra positions. For (d), the extra positions are at most $6h+B$ or of the form $z_{ik}<c_{P_i}\le c_{P_{15}}$, and $c_{P_{15}}<c_Q/900$; the columns preceding $A$ are at most $c_A/900$ by \Cref{lem:arith}(b).
-
-(e) $e=2h+B$ and $f=2h+B+D$ lie strictly between $2h$ and $3h$, and no high position does.
+By \Cref{lem:zpos}, the positions $z_{ik}$ lie in the gaps between consecutive columns, at distance more than $10h$ from the columns and from each other. Consecutive column coordinates differ by more than $10h$ by \Cref{lem:sizes}, and the remaining extra positions are at most $6h+B<1000h=c_{P_0}$. Thus all elements of $\Theta_0$ are distinct and lie in $[h,c_T]$, and those larger than $6h+B$ are at least $1000h$ and pairwise more than $10h$ apart. As $c_T<p/100$, every $x\in\cH$ can be written uniquely as $np+r$ with $r\in\Theta_n\subseteq(0,c_T]$, and the largest high position of layer $n$ is more than $10h$ below the smallest high position of layer $n+1$. The congruence $x\equiv b_C$ follows from~\eqref{eq:colres} for column positions, and for extra positions from $h\equiv0$, $z_{ik}\equiv0-B+B=0=b_{P_0}$ and $3h+B\equiv B=b_{R_1}$. Finally, $e=2h+B$ and $f=2h+B+D$ lie strictly between $2h$ and $3h$, and no high position does.
 \end{proof}
 
-\subsection{The values}
+\begin{lemma}\label{lem:below}
+Every extra position is less than $c_{P_{15}}$. If $A\in\{Q,X,Y,Z,T\}$ and $r\in\Theta_0$ with $r<c_A$, then $r<c_A/900$.
+\end{lemma}
+
+\begin{proof}
+The extra positions are at most $6h+B$ or of the form $z_{ik}<c_{P_i}\le c_{P_{15}}$, and $c_{P_{15}}<c_Q/900$ by \Cref{lem:sizes}. The column positions $c_C$ with $c_C<c_A$ have $\nu_C<\nu_A$, and they are less than $c_A/900$ by \Cref{lem:sizes}.
+\end{proof}
+
+\subsection{The function $g$}\label{sec:g}
 
 \begin{definition}\label{def:g}
-Define $g\colon\mathbb Z_{\ge0}\to\mathbb Z_{\ge0}$ by
+Define $g\colon\Z_{\ge0}\to\Z_{\ge0}$ by
 \[
   g(j)=\begin{cases}
-    h(n+1)+\sigma_C, & j\in\cH\text{ of layer $n$ and type $C$},\\
-    0, & j=e,\\
-    B, & j=f,\\
-    \res j, & \text{otherwise}.
+    h(n+1)+\sigma_C, & \text{if } j\in\cH\text{ has layer $n$ and type $C$},\\
+    0, & \text{if } j=e,\\
+    B, & \text{if } j=f,\\
+    j\bmod h, & \text{otherwise}.
   \end{cases}
 \]
-Positions outside $\cH$ are \emph{low}; low positions other than $e$ and $f$ are \emph{ordinary}.
+Positions outside $\cH$ are \emph{low}, and low positions other than $e$ and $f$ are \emph{ordinary}.
 \end{definition}
 
-Thus $g(h)=g(2h)=g(3h)=g(4h)=g(z_{ik})=h$ and $g(3h+B)=g(4h+B)=g(6h+B)=h+1$.
+In particular, $g(h)=g(2h)=g(3h)=g(4h)=g(z_{ik})=h$ and $g(3h+B)=g(4h+B)=g(6h+B)=h+1$.
 
 \begin{lemma}\label{lem:values}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $g(j)<h$ if and only if $j$ is low. If $j$ is high of layer $n$ and type $C$, then $\lfloor g(j)/h\rfloor=n+1$ and $\res{g(j)}=\sigma_C$.
-\item Two high positions have the same value if and only if they have the same layer and the same label.
-\item If $j$ is ordinary, then $g(j)\equiv j\pmod 2$.
-\end{enumerate}
+A position $j$ is low if and only if $g(j)<h$. If $j$ is high, of layer $n$ and type $C$, then $\lfloor g(j)/h\rfloor=n+1$ and $g(j)\bmod h=\sigma_C$. Two high positions have the same value if and only if they have the same layer and the same label. If $j$ is ordinary, then $g(j)\equiv j\pmod2$.
 \end{lemma}
 
 \begin{proof}
-All labels are at most $N<h$, which gives (a) and (b). For (c), $g(j)=\res j$ and $h$ is even.
+All labels are at most $N<h$, which gives the first three statements. For the last one, $g(j)=j\bmod h$ and $h$ is even.
 \end{proof}
 
-The labels are $i$ for $P_i$ and $R_i$, and $L$, $M$, $N$, $16$, $1$ for $Q$, $X$, $Y$, $Z$, $T$. In particular two distinct columns have the same label exactly for the pairs $\{P_i,R_i\}$ $(i\in I)$, $\{P_1,T\}$ and $\{R_1,T\}$.
+From now on, $\Opt_g$ is formed with respect to the sets $E$, $U$ and $S$ of \Cref{sec:construction}. We shall prove the following two propositions.
+
+\begin{proposition}\label{prop:notoption}
+For every $j\ge0$, $g(j)\notin\Opt_g(j)$.
+\end{proposition}
+
+\begin{proposition}\label{prop:alloptions}
+For every $j\ge0$, $[0,g(j)-1]\subseteq\Opt_g(j)$.
+\end{proposition}
 
 \begin{theorem}\label{thm:Geqg}
-For the game $\Gamma=\Gamma(E,U,S)$ of \Cref{sec:construction}, the nim-value of a heap of $j+1$ tokens is $G(j)=g(j)$ for every $j\ge0$.
+For the game $\Gamma=\Gamma(E,U,S)$ of \Cref{sec:construction}, a heap of $j+1$ tokens has nim-value $G(j)=g(j)$ for every $j\ge0$.
 \end{theorem}
 
-\begin{proof}
-By \Cref{lem:induction}, it suffices to show that $g(j)\notin\Opt_g(j)$ and $[0,g(j)-1]\subseteq\Opt_g(j)$ for every $j\ge0$. These are \Cref{prop:notoption,prop:alloptions} below.
+\begin{proof}[Proof of \Cref{thm:Geqg}, assuming \Cref{prop:notoption,prop:alloptions}]
+By \Cref{lem:finite}, the sets $E$, $U$ and $S$ satisfy the assumptions of \Cref{sec:coordinates}. By \Cref{prop:notoption,prop:alloptions}, the function $g$ satisfies the hypotheses of \Cref{lem:induction}, and hence $G=g$.
 \end{proof}
 
-In the remaining sections we write $\Opt$ for $\Opt_g$. An element of $\Opt(j)$ arises from a \emph{take-all move} (value $0$, when $j\in E$), a \emph{subtraction} $j\to j-u$ with $u\in U$, or a \emph{split} $j\to\{x,y\}$ with $x+y+s=j$, $s\in S$, of value $g(x)\oplus g(y)$; the positions $x,y$ are its \emph{inputs}.
+\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{prop:notoption,prop:alloptions}]
+By \Cref{lem:finite} and~\eqref{eq:code}, $\Gamma$ is a finite octal game with code $\cdot d_1d_2d_3\cdots$, and $d_k=0$ for $k\ge4p=2^{26}\cdot10^{120}$. By \Cref{thm:Geqg}, a heap of $j+1$ tokens has nim-value $g(j)$. Let $n\ge0$ and take $j=c_{P_0}+np=2^{24}\cdot10^{3}+n\cdot2^{24}\cdot10^{120}$, the position of the column $P_0$ in layer $n$. Its value is $h(n+1)+\sigma_{P_0}=2^{24}(n+1)$, and the heap has $m_n=j+1$ tokens. This proves the formula in \Cref{thm:main}. An ultimately periodic sequence takes only finitely many values, whereas the nim-sequence of $\Gamma$ takes the values $2^{24}(n+1)$ for all $n\ge0$. Hence it is not ultimately periodic.
+\end{proof}
+
+\Cref{prop:notoption,prop:alloptions} are proved in \Cref{sec:notoption,sec:alloptions}, respectively. In these sections we write $\Opt$ for $\Opt_g$. An element of $\Opt(j)$ arises from a \emph{take-all move}, of value $0$, if $j\in E$; from a \emph{subtraction} $j\to j-u$ with $u\in U$, of value $g(j-u)$; or from a \emph{split} $j\to\{x,y\}$ with $x+y+s=j$ and $s\in S$, of value $g(x)\oplus g(y)$. The positions $x$ and $y$ are the \emph{inputs} of the split.
 
 \section{No option has the value of the heap}\label{sec:notoption}
 
-\begin{proposition}\label{prop:notoption}
-For every $j\ge0$, $g(j)\notin\Opt(j)$.
-\end{proposition}
+In this section we prove \Cref{prop:notoption}. We treat take-all moves and subtractions first, then splits from low positions, and finally splits from high positions, according to the number of high inputs.
 
-The proof occupies this section and is completed in \Cref{subsec:proofnotoption}.
-
-\subsection{Take-all moves and subtractions}
+\subsection{Take-all moves and subtractions}\label{sec:subtraction}
 
 \begin{lemma}\label{lem:subtraction}
-No take-all move and no subtraction from $j$ has value $g(j)$.
+No take-all move and no subtraction from a position $j$ has value $g(j)$.
 \end{lemma}
 
 \begin{proof}
-In $[0,10h]$ the positions of value $0$ are exactly $0,e,5h,6h,\dots,10h$, so $E_0$ consists of positions of positive value; the elements of $E_1$ are high. Hence take-all moves are harmless.
+In $[0,10h]$ the positions of value $0$ are exactly $0,e,5h,6h,\dots,10h$, so $E_0$ consists of positions of positive value, and the elements of $E_1$ are high. Hence no take-all move has value $g(j)$.
 
-Suppose $u\in U$ and $g(j-u)=g(j)=:\gamma$.
+Suppose that $u\in U$ and $g(j-u)=g(j)=:\gamma$. Suppose first that $\gamma<h$. Then both $j$ and $j-u$ are low. If both are ordinary, then $j\equiv j-u$, so $h\mid u$, contrary to \Cref{lem:U}. If $j=e$, then $\gamma=0$; the only low position below $e$ of value $0$ is $0$, and $e-0=2h+B\notin U$. If $j=f$, then $\gamma=B$; the low positions below $f$ of value $B$ are $B$ and $h+B$, and neither $f-B=2h+D$ nor $f-h-B=h+D$ lies in $U$.
 
-\emph{Case $\gamma<h$.} Both $j$ and $j-u$ are low.
-If both are ordinary, then $j\equiv j-u$, so $h\mid u$, contrary to \Cref{lem:arith}(c).
-If $j=e$, then $\gamma=0$; the only low position below $e$ of value $0$ is $0$, and $e-0=2h+B\notin U$.
-If $j=f$, then $\gamma=B$; the low positions below $f$ of value $B$ are $B$ and $h+B$, and neither $f-B=2h+D$ nor $f-h-B=h+D$ lies in $U$.
-If $j$ is ordinary and $j-u=e$, then $\res j=0$, so $u\equiv-B$. The elements of $U$ with residue $-B$ are $h-B$, $2h-B$ and the numbers $c_{P_i}-c_{R_k}$ ($i>k$); note that $3h-B\notin U$ and $4h-B\notin U$. The corresponding $j=e+u$ are $3h$, $4h$ and $z_{ik}$, all high, a contradiction.
-If $j$ is ordinary and $j-u=f$, then $\res j=B$, so $u\equiv B-(B+D)=-D$. The elements of $U$ with residue $-D$ are $h-D$, $2h-D$, $4h-D$, $c_{R_i}-f$ and $c_{R_i}+p-f$ (note $3h-D\notin U$, $2h-D\ne h+D$ and $4h-D\ne 4h-B$). The corresponding $j$ are $3h+B$, $4h+B$, $6h+B$, $c_{R_i}$ and $c_{R_i}+p$, all high, a contradiction.
-Finally $e$ and $f$ have different values.
+If $j$ is ordinary and $j-u=e$, then $j\bmod h=0$, so $u\equiv-B$. The elements of $U$ with residue $-B$ are $h-B$, $2h-B$ and the numbers $c_{P_i}-c_{R_k}$ with $i>k$; note that $3h-B\notin U$ and $4h-B\notin U$. The corresponding positions $j=e+u$ are $3h$, $4h$ and $z_{ik}$, which are high, a contradiction. If $j$ is ordinary and $j-u=f$, then $j\bmod h=B$, so $u\equiv B-(B+D)=-D$. The elements of $U$ with residue $-D$ are $h-D$, $2h-D$, $4h-D$, $c_{R_i}-f$ and $c_{R_i}+p-f$; note that $3h-D\notin U$, $2h-D\neq h+D$ and $4h-D\neq4h-B$. The corresponding positions $j$ are $3h+B$, $4h+B$, $6h+B$, $c_{R_i}$ and $c_{R_i}+p$, which are high, a contradiction. Finally, $e$ and $f$ have different values.
 
-\emph{Case $\gamma\ge h$.} By \Cref{lem:values}, $j$ and $j-u$ are high positions of the same layer and the same label, and $u$ is the difference of their in-layer coordinates. If $j\equiv j-u$ then $h\mid u$, which is impossible. In particular, two extra positions of the same label are excluded, since those of label $0$ are $\equiv0$ and those of label $1$ are $\equiv B$. Every difference of two high positions of the same layer is congruent to $b_A-b_C\in[-V,V]$ for their types $A,C$, whereas $-D\equiv h-D\in(V,h-V)$; so $u$ is not one of $c_{R_i}-f$, $c_{R_i}+p-f$.
+Now suppose that $\gamma\ge h$. By \Cref{lem:values}, $j$ and $j-u$ are high positions of the same layer and the same label, and $u$ is the difference of their in-layer coordinates. If $j\equiv j-u$, then $h\mid u$, which is impossible. In particular, two extra positions of the same label are excluded, since those of label $0$ are congruent to $0$ and those of label $1$ are congruent to $B$. By \Cref{lem:layout}, every difference of two high positions of the same layer is congruent to $b_A-b_C\in[-V,V]$, where $A$ and $C$ are their types, whereas $-D\equiv h-D\in(V,h-V)$. So $u$ is not one of the numbers $c_{R_i}-f$ and $c_{R_i}+p-f$.
 
-If both positions are column positions, of columns $A\neq C$ with $\sigma_A=\sigma_C$, then $u=c_A-c_C>900h$ by \Cref{lem:arith}(b), so $u\in U_{\mathrm l}$, and by the above $u=c_{A_1}-c_{C_1}$ for one of the listed pairs $(A_1,C_1)$, namely $(R_i,P_k)$, $(P_i,R_k)$ with $i>k$, $(Z,P_k)$ or $(T,P_0)$. By \Cref{lem:baseA}, the combination $c_A-c_C-c_{A_1}+c_{C_1}$, which vanishes, must have all coefficients zero; as $A\ne C$ and $A_1\ne C_1$, this gives $(A,C)=(A_1,C_1)$. But every listed pair consists of two columns with different labels, a contradiction.
+If both positions are column positions, of columns $A\neq C$ with $\sigma_A=\sigma_C$, then $u=c_A-c_C>900h$ by \Cref{lem:sizes}, so $u\in U_{\mathrm l}$. By the above, $u=c_{A_1}-c_{C_1}$ for one of the pairs $(A_1,C_1)$ which occur in the definition of $U_{\mathrm l}$, namely $(R_i,P_k)$ or $(P_i,R_k)$ with $i>k$, $(Z,P_k)$, or $(T,P_0)$. By \Cref{lem:baseA}, the combination $c_A-c_C-c_{A_1}+c_{C_1}$, which vanishes, must have all coefficients zero; as $A\neq C$ and $A_1\neq C_1$, this gives $(A,C)=(A_1,C_1)$. But each of these pairs consists of two columns with different labels, a contradiction.
 
-It remains that one position is an extra position $\xi$ of layer $0$ and the other is the position $c_C$ of a column $C$ of the same label and a different residue. For label $0$ this means $C=R_0$; for label $1$ it means $C\in\{P_1,T\}$.
-If $\xi\le 6h+B$, then $u=c_C-\xi>900h$, so $u=c_{A_1}-c_{C_1}$ for a listed pair, and $\xi=c_C-c_{A_1}+c_{C_1}$. The coefficients of this combination sum to $1$, so it is a nonzero combination, and \Cref{lem:baseA} gives $\xi>999h$, a contradiction.
-If $\xi=z_{ik}$, then $C=R_0$ and $u=z_{ik}-c_{R_0}\equiv-B$, with $u>10h$ by \Cref{lem:layout}(a); hence $u=c_{P_{i_1}}-c_{R_{k_1}}$ for some $i_1>k_1$. Then $c_{P_i}-c_{R_k}-c_{R_0}-c_{P_{i_1}}+c_{R_{k_1}}=-e$. The coefficients on the left sum to $-1$, so \Cref{lem:baseA} gives $e>999h$, a contradiction.
+It remains that one of the two positions is an extra position $\xi$ of layer $0$ and the other is the position $c_C$ of a column $C$ with the same label and a different residue. For label $0$ this means $C=R_0$, and for label $1$ it means $C\in\{P_1,T\}$. If $\xi\le6h+B$, then $u=c_C-\xi>900h$, so $u=c_{A_1}-c_{C_1}$ for one of the pairs above, and $\xi=c_C-c_{A_1}+c_{C_1}$. The coefficients of this combination sum to $1$, so it is a nonzero combination, and \Cref{lem:baseA} gives $\xi>999h$, a contradiction. If $\xi=z_{ik}$, then $C=R_0$ and $u=z_{ik}-c_{R_0}\equiv-B$, and $u>10h$ by \Cref{lem:zpos}. Hence $u=c_{P_{i_1}}-c_{R_{k_1}}$ for some $i_1>k_1$, and
+\[
+  c_{P_i}-c_{R_k}-c_{R_0}-c_{P_{i_1}}+c_{R_{k_1}}=-e.
+\]
+The coefficients on the left sum to $-1$, so \Cref{lem:baseA} gives $e>999h$, a contradiction.
 \end{proof}
 
-\subsection{Residues of the shifts}
+\subsection{Residues of the shifts}\label{sec:shiftres}
 
 \begin{lemma}\label{lem:F}
-The set $F$ consists of the odd elements of the union of the sets
-\begin{multline*}
-  I,\quad I-B,\quad I-2B,\quad L+I,\quad M+I,\quad N+I,\quad I-1,\quad M-B+I,\quad N-B+I,\\
-  16-W+I,\quad 16-B-W+I,\quad I-V,\quad I-B-V,\quad \{L+16-W,\ 15,\ N+16-W,\ 17-W-V\}.
-\end{multline*}
-More precisely, the values of $(\sigma_A\oplus\sigma_C)-b_A-b_C$ for unordered pairs $\{A,C\}$ of columns are as in \Cref{tab:F}.
+For $i,k\in I$, the values of $(\sigma_A\oplus\sigma_C)-b_A-b_C$ for the following unordered pairs $\{A,C\}$ of columns are
+\[
+\begin{array}{ll}
+  \{P_i,P_k\},\ \{P_i,R_k\},\ \{R_i,R_k\}\colon & i\oplus k,\quad (i\oplus k)-B,\quad (i\oplus k)-2B;\\[2pt]
+  \{P_i,Q\},\ \{P_i,X\},\ \{P_i,Y\}\colon & L+i,\quad M+i,\quad N+i;\\[2pt]
+  \{R_i,Q\},\ \{R_i,X\},\ \{R_i,Y\}\colon & i-1,\quad M-B+i,\quad N-B+i;\\[2pt]
+  \{P_i,Z\},\ \{R_i,Z\}\colon & 16+i-W,\quad 16+i-B-W;\\[2pt]
+  \{P_i,T\},\ \{R_i,T\}\colon & (i\oplus1)-V,\quad (i\oplus1)-B-V;\\[2pt]
+  \{Q,Z\},\ \{X,Z\},\ \{Y,Z\}\colon & L+16-W,\quad 15,\quad N+16-W;\\[2pt]
+  \{Z,T\}\colon & 17-W-V,
+\end{array}
+\]
+and they are even for all other pairs. Consequently, $F$ consists of the odd elements of the union of the sets
+\begin{gather*}
+  I,\quad I-B,\quad I-2B,\quad L+I,\quad M+I,\quad N+I,\quad I-1,\quad M-B+I,\\
+  N-B+I,\quad 16-W+I,\quad 16-B-W+I,\quad I-V,\quad I-B-V,\\
+  \{L+16-W,\ 15,\ N+16-W,\ 17-W-V\}.
+\end{gather*}
 \end{lemma}
 
-\begin{table}[ht]
-\centering
-\begin{tabular}{ll}
-\toprule
-pair $\{A,C\}$ & $(\sigma_A\oplus\sigma_C)-b_A-b_C$\\
-\midrule
-$\{P_i,P_k\}$,\ $\{P_i,R_k\}$,\ $\{R_i,R_k\}$ & $i\oplus k$,\ \ $(i\oplus k)-B$,\ \ $(i\oplus k)-2B$\\
-$\{P_i,Q\}$,\ $\{P_i,X\}$,\ $\{P_i,Y\}$ & $L+i$,\ \ $M+i$,\ \ $N+i$\\
-$\{R_i,Q\}$,\ $\{R_i,X\}$,\ $\{R_i,Y\}$ & $i-1$,\ \ $M-B+i$,\ \ $N-B+i$\\
-$\{P_i,Z\}$,\ $\{R_i,Z\}$ & $16+i-W$,\ \ $16+i-B-W$\\
-$\{P_i,T\}$,\ $\{R_i,T\}$ & $(i\oplus1)-V$,\ \ $(i\oplus1)-B-V$\\
-$\{Q,Z\}$,\ $\{X,Z\}$,\ $\{Y,Z\}$ & $L+16-W$,\ \ $15$,\ \ $N+16-W$\\
-$\{Z,T\}$ & $17-W-V$\\
-all other pairs & even\\
-\bottomrule
-\end{tabular}
-\caption{The numbers defining $F$; here $i,k\in I$.}\label{tab:F}
-\end{table}
-
 \begin{proof}
-Direct computation from \Cref{tab:columns}, using $i\oplus L=L+i$, $i\oplus M=M+i$, $i\oplus N=N+i$ and $i\oplus16=16+i$ for $i\in I$, $L\oplus16=L+16$, $M\oplus 16=M+16$, $N\oplus16=N+16$ and $16\oplus 1=17$. The other pairs are $\{C,C\}$ for $C\in\{Q,X,Y,Z,T\}$ and the pairs inside $\{Q,X,Y\}$ and between $\{Q,X,Y\}$ and $T$; they give $0$, $-2W$, $-2V$, $L+M$, $L+N$, $M+N$, $L-N$, $M-N$ and $0$, all even. As $i\oplus k$ and $i\oplus1$ range over $I$, the union in the statement follows.
+The values follow from the residues and labels of the columns, using $i\oplus L=L+i$, $i\oplus M=M+i$, $i\oplus N=N+i$ and $i\oplus16=16+i$ for $i\in I$, and $L\oplus16=L+16$, $M\oplus16=M+16$, $N\oplus16=N+16$ and $16\oplus1=17$. The other pairs are $\{C,C\}$ for $C\in\{Q,X,Y,Z,T\}$, the pairs inside $\{Q,X,Y\}$, and the pairs between $\{Q,X,Y\}$ and $T$; they give $0$, $-2W$, $-2V$, $L+M$, $L+N$, $M+N$, $L-N$, $M-N$ and $0$, which are all even. As $i\oplus k$ and $i\oplus1$ range over $I$, the description of $F$ follows.
 \end{proof}
 
-All elements of $F'$ have absolute value at most $D+2L+2<h/8$. We shall repeatedly use that two integers of absolute value less than $h/2$ that are congruent modulo $h$ are equal.
+All elements of $F'$ have absolute value at most $D+2L+2<h/8$. We shall repeatedly use that two integers of absolute value less than $h/2$ which are congruent modulo $h$ are equal.
 
-\begin{lemma}\label{lem:shiftres}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item No shift outside $\Strig$ is congruent to an element of $F'$.
-\item The residues $B$, $-V$, $W$, $V$ of trigger shifts are not congruent to any $-D-2d$ $(d\in\{0,1,L,L+1\})$. Each of them lies in $F$, and arises as $(\sigma_A\oplus\sigma_C)-b_A-b_C$ from exactly one unordered pair of columns, namely $\{P_1,Q\}$, $\{P_1,T\}$, $\{P_1,X\}$, $\{P_1,Y\}$, respectively.
-\item $-B\in F$, and no shift is congruent to $-B$.
-\end{enumerate}
+\begin{lemma}\label{lem:nontrig}
+No shift outside $\Strig$ is congruent to an element of $F'$.
 \end{lemma}
 
 \begin{proof}
-(a) For $s_*$: $D-2=2^{20}-1$ exceeds every element of $F$ in absolute value and is positive, while the remaining elements of $F'$ are negative. For $\Smix$ the claim holds by the definition of $\Omega$. For $c_C/2-v_J\equiv-v_J$ we must show $-v_J\notin F'$, as $0<v_J<N$. By \Cref{lem:F}, the integers $v\in[1,N-1]$ with $-v\in F'$ are the odd elements of
-\begin{multline*}
+For $s_*$, the number $D-2=2^{20}-1$ is positive and exceeds every element of $F$ in absolute value, while the remaining elements of $F'$ are negative. For the shifts in $\Smix$ the claim holds by the definition of $\Omega$. For $c_C/2-v_J\equiv-v_J$ we must show that $-v_J\notin F'$, as $0<v_J<N$. By \Cref{lem:F}, the integers $v\in[1,N-1]$ with $-v\in F'$ are the odd elements of
+\begin{gather*}
   \{1,\ M-L-15\}\cup[L-14,L+1]\cup[2L-13,2L+2]\\
   \cup[M-30,M-15]\cup[M+L-29,M+L-14]\cup[N-14,N-1].
-\end{multline*}
-Its elements congruent to $1$ modulo $16$ are $1$, $L+1$, $2L+1$, $M-15$, $M+L-15$ and $M-L-15$, that is, $J+1$ for the six exceptional values of $J$ in the definition of $v_J$; and the corresponding numbers $J+3$ do not lie in the set. Since $v_J\in\{J+1,J+3\}$ with $v_J=J+3$ exactly for the exceptional $J$, no $v_J$ lies in the set.
-
-(b) The numbers $B,\pm V,W$ have absolute value at most $V<D$. By \Cref{lem:F}, the only entries of \Cref{tab:F} equal to $B$, $-V$, $W$, $V$ are $L+i$ with $i=1$, $(i\oplus1)-V$ with $i=1$, $M+i$ with $i=1$, and $N+i$ with $i=1$, respectively.
-
-(c) $-B=(0\oplus0)-0-B$ comes from $\{P_0,R_0\}$. By (a) and (b), only a trigger shift could be congruent to an element of $F$, and the trigger residues $B,-V,W,V$ differ from $-B$.
+\end{gather*}
+The elements of this set which are congruent to $1$ modulo $16$ are $1$, $L+1$, $2L+1$, $M-15$, $M+L-15$ and $M-L-15$, that is, the numbers $J+1$ for the six exceptional values of $J$ in the definition of $v_J$, and the corresponding numbers $J+3$ do not lie in the set. Since $v_J\in\{J+1,J+3\}$, with $v_J=J+3$ exactly for the exceptional values of $J$, no $v_J$ lies in the set.
 \end{proof}
 
-\subsection{Splits at low positions}
+\begin{lemma}\label{lem:trig}
+The residues $B$, $-V$, $W$ and $V$ of the trigger shifts are not congruent to any of the numbers $-D-2d$ with $d\in\{0,1,L,L+1\}$. Each of them lies in $F$, and it arises as $(\sigma_A\oplus\sigma_C)-b_A-b_C$ from exactly one unordered pair of columns, namely from $\{P_1,Q\}$, $\{P_1,T\}$, $\{P_1,X\}$ and $\{P_1,Y\}$, respectively. Moreover, $-B\in F$, and no shift is congruent to $-B$.
+\end{lemma}
+
+\begin{proof}
+The numbers $B$, $\pm V$ and $W$ have absolute value at most $V<D$, which gives the first statement. By \Cref{lem:F}, the only values equal to $B$, $-V$, $W$ and $V$ are $L+i$ with $i=1$, $(i\oplus1)-V$ with $i=1$, $M+i$ with $i=1$, and $N+i$ with $i=1$, respectively. Next, $-B=(0\oplus0)-0-B$ comes from the pair $\{P_0,R_0\}$. By \Cref{lem:nontrig}, only a trigger shift could be congruent to an element of $F$, and the residues $B,-V,W,V$ of the trigger shifts differ from $-B$.
+\end{proof}
+
+\subsection{Splits at low positions}\label{sec:lowsplit}
 
 \begin{lemma}\label{lem:lowsplit}
 If $j$ is low, then no split from $j$ has value $g(j)$.
 \end{lemma}
 
 \begin{proof}
-Let $x+y+s=j$ with $s\in S$ and put $\omega=g(x)\oplus g(y)$.
+Let $x+y+s=j$ with $s\in S$, and put $\omega=g(x)\oplus g(y)$.
 
-\emph{$j=e$.} By \Cref{lem:arith}(d), every shift exceeds $e$, so there is no split.
+If $j=e$, there is no split, because every shift exceeds $e$ by \Cref{lem:shifts}. If $j=f$, only $s_*$ is at most $f$, so $x+y=f-s_*=B+2<h$. Then both inputs are ordinary and $\omega=x\oplus y$. If $x\oplus y=B$, then $x\band y=1$ by~\eqref{eq:addxor}, so $x$ and $y$ are odd and $x\oplus y$ is even, whereas $B$ is odd.
 
-\emph{$j=f$.} Only $s_*$ is at most $f$, so $x+y=f-s_*=B+2<h$, both inputs are ordinary and $\omega=x\oplus y$. If $x\oplus y=B$, then $x\band y=1$ by \Cref{lem:bits}(a), so $x,y$ are odd and $x\oplus y$ is even, whereas $B$ is odd.
+Let now $j$ be ordinary. If exactly one input is high, then $\omega\ge h>g(j)$. If both inputs are high and of different layers, then $\omega\ge h$ by~\eqref{eq:xorsplit}.
 
-\emph{$j$ ordinary.} If exactly one input is high, then $\omega\ge h>g(j)$. If both are high and of different layers, then $\omega\ge h$ by \Cref{lem:bits}(d).
-
-Suppose both inputs are high of the same layer $m$, with types $A$ and $C$. Then $\omega=\sigma_A\oplus\sigma_C$ and $j\equiv b_A+b_C+s$, so $\omega=\res j$ forces $s\equiv(\sigma_A\oplus\sigma_C)-b_A-b_C$. Since $s$ is odd and $h$ is even, this integer is odd, so $s$ is congruent to an element of $F$. By \Cref{lem:shiftres}, $s=\tau_{C_1,\ell}$ for some column $C_1$, and $\{A,C\}=\{P_1,C_1'\}$. No extra position has type $P_1$, $Q$, $T$, $X$ or $Y$, so $\{x,y\}=\{c_{P_1}+mp,\ c_{C_1'}+mp\}$ and
+Suppose that both inputs are high and of the same layer $m$, with types $A$ and $C$. Then $\omega=\sigma_A\oplus\sigma_C$ and $j\equiv b_A+b_C+s$, so $\omega=j\bmod h$ forces $s\equiv(\sigma_A\oplus\sigma_C)-b_A-b_C$. Since $s$ is odd and $h$ is even, this integer is odd, so $s$ is congruent to an element of $F$. By \Cref{lem:nontrig,lem:trig}, $s=\tau_{C_1,\ell}$ for some column $C_1$, and $\{A,C\}=\{P_1,C_1'\}$. No extra position has type $P_1$, $Q$, $T$, $X$ or $Y$, so $\{x,y\}=\{c_{P_1}+mp,\ c_{C_1'}+mp\}$ and
 \[
   j=c_{P_1}+c_{C_1'}+2mp+\tau_{C_1,\ell}=c_{C_1}+(2m+\ell)p\in\cH,
 \]
 a contradiction.
 
-Suppose both inputs are low. If both are ordinary, then by \Cref{lem:bits}(a) and \Cref{lem:values}(c), $\omega\equiv x+y$ and $g(j)\equiv j=x+y+s\equiv x+y+1\pmod 2$. If $\{x,y\}=\{e,y'\}$ with $y'$ ordinary, then $\omega=\res{y'}$ and $\res j=\res{e+y'+s}$, so $\omega=\res j$ forces $s\equiv-B$, which \Cref{lem:shiftres}(c) excludes. If $\{x,y\}=\{f,y'\}$ with $y'$ ordinary and $v=\res{y'}$, then $\omega=v\oplus B=v+B-2(v\band B)$, while $\res j=\res{B+D+v+s}$; so $\omega=\res j$ forces $s\equiv-D-2(v\band B)$ with $v\band B\in\{0,1,L,L+1\}$, which \Cref{lem:shiftres}(a),(b) exclude. Finally, if $x,y\in\{e,f\}$, the required residue of $s$ is $-2B$, $-B-D$ or $-2B-2D$, which is even, while $s$ is odd.
+Suppose finally that both inputs are low. If both are ordinary, then by~\eqref{eq:addxor} and \Cref{lem:values} we have $\omega\equiv x+y$ and $g(j)\equiv j=x+y+s\equiv x+y+1\pmod2$, so $\omega\neq g(j)$. If $\{x,y\}=\{e,y'\}$ with $y'$ ordinary, then $\omega=y'\bmod h$ and $j\bmod h=(e+y'+s)\bmod h$, so $\omega=j\bmod h$ forces $s\equiv-B$, which \Cref{lem:trig} excludes. If $\{x,y\}=\{f,y'\}$ with $y'$ ordinary, let $v=y'\bmod h$. Then $\omega=v\oplus B=v+B-2(v\band B)$ by~\eqref{eq:addxor}, while $j\bmod h=(B+D+v+s)\bmod h$. So $\omega=j\bmod h$ forces $s\equiv-D-2(v\band B)$ with $v\band B\in\{0,1,L,L+1\}$, which \Cref{lem:nontrig,lem:trig} exclude. Finally, if $x,y\in\{e,f\}$, the required residue of $s$ is $-2B$, $-B-D$ or $-2B-2D$, which is even, while $s$ is odd.
 \end{proof}
 
-\subsection{Splits with two high inputs at high positions}
+\subsection{Splits with two high inputs at high positions}\label{sec:twohigh}
 
 \begin{lemma}\label{lem:twohigh}
 Let $j$ be high. No split from $j$ whose two inputs are both high has value $g(j)$.
 \end{lemma}
 
 \begin{proof}
-Let $j=np+r$ have layer $n$ and type $A$, and let the inputs $x=n_1p+r_1$ and $y=n_2p+r_2$ be high, with $r_1,r_2,r\in\Theta_0\subseteq(0,c_T]$. By \Cref{lem:bits}(d), $\omega=g(x)\oplus g(y)=h\bigl((n_1+1)\oplus(n_2+1)\bigr)+(\sigma_x\oplus\sigma_y)$, where $\sigma_x\oplus\sigma_y<2N<h$. So $\omega=g(j)$ requires $(n_1+1)\oplus(n_2+1)=n+1$.
+Let $j=np+r$ have layer $n$ and type $A$, and let the inputs $x=n_1p+r_1$ and $y=n_2p+r_2$ be high, with $r_1,r_2,r\in\Theta_0\subseteq(0,c_T]$. By~\eqref{eq:xorsplit},
+\[
+  \omega=g(x)\oplus g(y)=h\bigl((n_1+1)\oplus(n_2+1)\bigr)+(\sigma_x\oplus\sigma_y),
+\]
+where $\sigma_x,\sigma_y$ are the labels of $x,y$ and $\sigma_x\oplus\sigma_y<2N<h$. So $\omega=g(j)$ requires $(n_1+1)\oplus(n_2+1)=n+1$.
 
-From $j=x+y+s>x+y\ge(n_1+n_2)p$ and $j<(n+1)p$ we get $n\ge n_1+n_2$. If $n=n_1+n_2$, then $(n_1+1)\oplus(n_2+1)\equiv n_1+n_2+2\equiv n\not\equiv n+1\pmod 2$. If $n\ge n_1+n_2+2$, then $(n_1+1)\oplus(n_2+1)\le n_1+n_2+2\le n<n+1$. Hence $n=n_1+n_2+1$ and $s=p+r-r_1-r_2\in[p-2c_T,\,p+c_T]$.
+From $j=x+y+s>x+y\ge(n_1+n_2)p$ and $j<(n+1)p$ we get $n\ge n_1+n_2$. If $n=n_1+n_2$, then $(n_1+1)\oplus(n_2+1)\equiv n_1+n_2+2\equiv n\not\equiv n+1\pmod2$. If $n\ge n_1+n_2+2$, then $(n_1+1)\oplus(n_2+1)\le n_1+n_2+2\le n<n+1$. Hence $n=n_1+n_2+1$ and $s=p+r-r_1-r_2\in[p-2c_T,\,p+c_T]$.
 
-By \Cref{lem:arith}(b),(d), the only shifts in this interval are $\tau_{Z,1}=p+s_Z$ and $\tau_{T,1}=p+s_T$, where
+By \Cref{lem:sizes,lem:shifts}, the only shifts in this interval are $\tau_{Z,1}=p+s_Z$ and $\tau_{T,1}=p+s_T$, where
 \[
   s_Z=c_Z-c_{P_1}-c_X\in(c_Z/2,\,c_Z),\qquad s_T=c_T-c_{P_1}-c_Y\in(c_T/2,\,c_T).
 \]
-Indeed $s_*$, the elements of $S_Q\cup S_X\cup S_Y$ and $\tau_{Z,0},\tau_{T,0}$ are less than $c_T$; the elements of $\Smix$ are less than $p/2+h$; and $\tau_{C,\ell}>p+c_T$ for $\ell\ge2$.
+Indeed, $s_*$, the elements of $S_Q\cup S_X\cup S_Y$, and $\tau_{Z,0},\tau_{T,0}$ are less than $c_T$; the elements of $\Smix$ are less than $p/2+h$; and $\tau_{C,\ell}>p+c_T$ for $\ell\ge2$.
 
-If $s=p+s_Z$, then $r=r_1+r_2+s_Z>c_Z/2$, so $r\in\{c_Z,c_T\}$ by \Cref{lem:layout}(d). If $r=c_T$, then $r_1+r_2=c_T-s_Z\in(c_T-c_Z,\,c_T)$; this is impossible, because if one of $r_1,r_2$ equals $c_T$ the sum exceeds $c_T$, and otherwise both are at most $c_Z$ and the sum is at most $2c_Z<c_T-c_Z$. Hence $r=c_Z$ and $r_1+r_2=c_{P_1}+c_X$. Say $r_1\ge r_2$; then $r_1\in(c_X/2,\,c_{P_1}+c_X]$, and the only element of $\Theta_0$ in this interval is $c_X$. Thus $r_1=c_X$, $r_2=c_{P_1}$, the inputs have types $X$ and $P_1$, and $\sigma_x\oplus\sigma_y=M\oplus1=W\ne16=\sigma_Z$.
+Suppose that $s=p+s_Z$. Then $r=r_1+r_2+s_Z>c_Z/2$, so $r\in\{c_Z,c_T\}$ by \Cref{lem:below}. If $r=c_T$, then $r_1+r_2=c_T-s_Z\in(c_T-c_Z,\,c_T)$; this is impossible, because if one of $r_1,r_2$ equals $c_T$, then the sum exceeds $c_T$, and otherwise both are at most $c_Z$ and the sum is at most $2c_Z<c_T-c_Z$. Hence $r=c_Z$ and $r_1+r_2=c_{P_1}+c_X$. We may assume that $r_1\ge r_2$. Then $r_1\in(c_X/2,\,c_{P_1}+c_X]$, and the only element of $\Theta_0$ in this interval is $c_X$. Thus $r_1=c_X$ and $r_2=c_{P_1}$, the inputs have types $X$ and $P_1$, and $\sigma_x\oplus\sigma_y=M\oplus1=W\neq16=\sigma_Z$.
 
-If $s=p+s_T$, then $r>s_T>c_T/2$ forces $r=c_T$ and $r_1+r_2=c_{P_1}+c_Y$, and as before $\{r_1,r_2\}=\{c_{P_1},c_Y\}$. Then $\sigma_x\oplus\sigma_y=1\oplus N=V\ne1=\sigma_T$.
+Suppose that $s=p+s_T$. Then $r>s_T>c_T/2$ forces $r=c_T$ and $r_1+r_2=c_{P_1}+c_Y$, and as before $\{r_1,r_2\}=\{c_{P_1},c_Y\}$. Then $\sigma_x\oplus\sigma_y=1\oplus N=V\neq1=\sigma_T$.
 \end{proof}
 
-\subsection{Splits with one high input at high positions}
+\subsection{Splits with one high input at high positions}\label{sec:onehigh}
 
 \begin{lemma}\label{lem:onehigh}
 Let $j$ be high. No split from $j$ with exactly one high input has value $g(j)$.
 \end{lemma}
 
 \begin{proof}
-Let $j=np+r$ have type $A$, let $x$ be the high input, of layer $n_1$, type $C$ and in-layer coordinate $r_1$, and let $y$ be the low input. Then $\omega=h(n_1+1)+(\sigma_C\oplus g(y))$ by \Cref{lem:bits}(d), so $\omega=g(j)$ requires $n_1=n$ and
+Let $j=np+r$ have type $A$, let $x$ be the high input, of layer $n_1$, type $C$ and in-layer coordinate $r_1$, and let $y$ be the low input. By~\eqref{eq:xorsplit}, $\omega=g(x)\oplus g(y)=h(n_1+1)+(\sigma_C\oplus g(y))$, so $\omega=g(j)$ requires $n_1=n$ and
 \begin{equation}\label{eq:onehigh}
   \sigma_C\oplus g(y)=\sigma_A.
 \end{equation}
-Then $y+s=r-r_1\in(0,c_T)$, so $s<c_T$, and $s$ is $s_*$, an element of $S_Q\cup S_X\cup S_Y$, or one of $s_Z=\tau_{Z,0}$ and $s_T=\tau_{T,0}$. Throughout we use $j\equiv b_A$ and $x\equiv b_C$ (\Cref{lem:layout}(b)); thus if $y$ is ordinary, then
+Then $y+s=r-r_1\in(0,c_T)$, so $s<c_T$, and $s$ is $s_*$, an element of $S_Q\cup S_X\cup S_Y$, or one of $s_Z=\tau_{Z,0}$ and $s_T=\tau_{T,0}$. Throughout we use that $j\equiv b_A$ and $x\equiv b_C$ by \Cref{lem:layout}; thus, if $y$ is ordinary, then
 \begin{equation}\label{eq:yres}
-  g(y)=\res y=\res{b_A-b_C-s}.
+  g(y)=y\bmod h=(b_A-b_C-s)\bmod h.
 \end{equation}
-We also use that the types of high positions are columns, or $P_0$, $R_1$ for extra positions, so the discussion of types $P_i$ and $R_i$ covers extra positions.
+We also use that the types of high positions are columns, and that the types of extra positions are $P_0$ and $R_1$, so that the discussion of the types $P_i$ and $R_i$ covers the extra positions.
 
-\emph{The shift $s_*$.} If $y$ is ordinary, then by~\eqref{eq:yres}, $g(y)=h+b_A-b_C-D+2\ge h-D-V+2>2N$, because $b_A-b_C\in[-V,V]$; but $g(y)=\sigma_A\oplus\sigma_C<2N$ by~\eqref{eq:onehigh}. If $y=e$ or $y=f$, then $r-r_1\equiv b_A-b_C$ would be congruent to $e+s_*\equiv B+D-2$ or to $f+s_*\equiv B+2D-2$, both of which lie in $(V,h-V)$; impossible.
+Consider first the shift $s_*$. If $y$ is ordinary, then by~\eqref{eq:yres} we have $g(y)=h+b_A-b_C-D+2\ge h-D-V+2>2N$, because $b_A-b_C\in[-V,V]$; but $g(y)=\sigma_A\oplus\sigma_C<2N$ by~\eqref{eq:onehigh}. If $y=e$ or $y=f$, then $r-r_1\equiv b_A-b_C$ would be congruent to $e+s_*\equiv B+D-2$ or to $f+s_*\equiv B+2D-2$, both of which lie in $(V,h-V)$; this is impossible.
 
-\emph{Shifts $s=c_{C_*}/2-v_J\in S_{C_*}$, $C_*\in\{Q,X,Y\}$.} Here $s\equiv-v_J$, $0<v_J<\sigma_{C_*}$, and $r>s>c_{C_*}/3$. By \Cref{lem:layout}(d), $r=c_A$ for a column $A$ with $\nu_A\ge\nu_{C_*}$, and $r_1<r$ gives $r_1<c_A/900$. Hence
+Next let $s=c_{C_*}/2-v_J\in S_{C_*}$ with $C_*\in\{Q,X,Y\}$. Here $s\equiv-v_J$ by \Cref{lem:shifts}, $0<v_J<\sigma_{C_*}$, and $r>s>c_{C_*}/3$. By \Cref{lem:below}, $r=c_A$ for a column $A$ with $\nu_A\ge\nu_{C_*}$, and $r_1<r$ gives $r_1<c_A/900$. Hence
 \[
   y=r-r_1-s>c_A-c_A/900-c_A/2>c_A/3>f,
 \]
-so $y$ is ordinary and $g(y)=\res{b_A-b_C+v_J}$. Also $\nu_C<\nu_A$.
-\begin{itemize}
-\item $A\in\{Q,X,Y\}$. Then $b_A=0$, $\sigma_A\in\{L,M,N\}$ is a power of $2$, and $v_J<\sigma_{C_*}\le\sigma_A$. If $b_C=0$, then $g(y)=v_J<\sigma_A$ and $\sigma_C<\sigma_A$ (as $C$ is $P_i$ or precedes $A$ among $Q,X,Y$), so $\sigma_C\oplus g(y)<\sigma_A$ by \Cref{lem:bits}(c). If $b_C=B$, so $C=R_i$, then either $v_J\ge B$ and $g(y)=v_J-B<\sigma_A$, so again $\sigma_C\oplus g(y)<\sigma_A$, or $v_J<B$ and $g(y)=h+v_J-B>2N$, so $\sigma_C\oplus g(y)\ge g(y)-15>\sigma_A$ by \Cref{lem:bits}(b).
-\item $A=Z$. Then $C\in\{P_i,R_i,Q,X,Y\}$, $\sigma_A=16$ and $g(y)=W-b_C+v_J$ (no reduction is needed). For $C\in\{P_i,R_i,Q\}$ we have $\sigma_C\le L$ and $\sigma_C\oplus g(y)\ge W-B+v_J-L>16$. For $C=X$, \eqref{eq:onehigh} reads $(M+1+v_J)\oplus M=16$, that is, $M+1+v_J=M+16$, so $v_J=15$. For $C=Y$ it reads $(M+1+v_J)\oplus N=16$, so $v_J=N-M+15$. Both are impossible, since $v_J\equiv1$ or $3\pmod{16}$.
-\item $A=T$. Then $C\in\{P_i,R_i,Q,X,Y,Z\}$, $\sigma_A=1$ and $g(y)=V-b_C+v_J$. For $C\in\{P_i,R_i,Q,X\}$ we have $\sigma_C\le M$ and $\sigma_C\oplus g(y)\ge V-B+v_J-M>1$. For $C=Y$, \eqref{eq:onehigh} reads $(V+v_J)\oplus N=1$, so $v_J=0$. For $C=Z$ it reads $(V-W+v_J)\oplus16=1$, so $V-W+v_J=17$, which is impossible as $V-W>17$.
+so $y$ is ordinary and $g(y)=(b_A-b_C+v_J)\bmod h$. Also $\nu_C<\nu_A$. We distinguish three cases.
+\begin{itemize}[leftmargin=2em]
+\item Let $A\in\{Q,X,Y\}$. Then $b_A=0$, the label $\sigma_A\in\{L,M,N\}$ is a power of $2$, and $v_J<\sigma_{C_*}\le\sigma_A$. If $b_C=0$, then $g(y)=v_J<\sigma_A$ and $\sigma_C<\sigma_A$, as $C$ is some $P_i$ or precedes $A$ among $Q,X,Y$; so $\sigma_C\oplus g(y)<\sigma_A$ by~\eqref{eq:xorlt}. If $b_C=B$, so that $C=R_i$, then either $v_J\ge B$ and $g(y)=v_J-B<\sigma_A$, so that again $\sigma_C\oplus g(y)<\sigma_A$, or $v_J<B$ and $g(y)=h+v_J-B>2N$, so that $\sigma_C\oplus g(y)\ge g(y)-15>\sigma_A$ by~\eqref{eq:xorge}.
+\item Let $A=Z$. Then $C\in\{P_i,R_i,Q,X,Y\}$, $\sigma_A=16$ and $g(y)=W-b_C+v_J$, without reduction modulo $h$. For $C\in\{P_i,R_i,Q\}$ we have $\sigma_C\le L$ and $\sigma_C\oplus g(y)\ge W-B+v_J-L>16$. For $C=X$, \eqref{eq:onehigh} reads $(M+1+v_J)\oplus M=16$, that is, $M+1+v_J=M+16$, so $v_J=15$. For $C=Y$ it reads $(M+1+v_J)\oplus N=16$, so $v_J=N-M+15$. Both are impossible, since $v_J\equiv1$ or $3\pmod{16}$.
+\item Let $A=T$. Then $C\in\{P_i,R_i,Q,X,Y,Z\}$, $\sigma_A=1$ and $g(y)=V-b_C+v_J$. For $C\in\{P_i,R_i,Q,X\}$ we have $\sigma_C\le M$ and $\sigma_C\oplus g(y)\ge V-B+v_J-M>1$. For $C=Y$, \eqref{eq:onehigh} reads $(V+v_J)\oplus N=1$, so $v_J=0$. For $C=Z$ it reads $(V-W+v_J)\oplus16=1$, so $V-W+v_J=17$, which is impossible as $V-W>17$.
 \end{itemize}
 
-\emph{The shift $s_Z=c_Z-c_{P_1}-c_X$.} Since $r>s_Z>c_Z/2$, we have $r\in\{c_Z,c_T\}$.
-If $r=c_Z$, then $r_1+y=c_{P_1}+c_X<c_Y$, so $r_1\le c_X$ and $y\ge c_{P_1}>f$; thus $y$ is ordinary, the type $C$ precedes $Y$, and by~\eqref{eq:yres} $g(y)=\res{-b_C}$. If $b_C=0$, \eqref{eq:onehigh} requires $\sigma_C=16$, but no column of residue $0$ has label $16$. If $b_C=B$, then $g(y)=h-B$ and $\sigma_C\oplus g(y)\ge h-B-15>16$.
-If $r=c_T$, then $r_1\le c_Z$ and $y=c_T-s_Z-r_1>c_T-2c_Z>f$, so $y$ is ordinary and $g(y)=\res{V-b_C-W}=\res{N-M-b_C}$, which equals $N-M$, $N-M-B$ or $N-M-W$ according as $b_C=0$, $B$, $W$. Each of these lies in $[N-2M-1,\,N-M]$, so \eqref{eq:onehigh} forces $\sigma_C\ge g(y)-1>M$, that is, $C=Y$; but then $g(y)=N-M$ and $N\oplus(N-M)=2N-M\ne1$.
+Now let $s=s_Z=c_Z-c_{P_1}-c_X$. Since $r>s_Z>c_Z/2$, we have $r\in\{c_Z,c_T\}$. If $r=c_Z$, then $r_1+y=c_{P_1}+c_X<c_Y$, so $r_1\le c_X$ and $y\ge c_{P_1}>f$. Thus $y$ is ordinary, the type $C$ precedes $Y$, and $g(y)=(-b_C)\bmod h$ by~\eqref{eq:yres}. If $b_C=0$, then \eqref{eq:onehigh} requires $\sigma_C=16$, but no column of residue $0$ has label $16$. If $b_C=B$, then $g(y)=h-B$ and $\sigma_C\oplus g(y)\ge h-B-15>16$. If $r=c_T$, then $r_1\le c_Z$ and $y=c_T-s_Z-r_1>c_T-2c_Z>f$, so $y$ is ordinary and
+\[
+  g(y)=(V-b_C-W)\bmod h=(N-M-b_C)\bmod h,
+\]
+which equals $N-M$, $N-M-B$ or $N-M-W$ according as $b_C=0$, $B$ or $W$. Each of these numbers lies in $[N-2M-1,\,N-M]$, so \eqref{eq:onehigh} forces $\sigma_C\ge g(y)-1>M$, that is, $C=Y$; but then $g(y)=N-M$ and $N\oplus(N-M)=2N-M\neq1$.
 
-\emph{The shift $s_T=c_T-c_{P_1}-c_Y$.} Since $r>s_T>c_T/2$, we have $r=c_T$, and $r_1+y=c_{P_1}+c_Y<c_Z$, so $r_1\le c_Y$, $y\ge c_{P_1}>f$, $y$ is ordinary and $g(y)=\res{-b_C}$. If $b_C=0$, \eqref{eq:onehigh} requires $\sigma_C=1$, so $C=P_1$; as no extra position has type $P_1$, $r_1=c_{P_1}$ and $y=c_Y$, which is high, a contradiction. If $b_C\in\{B,W\}$, then $g(y)\ge h-W$ and $\sigma_C\oplus g(y)>1$.
+Finally, let $s=s_T=c_T-c_{P_1}-c_Y$. Since $r>s_T>c_T/2$, we have $r=c_T$, and $r_1+y=c_{P_1}+c_Y<c_Z$. Hence $r_1\le c_Y$ and $y\ge c_{P_1}>f$, so $y$ is ordinary and $g(y)=(-b_C)\bmod h$. If $b_C=0$, then \eqref{eq:onehigh} requires $\sigma_C=1$, so $C=P_1$; as no extra position has type $P_1$, we get $r_1=c_{P_1}$ and $y=c_Y$, which is high, a contradiction. If $b_C\in\{B,W\}$, then $g(y)\ge h-W$ and $\sigma_C\oplus g(y)>1$.
 \end{proof}
 
-\subsection{Proof of \texorpdfstring{\Cref{prop:notoption}}{Proposition 5.1}}\label{subsec:proofnotoption}
+\subsection{Proof of \Cref{prop:notoption}}\label{sec:proofnotoption}
 
-Take-all moves and subtractions are covered by \Cref{lem:subtraction}, and splits from low positions by \Cref{lem:lowsplit}. Let $j$ be high and consider a split from $j$. If both inputs are low, its value is less than $h\le g(j)$. If both are high, \Cref{lem:twohigh} applies, and if exactly one is high, \Cref{lem:onehigh} applies. \qed
+Take-all moves and subtractions are covered by \Cref{lem:subtraction}, and splits from low positions by \Cref{lem:lowsplit}. Let $j$ be high, and consider a split from $j$. If both inputs are low, then its value is less than $h\le g(j)$. If both inputs are high, then \Cref{lem:twohigh} applies, and if exactly one input is high, then \Cref{lem:onehigh} applies. This proves \Cref{prop:notoption}. \qed
 
 \section{Every smaller value is an option}\label{sec:alloptions}
 
-\begin{proposition}\label{prop:alloptions}
-For every $j\ge0$, $[0,g(j)-1]\subseteq\Opt(j)$.
-\end{proposition}
+In this section we prove \Cref{prop:alloptions}. We first supply the values below $h$, then the values of the earlier layers, and finally the values of the current layer below the value of the heap.
 
-The proof is completed in \Cref{subsec:proofalloptions}.
-
-\subsection{Values below \texorpdfstring{$h$}{h} beyond the initial segment}
+\subsection{Values below $h$ beyond the initial segment}\label{sec:lowvalues}
 
 \begin{lemma}\label{lem:lowvalues}
-Let $j>10h$ and $t\in[0,h-1]$ with $t\ne\res j$. Then $t\in\Opt(j)$.
+Let $j>10h$ and $t\in[0,h-1]$ with $t\neq j\bmod h$. Then $t\in\Opt(j)$.
 \end{lemma}
 
 \begin{proof}
-Let $\delta\in[1,h-1]$ with $j-\delta\equiv t$; then $\delta\in U$ and $j-\delta>9h$. If $j-\delta$ is low, it is ordinary (as $e,f<3h$) and has value $t$. Otherwise $j-\delta$ is high, so $j-\delta\ge1000h$ by \Cref{lem:layout}(c). Put $\delta'=h+\delta$ if $\delta\ne D$ and $\delta'=3h+D$ if $\delta=D$. Then $\delta'\in U$ (note $3h+D\ne4h-B$), $j-\delta'\equiv t$, and $j-\delta'$ is $j-\delta-h$ or $j-\delta-3h$. This position exceeds $6h+B$ and differs from the high position $j-\delta$ by at most $3h$, so it is low by \Cref{lem:layout}(c), hence ordinary, and its value is $t$.
+Let $\delta\in[1,h-1]$ with $j-\delta\equiv t$. Then $\delta\in U$ and $j-\delta>9h$. If $j-\delta$ is low, then it is ordinary, as $e,f<3h$, and it has value $t$. Otherwise $j-\delta$ is high, and $j-\delta\ge1000h$ by \Cref{lem:layout}. Put $\delta'=h+\delta$ if $\delta\neq D$, and $\delta'=3h+D$ if $\delta=D$. Then $\delta'\in U$, since $3h+D\neq4h-B$, and $j-\delta'\equiv t$; moreover, $j-\delta'$ is $j-\delta-h$ or $j-\delta-3h$. This position exceeds $6h+B$ and differs from the high position $j-\delta$ by at most $3h$, so it is low by \Cref{lem:layout}. Hence it is ordinary, and its value is $t$.
 \end{proof}
 
-\subsection{The initial segment}
+\subsection{The initial segment}\label{sec:initial}
 
 \begin{lemma}\label{lem:initial}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item For every $j\in[0,10h]$, $[0,g(j)-1]\subseteq\Opt(j)$.
-\item For all $i>k$ in $I$, $0\in\Opt(z_{ik})$.
-\end{enumerate}
+For every $j\in[0,10h]$, $[0,g(j)-1]\subseteq\Opt(j)$.
 \end{lemma}
 
 \begin{proof}
-(b) Subtracting $c_{P_i}-c_{R_k}\in U$ from $z_{ik}$ leads to $e$, of value $0$.
+If $g(j)>0$, then $j\in E_0$, so $0\in\Opt(j)$. We go through the remaining values.
 
-(a) If $g(j)>0$ then $j\in E_0$, so $0\in\Opt(j)$. We go through the remaining values.
-
-\emph{Ordinary $j\le10h$, values $t\in[1,\res j-1]$.} Let $j'=j-\res j+t$ be the position with residue $t$ in the same block $[kh,kh+h-1]$ as $j$, and $\delta=j-j'\in[1,h-1]\subseteq U$. If $j'$ is ordinary, it has value $t$. The positions $j'\le10h$ with $\res{j'}\ge1$ that are not ordinary are $e$, $f$, $3h+B$, $4h+B$ and $6h+B$; we treat them in turn.
-\begin{itemize}
-\item $j'=f$, $t=B+D$. If $\delta\ne D$, subtract $h+\delta\in U$ and reach $f-h=h+B+D$, which is ordinary of value $B+D$. If $\delta=D$, then $j=2h+B+2D$; use the shift $s_*$ with inputs $1$ and $B+D+1$, whose sum is $j-s_*=B+D+2$. Both inputs are ordinary with values equal to themselves, and since $B+D+1$ is odd, $1\oplus(B+D+1)=B+D$.
-\item $j'=e$, $t=B$. Here $\delta\ne D$, since $\delta=D$ would give $j=f$, which is not ordinary. Subtract $h+\delta$ and reach $h+B$, of value $B$.
-\item $j'=3h+B$ or $4h+B$, $t=B$. Then $\delta=\res j-B<h-B$, so $3h+\delta\in[3h+1,4h-B-1]\subseteq U$. Subtracting it reaches $B$ or $h+B$, of value $B$.
-\item $j'=6h+B$, $t=B$. If $\delta\ne D$, subtract $h+\delta$ and reach $5h+B$. If $\delta=D$, subtract $5h+D$ and reach $h+B$. Both have value $B$.
+Let $j\le10h$ be ordinary and $t\in[1,(j\bmod h)-1]$. Let $j'=j-(j\bmod h)+t$ be the position with residue $t$ in the same block $[kh,kh+h-1]$ as $j$, and let $\delta=j-j'\in[1,h-1]\subseteq U$. If $j'$ is ordinary, then it has value $t$. The positions $j'\le10h$ with $j'\bmod h\ge1$ which are not ordinary are $e$, $f$, $3h+B$, $4h+B$ and $6h+B$, and we treat them in turn.
+\begin{itemize}[leftmargin=2em]
+\item Let $j'=f$, so that $t=B+D$. If $\delta\neq D$, we subtract $h+\delta\in U$ and reach $f-h=h+B+D$, which is ordinary and has value $B+D$. If $\delta=D$, then $j=2h+B+2D$, and we use the shift $s_*$ with the inputs $1$ and $B+D+1$, whose sum is $j-s_*=B+D+2$. Both inputs are ordinary with values equal to themselves, and since $B+D+1$ is odd, $1\oplus(B+D+1)=B+D$.
+\item Let $j'=e$, so that $t=B$. Here $\delta\neq D$, since $\delta=D$ would give $j=f$, which is not ordinary. We subtract $h+\delta$ and reach $h+B$, which has value $B$.
+\item Let $j'=3h+B$ or $j'=4h+B$, so that $t=B$. Then $\delta=(j\bmod h)-B<h-B$, so $3h+\delta\in[3h+1,4h-B-1]\subseteq U$. Subtracting it, we reach $B$ or $h+B$, which have value $B$.
+\item Let $j'=6h+B$, so that $t=B$. If $\delta\neq D$, we subtract $h+\delta$ and reach $5h+B$. If $\delta=D$, we subtract $5h+D$ and reach $h+B$. Both have value $B$.
 \end{itemize}
 
-\emph{$j\in\{h,2h,3h,4h\}$, values $t\in[1,h-1]$.} Subtract $h-t\in U$ to reach $j-h+t$. This is ordinary of value $t$ except in three cases. For $j=3h$ and $t=B$ (reaching $e$), subtract instead $h-B-D$ and reach $f$, of value $B$. For $j=3h$ and $t=B+D$ (reaching $f$), subtract instead $2h-B-D\in U$ and reach $h+B+D$. For $j=4h$ and $t=B$ (reaching $3h+B$), subtract instead $2h-B-D\in U$ and reach $f$. Here $2h-B-D\ne h+D$ because $h\ne B+2D$.
+Let $j\in\{h,2h,3h,4h\}$ and $t\in[1,h-1]$. We subtract $h-t\in U$ and reach $j-h+t$. This position is ordinary and has value $t$, except in three cases. For $j=3h$ and $t=B$, where $j-h+t=e$, we subtract instead $h-B-D$ and reach $f$, which has value $B$. For $j=3h$ and $t=B+D$, where $j-h+t=f$, we subtract instead $2h-B-D\in U$ and reach $h+B+D$. For $j=4h$ and $t=B$, where $j-h+t=3h+B$, we subtract instead $2h-B-D\in U$ and reach $f$. Here $2h-B-D\neq h+D$, because $h\neq B+2D$.
 
-\emph{$j\in\{3h+B,4h+B,6h+B\}$, values $t\in[1,h]$.} Write $j=kh+B$ with $k\in\{3,4,6\}$.
-\begin{itemize}
-\item $t\in[1,B-1]$: subtract $B-t$ and reach the ordinary position $kh+t$.
-\item $t=B$: subtract $h-D$, $2h-D$, $4h-D$ respectively and reach $f$. These lie in $U$ since $2h-D\ne h+D$ and $4h-D\ne 4h-B$.
-\item $t\in[B+1,h-1]$: subtract $h+B-t\in[1,h-1]$ and reach $(k-1)h+t$. This is ordinary, except for $k=3$ and $t=B+D$, where it is $f$; in that case subtract $2h-D$ from $3h+B$ instead and reach $h+B+D$.
-\item $t=h$: from $3h+B$ and $4h+B$ subtract $B$ and reach $3h$ and $4h$; from $6h+B$ subtract $3h+B\in U$ and reach $3h$. These have value $h$.
+Let $j\in\{3h+B,4h+B,6h+B\}$ and $t\in[1,h]$, and write $j=kh+B$ with $k\in\{3,4,6\}$.
+\begin{itemize}[leftmargin=2em]
+\item If $t\in[1,B-1]$, we subtract $B-t$ and reach the ordinary position $kh+t$.
+\item If $t=B$, we subtract $h-D$, $2h-D$ and $4h-D$, respectively, and reach $f$. These numbers lie in $U$, since $2h-D\neq h+D$ and $4h-D\neq4h-B$.
+\item If $t\in[B+1,h-1]$, we subtract $h+B-t\in[1,h-1]$ and reach $(k-1)h+t$. This position is ordinary, except for $k=3$ and $t=B+D$, where it is $f$; in that case we subtract $2h-D$ from $3h+B$ instead and reach $h+B+D$.
+\item If $t=h$, we subtract $B$ from $3h+B$ and from $4h+B$ and reach $3h$ and $4h$, and we subtract $3h+B\in U$ from $6h+B$ and reach $3h$. These positions have value $h$.
 \end{itemize}
 
-\emph{$j=f$, values $t\in[1,B-1]$.} Subtract $B+D-t\in[1,h-1]$ and reach the ordinary position $2h+t$.
+Let $j=f$ and $t\in[1,B-1]$. We subtract $B+D-t\in[1,h-1]$ and reach the ordinary position $2h+t$.
 
-The remaining positions in $[0,10h]$ are $0$, $e$, $5h,\dots,10h$, of value $0$.
+The remaining positions in $[0,10h]$ are $0$, $e$ and $5h,\dots,10h$, which have value $0$.
 \end{proof}
 
-\subsection{The residue of a column}
+\subsection{The residue of a column}\label{sec:ownres}
 
 \begin{lemma}\label{lem:ownres}
 For every column $C$ and every $n\ge0$, $b_C\in\Opt(c_C+np)$.
 \end{lemma}
 
 \begin{proof}
-If $b_C=0$ and $n\le1$, then $c_C+np\in E_1$. If $C=R_i$ and $n\le1$, subtract $c_{R_i}+np-f\in U$ and reach $f$, of value $B=b_{R_i}$.
+If $b_C=0$ and $n\le1$, then $c_C+np\in E_1$. If $C=R_i$ and $n\le1$, we subtract $c_{R_i}+np-f\in U$ and reach $f$, which has value $B=b_{R_i}$.
 
-In all other cases, $n\ge2$ if $C\in\{P_i,R_i,Q,X,Y\}$, and $n\ge0$ arbitrary if $C\in\{Z,T\}$. Choose $\ell\in\Lambda_C$ with $\ell\le n$ and $\ell\equiv n\pmod 2$, and put $m=(n-\ell)/2$. Split with the shift $\tau_{C,\ell}$ and inputs $c_{P_1}+mp$ and $c_{C'}+mp$: indeed
+In all other cases, $n\ge2$ if $C\in\{P_i,R_i,Q,X,Y\}$, and $n\ge0$ is arbitrary if $C\in\{Z,T\}$. We choose $\ell\in\Lambda_C$ with $\ell\le n$ and $\ell\equiv n\pmod2$, and put $m=(n-\ell)/2$. We split with the shift $\tau_{C,\ell}$ and the inputs $c_{P_1}+mp$ and $c_{C'}+mp$; indeed,
 \[
   (c_{P_1}+mp)+(c_{C'}+mp)+\tau_{C,\ell}=c_C+np.
 \]
-Both inputs are high of layer $m$, so the value is $\sigma_{P_1}\oplus\sigma_{C'}=b_C$ by \Cref{lem:arith}(e).
+Both inputs are high of layer $m$, so the value of this split is $\sigma_{P_1}\oplus\sigma_{C'}=b_C$ by~\eqref{eq:partner}.
 \end{proof}
 
-\subsection{Values of earlier layers}
+\subsection{Values of earlier layers}\label{sec:earlier}
 
 \begin{lemma}\label{lem:choice}
 For every column $C$ and every $t\in[0,h-1]$ there is a column $A$ such that
 \[
-  w=\res{b_C-b_A-(t\oplus\sigma_A)}
+  w=\bigl(b_C-b_A-(t\oplus\sigma_A)\bigr)\bmod h
 \]
 lies in $\Omega$.
 \end{lemma}
 
 \begin{proof}
-\emph{Reduction.} Let $J=16\lfloor t/16\rfloor$, so $t\in J+I$. For $u\in J+I$ we have $t\oplus u\in I$; put $\xi_u=b_C-u$. If $\xi_u$ is odd, take $A=P_{t\oplus u}$; then $t\oplus\sigma_A=u$ and $w=\res{\xi_u}$. If $\xi_u$ is even, take $A=R_{t\oplus u}$; then $w=\res{\xi_u-B}$. In both cases $w$ is odd. Let
+Let $J=16\lfloor t/16\rfloor$, so that $t\in J+I$. For $u\in J+I$ we have $t\oplus u\in I$, and we put $\xi_u=b_C-u$. If $\xi_u$ is odd, we take $A=P_{t\oplus u}$; then $t\oplus\sigma_A=u$ and $w=\xi_u\bmod h$. If $\xi_u$ is even, we take $A=R_{t\oplus u}$; then $w=(\xi_u-B)\bmod h$. In both cases $w$ is odd. Let
 \[
   \Phi=F'\cup(F'+B).
 \]
-The elements of $F'$ are odd and those of $F'+B$ are even. Hence, in both cases, $w\in\Omega$ if and only if $\xi_u$ is not congruent to any element of $\Phi$. It therefore suffices to find $u\in J+I$ such that $\xi_u$ is not congruent to an element of $\Phi$. The sixteen numbers $\xi_u$ $(u\in J+I)$ are the consecutive integers in $[b_C-J-15,\,b_C-J]$.
+The elements of $F'$ are odd and those of $F'+B$ are even. Hence, in both cases, $w\in\Omega$ if and only if $\xi_u$ is not congruent to any element of $\Phi$. It therefore suffices to find $u\in J+I$ such that $\xi_u$ is not congruent to an element of $\Phi$. The sixteen numbers $\xi_u$ with $u\in J+I$ are the consecutive integers in $[b_C-J-15,\,b_C-J]$.
 
-\emph{Structure of $\Phi$.} By \Cref{lem:F}, every element of $\Phi$ can be written as $\kappa+o$ with a \emph{center} $\kappa$, a multiple of $L$ with $|\kappa|\le 2^{20}+2L$, and an \emph{offset} $o\in[-3,30]$. For each center, \Cref{tab:Phi} lists the odd offsets (coming from $F'$) and the even offsets (coming from $F'+B$, which moves a center by $L$ and an offset by $1$).
+By \Cref{lem:F}, every element of $\Phi$ can be written as $\kappa+o$ with a \emph{center} $\kappa$, which is a multiple of $L$ with $|\kappa|\le2^{20}+2L$, and an \emph{offset} $o\in[-3,30]$. For each center, the following display lists the odd offsets, which come from $F'$, and the even offsets, which come from $F'+B$; the addition of $B$ moves a center by $L$ and an offset by $1$.
+\[
+\begin{array}{lll}
+  \text{center }\kappa & \text{odd offsets} & \text{even offsets}\\[2pt]
+  0 & \text{odd in }[-1,15] & \text{even in }[0,14]\\
+  L & \text{odd in }[1,15] & \text{even in }[0,16]\\
+  -L & \text{odd in }[-1,13] & \text{even in }[0,14]\\
+  M,\ N & \text{odd in }[1,15] & \text{even in }[0,14]\\
+  -M & \text{odd in }[15,29] & \text{even in }[16,30]\\
+  -N & \text{odd in }[-1,13] & \text{even in }[0,14]\\
+  L-M & 15 & \text{even in }[16,30]\\[4pt]
+  -2L,\ M-L,\ N-L,\ -N-L & \text{odd in }[-1,13] & \text{none}\\
+  -M-L & \text{odd in }[15,29] & \text{none}\\
+  N-M,\ -M-N & 15 & \text{none}\\
+  -2^{20},\ -2^{20}-2L & -3,\ -1 & \text{none}\\
+  2L,\ M+L,\ N+L & \text{none} & \text{even in }[2,16]\\
+  L-N & \text{none} & \text{even in }[0,14]\\
+  2L-M,\ N-M+L,\ L-M-N & \text{none} & 16\\
+  -2^{20}+L,\ -2^{20}-L & \text{none} & -2,\ 0
+\end{array}
+\]
+For instance, the odd elements with center $0$ come from $I$, $I-1$ and $\{15\}$, and the even ones come from $(I-B)+B=I$. The centers are pairwise distinct multiples of $L=256$ of absolute value less than $h/4$, so the windows $\kappa+[-3,30]$ are pairwise disjoint modulo $h$ and separated by more than $200$ consecutive residues.
 
-\begin{table}[ht]
-\centering
-\begin{tabular}{lll}
-\toprule
-center $\kappa$ & odd offsets & even offsets\\
-\midrule
-$0$ & odd in $[-1,15]$ & even in $[0,14]$\\
-$L$ & odd in $[1,15]$ & even in $[0,16]$\\
-$-L$ & odd in $[-1,13]$ & even in $[0,14]$\\
-$M$,\ $N$ & odd in $[1,15]$ & even in $[0,14]$\\
-$-M$ & odd in $[15,29]$ & even in $[16,30]$\\
-$-N$ & odd in $[-1,13]$ & even in $[0,14]$\\
-$L-M$ & $15$ & even in $[16,30]$\\
-\midrule
-$-2L$,\ $M-L$,\ $N-L$,\ $-N-L$ & odd in $[-1,13]$ & none\\
-$-M-L$ & odd in $[15,29]$ & none\\
-$N-M$,\ $-M-N$ & $15$ & none\\
-$-2^{20}$,\ $-2^{20}-2L$ & $-3,\,-1$ & none\\
-$2L$,\ $M+L$,\ $N+L$ & none & even in $[2,16]$\\
-$L-N$ & none & even in $[0,14]$\\
-$2L-M$,\ $N-M+L$,\ $L-M-N$ & none & $16$\\
-$-2^{20}+L$,\ $-2^{20}-L$ & none & $-2,\,0$\\
-\bottomrule
-\end{tabular}
-\caption{The set $\Phi=F'\cup(F'+B)$, arranged by centers.}\label{tab:Phi}
-\end{table}
+Suppose that all sixteen numbers $\xi_u$ are congruent to elements of $\Phi$. Then they lie in a single window, say with center $\kappa$, and $[o-15,o]$ consists of offsets of $\kappa$, where $o\equiv b_C-J-\kappa\pmod h$. As both parities occur, $\kappa$ is one of the eight centers in the first seven rows of the display, whose offsets form the intervals $[-1,15]$, $[0,16]$, $[-1,14]$, $[0,15]$, $[0,15]$, $[15,30]$, $[-1,14]$ and $[15,30]$. Since $\kappa$ and $J$ are multiples of $16$, we have $o\equiv b_C\pmod{16}$, and $b_C\in\{0,B,W,V\}$ gives $o\equiv0$ or $1\pmod{16}$. The only run $[o-15,o]$ with $o\equiv0,1\pmod{16}$ inside one of these intervals is $[1,16]$, for $\kappa=L$. Thus $b_C-J\equiv L+16$, hence $b_C\equiv0\pmod{16}$, so that $b_C=0$ and $J=h-L-16$.
 
-For instance, the odd elements with center $0$ come from $I$, $I-1$ and $\{15\}$; the even ones come from $(I-B)+B=I$. The centers are pairwise distinct multiples of $L=256$ of absolute value less than $h/4$, so the windows $\kappa+[-3,30]$ are pairwise disjoint modulo $h$ and separated by more than $200$ consecutive residues.
-
-\emph{Runs.} Suppose that all sixteen numbers $\xi_u$ are congruent to elements of $\Phi$. Then they lie in a single window, say with center $\kappa$, and $[o-15,o]$ consists of offsets of $\kappa$, where $o\equiv b_C-J-\kappa\pmod h$. As both parities occur, $\kappa$ is one of the eight centers in the upper part of \Cref{tab:Phi}, whose offsets form the intervals $[-1,15]$, $[0,16]$, $[-1,14]$, $[0,15]$, $[0,15]$, $[15,30]$, $[-1,14]$ and $[15,30]$. Since $\kappa$ and $J$ are multiples of $16$, $o\equiv b_C\pmod{16}$, and $b_C\in\{0,B,W,V\}$ gives $o\equiv0$ or $1\pmod{16}$. The only run $[o-15,o]$ with $o\equiv 0,1\pmod{16}$ inside one of these intervals is $[1,16]$ for $\kappa=L$. Thus $b_C-J\equiv L+16$, hence $b_C\equiv0\pmod{16}$, so $b_C=0$ and $J=h-L-16$.
-
-\emph{The exceptional block.} Let $b_C=0$ and $t=h-1-L-z$ with $z\in I$. As $h-1$ has all $24$ low bits set and $L+z=L\oplus z$, we get $t=(h-1)\oplus L\oplus z$; in particular the bits $16$ and $M$ of $t$ are set.
-If $z$ is even, take $A=X$. Then $t\oplus M=t-M$ and $w=\res{M-t}=L+M+1+z$, which is odd. The number $L+M$ is not an odd center in \Cref{tab:Phi}, and $L+M+1+z$ lies outside all windows of odd centers, so $w\in\Omega$.
-If $z$ is odd, take $A=Z$. Then $t\oplus16=t-16$ and $w=\res{-W-t+16}=\res{L-M+16+z}$, which is odd. Relative to the center $L-M$ its offset is $16+z\in[17,31]$, while the only odd offset of $L-M$ is $15$. Hence $w\in\Omega$.
+In this exceptional case we choose $A$ directly. Let $b_C=0$ and $t=h-1-L-z$ with $z\in I$. As $h-1$ has all $24$ low bits set and $L+z=L\oplus z$, we get $t=(h-1)\oplus L\oplus z$; in particular, the bits $16$ and $M$ of $t$ are set. If $z$ is even, we take $A=X$. Then $t\oplus M=t-M$ and $w=(M-t)\bmod h=L+M+1+z$, which is odd. The number $L+M$ is not a center with odd offsets in the display, and $L+M+1+z$ lies outside all windows of such centers, so $w\in\Omega$. If $z$ is odd, we take $A=Z$. Then $t\oplus16=t-16$ and $w=(-W-t+16)\bmod h=(L-M+16+z)\bmod h$, which is odd. Relative to the center $L-M$ its offset is $16+z\in[17,31]$, while the only odd offset of $L-M$ is $15$. Hence $w\in\Omega$.
 \end{proof}
 
 \begin{lemma}\label{lem:earlier}
@@ -671,45 +633,43 @@ Let $C$ be a column, $n\ge1$, $0\le i<n$ and $t\in[0,h-1]$. Then $h(i+1)+t\in\Op
 \end{lemma}
 
 \begin{proof}
-Let $A$ and $w\in\Omega$ be as in \Cref{lem:choice}, and use the shift $p/2+w\in\Smix$ with the input $x=c_A+ip$, which is high of layer $i$ and value $h(i+1)+\sigma_A$. The other input is
+Let $A$ and $w\in\Omega$ be as in \Cref{lem:choice}. We use the shift $p/2+w\in\Smix$ with the input $x=c_A+ip$, which is high of layer $i$ and has value $h(i+1)+\sigma_A$. The other input is
 \[
   y=c_C+np-x-(p/2+w)=(n-i-1)p+\rho,\qquad \rho=p/2+c_C-c_A-w.
 \]
-Since $c_C,c_A\le c_T<p/100$ and $w<h$, we have $p/3<\rho<2p/3$. Hence $y\bmod p=\rho\notin(0,c_T]$, so $y$ is not high by \Cref{lem:layout}(b); and $y>f$, so $y$ is ordinary. Its value is $\res y=\res{b_C-b_A-w}=t\oplus\sigma_A$ by the choice of $w$. By \Cref{lem:bits}(d), the split has value $(h(i+1)+\sigma_A)\oplus(t\oplus\sigma_A)=h(i+1)+t$.
+Since $c_C,c_A\le c_T<p/100$ and $w<h$, we have $p/3<\rho<2p/3$. Hence $y\bmod p=\rho\notin(0,c_T]$, so $y$ is not high by \Cref{lem:layout}; and $y>f$, so $y$ is ordinary. By~\eqref{eq:colres} and the choice of $w$, its value is
+\[
+  y\bmod h=(b_C-b_A-w)\bmod h=t\oplus\sigma_A.
+\]
+By~\eqref{eq:xorsplit}, the split has value $(h(i+1)+\sigma_A)\oplus(t\oplus\sigma_A)=h(i+1)+t$.
 \end{proof}
 
-\subsection{Smaller labels in the current layer}
+\subsection{Smaller labels in the current layer}\label{sec:current}
 
 \begin{lemma}\label{lem:current}
 Let $C$ be a column, $n\ge0$ and $0\le t<\sigma_C$. Then $h(n+1)+t\in\Opt(c_C+np)$.
 \end{lemma}
 
 \begin{proof}
-For $C=P_i$, subtract $c_{P_i}-c_{R_t}\in U$ and reach $c_{R_t}+np$. For $C=R_i$, subtract $c_{R_i}-c_{P_t}$ and reach $c_{P_t}+np$. For $C=Z$, subtract $c_Z-c_{P_t}$, and for $C=T$ (so $t=0$), subtract $c_T-c_{P_0}$. In each case the target is high of layer $n$ and label $t$.
+For $C=P_i$ we subtract $c_{P_i}-c_{R_t}\in U$ and reach $c_{R_t}+np$. For $C=R_i$ we subtract $c_{R_i}-c_{P_t}$ and reach $c_{P_t}+np$. For $C=Z$ we subtract $c_Z-c_{P_t}$, and for $C=T$, where $t=0$, we subtract $c_T-c_{P_0}$. In each case the target is high, of layer $n$ and label $t$.
 
-Let $C\in\{Q,X,Y\}$. Put $J=16\lfloor t/16\rfloor$; as $\sigma_C$ is a multiple of $16$, $J<\sigma_C$, and $s=c_C/2-v_J\in S_C$. Since $t$ and $v_J$ both lie in $J+I$, $k=t\oplus v_J\in I$. Split with the shift $s$ and the input $x=c_{P_k}+np$, of value $h(n+1)+k$. The other input is
+Let $C\in\{Q,X,Y\}$, and put $J=16\lfloor t/16\rfloor$. As $\sigma_C$ is a multiple of $16$, we have $J<\sigma_C$, and $s=c_C/2-v_J\in S_C$. Since $t$ and $v_J$ both lie in $J+I$, we have $k=t\oplus v_J\in I$. We split with the shift $s$ and the input $x=c_{P_k}+np$, which has value $h(n+1)+k$. The other input is
 \[
   y=c_C/2+v_J-c_{P_k}\in(c_C/3,\,2c_C/3).
 \]
-By \Cref{lem:arith}(b) and \Cref{lem:layout}(d), no element of $\Theta_0$ lies in $(c_C/3,2c_C/3)$, and $y<p$, so $y$ is low; as $y>f$, it is ordinary. By \Cref{lem:arith}(a), $\res y=v_J$. The split has value $h(n+1)+(k\oplus v_J)=h(n+1)+t$.
+By \Cref{lem:sizes,lem:below}, no element of $\Theta_0$ lies in $(c_C/3,2c_C/3)$, and $y<p$, so $y$ is low; as $y>f$, it is ordinary. By~\eqref{eq:colres}, $y\bmod h=v_J$. Hence the split has value $h(n+1)+(k\oplus v_J)=h(n+1)+t$.
 \end{proof}
 
-\subsection{Proof of \texorpdfstring{\Cref{prop:alloptions}}{Proposition 6.1}}\label{subsec:proofalloptions}
+\subsection{Proof of \Cref{prop:alloptions}}\label{sec:proofalloptions}
 
-Let $\gamma<g(j)$. If $j\le10h$, then $\gamma\in\Opt(j)$ by \Cref{lem:initial}(a). Let $j>10h$. If $j$ is low, it is ordinary, $\gamma<\res j$, and \Cref{lem:lowvalues} applies. Otherwise $j$ is high, and since every extra position other than the $z_{ik}$ is at most $6h+B$, either $j=z_{ik}$ or $j=c_C+np$ is a column position. Write $\gamma=hq+t$ with $t\in[0,h-1]$.
-\begin{itemize}
-\item If $q=0$ and $t\ne\res j$, use \Cref{lem:lowvalues}.
-\item If $q=0$ and $t=\res j$, then $t=0$ for $j=z_{ik}$, handled by \Cref{lem:initial}(b), and $t=b_C$ for $j=c_C+np$, handled by \Cref{lem:ownres}.
-\item If $j=c_C+np$ and $1\le q\le n$, use \Cref{lem:earlier} with $i=q-1$.
+Let $\gamma<g(j)$. If $j\le10h$, then $\gamma\in\Opt(j)$ by \Cref{lem:initial}. Let $j>10h$. If $j$ is low, then it is ordinary, $\gamma<j\bmod h$, and \Cref{lem:lowvalues} applies. Otherwise $j$ is high, and since every extra position other than the $z_{ik}$ is at most $6h+B$, either $j=z_{ik}$ or $j=c_C+np$ is a column position. Write $\gamma=hq+t$ with $t\in[0,h-1]$.
+\begin{itemize}[leftmargin=2em]
+\item If $q=0$ and $t\neq j\bmod h$, we use \Cref{lem:lowvalues}.
+\item If $q=0$ and $t=j\bmod h$, then $t=0$ for $j=z_{ik}$, and subtracting $c_{P_i}-c_{R_k}\in U$ from $z_{ik}$ leads to $e$, which has value $0$; and $t=b_C$ for $j=c_C+np$, which is covered by \Cref{lem:ownres}.
+\item If $j=c_C+np$ and $1\le q\le n$, we use \Cref{lem:earlier} with $i=q-1$.
 \item If $j=c_C+np$ and $q=n+1$, then $t<\sigma_C$, and \Cref{lem:current} applies.
 \end{itemize}
-Since $g(z_{ik})=h$ and $g(c_C+np)=h(n+1)+\sigma_C$, these cases cover every $\gamma<g(j)$. \qed
-
-\section{Proof of \texorpdfstring{\Cref{thm:main}}{Theorem 1.1}}\label{sec:proofmain}
-
-Let $\Gamma=\Gamma(E,U,S)$ be the game of \Cref{sec:construction}. By \Cref{lem:arith}(f) and~\eqref{eq:code}, $\Gamma$ is a finite octal game with code $\cdot d_1d_2d_3\cdots$ and $d_k=0$ for $k\ge4p=2^{26}\cdot10^{120}$. By \Cref{thm:Geqg}, a heap of $j+1$ tokens has nim-value $g(j)$. Take $j=c_{P_0}+np=2^{24}\cdot10^{3}+n\cdot2^{24}\cdot10^{120}$, the position of column $P_0$ in layer $n$. Its value is $h(n+1)+\sigma_{P_0}=2^{24}(n+1)$. The heap has $m_n=j+1$ tokens, which proves the formula in \Cref{thm:main}.
-
-An ultimately periodic sequence takes only finitely many values. The nim-sequence of $\Gamma$ takes the values $2^{24}(n+1)$ for all $n\ge0$, so it is not ultimately periodic. Thus $\Gamma$ is a finite octal game whose nim-sequence is not ultimately periodic, and the answer to \Cref{q:octal} is negative. \qed
+Since $g(z_{ik})=h$ and $g(c_C+np)=h(n+1)+\sigma_C$, these cases cover every $\gamma<g(j)$. This proves \Cref{prop:alloptions}. \qed
 
 \begingroup
 \small
