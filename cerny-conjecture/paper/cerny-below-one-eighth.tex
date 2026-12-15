@@ -7,6 +7,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
+\usepackage{url}
 \usepackage{cite}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{thm-restate}
@@ -39,6 +40,7 @@ are at most $\bigl(\frac18-\delta\bigr)n^3$}
 Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
 
+\Urlmuskip=0mu plus 2mu\relax
 \begin{document}
 \maketitle
 
@@ -94,7 +96,7 @@ If $c=0$, then $\tau(S)=o(n^2)$ for every $s>0$.
 
 For example, if $m\sim n/2$ and $|S|\sim n/4$, the coefficient in~\eqref{eq:fp} is $9/32$, whereas \Cref{thm:compression} gives $1/8$. The improvement holds even when $|S|$ approaches $m/2$ from below. This fact will give the strict inequality in \Cref{thm:main}.
 
-The two estimates in \Cref{thm:compression} come from the same graph. Join two states if no word of length at most $t$ merges them. A set that cannot be compressed in $t$ steps is a clique. Hajnal's inequality~\cite{Haj65} will allow us to infer from one such clique a lower bound on the degrees in every image $Ru$ with $u$ short. For smaller sets we count edges directly. For larger sets the graphs induced on the $Ru$ are nearly complete. We first explain how this last property allows the set-pair argument to control pairs in $Rw$ for words $w$ of \emph{arbitrary} length.
+The two estimates in \Cref{thm:compression} come from the same graph. Join two states if no word of length at most $t$ merges them. A set that cannot be compressed in $t$ steps is a clique. Hajnal's inequality~\cite{Haj65} will allow us to infer from one such clique a lower bound on the degrees in every image $Ru$ with $u$ short. For smaller sets we count edges directly. For larger sets the graphs induced on the $Ru$ are nearly complete. We first explain how this last property allows the set-pair argument to control pairs in $Rw$ for words $w$ of \emph{arbitrary} length. The public repository \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/cerny-conjecture} contains a Lean formalization of the proof and the latest version of this manuscript.
 
 \section{Pairs of states and compression}\label{sec:pairs}
 
