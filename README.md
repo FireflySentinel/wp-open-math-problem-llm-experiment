@@ -13,7 +13,7 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 | Graham's pebbling conjecture | False: π(K₂□H) > π(K₂)π(H) for some H | [paper](graham-pebbling/paper/graham_pebbling_counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217500) · [Lean](graham-pebbling/lean) |
 | Grünbaum–Nash-Williams conjecture | True: every 4-connected toroidal graph is Hamiltonian | [paper](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25153575) · [Lean](grunbaum-nash-williams/lean) |
 | Collatz m-cycles | Every nontrivial cycle has at least 170 local minima | [paper](collatz-m-cycles/paper/collatz_m170.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217463) |
-| Leinster groups | There are infinitely many | [paper](leinster-groups/paper/leinster.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217413) |
+| Leinster groups | There are infinitely many | [paper](leinster-groups/paper/leinster.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217510) |
 | Toffoli–Margolus conjecture | False: a 3D reversible cellular automaton that is not locally reversible | [paper](reversible-cellular-automata/paper/revca.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217465) · [Lean](reversible-cellular-automata/lean) |
 | Periodicity of octal games | False: a finite octal game with unbounded nim-sequence | [paper](octal-games/paper/octal_nonperiodic.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217462) · [Lean](octal-games/lean) |
 | Lander's conjecture | False: a Hadamard difference set in C₉ × C₈³ × C₂⁵ | [paper](lander-conjecture/paper/lander_counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217082) · [Lean](lander-conjecture/lean) |

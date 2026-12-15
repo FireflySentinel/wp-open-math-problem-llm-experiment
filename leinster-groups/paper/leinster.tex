@@ -45,7 +45,6 @@
 \newcommand{\Dih}{\mathrm{Dih}}
 \newcommand{\Hom}{\operatorname{Hom}}
 \newcommand{\End}{\operatorname{End}}
-\newcommand{\out}{\operatorname{out}}
 \newcommand{\bit}{\operatorname{bit}}
 \newcommand{\pr}{\operatorname{pr}}
 \newcommand{\gb}[2]{\binom{#1}{#2}_{\!2}}
@@ -72,7 +71,7 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. The cyclic Leinster groups are the cyclic groups of perfect order, and Leinster conjectured in 2001 that there are infinitely many nonabelian Leinster groups. We prove this conjecture: for every sufficiently large even integer $n$ there is a nonabelian Leinster group of order at least $2^{n^3}$. The groups are direct products of a dihedral group of order $2u$, with $u$ odd, and a split extension $B$ of a $2$-group of nilpotency class two by a direct product of groups $\GL_d(\F_2)$. The normal subgroups of $B$ are governed by the common kernels of a linear family of matrices over $\F_2$, and by encoding a table of integers in these matrices we make the two integers that control the normal subgroup sums run through a large lattice box while $|B|$ stays fixed. The remaining Diophantine condition is met by an odd integer $u$ whose abundancy $\sigma(u)/u$ is prescribed both in the real and in the $2$-adic sense.
+A finite group is a Leinster group if the orders of its normal subgroups sum to twice the order of the group. The cyclic Leinster groups are the cyclic groups of perfect order, and Leinster conjectured in 2001 that there are infinitely many nonabelian Leinster groups. We prove this conjecture: for every sufficiently large even integer $n$ there is a nonabelian Leinster group of order at least $2^{n^3}$. The groups are direct products of a dihedral group of order $2u$, with $u$ odd, and a split extension $B$ of a $2$-group of nilpotency class two by a direct product of groups $\GL_d(\F_2)$. The normal subgroups of $B$ are governed by the common kernels of a linear family of matrices over $\F_2$, and by encoding a table of integers in these matrices we make the two integers that control the normal subgroup sums run through all points of a large box in a lattice while $|B|$ stays fixed. The remaining Diophantine condition is met by an odd integer $u$ whose abundancy $\sigma(u)/u$ is prescribed both in the real and in the $2$-adic sense.
 \end{abstract}
 
 \section{Introduction}
@@ -105,11 +104,11 @@ see \Cref{prop:dihedral} and \Cref{cor:linear}.
 
 The commutator map of $P$ is built from linear maps $M_s:Y^*\to\Mat_{l_s}(\F_2)$, one for each factor $\GL_{d_s}(\F_2)$, acting on multiplicity spaces of the natural module and its dual. The normal subgroups of $B$ are classified by their intersection with $Y$, and the class belonging to a subspace $A\le Y^*$ has total weight $W(A)$, a product of Gaussian-binomial expressions in the dimensions of the common left and right kernels of the matrices $M_s(y)$, $y\in A$. Hence $(S,T)=\sum_A W(A)\,(2^{m-\dim A},1)$ by \Cref{prop:ST}.
 
-We choose the matrices so that the dimensions of the groups $\GL_{d_s}(\F_2)$ and of the multiplicity spaces, hence $|B|$, are fixed, while $(S,T)$ can be moved by any vector of the lattice $2^r(2^\mu\Z\times\Z)$ whose coordinates are at most $2^{m^2/4-O(n^5)}$ in absolute value (\Cref{prop:family}). The matrices are block matrices whose kernels are computed by straight-line programs over $\F_2$. One block isolates the contributions of the subspaces $A$ whose projection to a fixed coordinate subspace is a single line; other blocks impose vanishing conditions on the remaining coordinates under control of switch bits, and an inclusion--exclusion over all switch patterns isolates the contribution of one coordinate subspace of each dimension. In this way an arbitrary integer table can be written into the coefficients of a single matrix of fixed size, and each entry of the table multiplies a prescribed vector (\Cref{prop:table}).
+We choose the matrices so that the dimensions of the groups $\GL_{d_s}(\F_2)$ and of the multiplicity spaces, hence $|B|$, are fixed, while $(S,T)$ can be moved by any vector of the lattice $2^r(2^\mu\Z\times\Z)$ whose coordinates are at most $2^{m^2/4-O(n^5)}$ in absolute value; thus the pairs $(S,T)$ fill a box in this lattice (\Cref{prop:family}). The matrices are block diagonal, and the common kernels of the blocks are described by sums over paths in weighted acyclic digraphs over $\F_2$. One block isolates the contributions of the subspaces $A$ whose projection to a fixed coordinate subspace is a single line; other blocks impose vanishing conditions on the remaining coordinates, each controlled by an auxiliary coordinate, and an inclusion--exclusion over the values of these auxiliary coordinates isolates the contribution of one coordinate subspace of each dimension. In this way an arbitrary integer table can be written into the weights of a single digraph of fixed size, and each entry of the table multiplies a prescribed vector (\Cref{prop:table}).
 
-Finally we choose an odd $u$ with $\sigma(u)/u$ extremely close to $2^{m+1}(K-T_0)/(2^mK+S_0)$, where $(S_0,T_0)$ is the centre of the lattice box, and congruent to it modulo a large power of $2$ (\Cref{lem:abundancy}). For this we use the results of Matom\"aki, Merikoski and Ter\"av\"ainen~\cite{MMT24} on primes in short intervals and in arithmetic progressions. The remaining linear equation is then solved exactly inside the lattice box.
+Finally we choose an odd $u$ with $\sigma(u)/u$ extremely close to $2^{m+1}(K-T_0)/(2^mK+S_0)$, where $(S_0,T_0)$ is the centre of this box, and congruent to it modulo a large power of $2$ (\Cref{lem:abundancy}). For this we use the results of Matom\"aki, Merikoski and Ter\"av\"ainen~\cite{MMT24} on primes in short intervals and in arithmetic progressions. The remaining linear equation is then solved exactly inside this box.
 
-The paper is organized as follows. \Cref{sec:prelim} contains the notation and the standard facts which we use: two lemmas on modules for $\GL_d(\F_2)$, estimates for Gaussian binomial coefficients, and the two results of~\cite{MMT24}. In \Cref{sec:dihedral} we reduce the Leinster condition for $B\times\Dih_u$ to the linear equation above. \Cref{sec:groups} contains the construction of the groups $B$ and the computation of $S$ and $T$. The matrices are built from straight-line programs in \Cref{sec:gadgets}, and \Cref{sec:lattice} contains two lemmas on representations of lattice vectors and of integers with bounded coefficients. In \Cref{sec:family} we construct a family of groups of the same order whose pairs $(S,T)$ fill a lattice box. Odd integers with prescribed abundancy are constructed in \Cref{sec:abundancy}, and \Cref{thm:main} is proved in \Cref{sec:proof}.
+The paper is organized as follows. \Cref{sec:prelim} contains the notation and the standard facts which we use: two lemmas on modules for $\GL_d(\F_2)$, estimates for Gaussian binomial coefficients, and the two results of~\cite{MMT24}. In \Cref{sec:dihedral} we reduce the Leinster condition for $B\times\Dih_u$ to the linear equation above. \Cref{sec:groups} contains the construction of the groups $B$ and the computation of $S$ and $T$. The matrices are constructed from weighted digraphs in \Cref{sec:digraphs}, and \Cref{sec:lattice} contains two lemmas on representations of lattice vectors and of integers with bounded coefficients. In \Cref{sec:family} we construct a family of groups of the same order whose pairs $(S,T)$ fill a box in a lattice. Odd integers with prescribed abundancy are constructed in \Cref{sec:abundancy}, and \Cref{thm:main} is proved in \Cref{sec:proof}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -203,7 +202,7 @@ aS+uT=(u-2^ma)K .
 Since $|B\times\Dih_u|=2u\cdot2^mK$, the condition $D(B\times\Dih_u)=4u\,2^mK$ reads $\sigma(u)(2^mK+S)+2u\,2^mT=2u\,2^mK$. Dividing by $2^{m+1}$ gives $a(2^mK+S)+uT=uK$.
 \end{proof}
 
-Equivalently, $\rho(u)$ must equal $2^{m+1}(K-T)/(2^mK+S)$. We shall first fix $K$ and construct many groups with this $K$ whose pairs $(S,T)$ fill a lattice box, then choose $u$, and finally solve \eqref{eq:linear} exactly among these pairs.
+Equivalently, $\rho(u)$ must equal $2^{m+1}(K-T)/(2^mK+S)$. We shall first fix $K$ and construct many groups with this $K$ whose pairs $(S,T)$ fill a box in a lattice, then choose $u$, and finally solve \eqref{eq:linear} exactly among these pairs.
 
 \section{Groups built from linear families of matrices}\label{sec:groups}
 
@@ -306,7 +305,7 @@ In \Cref{con:B}, every $W(A)$ is odd and $S$ is odd. If $m$ is even, then $T$ is
 Each $Q_s$ is even, so $\Phi_r(Q_s)$ is odd; each $K_s$ is even because $|H_s|$ is. Hence $W(A)$ is odd for every $A$. In \eqref{eq:ST} the only odd term of $S$ is the one with $A=Y^*$. The number of subspaces of $Y^*$ is $\sum_i\gb mi$, and every $\gb mi$ is odd, being the value at $2$ of a polynomial with constant term $1$; so $T\equiv m+1\pmod2$.
 \end{proof}
 
-\section{Linear matrices from straight-line programs}\label{sec:gadgets}
+\section{Linear matrices from weighted digraphs}\label{sec:digraphs}
 
 In this section we fix a decomposition $Y^*=E\oplus F$ with $\dim E=h\ge2$, and coordinates $y=(y_0,z,f)$ with $(y_0,z)\in E=\F_2\times\F_2^{h-1}$ and $f\in F$. A \emph{linear matrix} of size $l$ is a linear map $M:Y^*\to\Mat_l(\F_2)$, that is, a matrix whose entries are linear forms on $Y^*$. For $A\le Y^*$ we write $\cK(M,A)=\bigcap_{y\in A}\ker M(y)$ and $\cK'(M,A)=\bigcap_{y\in A}\ker M(y)^{\mathsf T}$. These are additive under block diagonal sums, and since $M$ is linear they may be computed on any spanning set of $A$.
 
@@ -316,14 +315,14 @@ A subspace $A\le Y^*$ \emph{lies over} $z\in\F_2^{h-1}$ if its projection to $E$
 
 If $A\in\cA_z$, then $A_1=\{y\in A:y_0=1\}$ is a coset of $A\cap F$ of the form $\{(1,z,f):f\in f_0+(A\cap F)\}$, and $A_1$ spans $A$. The map $A\mapsto(A\cap F,\ f_0+(A\cap F))$ is a bijection from $\cA_z$ onto the set $\mathfrak A$ of pairs consisting of a subspace $F_1\le F$ and a coset of $F_1$ in $F$; it does not depend on $z$. Under it, $\dim A=\dim F_1+1$ and the projection $\pr_F(A)=F_1+\F_2f_0$ depend only on the pair.
 
-\subsection{Injectivity block}
+\subsection{Injectivity}\label{sec:injective}
 
 Let $g=2\lceil\sqrt m\rceil$ and let $\Gamma$ be the linear matrix of size $g$ with $y_0$ in every diagonal position, the $m-1$ coordinates of $(z,f)$ placed in $m-1$ distinct strictly upper triangular positions (possible since $g(g-1)/2\ge m-1$), and zeros elsewhere. For every linear matrix $M$ the block sum $M\oplus\Gamma$ is injective. If $A$ contains a vector with $y_0=1$, then $\Gamma(y)$ is invertible for that vector, so $\cK(\Gamma,A)=\cK'(\Gamma,A)=0$; in particular this holds for $A\in\cA_z$.
 
-\subsection{Programs}
+\subsection{Weighted digraphs}
 
-\begin{definition}\label{def:program}
-A \emph{program} of length $N$ consists of coefficients $c_{ij}$ for $0\le j<i\le N$, each an affine-linear function of $(z,f)$. Its \emph{homogenisation} $\hat c_{ij}$ is the linear form on $Y^*$ obtained by multiplying the constant term of $c_{ij}$ by $y_0$. The \emph{program matrix} is the linear matrix of size $N+1$, with rows and columns indexed by $0,\dots,N$,
+\begin{definition}\label{def:digraph}
+A \emph{weighted digraph} $\mathcal D$ of size $N\ge1$ consists of weights $c_{ij}$ for $0\le j<i\le N$, each an affine-linear function of $(z,f)$; we regard $c_{ij}$ as the weight of an edge from $j$ to $i$. The \emph{homogenisation} $\hat c_{ij}$ of $c_{ij}$ is the linear form on $Y^*$ obtained by multiplying the constant term of $c_{ij}$ by $y_0$. The \emph{matrix} of $\mathcal D$ is the linear matrix of size $N+1$, with rows and columns indexed by $0,\dots,N$,
 \[
 D(y)=y_0\bigl(\Id+\bu_0\bu_N^{\mathsf T}\bigr)+\mathbf C(y),\qquad \mathbf C(y)_{ij}=\begin{cases}\hat c_{ij}(y),& i>j,\\0,&\text{otherwise,}\end{cases}
 \]
@@ -331,13 +330,13 @@ where $\bu_0,\dots,\bu_N$ is the standard basis. For $y$ with $y_0=1$ define $\p
 \[
 \pi_0=1,\quad \pi_i=\sum_{j<i}c_{ij}(y)\pi_j\ (i\ge1);\qquad \pi^*_N=1,\quad \pi^*_j=\sum_{i>j}\pi^*_ic_{ij}(y)\ (j<N),
 \]
-and put $\out(y)=\pi_N(y)$.
+and put $\pi_{\mathcal D}(y)=\pi_N(y)$.
 \end{definition}
 
-We think of a program as a straight-line computation: register $i$ is assigned $\sum_{j<i}c_{ij}\cdot(\text{register }j)$, and $\pi_i$ is the content of register $i$ when register $0$ holds $1$. Equivalently, $\pi_i$ is the sum over all increasing paths from $0$ to $i$ of the products of the coefficients along the path, and $\pi^*_j$ is the corresponding sum over paths from $j$ to $N$. We describe programs by listing assignments; multiplying a register by a product of affine forms is done by successive assignments.
+Thus $\pi_i(y)$ is the sum, over all directed paths from $0$ to $i$, of the products of the weights along the path, and $\pi^*_j(y)$ is the corresponding sum over paths from $j$ to $N$. We specify weighted digraphs by adding vertices one at a time, numbered in the order in which they are added, so that the last vertex is $N$. We denote a vertex and its value $\pi$ by the same letter: writing $X=\sum_j\psi_jX_j$ means that a new vertex $X$ is added with edges of weights $\psi_j$ from the vertices $X_j$, and a product of affine-linear functions as a weight is realized by a path whose edges carry the factors.
 
-\begin{lemma}\label{lem:program}
-Let $D$ be a program matrix and $y_0=1$. If $\out(y)=1$, then $\ker D(y)=\F_2\pi(y)$ and $\ker D(y)^{\mathsf T}=\F_2\pi^*(y)$. If $\out(y)=0$, then $D(y)$ is invertible. In both cases $\pi^*_0(y)=\out(y)$.
+\begin{lemma}\label{lem:digraph}
+Let $D$ be the matrix of a weighted digraph and $y_0=1$. If $\pi_N(y)=1$, then $\ker D(y)=\F_2\pi(y)$ and $\ker D(y)^{\mathsf T}=\F_2\pi^*(y)$. If $\pi_N(y)=0$, then $D(y)$ is invertible. In both cases $\pi^*_0(y)=\pi_N(y)$.
 \end{lemma}
 
 \begin{proof}
@@ -348,10 +347,10 @@ D(y)=\Id+\mathbf C+\bu_0\bu_N^{\mathsf T}=(\Id+\mathbf C)\bigl(\Id+\pi\bu_N^{\ma
 A vector $v$ lies in the kernel of $\Id+\pi\bu_N^{\mathsf T}$ if and only if $v=v_N\pi$, which forces $v_N=v_N\pi_N$. So the kernel is $\F_2\pi$ if $\pi_N=1$ and zero otherwise. Similarly a row vector $\lambda$ satisfies $\lambda D(y)=0$ if and only if $\lambda'=\lambda(\Id+\mathbf C)$ satisfies $\lambda'=(\lambda'\pi)\bu_N^{\mathsf T}$, which for $\pi_N=1$ means $\lambda'\in\F_2\bu_N^{\mathsf T}$, that is, $\lambda\in\F_2\pi^{*\mathsf T}$.
 \end{proof}
 
-\subsection{The isolation gadget}
+\subsection{Subspaces lying over a point}
 
-\begin{lemma}\label{lem:isolation}
-Let $D$ be a program matrix of size $a_0$ whose coefficients depend only on $z$. Let $a_1=a_0+h$ and let $R_z\in\Mat_{a_1\times a_0}(\F_2)$ be the matrix of multiplication by the polynomial $\sum_{i=1}^{h-1}z_iX^{i-1}$ from polynomials of degree $<a_0$ to polynomials of degree $<a_1$. Put
+\begin{lemma}\label{lem:overpoint}
+Let $\mathcal D$ be a weighted digraph whose weights depend only on $z$, let $D$ be its matrix, and let $a_0$ be the size of $D$. Let $a_1=a_0+h$ and let $R_z\in\Mat_{a_1\times a_0}(\F_2)$ be the matrix of multiplication by the polynomial $\sum_{i=1}^{h-1}z_iX^{i-1}$ from polynomials of degree $<a_0$ to polynomials of degree $<a_1$. Put
 \[
 \widehat D(y)=
 \begin{pmatrix}
@@ -362,8 +361,8 @@ R_z&y_0\Id_{a_1}&0\\
 \]
 Then $\widehat D$ is a linear matrix depending only on $(y_0,z)$, and:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item if $A\in\cA_z$, then $\dim\cK(\widehat D,A)=\dim\cK'(\widehat D,A)=\out(1,z)$;
-\item if $A$ lies over no $z$, then $\cK(\widehat D,A)$ and $\cK'(\widehat D,A)$ are the same for all program matrices $D$ of size $a_0$ whose coefficients depend only on $z$.
+\item if $A\in\cA_z$, then $\dim\cK(\widehat D,A)=\dim\cK'(\widehat D,A)=\pi_{\mathcal D}(1,z)$;
+\item if $A$ lies over no $z$, then $\cK(\widehat D,A)$ and $\cK'(\widehat D,A)$ are the same for all matrices $D$ of size $a_0$ of weighted digraphs whose weights depend only on $z$.
 \end{enumerate}
 \end{lemma}
 
@@ -372,14 +371,14 @@ The matrix $R_z$ depends linearly on $z$ and is injective for $z\ne0$. Since $\w
 
 For $y_0=1$ the kernel of $\widehat D(1,z)$ consists of the vectors $(v,R_zv,0)$ with $v\in\ker D(1,z)$, and the kernel of $\widehat D(1,z)^{\mathsf T}$ consists of the vectors $(\lambda,0,R_z\lambda)$ with $\lambda\in\ker D(1,z)^{\mathsf T}$. For $y_0=0$ and $z\ne0$, the kernel of $\widehat D(0,z)$ is $\{(0,w,v'):R_z^{\mathsf T}v'=0\}$ and the kernel of its transpose is $\{(0,w,v'):R_z^{\mathsf T}w=0\}$; neither depends on $D$. Finally $\widehat D(0,0)=0$.
 
-(a) Here $\pr_E(A)=\{0,(1,z)\}$, so the common kernels are those of $\widehat D(1,z)$, of dimension $\out(1,z)$ by \Cref{lem:program}.
+(a) Here $\pr_E(A)=\{0,(1,z)\}$, so the common kernels are those of $\widehat D(1,z)$, of dimension $\pi_{\mathcal D}(1,z)$ by \Cref{lem:digraph}.
 
 (b) If $\pr_E(A)$ contains a vector with first coordinate $1$, it contains two distinct such vectors $(1,z)$ and $(1,z')$, since it is not a line. A common kernel vector has the form $(v,R_zv,0)=(v,R_{z'}v,0)$, so $R_{z+z'}v=0$ and $v=0$; similarly for the left kernels. Thus both common kernels vanish. Otherwise $\pr_E(A)\subseteq\{y_0=0\}$, and the common kernels are intersections of the $D$-independent spaces described above.
 \end{proof}
 
-\subsection{Guarded zero tests}
+\subsection{Vanishing conditions}
 
-Let $\chi=\chi_1\cdots\chi_p$ $(p\ge1)$ be a product of affine-linear functions of $z$, and let $f_c$ be one of the coordinate functions on $F$. The \emph{guarded test} $\mathrm{test}(\chi,f_c)$ applied to a register $\varrho$ is the sequence of assignments
+Let $\chi=\chi_1\cdots\chi_p$ $(p\ge1)$ be a product of affine-linear functions of $z$, and let $f_c$ be one of the coordinate functions on $F$. \emph{Adding the factor $1+\chi f_c$} at a vertex $\varrho$ of a weighted digraph means adding the vertices
 \[
 \varrho_1=\chi_1\varrho,\ \dots,\ \varrho_p=\chi_p\varrho_{p-1},\quad
 \varsigma_0=f_c\,\varrho_p,\quad
@@ -388,19 +387,19 @@ Let $\chi=\chi_1\cdots\chi_p$ $(p\ge1)$ be a product of affine-linear functions 
 \]
 When $y_0=1$, the values satisfy $\pi_{\varrho'}=(1+\chi f_c)\pi_\varrho$, since $\chi\in\{0,1\}$.
 
-\begin{lemma}\label{lem:zerotest}
-Consider a program that starts from register~$0$ and applies the guarded tests $\mathrm{test}(\chi^{(t)},f_{c_t})$, $t=1,\dots,N_1$, successively, each to the output register of the previous one; it then multiplies successively by affine-linear functions $\lambda_1,\dots,\lambda_{N_2}$ of $z$. Let $G$ be its program matrix, let $A\in\cA_z$, and put $\lambda(z)=\prod_i\lambda_i(z)$. Then $\dim\cK(G,A)=\dim\cK'(G,A)\in\{0,1\}$, and these dimensions equal $1$ if and only if $\lambda(z)=1$ and $f_{c_t}$ vanishes on $A$ for every $t$ with $\chi^{(t)}(z)=1$.
+\begin{lemma}\label{lem:vanishing}
+Let $\mathcal G$ be the weighted digraph obtained from the vertex $0$ by adding the factors $1+\chi^{(t)}f_{c_t}$, $t=1,\dots,N_1$, successively, each at the last vertex added before, and then multiplying successively by affine-linear functions $\lambda_1,\dots,\lambda_{N_2}$ of $z$. Let $G$ be its matrix, let $A\in\cA_z$, and put $\lambda(z)=\prod_i\lambda_i(z)$. Then $\dim\cK(G,A)=\dim\cK'(G,A)\in\{0,1\}$, and these dimensions equal $1$ if and only if $\lambda(z)=1$ and $f_{c_t}$ vanishes on $A$ for every $t$ with $\chi^{(t)}(z)=1$.
 \end{lemma}
 
 \begin{proof}
-For $y=(1,z,f)\in A_1$ we have $\out(y)=\lambda(z)\prod_t\bigl(1+\chi^{(t)}(z)f_{c_t}(y)\bigr)$. If $\lambda(z)=0$, all these matrices are invertible. If $\chi^{(t)}(z)=1$ and $f_{c_t}$ does not vanish on $A$, then it does not vanish on the spanning set $A_1$, so $\out(y)=0$ for some $y\in A_1$ and $G(y)$ is invertible. In both cases the common kernels are zero by \Cref{lem:program}.
+For $y=(1,z,f)\in A_1$ we have $\pi_{\mathcal G}(y)=\lambda(z)\prod_t\bigl(1+\chi^{(t)}(z)f_{c_t}(y)\bigr)$. If $\lambda(z)=0$, all these matrices are invertible. If $\chi^{(t)}(z)=1$ and $f_{c_t}$ does not vanish on $A$, then it does not vanish on the spanning set $A_1$, so $\pi_{\mathcal G}(y)=0$ for some $y\in A_1$ and $G(y)$ is invertible. In both cases the common kernels are zero by \Cref{lem:digraph}.
 
-Assume now that $\lambda(z)=1$ and that the vanishing conditions hold. Then $\out(y)=1$ for all $y\in A_1$, and by \Cref{lem:program} it suffices to show that $\pi(y)$ and $\pi^*(y)$ do not depend on $y\in A_1$. Let $G^\circ$ be the program obtained by replacing every coefficient $f_{c_t}$ by $0$; its values $\pi^\circ,\pi^{\circ*}$ depend only on $z$. In the $t$-th test the register $\varrho_p$ is used only by $\varsigma_0$, and $\varsigma_0$ is used only through the chain $\varsigma_1,\dots,\varsigma_p$, which ends in $\varrho'$. Hence
+Assume now that $\lambda(z)=1$ and that the vanishing conditions hold. Then $\pi_{\mathcal G}(y)=1$ for all $y\in A_1$, and by \Cref{lem:digraph} it suffices to show that $\pi(y)$ and $\pi^*(y)$ do not depend on $y\in A_1$. Let $\mathcal G^\circ$ be the weighted digraph obtained by replacing every weight $f_{c_t}$ by $0$; its values $\pi^\circ,\pi^{\circ*}$ depend only on $z$. In the $t$-th factor the only edge leaving $\varrho_p$ ends at $\varsigma_0$, and the only path leaving $\varsigma_0$ passes through $\varsigma_1,\dots,\varsigma_p$ and ends in $\varrho'$. Hence
 \[
 \pi_{\varsigma_0}=f_{c_t}\,\pi_{\varrho_p}=f_{c_t}\chi^{(t)}\pi_{\varrho},\qquad
 \pi^*_{\varrho_p}=f_{c_t}\,\pi^*_{\varsigma_0}=f_{c_t}\chi^{(t)}\pi^*_{\varrho'} .
 \]
-Under our assumption $f_{c_t}(y)\chi^{(t)}(z)=0$ for all $y\in A_1$. So the coefficient $f_{c_t}$ contributes nothing to the forward values (induction on the register index) nor to the backward values (downward induction), and $\pi(y)=\pi^\circ(z)$, $\pi^*(y)=\pi^{\circ*}(z)$ for all $y\in A_1$. Hence $\cK(G,A)=\F_2\pi^\circ(z)$ and $\cK'(G,A)=\F_2\pi^{\circ*}(z)$.
+Under our assumption $f_{c_t}(y)\chi^{(t)}(z)=0$ for all $y\in A_1$. So the weight $f_{c_t}$ contributes nothing to the values $\pi$ (induction over the vertices in increasing order) nor to the values $\pi^*$ (induction in decreasing order), and $\pi(y)=\pi^\circ(z)$, $\pi^*(y)=\pi^{\circ*}(z)$ for all $y\in A_1$. Hence $\cK(G,A)=\F_2\pi^\circ(z)$ and $\cK'(G,A)=\F_2\pi^{\circ*}(z)$.
 \end{proof}
 
 \section{Representations with bounded coefficients}\label{sec:lattice}
@@ -454,15 +453,15 @@ m=n^3,\quad b=n^2,\quad h=10b,\quad k=n-10,\quad J=kb=m-h,\quad L=4b,\quad I=\lc
 \]
 Let $\mu$ be the integer given by \Cref{lem:lattice} for $m$ and $J$; thus $h-1\le\mu<h-1+q$. Let $C$ be a positive integer, depending only on $c_0$, to be fixed in \Cref{subsec:merge}, and put $d=Cb$, $d_0=d$ and $d_1=d+1$.
 
-We use the coordinates of \Cref{sec:gadgets} on $Y^*=\F_2^m$, with $\dim E=h$ and $F=F_1\oplus\dots\oplus F_k$, $F_\ell=\F_2^b$; we write $f=(f_{\ell,c})$ with $1\le\ell\le k$ and $1\le c\le b$. The $h-1$ coordinates of $z$ are labelled
+We use the coordinates of \Cref{sec:digraphs} on $Y^*=\F_2^m$, with $\dim E=h$ and $F=F_1\oplus\dots\oplus F_k$, $F_\ell=\F_2^b$; we write $f=(f_{\ell,c})$ with $1\le\ell\le k$ and $1\le c\le b$. The $h-1$ coordinates of $z$ are labelled
 \[
 \gamma,\ \epsilon,\ \lambda_1,\dots,\lambda_k,\ \sA_0,\dots,\sA_k,\ \sB_0,\dots,\sB_{b-1},\ \sC_0,\dots,\sC_I,\ \sT_0,\dots,\sT_{L-1},\ \sz_0,\dots,\sz_{L-1},
 \]
-followed by spare coordinates; this is possible since $9b+2k+I+4<h-1$. We call $z$ \emph{valid} if each of the strings $\sA,\sB,\sC,\sT$ contains exactly one $1$, at positions $\alpha,\delta,i,t$ respectively, if $\alpha=k$ implies $\delta=0$, if $\sz_a=0$ for all $a\ge t$, and if all spare coordinates vanish. For valid $z$ put
+followed by the remaining coordinates; this is possible since $9b+2k+I+4<h-1$. We call $z$ \emph{admissible} if each of the tuples $\sA=(\sA_a)$, $\sB=(\sB_a)$, $\sC=(\sC_a)$, $\sT=(\sT_a)$ has exactly one entry $1$, at positions $\alpha,\delta,i,t$ respectively, if $\alpha=k$ implies $\delta=0$, if $\sz_a=0$ for all $a\ge t$, and if all remaining coordinates vanish. For admissible $z$ put
 \[
 j(z)=J-\alpha b-\delta\in[0,J],\qquad F'(z)=\{f\in F:\ f_\ell=0\text{ for }\ell\le\alpha,\ f_{\alpha+1,c}=0\text{ for }c\le\delta\},
 \]
-a coordinate subspace of dimension $j(z)$. The valid $z$ correspond bijectively to the tuples $(\gamma,\epsilon,\lambda,j,i,t,\sz_0,\dots,\sz_{t-1})$ with $j\in[0,J]$, $i\in[0,I]$, $t\in[0,L-1]$, since $(\alpha,\delta)\mapsto J-\alpha b-\delta$ is a bijection onto $[0,J]$.
+a coordinate subspace of dimension $j(z)$. The admissible $z$ correspond bijectively to the tuples $(\gamma,\epsilon,\lambda,j,i,t,\sz_0,\dots,\sz_{t-1})$ with $j\in[0,J]$, $i\in[0,I]$, $t\in[0,L-1]$, since $(\alpha,\delta)\mapsto J-\alpha b-\delta$ is a bijection onto $[0,J]$.
 
 \begin{lemma}\label{lem:vj}
 Let $z\in\F_2^{h-1}$ and let $F'\le F$ be a subspace of dimension $j$. Then
@@ -477,39 +476,43 @@ Such $A$ correspond to pairs consisting of a subspace $F_1\le F'$, of dimension 
 
 \subsection{The groups}
 
-Let $\varrho_\eta=(1+2^{d_\eta})^2-1$ and $\Theta_\eta=\varrho_\eta^{k+1}$ for $\eta\in\{0,1\}$. A \emph{table} is a family of integers $e=(e_{\eta ji})$ indexed by $\eta\in\{0,1\}$, $0\le j\le J$, $0\le i\le I$, with $|e_{\eta ji}|<2^L$. For a nonnegative integer $a$ let $\bit_t(a)$ denote its $t$-th binary digit, the least significant digit being $\bit_0$. For a table $e$ we apply \Cref{con:B} with the following index set $\cS$, dimensions $d_s$ and linear matrices $M_s$; every $M_s$ is a block sum of a matrix described below and the injectivity block $\Gamma$.
+Let $\varrho_\eta=(1+2^{d_\eta})^2-1$ and $\Theta_\eta=\varrho_\eta^{k+1}$ for $\eta\in\{0,1\}$. A \emph{table} is a family of integers $e=(e_{\eta ji})$ indexed by $\eta\in\{0,1\}$, $0\le j\le J$, $0\le i\le I$, with $|e_{\eta ji}|<2^L$. For a nonnegative integer $a$ let $\bit_t(a)$ denote its $t$-th binary digit, the least significant digit being $\bit_0$. For a table $e$ we apply \Cref{con:B} with the index set
+\[
+\cS=\{(\eta,\ell):\eta\in\{0,1\},\ 0\le\ell\le k\}\cup\{\star,\dagger\}
+\]
+and the following dimensions $d_s$ and linear matrices $M_s$; every $M_s$ is a block sum of a matrix described below and the matrix $\Gamma$ of \Cref{sec:injective}.
 
-\emph{Encoding groups} $s=(\eta,0)$, $\eta\in\{0,1\}$, with $d_s=d_\eta$ and $M_s=\widehat D_\eta^{e}\oplus\Gamma$, where $\widehat D^e_\eta$ is the isolation gadget of \Cref{lem:isolation} for the following program $\mathcal P^e_\eta$, whose coefficients depend only on $z$. Let $x$ denote register $0$.
+\emph{The indices $s=(\eta,0)$}, $\eta\in\{0,1\}$. Here $d_s=d_\eta$ and $M_s=\widehat D_\eta^{e}\oplus\Gamma$, where $\widehat D^e_\eta$ is the matrix $\widehat D$ of \Cref{lem:overpoint} for the following weighted digraph $\mathcal P^e_\eta$, whose weights depend only on $z$. Let $x$ denote the vertex $0$.
 \begin{enumerate}[label=(\roman*)]
-\item For $0\le a\le k$, $0\le i'\le I$ and $v\in\{0,1\}$, compute $X_{a,i',v}=(1+\epsilon+v)\,\sC_{i'}\,\sA_a\,x$.
-\item For $0\le t'<L$ compute
+\item For $0\le a\le k$, $0\le i'\le I$ and $v\in\{0,1\}$, add $X_{a,i',v}=(1+\epsilon+v)\,\sC_{i'}\,\sA_a\,x$.
+\item For $0\le t'<L$ add
 \[
 Z_{t'}=\sum_{a,i',v}\Bigl(\sum_{\delta'=0}^{b-1}\mathsf e_{a,i',v,\delta',t'}\,\sB_{\delta'}\Bigr)X_{a,i',v},
 \]
-where $\mathsf e_{a,i',v,\delta',t'}=\bit_{t'}\bigl(\max(0,(-1)^ve_{\eta,J-ab-\delta',i'})\bigr)$ if $J-ab-\delta'\ge0$ and $\mathsf e_{a,i',v,\delta',t'}=0$ otherwise. This is a single assignment for each $t'$.
-\item Compute $\Xi=\sum_{t'}\sT_{t'}Z_{t'}+\bigl(\epsilon+k+\sum_\ell\lambda_\ell\bigr)x$.
-\item Multiply $\Xi$ successively by the validity indicators: for each of the strings $\sA,\sB,\sC,\sT$, pass from a register $\varrho$ to the pair $(\varrho,0)$ and update $(\varrho_0,\varrho_1)\mapsto((1+v)\varrho_0,\ (1+v)\varrho_1+v\varrho_0)$ for the successive bits $v$ of the string, keeping $\varrho_1$, which multiplies by the indicator that the string has exactly one $1$; for $0\le a<L$ replace $\varrho$ by $\varrho+\sz_a\bigl(\sum_{t'\le a}\sT_{t'}\bigr)\varrho$; replace $\varrho$ by $\varrho+\sA_k(1+\sB_0)\varrho$; multiply by $1+\gamma+\eta$ and by $1+\zeta$ for every spare coordinate $\zeta$.
+where $\mathsf e_{a,i',v,\delta',t'}=\bit_{t'}\bigl(\max(0,(-1)^ve_{\eta,J-ab-\delta',i'})\bigr)$ if $J-ab-\delta'\ge0$ and $\mathsf e_{a,i',v,\delta',t'}=0$ otherwise. This is a single vertex for each $t'$.
+\item Add $\Xi=\sum_{t'}\sT_{t'}Z_{t'}+\bigl(\epsilon+k+\sum_\ell\lambda_\ell\bigr)x$.
+\item Multiply $\Xi$ successively by the indicators of admissibility, each time starting from the last vertex $\varrho$ added before: for each of the tuples $\sA,\sB,\sC,\sT$, start from the pair $(\varrho_0,\varrho_1)=(\varrho,0)$ and, for the successive entries $v$ of the tuple, add the pair of vertices $((1+v)\varrho_0,\ (1+v)\varrho_1+v\varrho_0)$; the last vertex $\varrho_1$ is $\varrho$ multiplied by the indicator that the tuple has exactly one entry $1$. For $0\le a<L$ add $\varrho+\sz_a\bigl(\sum_{t'\le a}\sT_{t'}\bigr)\varrho$; then add $\varrho+\sA_k(1+\sB_0)\varrho$; finally multiply by $1+\gamma+\eta$ and by $1+\zeta$ for every remaining coordinate $\zeta$.
 \end{enumerate}
-The final register is the output register. The size of $\mathcal P_\eta^e$ is $O((k+1)(I+1)+b+h)$, with an implied constant depending only on $c_0$, and its shape does not depend on $e$: only the coefficients in (ii) do, and zero coefficients are kept.
+The size of $\mathcal P_\eta^e$ is $O((k+1)(I+1)+b+h)$, with an implied constant depending only on $c_0$, and it does not depend on $e$: only the weights in (ii) do.
 
-For valid $z$, step (i) gives $X_{a,i',v}=[a=\alpha][i'=i][v=\epsilon]\,x$, so steps (ii) and (iii) give $\Xi=\bigl(\epsilon+k+\sum_\ell\lambda_\ell+\bit_t(\max(0,(-1)^\epsilon e_{\eta,j(z),i}))\bigr)x$, and the indicators in (iv) are all $1$ except possibly $1+\gamma+\eta$. For invalid $z$ some indicator vanishes. Hence, with all values in $\F_2$,
-\begin{equation}\label{eq:out}
-\out\mathcal P^e_\eta(1,z)=
+For admissible $z$, step (i) gives $X_{a,i',v}=[a=\alpha][i'=i][v=\epsilon]\,x$, so steps (ii) and (iii) give $\Xi=\bigl(\epsilon+k+\sum_\ell\lambda_\ell+\bit_t(\max(0,(-1)^\epsilon e_{\eta,j(z),i}))\bigr)x$, and the indicators in (iv) are all $1$ except possibly $1+\gamma+\eta$. If $z$ is not admissible, some indicator vanishes. Hence, with all values in $\F_2$,
+\begin{equation}\label{eq:value}
+\pi_{\mathcal P^e_\eta}(1,z)=
 \begin{cases}
-\epsilon+k+\sum_\ell\lambda_\ell+\bit_t\bigl(\max(0,(-1)^\epsilon e_{\eta,j(z),i})\bigr),& z\text{ valid and }\gamma=\eta,\\
+\epsilon+k+\sum_\ell\lambda_\ell+\bit_t\bigl(\max(0,(-1)^\epsilon e_{\eta,j(z),i})\bigr),& z\text{ admissible and }\gamma=\eta,\\
 0,&\text{otherwise.}
 \end{cases}
 \end{equation}
 
-\emph{Switch groups} $s=(\eta,\ell)$, $\eta\in\{0,1\}$, $1\le\ell\le k$, with $d_s=d_\eta$ and $M_s=G_{\eta,\ell}\oplus\Gamma$, where $G_{\eta,\ell}$ is the program matrix of the following program, of the form considered in \Cref{lem:zerotest}: for $c=1,\dots,b$ apply the guarded tests
+\emph{The indices $s=(\eta,\ell)$}, $\eta\in\{0,1\}$, $1\le\ell\le k$. Here $d_s=d_\eta$ and $M_s=G_{\eta,\ell}\oplus\Gamma$, where $G_{\eta,\ell}$ is the matrix of the following weighted digraph, of the form considered in \Cref{lem:vanishing}: for $c=1,\dots,b$ add the factors
 \[
-\mathrm{test}\Bigl(\sum_{a\ge\ell}\sA_a,\ f_{\ell,c}\Bigr)\quad\text{and}\quad\mathrm{test}\Bigl(\sA_{\ell-1}\cdot\sum_{a\ge c}\sB_a,\ f_{\ell,c}\Bigr),
+1+\Bigl(\sum_{a\ge\ell}\sA_a\Bigr)f_{\ell,c}\quad\text{and}\quad 1+\Bigl(\sA_{\ell-1}\cdot\sum_{a\ge c}\sB_a\Bigr)f_{\ell,c},
 \]
-then multiply by $\lambda_\ell$ and by $1+\gamma+\eta$. Its size is $O(b)$ with an absolute constant. For valid $z$ the guard of the first test equals $[\alpha\ge\ell]$ and that of the second equals $[\alpha=\ell-1][\delta\ge c]$.
+then multiply by $\lambda_\ell$ and by $1+\gamma+\eta$. Its size is $O(b)$ with an absolute constant. For admissible $z$ the first of the two products $\chi$ equals $[\alpha\ge\ell]$ and the second equals $[\alpha=\ell-1][\delta\ge c]$.
 
-\emph{Diagonal group} $s=\mathrm{dg}$, with $d_s=b$ and $M_s=\mathrm{Diag}\oplus\Gamma$, where $\mathrm{Diag}$ is the diagonal linear matrix of size $I$ whose $a$-th diagonal entry is $y_0+\sum_{i'\ge a}\sC_{i'}$ $(1\le a\le I)$.
+\emph{The index $s=\star$}. Here $d_s=b$ and $M_s=\mathrm{Diag}\oplus\Gamma$, where $\mathrm{Diag}$ is the diagonal linear matrix of size $I$ whose $a$-th diagonal entry is $y_0+\sum_{i'\ge a}\sC_{i'}$ $(1\le a\le I)$.
 
-\emph{Order group} $s=\mathrm{og}$, with $d_s=m/2+10$ and $M_s=\Gamma$.
+\emph{The index $s=\dagger$}. Here $d_s=m/2+10$ and $M_s=\Gamma$.
 
 We denote the resulting group by $B_e$ and its invariants by $S_e,T_e$. The dimensions $d_s$ and the sizes $l_s$ do not depend on $e$, so neither does $K$.
 
@@ -524,9 +527,9 @@ where $0$ denotes the zero table and $\omega_i=\Phi_i(2^b)^2$.
 \end{proposition}
 
 \begin{proof}
-We compare the weights $W_e(A)$ and $W_0(A)$ in \eqref{eq:ST}; only the encoding groups depend on $e$. If $A$ lies over no $z$, the common kernels of $\widehat D^e_\eta$ and $\widehat D^0_\eta$ coincide by \Cref{lem:isolation}(b), so $W_e(A)=W_0(A)$. If $A\in\cA_z$, then $\Gamma$ contributes nothing to the common kernels, and the encoding groups contribute $\out\mathcal P^e_\eta(1,z)$ by \Cref{lem:isolation}(a). For invalid $z$ these outputs vanish for every table, so again $W_e(A)=W_0(A)$.
+We compare the weights $W_e(A)$ and $W_0(A)$ in \eqref{eq:ST}; only the matrices $M_{(\eta,0)}$ depend on $e$. If $A$ lies over no $z$, the common kernels of $\widehat D^e_\eta$ and $\widehat D^0_\eta$ coincide by \Cref{lem:overpoint}(b), so $W_e(A)=W_0(A)$. If $A\in\cA_z$, then $\Gamma$ contributes nothing to the common kernels, and the common kernels of $M_{(\eta,0)}$ have dimension $\pi_{\mathcal P^e_\eta}(1,z)$ by \Cref{lem:overpoint}(a). If $z$ is not admissible, these values vanish for every table, so again $W_e(A)=W_0(A)$.
 
-Let $z$ be valid, with parameters $(\gamma,\epsilon,\lambda,j,i,t,\sz)$, and let $A\in\cA_z$. By \Cref{lem:zerotest}, the switch group $(\eta,\ell)$ has common kernels of dimension $\lambda_\ell\chi_\ell(A)$ if $\eta=\gamma$ and $0$ otherwise, where $\chi_\ell(A)\in\{0,1\}$ indicates that $f_\ell$ vanishes on $A$ if $\alpha\ge\ell$, and that $f_{\ell,c}$ vanishes on $A$ for $c\le\delta$ if $\alpha=\ell-1$. Thus $\prod_\ell\chi_\ell(A)=1$ if and only if $\pr_F(A)\subseteq F'(z)$. The diagonal group has common kernels of dimension $i$ on both sides and contributes $\omega_i$, and the order group contributes $1$. A group whose common kernels both have dimension $1$ contributes $\Phi_1(Q_s)^2=1+\varrho_\eta$. Writing $\tau_0=\epsilon+k+\sum_\ell\lambda_\ell$ and $\mathfrak b=\bit_t(\max(0,(-1)^\epsilon e_{\gamma,j,i}))$, we obtain from \eqref{eq:out}
+Let $z$ be admissible, with parameters $(\gamma,\epsilon,\lambda,j,i,t,\sz)$, and let $A\in\cA_z$. By \Cref{lem:vanishing}, for $1\le\ell\le k$ the common kernels of $M_{(\eta,\ell)}$ have dimension $\lambda_\ell\chi_\ell(A)$ if $\eta=\gamma$ and $0$ otherwise, where $\chi_\ell(A)\in\{0,1\}$ indicates that $f_\ell$ vanishes on $A$ if $\alpha\ge\ell$, and that $f_{\ell,c}$ vanishes on $A$ for $c\le\delta$ if $\alpha=\ell-1$. Thus $\prod_\ell\chi_\ell(A)=1$ if and only if $\pr_F(A)\subseteq F'(z)$. The common kernels of $M_\star$ have dimension $i$ on both sides, so the factor of $W_e(A)$ belonging to $s=\star$ is $\omega_i$, and the factor belonging to $s=\dagger$ is $1$. For $s=(\eta,\ell)$, common kernels of dimension $1$ on both sides give the factor $\Phi_1(Q_s)^2=1+\varrho_\eta$. Writing $\tau_0=\epsilon+k+\sum_\ell\lambda_\ell$ and $\mathfrak b=\bit_t(\max(0,(-1)^\epsilon e_{\gamma,j,i}))$, we obtain from \eqref{eq:value}
 \[
 W_e(A)=\bigl(1+\varrho_\gamma\,[\tau_0+\mathfrak b\equiv1]\bigr)\prod_{\ell=1}^k\bigl(1+\varrho_\gamma\lambda_\ell\chi_\ell(A)\bigr)\,\omega_i,
 \]
@@ -542,12 +545,12 @@ and \Cref{lem:vj}, the total change contributed by these $2^k$ values of $z$ is 
 \[
 \sum_{\epsilon\in\{0,1\}}(-1)^\epsilon\sum_{t=0}^{L-1}2^t\,\bit_t\bigl(\max(0,(-1)^\epsilon e)\bigr)=\max(0,e)-\max(0,-e)=e
 \]
-for $|e|<2^L$. Summing over all valid $z$ gives the claim.
+for $|e|<2^L$. Summing over all admissible $z$ gives the claim.
 \end{proof}
 
-\subsection{Combining the two sets and estimating the order}\label{subsec:merge}
+\subsection{A box of pairs $(S,T)$ and the order of $B_e$}\label{subsec:merge}
 
-The program $\mathcal P^e_\eta$ has size $a_0\le c_1b$ and the switch programs have size at most $c_2b$, where $c_1$ depends only on $c_0$ and $c_2$ is absolute. Hence $l_s\le3a_0+2h+g\le(3c_1+21)b$ for the encoding groups and $l_s\le c_2b+g$ for the switch groups. We fix $C\ge 3c_1+c_2+21$, so that $l_s\le d_s$ for all encoding and switch groups. For the diagonal group $l_s=I+g\le b=d_s$, and for the order group $l_s=g\le d_s$. Moreover $d_s\ge b$ for all $s$.
+The matrix of $\mathcal P^e_\eta$ has size $a_0\le c_1b$ and the matrices $G_{\eta,\ell}$ have size at most $c_2b$, where $c_1$ depends only on $c_0$ and $c_2$ is absolute. Hence $l_s\le3a_0+2h+g\le(3c_1+21)b$ for $s=(\eta,0)$ and $l_s\le c_2b+g$ for $s=(\eta,\ell)$, $\ell\ge1$. We fix $C\ge 3c_1+c_2+21$, so that $l_s\le d_s$ for all $s=(\eta,\ell)$. For $s=\star$ we have $l_s=I+g\le b=d_s$, and for $s=\dagger$ we have $l_s=g\le d_s$. Moreover $d_s\ge b$ for all $s$.
 
 \begin{proposition}\label{prop:family}
 Let $r=(d+1)(k+1)$. For all integers $x,y$ with $|x|,|y|\le2^{J^2/4-n^4}$ there is a table $e$ with
@@ -560,7 +563,7 @@ Moreover $\log K=m^2/4+O(n^5)$, and $S_e/K\to0$, $T_e/K\to0$ as $n\to\infty$, un
 \begin{proof}
 We have $\varrho_\eta=2^{d_\eta+1}(1+2^{d_\eta-1})$, and $1+2^{d-1}$ and $1+2^d$ are coprime since $2(1+2^{d-1})-(1+2^d)=1$. Hence $\gcd(\Theta_0,\Theta_1)=2^{(d+1)(k+1)}=2^r$, and there are integers $a_0,a_1$ with $a_0\Theta_0+a_1\Theta_1=2^r$ and $|a_\eta|\le\max(\Theta_0,\Theta_1)=2^{O(n^3)}$. For each $\eta$, the vector $a_\eta(2^\mu x,y)$ lies in $2^\mu\Z\times\Z$, and its coordinates are at most $2^{J^2/4-n^4+O(n^3)}\le2^{J^2/4-m}$. By \Cref{lem:lattice} we can write $a_\eta(2^\mu x,y)=\sum_jc_{\eta j}\bv_j$ with $|c_{\eta j}|\le2^{c_0m}<2^{2bI}$, and by \Cref{lem:digits} (note $b-I\ge4$) we can write $c_{\eta j}=\sum_ie_{\eta ji}\omega_i$ with $|e_{\eta ji}|<2^{4b}=2^L$. By \Cref{prop:table} this table changes $(S,T)$ by $\sum_\eta\Theta_\eta a_\eta(2^\mu x,y)=2^r(2^\mu x,y)$.
 
-For the estimates, let $\nu=\sum_s2d_sl_s$. There are $2k+4$ groups; the $2k+2$ encoding and switch groups have $d_s,l_s=O(b)$, the diagonal group has $d_sl_s=O(b^2)$, and the order group has $d_sl_s=O(m^{3/2})$; hence $\nu=O(n^5)$. Since $2^{d^2-2}\le|\GL_d(\F_2)|\le2^{d^2}$,
+For the estimates, let $\nu=\sum_s2d_sl_s$. There are $2k+4$ indices; for the $2k+2$ indices $(\eta,\ell)$ we have $d_s,l_s=O(b)$, for $s=\star$ we have $d_sl_s=O(b^2)$, and for $s=\dagger$ we have $d_sl_s=O(m^{3/2})$; hence $\nu=O(n^5)$. Since $2^{d^2-2}\le|\GL_d(\F_2)|\le2^{d^2}$,
 \[
 \log K=\nu+\sum_s\log|\GL_{d_s}(\F_2)|=\Bigl(\frac m2+10\Bigr)^2+O(n^5)=\frac{m^2}4+O(n^5).
 \]
@@ -638,7 +641,7 @@ Hence $|x|,|y|\le2^{J^2/4-n^4}$ for large $n$, and \Cref{prop:family} provides a
 \end{proof}
 
 \subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
