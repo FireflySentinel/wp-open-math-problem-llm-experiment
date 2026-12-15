@@ -47,7 +47,7 @@ Graham conjectured that the pebbling number of a Cartesian product of connected 
 
 \section{Introduction}
 
-The $d$-dimensional cube has $2^d$ vertices. Place $2^d$ pebbles on its vertices in any way, and prescribe a vertex $v$. Chung~\cite{Chu89} proved that one can always get a pebble to $v$ by repeatedly removing two pebbles from a vertex and placing one on a neighbour. Both the number of vertices and the diameter give sharp lower bounds here. One pebble on every vertex except $v$ allows no move, and a pile of $2^d-1$ pebbles on the vertex opposite $v$ falls one pebble short.
+The $d$-dimensional cube has $2^d$ vertices. Place $2^d$ pebbles on its vertices in any way, and prescribe a vertex $v$. Chung~\cite{Chu89} proved that one can always get a pebble to $v$ by repeatedly removing two pebbles from a vertex and placing one on a neighbour. Both the number of vertices and the diameter give sharp lower bounds here. One pebble on every vertex except $v$ allows no move, and a pile of $2^d-1$ pebbles on the vertex opposite $v$ falls one pebble short. Pebbling arose from an idea of Lagarias and Saks for a new proof of a theorem of Lemke and Kleitman~\cite{LK89} in additive number theory; see the surveys~\cite{Hur99,Hur05}.
 
 For a connected graph $G$, the least number of pebbles that suffices for every placement and every choice of $v$ is the \emph{pebbling number} $\pi(G)$. All graphs in this paper are finite and simple. The \emph{Cartesian product} $G\cart H$ has vertex set $V(G)\times V(H)$, with two vertices adjacent if they agree in one coordinate and are adjacent in the other. Thus the cube is a product of $d$ copies of $K_2$, each of pebbling number two. Chung's result gives equality in the following conjecture, recorded as Question~3 in~\cite{Chu89}.
 
@@ -58,7 +58,7 @@ For all connected graphs $G$ and $H$,
 \]
 \end{conjecture}
 
-The conjecture holds for products of trees~\cite{Moe92} and for products of cycles~\cite{Her03}. Even for a product with $K_2$, there is a distinction between reaching a vertex and bringing two pebbles to it. Indeed, if the prescribed vertex is $(1,s)$, two pebbles at $(0,s)$ suffice, whereas one pebble there may be of no use. A graph $H$ has the \emph{$2$-pebbling property} if, from any placement on $q$ occupied vertices with more than $2\pi(H)-q$ pebbles, two pebbles can be brought to any prescribed vertex. Chung~\cite[Theorem~5]{Chu89} proved \Cref{conj:graham} for $K_m\cart H$ whenever $H$ has this property. Moews~\cite{Moe92} extended this result to $T\cart H$ for every tree $T$.
+The conjecture holds for products of trees~\cite{Moe92}, for products of cycles~\cite{PSV95,HH98,Her03}, for products of complete bipartite graphs~\cite{FK01}, and for products of fans and of wheels~\cite{FK02}. Even for a product with $K_2$, there is a distinction between reaching a vertex and bringing two pebbles to it. Indeed, if the prescribed vertex is $(1,s)$, two pebbles at $(0,s)$ suffice, whereas one pebble there may be of no use. A graph $H$ has the \emph{$2$-pebbling property} if, from any placement on $q$ occupied vertices with more than $2\pi(H)-q$ pebbles, two pebbles can be brought to any prescribed vertex. Chung~\cite[Theorem~5]{Chu89} proved \Cref{conj:graham} for $K_m\cart H$ whenever $H$ has this property. Moews~\cite{Moe92} extended this result to $T\cart H$ for every tree $T$.
 
 We show that the inequality can fail even for $T=K_2$.
 
@@ -70,7 +70,7 @@ There is a connected graph $H$ of diameter $D=10^{32}$ such that
 \]
 \end{restatable}
 
-In particular, $H$ does not have the $2$-pebbling property. The graph has fewer than $2^{4\cdot10^{29}}$ vertices.
+In particular, $H$ does not have the $2$-pebbling property. The graph has fewer than $2^{4\cdot10^{29}}$ vertices. The first graph known without the $2$-pebbling property is the Lemke graph~\cite{Hur99}. Snevily and Foster~\cite{SF00} conjectured that an infinite sequence of related graphs also lacks it, and Wang~\cite{Wan01} proved this for a similar sequence. The Cartesian square of the Lemke graph has been studied as a possible counterexample to \Cref{conj:graham}~\cite{Hur05,Hur17,KSW20}.
 
 For arbitrary connected graphs, Asplund, Hurlbert and Kenter~\cite[Theorem~3.1]{AHK18} proved the bound $\pi(G\cart H)\le 2\pi(G)\pi(H)$. Together with \Cref{thm:main} this gives $1<\beta\le 2$ for the constant in the following question.
 

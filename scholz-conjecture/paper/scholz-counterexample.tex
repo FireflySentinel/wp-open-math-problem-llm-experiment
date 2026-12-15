@@ -97,7 +97,9 @@ The same earlier term may be used twice. Since both summands are smaller
 than their sum, one can always discard unused values, identify repetitions
 and sort the exponents in increasing order. Thus the minimum number of
 multiplications is the minimum length $r$ of such a chain, denoted by
-$\ell(n)$. See Knuth~\cite[Section~4.6.3]{Knu97}.
+$\ell(n)$. See Knuth~\cite[Section~4.6.3]{Knu97}. Brauer~\cite{Bra39}
+showed that $\ell(n)\sim\log_2 n$; for sharper estimates see
+Erd\H{o}s~\cite{Erd60} and Sch\"onhage~\cite{Sch75}.
 
 Write $M(n)=2^n-1$. A chain for $n$ suggests a way of computing $M(n)$.
 Indeed, an addition $u+v$ gives the identity
@@ -118,13 +120,21 @@ For every positive integer $n$,
 \]
 \end{conjecture}
 
+Utz~\cite{Utz53} proved \Cref{conj:scholz} when the binary expansion of
+$n$ has at most two ones, and Gioia, Subbarao and
+Sugunamma~\cite{GSS62} when it has three; see also
+Whyburn~\cite{Why65} and Gioia and Subbarao~\cite{GS79}.
+Stolarsky~\cite{Sto69} proved lower bounds for $\ell(2^n-1)$.
 Hansen~\cite{Han59} showed that $\ell(n)$ can be strictly smaller than
 $\ell^*(n)$. He extended Brauer's argument to a larger family, the
 $\ell^0$-chains, whose minimum length satisfies
 $\ell(n)\le\ell^0(n)\le\ell^*(n)$, and proved that
 $\ell(M(n))\le n-1+\ell^0(n)$. Clift~\cite{Cli11} found that
 $\ell^0(n)=\ell(n)$ for $n<5784689$ and that equality holds in
-\Cref{conj:scholz} for $n\le64$.
+\Cref{conj:scholz} for $n\le64$. Aiello and Subbarao~\cite{AS93} conjectured that $2^n-1$
+has an addition chain of length exactly $n-1+\ell(n)$ for every $n$,
+which implies \Cref{conj:scholz}, and verified this for $n\le128$.
+See Guy~\cite[Section~C6]{Guy04} for further references.
 
 The difficulty in using \eqref{eq:star} for a general chain is already
 visible when one sum is used in several others. For example, once $u$
@@ -2044,7 +2054,12 @@ The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the s
 
 \begingroup
 \small
-\begin{thebibliography}{Han59}
+\begin{thebibliography}{GSS62}
+
+\bibitem[AS93]{AS93}
+Walter Aiello and M.~V. Subbarao.
+\newblock A conjecture in addition chains related to {S}cholz's conjecture.
+\newblock {\em Mathematics of Computation}, 61(203):17--23, 1993.
 
 \bibitem[Bra39]{Bra39}
 Alfred Brauer.
@@ -2056,6 +2071,28 @@ Alfred Brauer.
 Neill~Michael Clift.
 \newblock Calculating optimal addition chains.
 \newblock {\em Computing}, 91(3):265--284, 2011.
+
+\bibitem[Erd60]{Erd60}
+Paul Erd{\H{o}}s.
+\newblock Remarks on number theory {III}. {O}n addition chains.
+\newblock {\em Acta Arithmetica}, 6:77--81, 1960.
+
+\bibitem[GS79]{GS79}
+A.~A. Gioia and M.~V. Subbarao.
+\newblock The {S}cholz--{B}rauer problem in addition chains. {II}.
+\newblock In {\em Proceedings of the Eighth Manitoba Conference on Numerical
+  Mathematics and Computing (Winnipeg, 1978)}, volume~22 of {\em Congressus
+  Numerantium}, pages 251--274. Utilitas Mathematica, Winnipeg, 1979.
+
+\bibitem[GSS62]{GSS62}
+A.~A. Gioia, M.~V. Subbarao, and M.~Sugunamma.
+\newblock The {S}cholz--{B}rauer problem in addition chains.
+\newblock {\em Duke Mathematical Journal}, 29(3):481--487, 1962.
+
+\bibitem[Guy04]{Guy04}
+Richard~K. Guy.
+\newblock {\em Unsolved Problems in Number Theory}.
+\newblock Springer-Verlag, New York, third edition, 2004.
 
 \bibitem[Han59]{Han59}
 Walter Hansen.
@@ -2074,6 +2111,28 @@ Arnold Scholz.
 \newblock Aufgabe 253.
 \newblock {\em Jahresbericht der Deutschen Mathematiker-Vereinigung},
   47(2.~Abteilung):41--42, 1937.
+
+\bibitem[Sch75]{Sch75}
+Arnold Sch{\"o}nhage.
+\newblock A lower bound for the length of addition chains.
+\newblock {\em Theoretical Computer Science}, 1(1):1--12, 1975.
+
+\bibitem[Sto69]{Sto69}
+Kenneth~B. Stolarsky.
+\newblock A lower bound for the {S}cholz--{B}rauer problem.
+\newblock {\em Canadian Journal of Mathematics}, 21:675--683, 1969.
+
+\bibitem[Utz53]{Utz53}
+W.~R. Utz.
+\newblock A note on the {S}cholz--{B}rauer problem in addition chains.
+\newblock {\em Proceedings of the American Mathematical Society},
+  4(3):462--463, 1953.
+
+\bibitem[Why65]{Why65}
+C.~T. Whyburn.
+\newblock A note on addition chains.
+\newblock {\em Proceedings of the American Mathematical Society}, 16(5):1134,
+  1965.
 
 \end{thebibliography}
 \endgroup

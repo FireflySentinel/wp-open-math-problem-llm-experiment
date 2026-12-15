@@ -66,13 +66,13 @@ Gr\"unbaum and Nash-Williams independently conjectured that every $4$-connected 
 
 \section{Introduction}
 
-In 1956 Tutte~\cite{Tut56} proved that every $4$-connected planar graph is Hamiltonian. Gr\"unbaum~\cite{Gru70} asked for the same conclusion on the projective plane and on the torus. Thomas and Yu~\cite{TY94} proved the projective plane conjecture. For the torus the conjecture was also made independently by Nash-Williams~\cite{NW73}.
+Whitney~\cite{Whi31} proved that every $4$-connected planar triangulation is Hamiltonian, and in 1956 Tutte~\cite{Tut56} extended this to every $4$-connected planar graph. Thomassen~\cite{Tho83} (see also~\cite{CN86}) showed that such graphs are even Hamiltonian-connected. Gr\"unbaum~\cite{Gru70} asked for the same conclusion on the projective plane and on the torus. Thomas and Yu~\cite{TY94} proved the projective plane conjecture, and Kawarabayashi and Ozeki~\cite{KO15} showed that $4$-connected projective-planar graphs are Hamiltonian-connected. For the torus the conjecture was also made independently by Nash-Williams~\cite{NW73}.
 
 \begin{conjecture}[Gr\"unbaum~\cite{Gru70}, Nash-Williams~\cite{NW73}]\label{conj:GNW}
 Every $4$-connected graph embeddable in the torus is Hamiltonian.
 \end{conjecture}
 
-Thomas and Yu~\cite{TY97} proved that $5$-connectivity suffices on the torus. Under the hypothesis of \Cref{conj:GNW}, Thomas, Yu and Zang~\cite{TYZ05} obtained a Hamilton path. We settle the conjecture.
+Altshuler~\cite{Alt72} proved that $6$-connected toroidal graphs are Hamiltonian, and Brunet and Richter~\cite{BR95} proved the same for $5$-connected triangulations of the torus. Thomas and Yu~\cite{TY97} proved that $5$-connectivity suffices on the torus, and Kawarabayashi and Ozeki~\cite{KO16} showed that $5$-connected toroidal graphs are Hamiltonian-connected. Under the hypothesis of \Cref{conj:GNW}, Thomas, Yu and Zang~\cite{TYZ05} obtained a Hamilton path, and Kawarabayashi and Ozeki~\cite{KO11} obtained a Hamilton cycle for triangulations. Hamilton cycles are also known to exist in some further classes of toroidal graphs~\cite{NO12,FNO13}. Unlike the planar and projective-planar cases, a $4$-connected toroidal graph need not have a Hamilton cycle through each of its edges~\cite{Tho83,EM16}. We settle the conjecture.
 
 \begin{restatable}{theorem}{mainThm}\label{thm:main}
 Every $4$-connected toroidal graph has a Hamilton cycle.
@@ -122,7 +122,7 @@ The difference of the two shifts gives a lower bound on distances across the cyl
 
 \section{Curves and cycles on the torus}\label{sec:torus}
 
-We work with finite simple graphs and their lifts to the universal cover. A lattice vector is primitive if its coordinates are relatively prime. Disjoint paths or cycles are always vertex-disjoint. A $2$-factor is a spanning union of disjoint cycles. A $4$-connected graph has at least five vertices and remains connected on deletion of any three or fewer vertices.
+We work with finite simple graphs and their lifts to the universal cover. For background on graphs embedded in surfaces we refer to~\cite{MT01}. A lattice vector is primitive if its coordinates are relatively prime. Disjoint paths or cycles are always vertex-disjoint. A $2$-factor is a spanning union of disjoint cycles. A $4$-connected graph has at least five vertices and remains connected on deletion of any three or fewer vertices.
 
 Fix an embedding of a connected nonplanar graph $G$ in $\mathbb T^2=\R^2/\Z^2$. The embedding is cellular. Indeed, an essential boundary circle of a closed regular neighbourhood of $G$ would give, on cutting, a cylinder containing $G$. If every boundary circle bounds a disc, none of these discs can contain the neighbourhood, by nonplanarity. Thus the discs are precisely the complementary regions of the neighbourhood.
 
@@ -216,7 +216,7 @@ The argument for \Cref{thm:disc} uses four planar results. We record their preci
 \begin{lemma}\label{lem:planar}
 Let $H$ be a connected plane graph with outer walk $C$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
-\item\label{pl:one} If $x\in V(C)$, $y\ne x$ and there is an $xy$-path through an edge $e$ of $C$, there is a $C$-Tutte $xy$-path through $e$ \textup{(Thomassen~\cite{Tho83}, see~\cite[Theorem~2(I)]{Oze14})}.
+\item\label{pl:one} If $x\in V(C)$, $y\ne x$ and there is an $xy$-path through an edge $e$ of $C$, there is a $C$-Tutte $xy$-path through $e$ \textup{(Thomassen~\cite{Tho83}, see also~\cite{CN86} and~\cite[Theorem~2(I)]{Oze14})}.
 \item\label{pl:two} If $H$ is $2$-connected and $W$ is one of the two $xy$-arcs of $C$, there is a $W$-Tutte $xy$-path through any two prescribed edges of $W$ \textup{\cite[(2.6)]{TY94}}.
 \item\label{pl:three} If $H$ is $2$-connected there is a $C$-Tutte cycle through any three prescribed edges of $C$ \textup{\cite[(2.7)]{TY94}}.
 \item\label{pl:avoid} Let $Q$ be a path on the outer face and let $R$ consist of at most two vertices of $C$ off $Q$. There is a path $Q'$ in $H-R$ with the same ends as $Q$ such that $Q'\cup R$ is $Q$-Tutte in $H$ \textup{\cite[(2.4)]{TY94}}.
@@ -784,11 +784,62 @@ The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial directi
 \small
 \begin{thebibliography}{TYZ05}
 
+\bibitem[Alt72]{Alt72}
+Amos Altshuler.
+\newblock Hamiltonian circuits in some maps on the torus.
+\newblock {\em Discrete Mathematics}, 1(4):299--314, 1972.
+
+\bibitem[BR95]{BR95}
+Richard Brunet and R.~Bruce Richter.
+\newblock Hamiltonicity of $5$-connected toroidal triangulations.
+\newblock {\em Journal of Graph Theory}, 20(3):267--286, 1995.
+
+\bibitem[CN86]{CN86}
+Norishige Chiba and Takao Nishizeki.
+\newblock A theorem on paths in planar graphs.
+\newblock {\em Journal of Graph Theory}, 10(4):449--450, 1986.
+
+\bibitem[EM16]{EM16}
+M.~N. Ellingham and Emily~A. Marshall.
+\newblock Criticality of counterexamples to toroidal edge-{H}amiltonicity.
+\newblock {\em Graphs and Combinatorics}, 32(1):111--121, 2016.
+
+\bibitem[FNO13]{FNO13}
+Jun Fujisawa, Atsuhiro Nakamoto, and Kenta Ozeki.
+\newblock Hamiltonian cycles in bipartite toroidal graphs with a partite set of
+  degree four vertices.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 103(1):46--60, 2013.
+
 \bibitem[Gr{\"u}70]{Gru70}
 Branko Gr{\"u}nbaum.
 \newblock Polytopes, graphs, and complexes.
 \newblock {\em Bulletin of the American Mathematical Society},
   76(6):1131--1201, 1970.
+
+\bibitem[KO11]{KO11}
+Ken-ichi Kawarabayashi and Kenta Ozeki.
+\newblock Hamilton cycles in $4$-connected toroidal triangulations.
+\newblock {\em Electronic Notes in Discrete Mathematics}, 38:493--498, 2011.
+
+\bibitem[KO15]{KO15}
+Ken-ichi Kawarabayashi and Kenta Ozeki.
+\newblock $4$-connected projective-planar graphs are {H}amiltonian-connected.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 112:36--69, 2015.
+
+\bibitem[KO16]{KO16}
+Ken-ichi Kawarabayashi and Kenta Ozeki.
+\newblock $5$-connected toroidal graphs are {H}amiltonian-connected.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 30(1):112--140, 2016.
+
+\bibitem[MT01]{MT01}
+Bojan Mohar and Carsten Thomassen.
+\newblock {\em Graphs on Surfaces}.
+\newblock Johns Hopkins University Press, Baltimore, MD, 2001.
+
+\bibitem[NO12]{NO12}
+Atsuhiro Nakamoto and Kenta Ozeki.
+\newblock Hamiltonian cycles in bipartite quadrangulations on the torus.
+\newblock {\em Journal of Graph Theory}, 69(2):143--151, 2012.
 
 \bibitem[NW73]{NW73}
 C.~St. J.~A. Nash-Williams.
@@ -835,6 +886,11 @@ Robin Thomas, Xingxing Yu, and Wenan Zang.
 \newblock Hamilton paths in toroidal graphs.
 \newblock {\em Journal of Combinatorial Theory, Series B}, 94(2):214--236,
   2005.
+
+\bibitem[Whi31]{Whi31}
+Hassler Whitney.
+\newblock A theorem on graphs.
+\newblock {\em Annals of Mathematics (2)}, 32(2):378--390, 1931.
 
 \end{thebibliography}
 \endgroup
