@@ -39,6 +39,7 @@
 \newcommand{\cK}{\mathcal K}
 \newcommand{\cN}{\mathcal N}
 \newcommand{\cP}{\mathcal P}
+\newcommand{\cY}{\mathcal Y}
 \newcommand{\fF}{\mathfrak F}
 \newcommand{\rt}{\operatorname{rt}}
 \newcommand{\df}{\operatorname{df}}
@@ -57,7 +58,7 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-An automaton is synchronizing if some word, called a reset word, sends every state to one and the same state. The \v{C}ern\'y conjecture asserts that every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$. The best known general upper bounds are cubic: Frankl and Pin proved the bound $(n^3-n)/6$, and its leading constant was later lowered to about $0.1654$. We prove that there is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states over an arbitrary finite alphabet has a reset word of length at most $(\frac18-\delta)n^3$. The proof bounds the length of a shortest word which compresses a set of states in terms of the size of the set. Its main ingredients are Hajnal's inequality for intersections of maximum cliques, applied to graphs of pairs of states which cannot be merged by short words, and a rank count for a family of linear functionals indexed by pairs of states.
+An automaton is synchronizing if some word, called a reset word, sends every state to one and the same state. The \v{C}ern\'y conjecture asserts that every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$. The best known general upper bounds are cubic: Frankl and Pin proved the bound $(n^3-n)/6$, and its leading constant was later lowered to about $0.1654$. We prove that there is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states over an arbitrary finite alphabet has a reset word of length at most $(\frac18-\delta)n^3$. The proof bounds the length of a shortest word which compresses a set of states in terms of the size of the set. Its main ingredients are Hajnal's inequality for intersections of maximum cliques, applied to graphs of pairs of states which cannot be merged by short words, and a dimension count for a family of linear functionals indexed by pairs of states.
 \end{abstract}
 
 \section{Introduction}
@@ -79,28 +80,28 @@ There is an absolute constant $\delta>0$ such that, for all sufficiently large $
 \]
 \end{restatable}
 
-We now describe the proof. By \Cref{lem:reduction} it suffices to consider strongly connected automata. For a set $S$ of states with $|S|\ge2$, let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, and let $E_t$ be the graph of pairs of states which can be merged by a word of length at most $t$. If $t<\tau(S)$, then a shortest word compressing $S$ passes through $t$ distinct edges of $E_t$, each of them contained in an image of $S$ (\Cref{lem:merge}). The \emph{defect} of a word $w$ is $n-|Qw|$. A shortest word of defect $r+1$ is longer than a shortest word of defect $r$ by at most the compression time of the image of the latter (\Cref{lem:gap}), and the reset threshold is the length of a shortest word of defect $n-1$. Hence the theorem follows from upper bounds on $\tau(S)$ in terms of $|S|$.
+We now describe the proof. By \Cref{lem:reduction} it suffices to consider strongly connected automata. For a set $S$ of states with $|S|\ge2$, let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, and let $E_t$ be the graph of pairs of states which can be merged by a word of length at most $t$. If $t<\tau(S)$, then a shortest word compressing $S$ passes through $t$ distinct edges of $E_t$, each of them contained in an image of $S$ (\Cref{lem:merge}). The \emph{defect} of a word $w$ is $n-|Qw|$. A shortest word of defect $r+1$ is longer than a shortest word of defect $r$ by at most $\tau(Qw)$, where $w$ is a shortest word of defect $r$ (\Cref{lem:gap}), and the reset threshold is the length of a shortest word of defect $n-1$. Hence the theorem follows from upper bounds on $\tau(S)$ in terms of $|S|$.
 
-We distinguish two cases according to the largest defect of a word of length $o(n^2)$. If this defect is $o(n)$, then every set of linear size is compressed by a word of length $o(n^2)$, and the reset threshold is $o(n^3)$ (\Cref{sec:subq}). Otherwise we fix a word $v$ of length $o(n^2)$ whose defect $C$ is linear in $n$ and almost equal to the largest defect of a word of about twice this length, and we put $R=Qv$ and $c=\lim C/n>0$ along a subsequence. For words $u$ of length at most $P=\lceil n^{5/4}\rceil$, the \emph{return maps} $p\mapsto puv$ send $R$ into itself and are injective up to $o(n)$ states. They act transitively on $R$, and a linear-algebraic argument shows that they do not all permute the blocks of a common partition of $R$ into at least two blocks (\Cref{sec:return}).
+We distinguish two cases according to the largest defect of a word of length $o(n^2)$. If this defect is $o(n)$, then every set of linear size is compressed by a word of length $o(n^2)$, and the reset threshold is $o(n^3)$ (\Cref{sec:subq}). Otherwise we fix a word $v$ of length $o(n^2)$ whose defect $C$ is linear in $n$ and almost equal to the largest defect of a word of about twice this length, and we put $R=Qv$ and $c=\lim C/n>0$ along a subsequence. For words $u$ of length at most $P=\lceil n^{5/4}\rceil$, the maps $f_u\colon p\mapsto puv$ send $R$ into itself and are injective up to $o(n)$ states. They act transitively on $R$, and a linear-algebraic argument shows that they do not all permute the blocks of a common partition of $R$ into at least two blocks (\Cref{sec:return}).
 
-The central step concerns a set $S$ of about $sn$ states with $\tau(S)>\beta'n^2$, and the graph $F$ of pairs of states which cannot be merged by a word of length about $\beta n^2$, where $\beta<\beta'$. We show that in every \emph{short image} $Ru$, with $|u|\le P$, every state is adjacent in $F$ to at least $\min\{|R|,2|S|\}-o(n)$ states of $Ru$ (\Cref{prop:dense}). If this failed, the return maps would transport a state with many neighbours outside $F$ to every state of $R$, so that all closed neighbourhoods of $F$ inside $R$ would be small. On the other hand, $Sv$ is a large clique of $F$ inside $R$. The images of a maximum clique under products of return maps are again cliques, and Hajnal's inequality~\cite{Haj65} for intersections of maximum cliques shows that their intersections form the blocks of a partition of $R$ which every return map permutes, a contradiction.
+The central step concerns a set $S$ of about $sn$ states with $\tau(S)>\beta'n^2$, and the graph $F$ of pairs of states which cannot be merged by a word of length about $\beta n^2$, where $\beta<\beta'$. We show that for every word $u$ of length at most $P$, every state of $Ru$ is adjacent in $F$ to at least $\min\{|R|,2|S|\}-o(n)$ states of $Ru$ (\Cref{prop:dense}). If this failed, then, as the maps $f_u$ act transitively on $R$, every state of $R$ would have many neighbours in $R$ outside $F$, so that all closed neighbourhoods of $F$ inside $R$ would be small. On the other hand, $Sv$ is a large clique of $F$ inside $R$. The images of a maximum clique under products of the maps $f_u$ are again cliques, and Hajnal's inequality~\cite{Haj65} for intersections of maximum cliques shows that their intersections form the blocks of a partition of $R$ which every map $f_u$ permutes, a contradiction.
 
-For sets with $2|S|<|R|$, counting the edges of $F$ gives $\tau(S)\le(\frac12-s-\frac c2(2s-c)_++o(1))n^2$ (\Cref{sec:small}). For larger sets the short images are almost cliques of $F$. We enlarge them by repeatedly adding a state with many neighbours in $F$ inside the current set, show that boundedly many of the resulting sets suffice and that every letter maps each of them into another one, and conclude that every image $Rw$ lies in one of them. A rank count for the linear functionals $z_p\cdot v_q-z_q\cdot v_p$ associated with pairs of states $p,q$ shows that these sets together contain at most $\frac12(c+o(1))^2n^2$ edges of $E_t$, and hence $\tau(S)\le(\frac12c^2+o(1))n^2$ (\Cref{sec:large}). Summing these bounds over the defect gives $\limsup R_n/n^3<\frac18$ unless $\frac13\le c\le\frac12$. In this range we also bound the length of a word of defect $\lfloor n/2\rfloor$ by the argument of Shitov~\cite[Theorem~2]{Shi19}, and for $c=\frac12$ we use that images of about $n/4$ states are compressed faster than the bounds for slightly smaller images suggest (\Cref{sec:sum}).
+For sets with $2|S|<|R|$, counting the edges of $F$ gives $\tau(S)\le(\frac12-s-\frac c2(2s-c)_++o(1))n^2$ (\Cref{sec:small}). For larger sets, every set $Ru$ with $|u|\le P$ is a clique of $F$ up to $o(n^2)$ missing pairs. We enlarge these sets by repeatedly adding a state with many neighbours in $F$ inside the current set, show that boundedly many of the resulting sets suffice and that every letter maps each of them into another one, and conclude that every image $Rw$ lies in one of them. A dimension count for the linear functionals $z_p\cdot v_q-z_q\cdot v_p$ associated with pairs of states $p,q$ shows that these sets together contain at most $\frac12(c+o(1))^2n^2$ edges of $E_t$, and hence $\tau(S)\le(\frac12c^2+o(1))n^2$ (\Cref{sec:large}). Summing these bounds over the defect gives $\limsup R_n/n^3<\frac18$ unless $\frac13\le c\le\frac12$. In this range we also bound the length of a word of defect $\lfloor n/2\rfloor$ by the argument of Shitov~\cite[Theorem~2]{Shi19}, and for $c=\frac12$ we use that the bound $\frac18n^2$ for sets of about $n/4$ states gives the bound $\frac3{16}n^2$ for all sets whose size is slightly smaller than $n/4$ (\Cref{sec:sum}).
 
-The paper is organized as follows. \Cref{sec:prelim} contains the notation, basic facts on shortest merging words, a linear-algebraic lemma on short words, and the reduction to strongly connected automata. In \Cref{sec:outline} we fix the setting for sequences of automata, state \Cref{prop:smalldefect,prop:H}, and deduce \Cref{thm:main} from them. \Cref{prop:smalldefect} is proved in \Cref{sec:subq}. The proof of \Cref{prop:H} occupies \Cref{sec:return,sec:dense,sec:large,sec:small,sec:sum}: \Cref{sec:return} introduces return maps, \Cref{sec:dense} proves that slowly mergeable pairs are dense in short images, \Cref{sec:large,sec:small} bound the compression times of large and small sets, and \Cref{sec:sum} sums these bounds.
+The paper is organized as follows. \Cref{sec:prelim} contains the notation, basic facts on shortest merging words, a linear-algebraic lemma on short words, and the reduction to strongly connected automata. In \Cref{sec:outline} we fix the setting for sequences of automata, state \Cref{prop:smalldefect,prop:H}, and deduce \Cref{thm:main} from them. \Cref{prop:smalldefect} is proved in \Cref{sec:subq}. The proof of \Cref{prop:H} occupies \Cref{sec:return,sec:dense,sec:large,sec:small,sec:sum}: \Cref{sec:return} introduces the maps $f_u$, \Cref{sec:dense} proves a minimum degree bound for the graphs $F_\theta$ on the sets $Ru$, \Cref{sec:large,sec:small} bound $\tau(S)$ for large and small sets $S$, and \Cref{sec:sum} sums these bounds.
 
 \section{Preliminaries}\label{sec:prelim}
 
 An \emph{automaton} $\cA=(Q,\Sigma,\delta)$ consists of a finite set $Q$ of states, a finite alphabet $\Sigma$ and a transition function $\delta\colon Q\times\Sigma\to Q$; all automata are complete and deterministic. We write $qa=\delta(q,a)$ and extend this to a right action of the free monoid $\Sigma^*$ on $Q$, so that $q(uw)=(qu)w$; for $S\subseteq Q$ we put $Sw=\{qw:q\in S\}$. The automaton is \emph{synchronizing} if $|Qw|=1$ for some word $w$; such a word is a \emph{reset word}, and the length of a shortest reset word is the \emph{reset threshold} $\rt(\cA)$.
 
-\subsection{Compression times}
+\subsection{Notation}
 Let $\cA=(Q,\Sigma,\delta)$ be a synchronizing automaton with $n\ge2$ states. We write $|w|$ for the length of a word $w$ and $\Sigma^{\le\ell}$ for the set of words of length at most $\ell$. The \emph{defect} of a word $w$ is $\df(w)=n-|Qw|$, and for $\ell\ge0$ we put $D(\ell)=\max\{\df(w):w\in\Sigma^{\le\ell}\}$; the function $D$ is nondecreasing with values in $[0,n-1]$.
 
 For distinct states $p,q$ let $\mu(p,q)$ be the length of a shortest word $w$ with $pw=qw$; it is finite because $\cA$ is synchronizing. For a pair $\pi=\{p,q\}$ we also write $\mu(\pi)=\mu(p,q)$. Clearly
 \begin{equation}\label{eq:mushift}
 \mu(p,q)\le|u|+\mu(pu,qu)\qquad\text{for every word $u$ with $pu\ne qu$.}
 \end{equation}
-For $S\subseteq Q$ with $|S|\ge2$, the \emph{compression time} of $S$ is the length of a shortest word $w$ with $|Sw|<|S|$, that is,
+For $S\subseteq Q$ with $|S|\ge2$ let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, that is,
 \[
 \tau(S)=\min\{\mu(p,q):p,q\in S,\ p\ne q\}.
 \]
@@ -244,9 +245,9 @@ Let $0<\zeta<1$. We first show that $\tau(S)=o(n^2)$ uniformly for $S\subseteq Q
 Now build a reset word by repeatedly appending a shortest word that compresses the current image. While the image has at least $\zeta n$ states, each of the at most $n$ steps costs $o(n^2)$ letters; each of the at most $\zeta n$ remaining steps costs at most $\binom n2$ letters by \Cref{lem:merge}(a). Hence $\rt(\cA)\le o(n^3)+\frac12\zeta n^3$. As $\zeta$ was arbitrary, $\rt(\cA)=o(n^3)$.
 \end{proof}
 
-\section{Return maps}\label{sec:return}
+\section{The image of a word of linear defect}\label{sec:return}
 
-In this section and in \Cref{sec:dense,sec:large,sec:small,sec:sum} we assume that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with~\eqref{eq:H}, and we prove \Cref{prop:H}. In this section we fix a word $v$ of subquadratic length and linear defect, and we study the maps of its image $R=Qv$ into itself which are realized by words $uv$ with $u$ short. Let $P=\lceil n^{5/4}\rceil$.
+In this section and in \Cref{sec:dense,sec:large,sec:small,sec:sum} we assume that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with~\eqref{eq:H}, and we prove \Cref{prop:H}. In this section we fix a word $v$ of subquadratic length and linear defect, and we study the maps of its image $R=Qv$ into itself which are induced by words $uv$ with $u$ short. Let $P=\lceil n^{5/4}\rceil$.
 
 \subsection{A word of subquadratic length and linear defect}
 
@@ -268,21 +269,21 @@ R=Qv,\qquad m=|R|=n-C,\qquad B=L+P=o(n^2).
 \]
 By~\eqref{eq:H}, $C\ge D(t_n)\ge\kappa n$. Passing to a subsequence, we assume that $C/n\to c$ for some $c\in[\kappa,1]$, which is fixed from now on.
 
-\subsection{Basic properties of return maps}
+\subsection{Maps of $R$ into itself}
 
-For $u\in\Sigma^{\le P}$ the \emph{return map} $f_u\colon R\to R$ is defined by $pf_u=puv$; it maps $R$ into $Qv=R$. Let $\fF=\{f_u:u\in\Sigma^{\le P}\}$. Maps act on the right and are composed from left to right, so $p(gg')=(pg)g'$. For $j\ge0$ let $\fF_j$ be the set of products of at most $j$ elements of $\fF$, with $\fF_0=\{\id_R\}$. A map $g\colon R\to Q$ is \emph{realized} by a word $w$ if $pg=pw$ for all $p\in R$, and its \emph{loss} is $\partial(g)=|R|-|Rg|$. A \emph{short image} is a set $Ru$ with $u\in\Sigma^{\le P}$.
+For $u\in\Sigma^{\le P}$ we define $f_u\colon R\to R$ by $pf_u=puv$; it maps $R$ into $Qv=R$. Let $\fF=\{f_u:u\in\Sigma^{\le P}\}$. Maps act on the right and are composed from left to right, so $p(gg')=(pg)g'$. For $j\ge0$ let $\fF_j$ be the set of products of at most $j$ elements of $\fF$, with $\fF_0=\{\id_R\}$. A map $g\colon R\to Q$ is \emph{induced} by a word $w$ if $pg=pw$ for all $p\in R$, and we put $\partial(g)=|R|-|Rg|$. Let $\cY=\{Ru:u\in\Sigma^{\le P}\}$.
 
 \begin{lemma}\label{lem:return}
 \begin{enumerate}[label=(\alph*)]
-\item Every $g\in\fF_j$ is realized by a word of length at most $jB$.
+\item Every $g\in\fF_j$ is induced by a word of length at most $jB$.
 \item For every map $g\colon R\to Q$ and every $T\subseteq R$ we have $|T|-|Tg|\le\partial(g)$, and at most $\partial(g)$ elements of $Rg$ have two or more preimages under $g$ in $R$.
 \item $\partial(f)\le e$ for $f\in\fF$, and $\partial(g)\le je$ for $g\in\fF_j$. Moreover, $m-e\le|Ru|\le m$ for every $u\in\Sigma^{\le P}$.
-\item For all $p,q\in R$ there is $f\in\fF$ with $pf=q$, and every state lies in a short image.
+\item For all $p,q\in R$ there is $f\in\fF$ with $pf=q$, and every state lies in a member of $\cY$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) The map $f_u$ is realized by $uv$, and $|uv|\le P+L=B$.
+(a) The map $f_u$ is induced by $uv$, and $|uv|\le P+L=B$.
 
 (b) We have $\partial(g)=\sum_{y\in Rg}\bigl(|\{p\in R:pg=y\}|-1\bigr)$. Each term is nonnegative, so the number of $y$ with two or more preimages is at most $\partial(g)$, and $|T|-|Tg|=\sum_{y\in Tg}\bigl(|\{p\in T:pg=y\}|-1\bigr)\le\partial(g)$.
 
@@ -301,9 +302,9 @@ There is no partition of $R$ into at least two blocks that is permuted by every 
 Suppose that $\cP$ is such a partition. Choose one element from each block and let $A$ be the set of chosen elements, so that $|A|=|\cP|\ge2$. Fix a block $P'$ and let $W=\{x\in Q:xv\in P'\}$. For $u\in\Sigma^{\le h}$ and $p\in A$ we have $pu\in W$ if and only if $pf_u\in P'$. Since $f_u$ maps every block into a block and the induced map on blocks is a bijection, exactly one block is mapped into $P'$, so exactly one $p\in A$ satisfies $pf_u\in P'$. Thus $|\{p\in A:pu\in W\}|=1$ for all $u\in\Sigma^{\le h}$, contradicting \Cref{lem:short}.
 \end{proof}
 
-\section{Slowly mergeable pairs are dense in short images}\label{sec:dense}
+\section{A minimum degree bound for the sets $Ru$}\label{sec:dense}
 
-In this section we prove the following proposition, which is the main step in the proof of \Cref{prop:H}. It shows that a set of states with large compression time forces every short image to be dense in the graph of pairs of states which cannot be merged quickly.
+In this section we prove the following proposition, which is the main step in the proof of \Cref{prop:H}. It bounds from below the minimum degree of the graphs $F_\theta[Ru]$ with $u\in\Sigma^{\le P}$ when some set $S$ of linear size has large $\tau(S)$.
 
 \begin{proposition}\label{prop:dense}
 Let $0<s\le1$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Let $\beta'>\beta>0$ be constants such that $\tau(S)>\beta'n^2$ for all $n\in\cN$, and put $t=\lfloor\beta n^2\rfloor$. Then
@@ -333,7 +334,7 @@ The proof of \Cref{prop:dense} occupies the rest of this section, and we keep th
 
 \subsection{Closed neighbourhoods and a large clique}
 
-We first show that the closed neighbourhoods of the graphs $F_\theta[R]$ are small for all $\theta$ beyond a certain time. Since $|Y_0|\ge m-e$, the state $x_0$ has more than $d_0:=m-\min\{m,2k\}+\eta n-e-1$ neighbours in $E_{t+P}[Y_0]$. Choose $p_0\in R$ with $p_0u_0=x_0$. By \Cref{lem:pullback} with $X=R$ and $w=u_0$, the state $p_0$ has more than $d_0$ neighbours in $E_{t+2P}[R]$. Now let $p\in R$. By \Cref{lem:return}(d) there is $f\in\fF$ with $pf=p_0$, realized by a word $w_f$ with $|w_f|\le B$. Since $|R\setminus Rf|\le e$, at least $d_0-e$ neighbours of $p_0$ in $E_{t+2P}[R]$ lie in $Rf=Rw_f$, and \Cref{lem:pullback} with $X=R$ and $w=w_f$ shows that $p$ has at least $d_0-e$ neighbours in $E_{t+2P+B}[R]$. Let $\gamma=\eta/2$. As $F_\theta\subseteq F_{t+2P+B}$ for $\theta\ge t+2P+B$ and $e=o(n)$, we obtain for all large $n$
+We first show that the closed neighbourhoods of the graphs $F_\theta[R]$ are small for all $\theta$ beyond a certain time. Since $|Y_0|\ge m-e$, the state $x_0$ has more than $d_0:=m-\min\{m,2k\}+\eta n-e-1$ neighbours in $E_{t+P}[Y_0]$. Choose $p_0\in R$ with $p_0u_0=x_0$. By \Cref{lem:pullback} with $X=R$ and $w=u_0$, the state $p_0$ has more than $d_0$ neighbours in $E_{t+2P}[R]$. Now let $p\in R$. By \Cref{lem:return}(d) there is $f\in\fF$ with $pf=p_0$, induced by a word $w_f$ with $|w_f|\le B$. Since $|R\setminus Rf|\le e$, at least $d_0-e$ neighbours of $p_0$ in $E_{t+2P}[R]$ lie in $Rf=Rw_f$, and \Cref{lem:pullback} with $X=R$ and $w=w_f$ shows that $p$ has at least $d_0-e$ neighbours in $E_{t+2P+B}[R]$. Let $\gamma=\eta/2$. As $F_\theta\subseteq F_{t+2P+B}$ for $\theta\ge t+2P+B$ and $e=o(n)$, we obtain for all large $n$
 \begin{equation}\label{eq:nbhd}
 |N_{F_\theta[R]}[p]|\le m-(d_0-e)=\min\{m,2k\}-\eta n+2e+1\le\min\{m-\gamma n,\ 2k-\gamma n\}
 \end{equation}
@@ -344,7 +345,7 @@ Next, the image of $S$ under $v$ is a large clique of these graphs. Let $\theta_
 Sv\text{ is a clique of size $k$ in $F_\theta[R]$ for every }0\le\theta\le\theta_2.
 \end{equation}
 
-\subsection{Translates of a maximum clique}
+\subsection{Images of a maximum clique}
 
 We now choose a range of times in which the clique number of $F_\theta[R]$ is almost constant. Let $J=\lfloor\frac12\log_2(n^2/B)\rfloor$. Since $L,P,B=o(n^2)$, we have $J\to\infty$, $\theta_2-\theta_1\ge\frac12(\beta'-\beta)n^2$ for large $n$, and the interval $[\theta_1,\theta_2]$ contains $N$ pairwise disjoint intervals $[\theta_1+iJB,\theta_1+(i+1)JB]$, $0\le i<N$, for some $N\ge(\beta'-\beta)n^2/(4JB)$. The function $\theta\mapsto\omega(F_\theta[R])$ is nonincreasing with values in $[0,n]$, so for one of these intervals, say $[\theta_0,\theta_0+JB]$,
 \[
@@ -352,7 +353,7 @@ We now choose a range of times in which the clique number of $F_\theta[R]$ is al
 \]
 As $2^J\le n/\sqrt B$, we get $2^J\delta\le4J\sqrt B/(\beta'-\beta)$, and $J\sqrt B/n\le\log_2(n^2/B)/(2\sqrt{n^2/B})\to0$. Hence $2^J\delta=o(n)$. Let $G=F_{\theta_0}[R]$, and let $H$ be a clique of maximum size $\ell$ in $F_{\theta_0+JB}[R]$. Then $\omega(G)=\ell+\delta$, and $\ell\ge k$ by~\eqref{eq:Sclique} because $\theta_0+JB\le\theta_2$.
 
-We claim that $Hg$ is a clique of size $\ell$ in $G$ for every $g\in\fF_J$. By \Cref{lem:return}(a), $g$ is realized by a word of length at most $JB$. Let $x,y\in H$ be distinct. If $xg=yg$, then $\mu(x,y)\le JB$; if $xg\ne yg$ and $xg,yg$ are adjacent in $E_{\theta_0}$, then $\mu(x,y)\le JB+\theta_0$ by~\eqref{eq:mushift}. Both contradict the fact that $x$ and $y$ are not adjacent in $E_{\theta_0+JB}$.
+We claim that $Hg$ is a clique of size $\ell$ in $G$ for every $g\in\fF_J$. By \Cref{lem:return}(a), $g$ is induced by a word of length at most $JB$. Let $x,y\in H$ be distinct. If $xg=yg$, then $\mu(x,y)\le JB$; if $xg\ne yg$ and $xg,yg$ are adjacent in $E_{\theta_0}$, then $\mu(x,y)\le JB+\theta_0$ by~\eqref{eq:mushift}. Both contradict the fact that $x$ and $y$ are not adjacent in $E_{\theta_0+JB}$.
 
 For $0\le j\le J$ let $\cK_j=\{Hg:g\in\fF_j\}$, a family of cliques of size $\ell$ in $G$. Let $b_j$ be the smallest size of a nonempty set of the form $K_1\cap\cdots\cap K_r$ with $1\le r\le2^j$ and $K_1,\dots,K_r\in\cK_j$; such sets exist, for instance $H$. Clearly $b_0=\ell$ and $b_0\ge b_1\ge\cdots\ge b_J$. Let $K=K_1\cap\cdots\cap K_r$ be nonempty, with $r\le2^J$ and $K_i\in\cK_J$, and pick $y\in K$. Every element of $K_1\cup\cdots\cup K_r$ lies in a clique containing $y$, so $K_1\cup\cdots\cup K_r\subseteq N_G[y]$, which has at most $2k-\gamma n$ elements by~\eqref{eq:nbhd}, as $\theta_0\ge\theta_1$. By \Cref{lem:hajnal},
 \[
@@ -388,7 +389,7 @@ Therefore $\cP$ has at least two blocks. Let $f\in\fF$. For $g\in\fF$ we have $U
 
 \section{Compressing large sets}\label{sec:large}
 
-In this section we bound the compression time of sets of states whose size is at least about half the size of $R$.
+In this section we bound $\tau(S)$ for sets $S$ of states whose size is at least about half the size of $R$.
 
 \begin{proposition}\label{prop:large}
 Let $0<s\le1$ with $2s\ge1-c$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Then
@@ -435,21 +436,21 @@ Let $0\le i\le P$ and $X\subseteq Q$.
 
 (b) Every $(i+1)$-closed set is $i$-closed, because $\Sigma^{\le i}\subseteq\Sigma^{\le i+1}$ and $N_{G_i}(y)\subseteq N_{G_{i+1}}(y)$. So $\Cl_{i+1}(X)$ is an $i$-closed set containing $X$.
 
-(c) Start with $U=X$, and as long as some state $y\notin U$ satisfies~\eqref{eq:rule} for some $w\in\Sigma^{\le i}$, add $y$ to $U$. By induction every added state lies in every $i$-closed set containing $X$, and the final set is $i$-closed, so it equals $\Cl_i(X)$. When $y$ is added with the word $w$, the at least $b$ states $p\in R$ counted in~\eqref{eq:rule} are mapped by $w$ into $U\cap N_{G_i}(y)$. The map $p\mapsto pw$ from $R$ to $Q$ has loss $|R|-|Rw|\le e$ by \Cref{lem:return}(c), so by \Cref{lem:return}(b) their images comprise at least $b-e=d$ states.
+(c) Start with $U=X$, and as long as some state $y\notin U$ satisfies~\eqref{eq:rule} for some $w\in\Sigma^{\le i}$, add $y$ to $U$. By induction every added state lies in every $i$-closed set containing $X$, and the final set is $i$-closed, so it equals $\Cl_i(X)$. When $y$ is added with the word $w$, the at least $b$ states $p\in R$ counted in~\eqref{eq:rule} are mapped by $w$ into $U\cap N_{G_i}(y)$. The map $p\mapsto pw$ from $R$ to $Q$ satisfies $|R|-|Rw|\le e$ by \Cref{lem:return}(c), so by \Cref{lem:return}(b) their images comprise at least $b-e=d$ states.
 \end{proof}
 
 \subsection{A bounded number of classes}
 
 \begin{lemma}\label{lem:classes}
-There is an integer $N_\varepsilon$, depending only on $\varepsilon$, such that for every $n$ the short images can be divided into at most $N_\varepsilon$ classes with the following property. If $X$ and $Y$ lie in the same class, then $\|A\chi_X-A\chi_Y\|_1\le\frac1{16}\varepsilon^2n^2$, where $A$ is the adjacency matrix of $G_0$ and $\chi_X\in\mathbb R^Q$ is the indicator column vector of $X$.
+There is an integer $N_\varepsilon$, depending only on $\varepsilon$, such that for every $n$ the members of $\cY$ can be divided into at most $N_\varepsilon$ classes with the following property. If $X$ and $Y$ lie in the same class, then $\|A\chi_X-A\chi_Y\|_1\le\frac1{16}\varepsilon^2n^2$, where $A$ is the adjacency matrix of $G_0$ and $\chi_X\in\mathbb R^Q$ is the indicator column vector of $X$.
 \end{lemma}
 
 \begin{proof}
-Let $\xi=\varepsilon^2/64$. Write $A=\sum_i\lambda_ix_ix_i^{\mathsf T}$ with an orthonormal basis $(x_i)$ of eigenvectors. Let $A_1$ be the sum of the terms with $|\lambda_i|>\xi n$ and $A_2=A-A_1$. Since $\sum_i\lambda_i^2=\|A\|_F^2\le n^2$, the matrix $A_1$ has rank $r_1\le\xi^{-2}$, and $\|A_2\|\le\xi n$ in the operator norm. For $X\subseteq Q$ we have $\|\chi_X\|_2\le\sqrt n$, so $\|A_2\chi_X\|_2\le\xi n^{3/2}$, and $A_1\chi_X$ lies in the $r_1$-dimensional range of $A_1$ and has norm at most $\|A\|\sqrt n\le n^{3/2}$. The ball of radius $n^{3/2}$ in an $r_1$-dimensional Euclidean space is covered by at most $(3/\xi)^{r_1}\le(3/\xi)^{\xi^{-2}}=:N_\varepsilon$ balls of radius $\xi n^{3/2}$. Assign each short image $X$ to one of these balls containing $A_1\chi_X$. If $X$ and $Y$ are assigned to the same ball, then $\|A\chi_X-A\chi_Y\|_2\le2\xi n^{3/2}+2\xi n^{3/2}$, and therefore $\|A\chi_X-A\chi_Y\|_1\le\sqrt n\cdot4\xi n^{3/2}=\frac1{16}\varepsilon^2n^2$.
+Let $\xi=\varepsilon^2/64$. Write $A=\sum_i\lambda_ix_ix_i^{\mathsf T}$ with an orthonormal basis $(x_i)$ of eigenvectors. Let $A_1$ be the sum of the terms with $|\lambda_i|>\xi n$ and $A_2=A-A_1$. Since $\sum_i\lambda_i^2=\|A\|_F^2\le n^2$, the matrix $A_1$ has rank $r_1\le\xi^{-2}$, and $\|A_2\|\le\xi n$ in the operator norm. For $X\subseteq Q$ we have $\|\chi_X\|_2\le\sqrt n$, so $\|A_2\chi_X\|_2\le\xi n^{3/2}$, and $A_1\chi_X$ lies in the $r_1$-dimensional range of $A_1$ and has norm at most $\|A\|\sqrt n\le n^{3/2}$. The ball of radius $n^{3/2}$ in an $r_1$-dimensional Euclidean space is covered by at most $(3/\xi)^{r_1}\le(3/\xi)^{\xi^{-2}}=:N_\varepsilon$ balls of radius $\xi n^{3/2}$. Assign each $X\in\cY$ to one of these balls containing $A_1\chi_X$. If $X$ and $Y$ are assigned to the same ball, then $\|A\chi_X-A\chi_Y\|_2\le2\xi n^{3/2}+2\xi n^{3/2}$, and therefore $\|A\chi_X-A\chi_Y\|_1\le\sqrt n\cdot4\xi n^{3/2}=\frac1{16}\varepsilon^2n^2$.
 \end{proof}
 
 \begin{lemma}\label{lem:sameclass}
-For all large $n$ the following holds. If $X=Ru$ and $Y=Ru'$ are short images in the same class and $|u|,|u'|\le i\le P$, then $\Cl_i(X)=\Cl_i(Y)$.
+For all large $n$ the following holds. If $X=Ru$ and $Y=Ru'$ lie in the same class and $|u|,|u'|\le i\le P$, then $\Cl_i(X)=\Cl_i(Y)$.
 \end{lemma}
 
 \begin{proof}
@@ -465,17 +466,17 @@ For all large $n$ there is a family $\cU$ of at most $N_\varepsilon$ subsets of 
 \begin{enumerate}[label=(\alph*)]
 \item $R$ is contained in a member of $\cU$;
 \item for every $U\in\cU$ and $a\in\Sigma$, the set $Ua$ is contained in a member of $\cU$;
-\item every $U\in\cU$ is of the form $U=\Cl_i(X_U)$ for a short image $X_U$ and an index $0\le i\le P$.
+\item every $U\in\cU$ is of the form $U=\Cl_i(X_U)$ for some $X_U\in\cY$ and an index $0\le i\le P$.
 \end{enumerate}
 Consequently, for every word $w$ the set $Rw$ is contained in a member of $\cU$.
 \end{lemma}
 
 \begin{proof}
-Number the classes of \Cref{lem:classes} by $j=1,\dots,N'$ with $N'\le N_\varepsilon$. For each $j$ choose a short image $X_j=Ru_j$ in class $j$ with $i_j=|u_j|$ as small as possible. For $0\le i\le P$ put $U_{i,j}=\Cl_i(X_j)$ if $i\ge i_j$, and $U_{i,j}=\emptyset$ otherwise. By \Cref{lem:closure}(b), $U_{i,j}\subseteq U_{i+1,j}$, so for each $j$ the sequence $(U_{i,j})_{0\le i\le P}$ changes at most $n+1$ times. Since $N_\varepsilon(n+1)<P$ for large $n$, there is $i<P$ with $U_{i,j}=U_{i+1,j}$ for all $j$. Let $\cU=\{U_{i,j}:i_j\le i\}$. Property (c) holds with $X_U=X_j$.
+Number the classes of \Cref{lem:classes} by $j=1,\dots,N'$ with $N'\le N_\varepsilon$. For each $j$ choose $X_j=Ru_j\in\cY$ in class $j$ with $i_j=|u_j|$ as small as possible. For $0\le i\le P$ put $U_{i,j}=\Cl_i(X_j)$ if $i\ge i_j$, and $U_{i,j}=\emptyset$ otherwise. By \Cref{lem:closure}(b), $U_{i,j}\subseteq U_{i+1,j}$, so for each $j$ the sequence $(U_{i,j})_{0\le i\le P}$ changes at most $n+1$ times. Since $N_\varepsilon(n+1)<P$ for large $n$, there is $i<P$ with $U_{i,j}=U_{i+1,j}$ for all $j$. Let $\cU=\{U_{i,j}:i_j\le i\}$. Property (c) holds with $X_U=X_j$.
 
-(a) The short image $R=R\cdot(\text{empty word})$ lies in some class $j_0$, and $i_{j_0}=0$. By \Cref{lem:sameclass}, $R\subseteq\Cl_i(R)=\Cl_i(X_{j_0})=U_{i,j_0}$.
+(a) The set $R=R\cdot(\text{empty word})\in\cY$ lies in some class $j_0$, and $i_{j_0}=0$. By \Cref{lem:sameclass}, $R\subseteq\Cl_i(R)=\Cl_i(X_{j_0})=U_{i,j_0}$.
 
-(b) Let $U=U_{i,j}$ with $i_j\le i$, and let $a\in\Sigma$. The set $X_ja=R(u_ja)$ is a short image with $|u_ja|\le i+1\le P$; let $j'$ be its class, so that $i_{j'}\le i+1$. By \Cref{lem:closure}(a) and \Cref{lem:sameclass},
+(b) Let $U=U_{i,j}$ with $i_j\le i$, and let $a\in\Sigma$. The set $X_ja=R(u_ja)$ belongs to $\cY$, as $|u_ja|\le i+1\le P$; let $j'$ be its class, so that $i_{j'}\le i+1$. By \Cref{lem:closure}(a) and \Cref{lem:sameclass},
 \[
 Ua\subseteq\Cl_{i+1}(X_ja)=\Cl_{i+1}(X_{j'})=U_{i+1,j'}.
 \]
@@ -484,7 +485,7 @@ This set is nonempty and equals $U_{i,j'}$, so $i_{j'}\le i$ and $U_{i,j'}\in\cU
 The last statement follows from (a) and (b) by induction on $|w|$.
 \end{proof}
 
-\subsection{A rank count}
+\subsection{A dimension count}
 
 \begin{lemma}\label{lem:rank}
 Let $1\le d'\le n$, and let $z_p\in\mathbb R^{d'}$ ($p\in Q$) be vectors any $d'$ of which are linearly independent. For every pair $\pi=\{p,q\}$ of distinct states fix an order $(p,q)$ and define a linear functional $\ell_\pi$ on $V=(\mathbb R^{d'})^Q$ by $\ell_\pi(v)=z_p\cdot v_q-z_q\cdot v_p$.
@@ -505,7 +506,7 @@ Let $1\le d'\le n$, and let $z_p\in\mathbb R^{d'}$ ($p\in Q$) be vectors any $d'
 
 \subsection{Completion of the proof}
 
-Let $\cU$ be the family of \Cref{lem:family}, with the short images $X_U$ of (c). Let $F^*$ be the graph obtained from $F_t$ by adding all pairs of distinct states inside the sets $X_U$, $U\in\cU$. By~\eqref{eq:sparse}, each $X_U$ contains $o(n^2)$ edges of $E_{t+P}\supseteq E_t$, that is, $o(n^2)$ pairs that are not edges of $F_t$. As $|\cU|\le N_\varepsilon$, the graph $F^*$ has $o(n^2)$ edges that are not edges of $F_t$.
+Let $\cU$ be the family of \Cref{lem:family}, with the sets $X_U$ of (c). Let $F^*$ be the graph obtained from $F_t$ by adding all pairs of distinct states inside the sets $X_U$, $U\in\cU$. By~\eqref{eq:sparse}, each $X_U$ contains $o(n^2)$ edges of $E_{t+P}\supseteq E_t$, that is, $o(n^2)$ pairs that are not edges of $F_t$. As $|\cU|\le N_\varepsilon$, the graph $F^*$ has $o(n^2)$ edges that are not edges of $F_t$.
 
 Choose vectors $z_p\in\mathbb R^d$ as in \Cref{lem:rank} with $d'=d$; for instance $z_p=(1,\alpha_p,\dots,\alpha_p^{d-1})$ with distinct reals $\alpha_p$. We claim that for every $U\in\cU$ and every pair $\pi\subseteq U$, the functional $\ell_\pi$ is a linear combination of the functionals $\ell_\varrho$ with $\varrho\in F^*$. By linear duality it suffices to show that every $v\in V$ with $\ell_\varrho(v)=0$ for all $\varrho\in F^*$ satisfies $\ell_\pi(v)=0$. Let $U=\Cl_i(X_U)$. The set $X_U$ is a clique of $F^*$ with $|X_U|\ge m-e\ge d$, so by \Cref{lem:rank}(a) there is a symmetric matrix $M$ with $v_p=Mz_p$ for all $p\in X_U$. By \Cref{lem:closure}(c), $U$ arises from $X_U$ by adding states one at a time, each with at least $d$ neighbours among the previous states in $G_i\subseteq F_t\subseteq F^*$. By \Cref{lem:rank}(b) and induction, $v_p=Mz_p$ for all $p\in U$, and then $\ell_\pi(v)=0$ by \Cref{lem:rank}(a).
 
@@ -518,7 +519,7 @@ Finally, $|Sv|=k$, and $\tau(Sv)\ge\tau(S)-|v|>\beta'n^2-L>t$ for large $n$, bec
 
 \section{Compressing small sets}\label{sec:small}
 
-For sets of states whose size is less than about half the size of $R$, \Cref{prop:dense} gives a bound on the compression time by counting edges.
+For sets of states whose size is less than about half the size of $R$, \Cref{prop:dense} gives a bound on $\tau(S)$ by counting edges.
 
 \begin{proposition}\label{prop:small}
 Let $0<s<\frac12(1-c)$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Then
@@ -528,7 +529,7 @@ Let $0<s<\frac12(1-c)$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $
 \end{proposition}
 
 \begin{proof}
-By \Cref{lem:merge}(a) the $\limsup$ is finite. Suppose that it exceeds the right-hand side. Choose constants $\beta<\beta'$ larger than the right-hand side and, after passing to a subsequence, $\tau(S)>\beta'n^2$ for all $n$. Let $t=\lfloor\beta n^2\rfloor$. Since $2s<1-c$, we have $2k<m$ for large $n$. By \Cref{prop:dense} and \Cref{lem:return}(d), every state $y$ lies in a short image $Y$ and has at least $2k-o(n)$ neighbours in $F_{t+P}[Y]\subseteq F_t$. In particular, as $R$ is a short image, every $p\in R$ has at least $2k-o(n)$ neighbours in $F_t[R]$, and every $q\in Q\setminus R$ has at least $2k-o(n)-(C-1)$ neighbours in $F_t$ inside $R$. Counting degrees,
+By \Cref{lem:merge}(a) the $\limsup$ is finite. Suppose that it exceeds the right-hand side. Choose constants $\beta<\beta'$ larger than the right-hand side and, after passing to a subsequence, $\tau(S)>\beta'n^2$ for all $n$. Let $t=\lfloor\beta n^2\rfloor$. Since $2s<1-c$, we have $2k<m$ for large $n$. By \Cref{prop:dense} and \Cref{lem:return}(d), every state $y$ lies in some $Y\in\cY$ and has at least $2k-o(n)$ neighbours in $F_{t+P}[Y]\subseteq F_t$. In particular, as $R\in\cY$, every $p\in R$ has at least $2k-o(n)$ neighbours in $F_t[R]$, and every $q\in Q\setminus R$ has at least $2k-o(n)-(C-1)$ neighbours in $F_t$ inside $R$. Counting degrees,
 \begin{align*}
 2\|F_t\|&=\sum_{p\in R}\deg_{F_t[R]}(p)+\sum_{q\in Q\setminus R}\deg_{F_t}(q)+\bigl|\{\{p,q\}\in F_t:p\in R,\ q\notin R\}\bigr|\\
 &\ge m(2k-o(n))+C(2k-o(n))+C\bigl((2k-C)_+-o(n)\bigr)=2nk+C(2k-C)_+-o(n^2).
@@ -646,7 +647,7 @@ Recall that $c\in[\kappa,1]$. If $c=1$, then $\rt(\cA)\le\lambda_C+(n-1-C)\binom
 \end{proof}
 
 \subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
