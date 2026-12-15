@@ -1,4 +1,4 @@
-import SpherePack.ConcAux
+import SpherePack.DeformAux
 
 /-!
 # Compressions of operators to a subspace

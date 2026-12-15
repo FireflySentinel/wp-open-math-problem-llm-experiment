@@ -4,7 +4,7 @@ import SpherePack.SPRegGeom
 import SpherePack.SPRegAna
 
 /-!
-# Sections of the regular representation (§1.1–1.3 of the proof, Lemmas 1, 2)
+# Sections of the regular representation (§5, Lemma 5.1)
 
 `A = (ZMod p)^v`, `B = p^v`, lattice `ℤ^A` in `ℝ^A` (coordinate inner product). Characters are indexed by
 `l ∈ A` (`x ↦ e^{2πi ⟨l,x⟩/p}`); `S` is a union of non-zero parts of lines through `0`, possibly with `0`;
@@ -149,7 +149,7 @@ lemma Dgap_of (S : Finset (Ag p v)) (G δ : ℝ) (hG : 0 < G) (hHR : HR p v S = 
 
 end Infra
 
-/-- (2) -/
+/-- `H(S) = H(S^c)` (Lemma 5.1) -/
 theorem HR_compl (S : Finset (Ag p v)) (hS : IsLineUnion p v S) : HR p v Sᶜ = HR p v S := by
   have hS' : SPRegF.IsLU S := hS
   have hrat := SPRegF.isRat_V S (VS p v S) (VS_iff S) hS'
@@ -177,7 +177,7 @@ theorem Dgap_nonneg (S : Finset (Ag p v)) (hS : IsLineUnion p v S) : 0 ≤ Dgap 
     rw [neg_zero, Real.exp_zero, mul_one]
     exact h1.trans h2
 
-/-- Lemma 1 -/
+/-- Lemma 5.1 (`0 ∉ S`) -/
 theorem lemma1_a (S : Finset (Ag p v)) (hS : IsLineUnion p v S) (hne : S.Nonempty)
     (h0 : (0 : Ag p v) ∉ S) (hp : p ≠ 2) : 1 / 4 ≤ Dgap p v S := by
   open scoped RealInnerProductSpace in
@@ -214,13 +214,20 @@ theorem lemma1_a (S : Finset (Ag p v)) (hS : IsLineUnion p v S) (hne : S.Nonempt
     exact w.2
   have key := SPRegGeom.lemma1a_core hθ hθpos hγ
     (SPRegGeom.span_of_frame (frame_uproj S)) hneg hno
-  refine Dgap_of S G (1 / 4) hG hHR hb (le_of_le_of_eq key ?_)
-  rw [finrank_VS S hS]
-  ring_nf
+  have h43 : Real.exp (-Real.log (4 / 3)) = 3 / 4 := by
+    rw [Real.exp_neg, Real.exp_log (by norm_num)]
+    norm_num
+  have hD := Dgap_of S G (Real.log (4 / 3)) hG hHR hb (le_of_le_of_eq key (by
+    rw [finrank_VS S hS, h43]
+    ring))
+  -- `D ≥ log(4/3) > 1/4`
+  have hlog := Real.one_sub_inv_le_log_of_pos (show (0 : ℝ) < 4 / 3 by norm_num)
+  have h14 : (1 : ℝ) - (4 / 3)⁻¹ = 1 / 4 := by norm_num
+  linarith
 
 theorem lemma1_b (S : Finset (Ag p v)) (hS : IsLineUnion p v S)
     (h1 : 2 * (p : ℝ) ^ v / p ≤ S.card) (h2 : (S.card : ℝ) ≤ (p : ℝ) ^ v / 2) :
-    (S.card : ℝ) / 192 ≤ Dgap p v S := by
+    (S.card : ℝ) / 40 ≤ Dgap p v S := by
   obtain ⟨G, hG, hHR, hγ⟩ := bundle S hS
   have hθ := norm_uproj S hS
   have hB := SPRegF.B_pos (p := p) (v := v)
@@ -265,118 +272,15 @@ theorem lemma1_b (S : Finset (Ag p v)) (hS : IsLineUnion p v S)
     exact_mod_cast this
   have hr : 1 ≤ finrank ℝ (VS p v S) := by rw [finrank_VS S hS]; exact hb
   have key := SPRegGeom.lemma1b_core hθ hθpos hγ (frame_uproj S) hcorr hn hr
-  refine Dgap_of S G (S.card / 192) hG hHR hb (le_of_le_of_eq key ?_)
+  refine Dgap_of S G (S.card / 40) hG hHR hb (le_of_le_of_eq key ?_)
   rw [finrank_VS S hS]
   ring_nf
 
-/-- `H_{v,λ}(S) = H_R(S) + λ L_p (e - t)`, `e = [0 ∈ S]`, `t = (|S| - e)/(p^v - 1)` (§1.3) -/
+/-- `H_{v,λ}(S) = H_R(S) + λ L_p (e - t)`, `e = [0 ∈ S]`, `t = (|S| - e)/(p^v - 1)` (§5, before Lemma 5.2) -/
 def Hlam (lam : ℝ) (S : Finset (Ag p v)) : ℝ :=
   let e : ℝ := if (0 : Ag p v) ∈ S then 1 else 0
   let t : ℝ := (S.card - e) / ((p : ℝ) ^ v - 1)
   HR p v S + lam * Real.log p * (e - t)
-
-/-- Lemma 2 -/
-theorem lemma2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p → ∀ k : ℕ, 16 ≤ k →
-    (k : ℝ) ≤ (p : ℝ) ^ ((1 : ℝ) / 10) →
-    (∀ S : Finset (Ag p k), IsLineUnion p k S →
-      let e : ℝ := if (0 : Ag p k) ∈ S then 1 else 0
-      let A : ℝ := (p : ℝ) ^ k - 1
-      let t : ℝ := (S.card - e) / A
-      A * (t * Real.log (1 / t)) +
-          Real.log p * ((k + 1 / 4) * e * (1 - t) + 1 / 4 * (1 - e) * t + 1 / 8 * t * (1 - t)) ≤
-        Hlam p k (k - 1 / 2) S) ∧
-    (∀ w : ℕ, 2 ≤ w → w ≤ k → ∀ S : Finset (Ag p w), IsLineUnion p w S →
-      let e : ℝ := if (0 : Ag p w) ∈ S then 1 else 0
-      let t : ℝ := (S.card - e) / ((p : ℝ) ^ w - 1)
-      Real.log p * ((2 * w - 1 / 4) * e * (1 - t) + 1 / 4 * (1 - e) * t) ≤ Hlam p w (w - 1 / 4) S) := by
-  obtain ⟨p₀, hp₀⟩ := SPRegAna.exists_p0
-  refine ⟨p₀, fun p _ hp k hk hkp => ?_⟩
-  obtain ⟨hp3, hL14, hrpow⟩ := hp₀ p hp
-  have hp2 : p ≠ 2 := by
-    intro h
-    rw [h] at hp3
-    norm_num at hp3
-  -- the facts on sections used by both parts
-  have facts : ∀ (w : ℕ) (S : Finset (Ag p w)), IsLineUnion p w S →
-      let e : ℝ := if (0 : Ag p w) ∈ S then 1 else 0
-      ((S.card : ℝ) + (Sᶜ).card = (p : ℝ) ^ w) ∧ (e = 0 ∨ e = 1) ∧ (e = 1 → 1 ≤ S.card) ∧
-      (e = 0 → 1 ≤ (Sᶜ).card) ∧
-      ((S.card : ℝ) * Real.log ((p : ℝ) ^ w / S.card) ≤ HR p w S) ∧
-      (((Sᶜ).card : ℝ) * Real.log ((p : ℝ) ^ w / (Sᶜ).card) ≤ HR p w S) ∧
-      (1 ≤ S.card → e = 0 → (S.card : ℝ) * Real.log ((p : ℝ) ^ w / S.card) + 1 / 4 ≤ HR p w S) ∧
-      (2 * (p : ℝ) ^ w / p ≤ S.card → (S.card : ℝ) ≤ (p : ℝ) ^ w / 2 →
-        (S.card : ℝ) * Real.log ((p : ℝ) ^ w / S.card) + S.card / 192 ≤ HR p w S) ∧
-      (2 * (p : ℝ) ^ w / p ≤ (Sᶜ).card → ((Sᶜ).card : ℝ) ≤ (p : ℝ) ^ w / 2 →
-        ((Sᶜ).card : ℝ) * Real.log ((p : ℝ) ^ w / (Sᶜ).card) + (Sᶜ).card / 192 ≤ HR p w S) ∧
-      (((Sᶜ).card : ℝ) < p - 1 → (Sᶜ).card ≤ 1 ∧ ((Sᶜ).card = 1 → e = 0)) := by
-    intro w S hS e
-    have hSc : IsLineUnion p w Sᶜ := SPRegF.isLU_compl S hS
-    have hcompl := HR_compl p w S hS
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · have := Finset.card_add_card_compl S
-      have h' : ((S.card + (Sᶜ).card : ℕ) : ℝ) = (Fintype.card (Ag p w) : ℕ) := by
-        exact_mod_cast this
-      rw [card_Ag'] at h'
-      push_cast at h'
-      exact h'
-    · by_cases h : (0 : Ag p w) ∈ S <;> simp [e, h]
-    · intro h
-      have h0 : (0 : Ag p w) ∈ S := by
-        by_contra hc
-        simp [e, hc] at h
-      exact Finset.card_pos.2 ⟨0, h0⟩
-    · intro h
-      have h0 : (0 : Ag p w) ∉ S := by
-        intro hc
-        simp [e, hc] at h
-      exact Finset.card_pos.2 ⟨0, Finset.mem_compl.2 h0⟩
-    · have := Dgap_nonneg p w S hS
-      rw [Dgap] at this
-      linarith
-    · have := Dgap_nonneg p w Sᶜ hSc
-      rw [Dgap, hcompl] at this
-      linarith
-    · intro h1 he0
-      have h0 : (0 : Ag p w) ∉ S := by
-        intro hc
-        simp [e, hc] at he0
-      have := lemma1_a p w S hS (Finset.card_pos.1 h1) h0 hp2
-      rw [Dgap] at this
-      linarith
-    · intro h1 h2
-      have := lemma1_b p w S hS h1 h2
-      rw [Dgap] at this
-      linarith
-    · intro h1 h2
-      have := lemma1_b p w Sᶜ hSc h1 h2
-      rw [Dgap, hcompl] at this
-      linarith
-    · intro hlt
-      have hsub : Sᶜ ⊆ {0} := by
-        intro l hl
-        rw [Finset.mem_singleton]
-        by_contra hl0
-        have := SPRegF.card_compl_ge S hS l (Finset.mem_compl.1 hl) hl0
-        have : ((p - 1 : ℕ) : ℝ) ≤ (Sᶜ).card := by exact_mod_cast this
-        rw [Nat.cast_sub (Fact.out : p.Prime).one_le, Nat.cast_one] at this
-        linarith
-      refine ⟨(Finset.card_le_card hsub).trans (Finset.card_singleton _).le, fun h1 => ?_⟩
-      have heq : Sᶜ = {0} := Finset.eq_of_subset_of_card_le hsub (by rw [h1]; rfl)
-      have h0 : (0 : Ag p w) ∉ S := by
-        rw [← Finset.mem_compl, heq]
-        exact Finset.mem_singleton_self _
-      simp [e, h0]
-  refine ⟨fun S hS => ?_, fun w hw2 hwk S hS => ?_⟩
-  · intro e A t
-    obtain ⟨hbr, he, hbe, hbe0, F2, F2c, F3, F4, F4c, F6⟩ := facts k S hS
-    have hkL : (k : ℝ) * Real.log p ≤ p / 16 :=
-      (mul_le_mul_of_nonneg_right hkp (Real.log_nonneg (by linarith))).trans hrpow
-    exact SPRegAna.eq4_of_facts p k hp3 hL14 hkL hk S.card (Sᶜ).card hbr e (HR p k S) he hbe hbe0
-      F2 F2c F3 F4 F4c F6 A t rfl rfl
-  · intro e t
-    obtain ⟨hbr, he, hbe, hbe0, F2, F2c, -, -, -, -⟩ := facts w S hS
-    exact SPRegAna.eq5_of_facts p w hp3 hw2 S.card (Sᶜ).card hbr e (HR p w S) he hbe hbe0 F2 F2c
-      t rfl
 
 end SPReg
 end SpherePack

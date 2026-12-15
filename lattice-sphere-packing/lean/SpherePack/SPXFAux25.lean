@@ -1,7 +1,7 @@
 import SpherePack.SPXFAux26
 
 /-!
-# Lemma 3: the case `l = 1`
+# The fibre bound for `l = 1` ((5.4))
 -/
 
 open Finset Module Submodule Real

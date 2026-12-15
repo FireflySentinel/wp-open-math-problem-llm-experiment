@@ -2,7 +2,7 @@ import SpherePack.Defs
 import SpherePack.SetupDim
 
 /-!
-# The global component model (§2.3, §4 of the proof)
+# The global component model (§2; beginning of §4)
 
 Primes `p j` (`j : Fin n`), the group `G = ∏_j (ZMod p_j)^k`. A *component* chooses, for every prime,
 the trivial character (`none`) or a line `ℓ` through the origin of the dual of `(ZMod p)^k`
@@ -271,7 +271,7 @@ def secCovol (Γ : Submodule ℤ (c.V mult)) (S : Finset c.Comp) : ℝ :=
 /-- `d_S = dim V_S = ∑_{i ∈ S} a_i · mult i` -/
 def dS (S : Finset c.Comp) : ℕ := ∑ i ∈ S, c.adim i * mult i
 
-/-- A lattice of rational type (§4.3): `Γ = T(Γr)` with `Γr` a `G`-invariant lattice between
+/-- A lattice of rational type (proof of Lemma 2.1): `Γ = T(Γr)` with `Γr` a `G`-invariant lattice between
 `N · Zint` and `N⁻¹ · Zint`, and `T` a `G`-equivariant automorphism preserving the components. -/
 def IsRatLattice (Γ : Submodule ℤ (c.V mult)) : Prop :=
   ∃ (Γr : Submodule ℤ (c.V mult)) (N : ℕ) (T : c.V mult ≃ₗ[ℝ] c.V mult), 0 < N ∧

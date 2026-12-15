@@ -1,7 +1,7 @@
 import SpherePack.PrimesX6Aux13
 
 /-!
-# The remaining estimates of §6: the dimension `C_n`, the floor in `u_{[n]}`, and the small terms
+# The remaining estimates of §8: the dimension `C_n`, the floor in `u_{[n]}`, and the small terms
 -/
 
 open Finset Real
@@ -14,15 +14,24 @@ variable {Pm : PX} {d : ℕ} {eps₀ CXmax : ℝ}
 
 /-- `l (log n + 1) ≤ F_l L` for `2 ≤ l ≤ n` -/
 lemma PFacts.F_lower_log (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
-    (h : Hyp Pm) :
+    (hr : Pm.RecHyp) :
     ∀ l, 2 ≤ l → l ≤ Pm.c.n → (l : ℝ) * (Real.log Pm.c.n + 1) ≤ Pm.F l * Pm.L := by
   intro l hl hln
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB
-  obtain ⟨-, hlogn, -⟩ := hp.log4KLn hHB hg.hn
+  have hlogn := hp.logn_le hHB hg.hn
   have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast hg.hn
-  have hFl := h.F_lower l (by omega) hln
-  have hQl := Qw_ge l
   have hlpos : (0 : ℝ) < l := by exact_mod_cast (show 0 < l by omega)
+  -- Lemma 7.3: `F̄_l ≥ (√π/2) K/√l`
+  have hFb := hr.Fbar_lower l hl hln
+  unfold PX.Fbar at hFb
+  have hFl : √π / 2 * Pm.K * √(l : ℝ) ≤ Pm.F l := by
+    have hsl0 : 0 < √(l : ℝ) := Real.sqrt_pos.2 hlpos
+    have h1 : √π / 2 * Pm.K / √(l : ℝ) * l ≤ Pm.F l / l * l := mul_le_mul_of_nonneg_right hFb hlpos.le
+    have h2 : Pm.F l / l * l = Pm.F l := div_mul_cancel₀ _ hlpos.ne'
+    have h3 : √π / 2 * Pm.K / √(l : ℝ) * l = √π / 2 * Pm.K * √(l : ℝ) := by
+      rw [div_mul_eq_mul_div, div_eq_iff hsl0.ne', mul_assoc (√π / 2 * Pm.K),
+        Real.mul_self_sqrt hlpos.le]
+    linarith
   have hln' : (l : ℝ) ≤ Pm.c.n := by exact_mod_cast hln
   have hsl : √(l : ℝ) ≤ √(Pm.c.n : ℝ) := Real.sqrt_le_sqrt hln'
   have hsl0 : 0 < √(l : ℝ) := Real.sqrt_pos.2 hlpos
@@ -44,8 +53,7 @@ lemma PFacts.F_lower_log (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hH
         rw [← mul_assoc, Real.mul_self_sqrt hlpos.le]
     _ ≤ √(l : ℝ) * (√(Pm.c.n : ℝ) * (Real.log Pm.c.n + 1)) := by gcongr
     _ ≤ √(l : ℝ) * (√π / 2 * Pm.K * Pm.L) := by gcongr
-    _ = Pm.K * √(π * l) / 2 * Pm.L := by rw [Real.sqrt_mul Real.pi_pos.le]; ring
-    _ ≤ Pm.K * Qw l / 2 * Pm.L := by gcongr
+    _ = (√π / 2 * Pm.K * √(l : ℝ)) * Pm.L := by ring
     _ ≤ Pm.F l * Pm.L := by gcongr
 
 /-- `∏ A_j' ≤ M ≤ e^{T - 10D}` and `log ∏ A_j' ≥ T - 11 D - n log 2` -/
@@ -88,8 +96,8 @@ lemma prodA_bounds (hg : GoodFacts Pm d) :
 
 /-- `F_n ≤ K²` -/
 lemma PFacts.Fn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
-    (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) : Pm.F Pm.c.n ≤ Pm.K ^ 2 := by
-  have hN := hp.numHyp hg hHB heps₀ heps
+    (hr : Pm.RecHyp) (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) : Pm.F Pm.c.n ≤ Pm.K ^ 2 := by
+  have hN := hp.numHyp hg hHB hr heps₀ heps
   have hF := hN.F_n_final
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB
   obtain ⟨hl0, hl1⟩ := hp.lam_range hHB
@@ -121,10 +129,10 @@ lemma PFacts.Fn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HB
 
 /-- `e^{-F_n L} ∏ A_j' ≥ 2` -/
 lemma PFacts.floor_arg (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
-    (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) :
+    (hr : Pm.RecHyp) (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) :
     2 ≤ Real.exp (-Pm.F Pm.c.n * Pm.L) * ∏ j, Pm.Aj j := by
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB
-  have hFn := hp.Fn_le hg hHB heps₀ heps
+  have hFn := hp.Fn_le hg hHB hr heps₀ heps
   obtain ⟨-, hlogA⟩ := prodA_bounds hg
   have hApos : 0 < ∏ j, Pm.Aj j := prod_pos fun j _ => lt_of_lt_of_le zero_lt_one (Aj_ge_one Pm j)
   have hLH := hp.hLle
@@ -136,9 +144,7 @@ lemma PFacts.floor_arg (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB 
   have hD : Pm.D ≤ 2.5 * Real.exp (Pm.H / 3) * Pm.H :=
     mul_le_mul hp.hK2 hLH hLpos.le (by positivity)
   have hFL : Pm.F Pm.c.n * Pm.L ≤ 6.25 * Real.exp (2 * Pm.H / 3) * Pm.H := by
-    have hF0 : 0 ≤ Pm.F Pm.c.n := by
-      have h := hp.hyp hg hHB (hp.bstar_range hHB).2.le
-      exact h.F_nonneg _ hg.hn le_rfl
+    have hF0 : 0 ≤ Pm.F Pm.c.n := le_trans hKpos.le (hr.F_pos _ hg.hn le_rfl)
     calc Pm.F Pm.c.n * Pm.L ≤ Pm.K ^ 2 * Pm.H := mul_le_mul hFn hLH hLpos.le (sq_nonneg _)
       _ ≤ 6.25 * Real.exp (2 * Pm.H / 3) * Pm.H := by gcongr
   have hlog2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
@@ -176,19 +182,18 @@ lemma PFacts.floor_arg (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB 
 
 /-- `2 C_n ≤ d` -/
 lemma PFacts.Cn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
-    (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) :
+    (hr : Pm.RecHyp) (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) :
     0 < (Pm.Cb Pm.c.n le_rfl : ℝ) ∧ 2 * (Pm.Cb Pm.c.n le_rfl : ℝ) ≤ d ∧
       (Pm.Cb Pm.c.n le_rfl : ℝ) ≤ Pm.U * (∏ j, Pm.Aj j) * (2 * Pm.c.n + 4) := by
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB
-  have h := hp.hyp hg hHB (hp.bstar_range hHB).2.le
   have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast hg.hn
   have hF0 : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l := by
     intro l hl
     rcases Nat.eq_zero_or_pos l with h0 | hlp
     · subst h0; simp [PX.F, PX.layer]
-    · exact h.F_nonneg l hlp hl
+    · exact le_trans hKpos.le (hr.F_pos l hlp hl)
   have hCb := Cb_le Pm hF0 hLpos.le
-  have hsw := sum_wt_le Pm hg.hn (hp.F_lower_log hg hHB h)
+  have hsw := sum_wt_le Pm hg.hn (hp.F_lower_log hg hHB hr)
   have hU0 : (0 : ℝ) ≤ Pm.U := Nat.cast_nonneg _
   have hA0 : 0 ≤ ∏ j, Pm.Aj j := prod_nonneg fun j _ => le_trans zero_le_one (Aj_ge_one Pm j)
   have hCn : (Pm.Cb Pm.c.n le_rfl : ℝ) ≤ Pm.U * (∏ j, Pm.Aj j) * (2 * Pm.c.n + 4) := by
@@ -200,7 +205,7 @@ lemma PFacts.Cn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HB
     exact Nat.mul_pos (Nat.ceil_pos.2 (by positivity)) (lcmUpTo_pos _)
   -- positivity of `C_n`, through the all-trivial index
   have hn2 : 2 ≤ Pm.c.n := by have := (hp.bstar_range hHB); omega
-  have hfl := hp.floor_arg hg hHB heps₀ heps
+  have hfl := hp.floor_arg hg hHB hr heps₀ heps
   have hCpos : 0 < Pm.Cb Pm.c.n le_rfl := by
     unfold PX.Cb Config.dS
     apply Finset.sum_pos' (fun i _ => Nat.zero_le _)

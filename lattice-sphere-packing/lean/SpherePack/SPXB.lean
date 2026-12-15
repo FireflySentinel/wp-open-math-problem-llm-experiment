@@ -5,7 +5,7 @@ import SpherePack.SPXBAux15
 import SpherePack.SPAuxUnsplit
 
 /-!
-# Lemma 3, back segment `l > b_*` (digit-sum quotients `J_*` of `Digit.digit_quotient`, gluing through `(ℤ/p^s)^v`, submodularity `SecSubmod`), §2.4 of the proof with explicit constants
+# Proposition 6.1: the fibre lattice for `l > b_*` (digit-sum quotients `J_*` of `Digit.digit_quotient`, gluing through `(ℤ/p^s)^v` as in (6.1), submodularity `SecSubmod`)
 -/
 
 open Module Real

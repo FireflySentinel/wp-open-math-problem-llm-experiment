@@ -6,7 +6,7 @@ import SpherePack.SPRegGram
 For a subspace `W ⊆ ℝ^ι` spanned by integer vectors, the section `ℤ^ι ∩ W` is a lattice in `W`,
 its covolume squared is the Gram determinant of any of its `ℤ`-bases, the section of `Wᗮ` has the
 same covolume, and every `dim W` coordinates on which `W` projects isomorphically give an integer
-minor (§1.1 of the proof).
+minor (proof of Lemma 5.1, (5.1)).
 -/
 
 open Module Matrix Finset MeasureTheory

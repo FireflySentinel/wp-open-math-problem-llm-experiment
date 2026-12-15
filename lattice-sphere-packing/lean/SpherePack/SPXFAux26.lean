@@ -1,7 +1,7 @@
 import SpherePack.SPXFAux24
 
 /-!
-# Lemma 3: the case `l ≥ 2`
+# Proposition 5.3: the case `l ≥ 2`
 -/
 
 open Finset Module Submodule Real

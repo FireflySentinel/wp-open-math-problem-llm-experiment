@@ -1,7 +1,7 @@
 import SpherePack.SPXFAux22
 
 /-!
-# Lemma 3: the deviation of the line fractions of the graph pieces
+# Proposition 5.3: the deviation of the line fractions of the graph pieces
 -/
 
 open Finset Module Submodule Real

@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Gram determinants: change of basis, orthogonal splitting, Hadamard, frame potential
 
-Generic facts used for the sections of the regular representation (§1 of the proof).
+Generic facts used for the sections of the regular representation (§5).
 -/
 
 open Module Matrix Finset
@@ -125,44 +125,6 @@ theorem hadamard {κ : Type*} [Fintype κ] [DecidableEq κ] (v : κ → F) :
   rw [← det_gram_comp_equiv v e]
   refine (hadamard_fin _ (v ∘ e)).trans (le_of_eq ?_)
   exact Fintype.prod_equiv e _ _ (fun _ => rfl)
-
-/-- two orthonormal families: `det G(f, g) ≤ exp(-∑ ⟪f i, g j⟫²)` -/
-theorem det_gram_orthonormal_pair {κ μ : Type*} [Fintype κ] [DecidableEq κ] [Fintype μ]
-    [DecidableEq μ] (f : κ → F) (g : μ → F) (hf : Orthonormal ℝ f) (hg : Orthonormal ℝ g) :
-    (gram ℝ (Sum.elim f g)).det ≤ Real.exp (-∑ i, ∑ j, ⟪f i, g j⟫_ℝ ^ 2) := by
-  let r : μ → F := fun j => g j - ∑ i, ⟪f i, g j⟫_ℝ • f i
-  have hfi : ∀ i i', ⟪f i', f i⟫_ℝ = if i' = i then 1 else 0 := fun i i' =>
-    (orthonormal_iff_ite.1 hf) i' i
-  have hr : ∀ i j, ⟪f i, r j⟫_ℝ = 0 := by
-    intro i j
-    simp only [r, inner_sub_right, inner_sum, real_inner_smul_right, hfi, mul_ite, mul_one,
-      mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true, sub_self]
-  have hw : ∀ j, g j - r j ∈ Submodule.span ℝ (Set.range f) := by
-    intro j
-    simp only [r, sub_sub_cancel]
-    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-  rw [det_gram_sum_elim f g r hw hr, (gram_eq_one_iff_orthonormal).2 hf, det_one, one_mul]
-  have hnorm : ∀ j, ‖r j‖ ^ 2 = 1 - ∑ i, ⟪f i, g j⟫_ℝ ^ 2 := by
-    intro j
-    have hs : ⟪r j, ∑ i, ⟪f i, g j⟫_ℝ • f i⟫_ℝ = 0 := by
-      rw [inner_sum]
-      refine Finset.sum_eq_zero fun i _ => ?_
-      rw [real_inner_smul_right, real_inner_comm (f i), hr, mul_zero]
-    have h1 : ‖r j‖ ^ 2 = ⟪r j, g j⟫_ℝ := by
-      calc ‖r j‖ ^ 2 = ⟪r j, r j⟫_ℝ := (real_inner_self_eq_norm_sq _).symm
-        _ = ⟪r j, g j - ∑ i, ⟪f i, g j⟫_ℝ • f i⟫_ℝ := rfl
-        _ = ⟪r j, g j⟫_ℝ := by rw [inner_sub_right, hs, sub_zero]
-    rw [h1]
-    simp only [r, inner_sub_left, sum_inner, real_inner_smul_left, real_inner_self_eq_norm_sq,
-      hg.1 j, sq, mul_one]
-  calc (gram ℝ r).det ≤ ∏ j, ‖r j‖ ^ 2 := hadamard r
-    _ = ∏ j, (1 - ∑ i, ⟪f i, g j⟫_ℝ ^ 2) := by simp only [hnorm]
-    _ ≤ ∏ j, Real.exp (-∑ i, ⟪f i, g j⟫_ℝ ^ 2) := by
-        refine Finset.prod_le_prod₀ (fun j _ => ?_) (fun j _ => ?_)
-        · rw [← hnorm]; exact sq_nonneg _
-        · linarith [Real.add_one_le_exp (-∑ i, ⟪f i, g j⟫_ℝ ^ 2)]
-    _ = Real.exp (-∑ i, ∑ j, ⟪f i, g j⟫_ℝ ^ 2) := by
-        rw [← Real.exp_sum, Finset.sum_comm, ← Finset.sum_neg_distrib]
 
 /-- frame potential: `(∑ ‖g s‖²)² ≤ dim K · ∑_{s,t} ⟪g s, g t⟫²` for vectors in `K` -/
 theorem frame_potential {σ : Type*} [Fintype σ] (K : Submodule ℝ F) (g : σ → F)

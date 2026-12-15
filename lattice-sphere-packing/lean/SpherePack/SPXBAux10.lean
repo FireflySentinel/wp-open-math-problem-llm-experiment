@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux9
 
 /-!
-# Pulling back the `J_*`-part along `π_c` (back segment of Lemma 3)
+# Pulling back the `J_*`-part along `π_c` (proof of Proposition 6.1)
 -/
 
 open Module Real

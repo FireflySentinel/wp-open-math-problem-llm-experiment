@@ -66,17 +66,6 @@ lemma S_const (p k : ℕ) (a : ℝ) : S p k (fun _ => a) = (p : ℝ) ^ k * a := 
 lemma S_nonneg (p k : ℕ) {Φ : ℤ → ℝ} (h : ∀ t, 0 ≤ Φ t) : 0 ≤ S p k Φ :=
   sum_nonneg (fun u _ => h _)
 
-/-- splitting the digits into two blocks -/
-lemma S_split (p : ℕ) (hp : 2 ≤ p) (a b : ℕ) (Φ : ℤ → ℝ) :
-    S p (a + b) Φ = S p a (fun t₁ => S p b (fun t₂ => Φ (t₁ + t₂))) := by
-  induction a generalizing Φ with
-  | zero => rw [zero_add, S_zero]; simp
-  | succ a ih =>
-    rw [show a + 1 + b = (a + b) + 1 by ring, S_succ p _ hp, S_succ p _ hp]
-    apply sum_congr rfl; intro d _
-    rw [ih]
-    congr 1; funext t₁; congr 1; funext t₂; ring_nf
-
 /-- the digit complement `u ↦ p^k - 1 - u` reflects `σ` -/
 lemma S_reflect (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (Φ : ℤ → ℝ) :
     S p k Φ = S p k (fun t => Φ (k * ((p : ℤ) - 1) - t)) := by

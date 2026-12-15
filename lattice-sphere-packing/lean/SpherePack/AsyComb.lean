@@ -1,7 +1,7 @@
 import SpherePack.Params
 
 /-!
-# Combinatorics of the prefix decomposition (section 4.1 of the proof)
+# Combinatorics of the prefix decomposition (proof of Lemma 8.2)
 
 Dw c Ly b i is the dimension that one copy of Lambda_b gives to the full-length index i
 (zero unless i is trivial at all primes >= b). The prefix section dimensions, the prefix

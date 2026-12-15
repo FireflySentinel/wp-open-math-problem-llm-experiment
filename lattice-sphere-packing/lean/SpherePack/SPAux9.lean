@@ -2,7 +2,7 @@ import SpherePack.SPAux8
 import SpherePack.SPAuxSpread
 
 /-!
-# The fibre lattice of §2.2 (construction and structural facts)
+# The fibre lattice of the proof of Proposition 5.3 (construction and structural facts)
 
 Pieces of a copy `κ`: an unsplit copy is one piece (all lines, dimension `k`); a split copy is cut along
 `𝔽_p^s ⊕ 𝔽_p^{k-s}` into the graph subspaces `{(y, φ_c y)}` (`c : Fin (p^{k-s})`, a spread) and the

@@ -1,13 +1,14 @@
 import SpherePack.SetupX
 
 /-!
-# Parameters of the proof with explicit constants (§2.1, §2.2, (8), (19))
+# Parameters (Lemma 7.1, §7.1, (7.9), and the decomposition of the proof of Lemma 8.2)
 
 `T = log d`, `H = log T`, `x_* = (2π/91)^{1/3}`, `X = C_X T^{2/3} H^{1/3} log H`, `w = 1/log H`; primes `p_j ∈ [X, 16X]`
 with `log p_j ∈ [L, L + w]`; `B₀ = (T/L)^{1/3}`, `K = B₀/x_*`, `D = K L`, `Q = e^D`, `h_* = ⌊L/100⌋`, `E = 2 D_{h_*} L_+`
-(`D_m = lcm(1..m)`), `k_j` = the largest multiple of `D_{h_*}` with `k_j L_j ≤ D`, `T - 11D ≤ ∑ k_j L_j ≤ T - 10D` (6).
-Layers (§2.2): `F_1 = K`, `δ_1 = 1/8`, `z_{1,j} = k_j L_j/L + 1/4`; front segment `2 ≤ l ≤ b_*` and back segment
-`l > b_*`, `F_l = F_{l-1} + a_l`. Multiplicities (8): `u_I = U` (`|I| ≤ 1`), `u_I = U ⌊e^{-F_l L} ∏_{j∈I} A_j'⌋` (`|I| = l ≥ 2`).
+(`D_m = lcm(1..m)`), `k_j` = the largest multiple of `D_{h_*}` with `k_j L_j ≤ D`, `T - 11D ≤ ∑ k_j L_j ≤ T - 10D` (7.1).
+Layers (§7 of the paper): `F_1 = K`, `δ_1 = 1/8`, `z_{1,j} = k_j L_j/L + 1/4`; front segment `2 ≤ l ≤ b_*` with
+the explicit `F_l = (K + 3ϖ/L) P_l + 16 l` ((7.4), `ϖ = E`), `z_{l,j} = 2 s_{l,j} L_j/L - δ_l`, and back segment `l > b_*`,
+`F_l = F_{l-1} + a_l` ((7.5)). Multiplicities (7.9): `u_I = U` (`|I| ≤ 1`), `u_I = U ⌊e^{-F_l L} ∏_{j∈I} A_j'⌋` (`|I| = l ≥ 2`).
 -/
 
 open Module Real
@@ -20,6 +21,9 @@ def xstar : ℝ := (2 * π / 91) ^ ((1 : ℝ) / 3)
 
 /-- `C_* = 3 (169π/336)^{1/3}` -/
 def Cstar : ℝ := 3 * (169 * π / 336) ^ ((1 : ℝ) / 3)
+
+/-- `P_l = ∏_{i=2}^{l} 2i/(2i-1)` -/
+def Pl (l : ℕ) : ℝ := ∏ i ∈ Finset.Icc 2 l, (2 * (i : ℝ)) / (2 * (i : ℝ) - 1)
 
 /-- `D_m = lcm(1, …, m)` -/
 def lcmUpTo (m : ℕ) : ℕ := (Finset.Icc 1 m).lcm id
@@ -55,19 +59,14 @@ def Lj (j : Fin Pm.c.n) : ℝ := Real.log (Pm.c.p j)
 /-- `A_j' = p_j^{k_j} - 1` -/
 def Aj (j : Fin Pm.c.n) : ℝ := (Pm.c.p j : ℝ) ^ (Pm.c.k j) - 1
 
-/-- front segment, `β_l` -/
-def betaF (l : ℕ) : ℝ :=
-  Pm.L ^ (-(4 : ℝ)) * ((l : ℝ) - 1) / Pm.c.n *
-    (if l = 2 then Real.exp (-2 * Pm.E) / Pm.c.n else 1)
-/-- front segment, `B_l` -/
-def BF (l : ℕ) : ℝ := Real.log (4 * Pm.K / Pm.betaF l) / Pm.L
-/-- front segment, `y_l` from `F_{l-1}` -/
-def yF (l : ℕ) (Fprev : ℝ) : ℝ := (Fprev + Pm.BF l + 2 + l) / (2 * l - 1)
-/-- front segment, `s_{l,j}` -/
-def sF (l : ℕ) (Fprev : ℝ) (j : Fin Pm.c.n) : ℕ := ⌈Pm.yF l Fprev * Pm.L / Pm.Lj j⌉₊
-/-- front segment, `a_l` -/
-def aF (l : ℕ) (Fprev : ℝ) : ℝ :=
-  Pm.BF l + ⨆ j : Fin Pm.c.n, (Pm.sF l Fprev j : ℝ) * Pm.Lj j / Pm.L
+/-- `K + 3ϖ/L` (`ϖ = E`) -/
+def Kp : ℝ := Pm.K + 3 * Pm.E / Pm.L
+/-- front segment (7.4): `F_l = (K + 3ϖ/L) P_l + 16 l` -/
+def FF (l : ℕ) : ℝ := Pm.Kp * Pl l + 16 * l
+/-- front segment, `β_l = exp(-4L - 2ϖ 1_{l=2})` -/
+def betaF (l : ℕ) : ℝ := Real.exp (-(4 * Pm.L) - (if l = 2 then 2 * Pm.E else 0))
+/-- front segment, `s_{l,j} = ⌈(F̄_l + 1) L/(2 L_j)⌉`, `F̄_l = F_l/l` -/
+def sF (l : ℕ) (j : Fin Pm.c.n) : ℕ := ⌈(Pm.FF l / l + 1) * Pm.L / (2 * Pm.Lj j)⌉₊
 
 /-- back segment, `s_l = ⌈ξ_{l-1}/2⌉`, `ξ_{l-1} = F_{l-1}/(l-1) + 10/L` -/
 def sB (l : ℕ) (Fprev : ℝ) : ℕ := ⌈(Fprev / ((l : ℝ) - 1) + 10 / Pm.L) / 2⌉₊
@@ -85,7 +84,7 @@ def layer : ℕ → ℝ × ℝ
   | 1 => (Pm.K, 1 / 8)
   | (l + 2) =>
     let prev := layer (l + 1)
-    if l + 2 ≤ Pm.bstar then (prev.1 + Pm.aF (l + 2) prev.1, 1 / 8)
+    if l + 2 ≤ Pm.bstar then (Pm.FF (l + 2), 1 / 8)
     else (prev.1 + Pm.aB (l + 2) prev.1 prev.2, Pm.deltaB (l + 2) prev.1)
 
 def F (l : ℕ) : ℝ := (Pm.layer l).1
@@ -96,18 +95,18 @@ def beta (l : ℕ) : ℝ := if l ≤ Pm.bstar then Pm.betaF l else Pm.betaB l (P
 
 /-- `s_{l,j}` (`l ≥ 2`) -/
 def s (l : ℕ) (j : Fin Pm.c.n) : ℕ :=
-  if l ≤ Pm.bstar then Pm.sF l (Pm.F (l - 1)) j else Pm.sB l (Pm.F (l - 1))
+  if l ≤ Pm.bstar then Pm.sF l j else Pm.sB l (Pm.F (l - 1))
 
 /-- `z_{l,j}` -/
 def z (l : ℕ) (j : Fin Pm.c.n) : ℝ :=
   if l = 1 then Pm.c.k j * Pm.Lj j / Pm.L + 1 / 4
-  else if l ≤ Pm.bstar then 2 * Pm.yF l (Pm.F (l - 1)) - 1 / 8
+  else if l ≤ Pm.bstar then 2 * (Pm.sF l j : ℝ) * Pm.Lj j / Pm.L - 1 / 8
   else 2 * Pm.sB l (Pm.F (l - 1)) - Pm.delta l
 
 /-- `U = ⌈T^8 e^{4E}⌉ D_{⌈K⌉}` -/
 def U : ℕ := ⌈Pm.T ^ (8 : ℕ) * Real.exp (4 * Pm.E)⌉₊ * lcmUpTo ⌈Pm.K⌉₊
 
-/-- `u_I` (8) -/
+/-- `u_I` (7.9) -/
 def u (I : Finset (Fin Pm.c.n)) : ℕ :=
   if I.card ≤ 1 then Pm.U
   else Pm.U * ⌊Real.exp (-Pm.F I.card * Pm.L) * ∏ j ∈ I, Pm.Aj j⌋₊
@@ -144,7 +143,7 @@ def TrivFrom (b : ℕ) (i : c.Comp) : Prop := ∀ j : Fin c.n, b ≤ j.val → i
 
 instance (b : ℕ) (i : c.Comp) : Decidable (c.TrivFrom b i) := by unfold TrivFrom; infer_instance
 
-/-- fibre sum `∑_j ∑_{fibres} (dim of the other factors) · H_{j,I}(fibre section)` (§2.5): the fibre of the prime
+/-- fibre sum `∑_j ∑_{fibres} (dim of the other factors) · H_{j,I}(fibre section)` ((4.3)): the fibre of the prime
 `j` over `i'` (`i' j = none`) has trivial set `I = I(i')` (`j ∈ I`). -/
 def fiberSum (Hs : (j : Fin c.n) → Finset (Fin c.n) → Finset (Line (c.p j) (c.k j)) → Bool → ℝ)
     (S : Finset c.Comp) : ℝ :=
@@ -169,7 +168,7 @@ def mult (i : Pm.c.Comp) : ℕ :=
       (fun j : Fin Pm.c.n => j.val < b ∧ i j = none))) else 0) +
     if i = Pm.c.allTriv then Pm.R0 * Pm.U + Pm.Rm1 else 0
 
-/-- the conditions of §2.1 and (19) -/
+/-- the conditions of Lemma 7.1 and of the decomposition of the proof of Lemma 8.2 -/
 def Good (d : ℕ) : Prop :=
   Pm.T = Real.log d ∧ 1 ≤ Pm.CX ∧ 0 < Pm.eps ∧ Pm.eps ≤ 1 / 16 ∧ 1 ≤ Pm.c.n ∧
   (∀ j, Pm.Xw ≤ Pm.c.p j ∧ (Pm.c.p j : ℝ) ≤ 16 * Pm.Xw ∧ Pm.L ≤ Pm.Lj j ∧ Pm.Lj j ≤ Pm.L + Pm.w) ∧

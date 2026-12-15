@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux7
 
 /-!
-# The sections of the glued lattice: trivial coordinates (back segment of Lemma 3)
+# The sections of the glued lattice: trivial coordinates (proof of Proposition 6.1)
 
 `covol (Γ ∩ fibSec 𝓛 true) = covol (NN (PJ 𝓛))` (projection, slice `ℤ^v`) and
 `covol (Γ ∩ fibSec 𝓛 false) = covol (NN (KJ 𝓛))`, in Y-coordinates.

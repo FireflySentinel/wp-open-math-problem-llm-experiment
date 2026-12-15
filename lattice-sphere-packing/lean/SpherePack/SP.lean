@@ -2,7 +2,7 @@ import SpherePack.Setup
 import SpherePack.SPAux28
 
 /-!
-# One prime: regular representations and the fibre lattice (§1, §2.2 of the proof)
+# One prime: regular representations and the fibre lattice (§5, Proposition 5.3)
 
 Component coordinates of the fibre of a prime `p` (group `A = (ZMod p)^k`): `u` copies of every line
 `ℓ` (functions `f_{ℓ,κ}` on `ZMod p`, sum zero; the line acts by translation by `lin ℓ a`) and `u g` trivial
@@ -10,8 +10,8 @@ copies. A function `F` on a quotient `(ZMod p)^v` (dual subspace `D`) is written
 (`c` = mean, `f_ℓ` = fibre mean minus `c`), so `|F|² = p^v c² + p^{v-1} ∑ |f_ℓ|²`.
 
 * `Λ(v, λ)`: `ℤ^{(ZMod p)^v}`, constant part scaled by `p^{λ/2}`, its complement by `p^{-λ/(2(p^v-1))}`;
-  `Λ⁻(v)`: sum-zero integer functions scaled by `p^{-v/(2(p^v-1))}` (§1.3).
-* fibre lattice (§2.2): layer `l = 1` (`g = 1`, `s = k`): `u` copies of `Λ(k, k-1/2)`; layer `l ≥ 2`:
+  `Λ⁻(v)`: sum-zero integer functions scaled by `p^{-v/(2(p^v-1))}` (§5, before Lemma 5.2).
+* fibre lattice (proof of Proposition 5.3; `l = 1` as in the proof of Proposition 7.2): layer `l = 1` (`g = 1`, `s = k`): `u` copies of `Λ(k, k-1/2)`; layer `l ≥ 2`:
   `h = ⌈u g/p^{k-s}⌉` copies are split along `(ZMod p)^s ⊕ 𝔽_{p^{k-s}}` into the graph subspaces
   `{(x, c·i(x))}` and the vertical one, `u g` of the graph subspaces get one trivial copy each with
   `Λ(s, s-1/4)`, all other pieces get `Λ⁻`, the `u - h` unsplit copies get `Λ⁻(k)`.
@@ -70,10 +70,10 @@ def fibR (u g : ℕ) : Submodule ℤ (FibE p k u g) where
     · obtain ⟨a, ha⟩ := hx2 z
       exact ⟨c * a, by simp [ha]⟩
 
-/-- the rational fibre lattice of §2.2 (layer `l`, `u` copies, growth `g`, graph dimension `s`) -/
+/-- the rational fibre lattice of the proof of Proposition 5.3 (layer `l`, `u` copies, growth `g`, graph dimension `s`) -/
 def fibLatQ (l u g s : ℕ) : Submodule ℤ (FibE p k u g) := SPAux.fibLatQ' p k l u g s
 
-/-- the metric scaling of §1.3 transported to fibre coordinates -/
+/-- the metric scaling of §5 (before Lemma 5.2) transported to fibre coordinates -/
 def fibScale (l u g s : ℕ) : FibX p k u g → ℝ := SPAux.fibScale' p k l u g s
 
 /-- the scaled fibre lattice -/
@@ -127,9 +127,9 @@ lemma Hfib_eq (l u g s : ℕ) (𝓛 : Finset (Line p k)) (e : Bool) :
     Hfib p k l u g s 𝓛 e =
       SPAux.HfibG p k u g (SPAux.fibLatQ' p k l u g s) (SPAux.fibScale' p k l u g s) 𝓛 e := rfl
 
-/-! ### Lemma 3: the section bound (9) -/
+/-! ### Proposition 5.3: the section bound (5.5) -/
 
-/-- the right-hand side of (9) -/
+/-- the right-hand side of (5.5) (`η = 1/4`; for `l = 1`, `u` times (5.4)) -/
 def rhs9 (l u g s : ℕ) (Cerr : ℝ) (𝓛 : Finset (Line p k)) (e : Bool) : ℝ :=
   let A' : ℝ := (p : ℝ) ^ k - 1
   let t : ℝ := 𝓛.card / Fintype.card (Line p k)
@@ -140,7 +140,7 @@ def rhs9 (l u g s : ℕ) (Cerr : ℝ) (𝓛 : Finset (Line p k)) (e : Bool) : �
     else -Cerr * k * ((⌈(u * g : ℝ) / (p : ℝ) ^ (k - s)⌉₊ : ℝ) / u) * u * A' * Lp * min t (1 - t)
   u * A' * (t * Real.log (1 / t)) + u * g * Lp * (z * ee * (1 - t) + 1 / 4 * (1 - ee) * t) + E
 
-/-- Lemmas 1–3 of the proof. -/
+/-- Lemmas 5.1, 5.2 and Proposition 5.3 (for `l = 1`, (5.4)). -/
 theorem lemma3 : ∃ (p₀ : ℕ) (Cerr : ℝ), 0 ≤ Cerr ∧ ∀ (p k : ℕ) [Fact p.Prime], p₀ ≤ p → 16 ≤ k →
     (k : ℝ) ≤ (p : ℝ) ^ ((1 : ℝ) / 10) → ∀ l u g s : ℕ, 1 ≤ l → 1 ≤ u →
     (l = 1 → g = 1 ∧ s = k) → (2 ≤ l → 2 ≤ s ∧ 2 * s ≤ k ∧ 1 ≤ g ∧

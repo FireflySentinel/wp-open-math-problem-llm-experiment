@@ -1,7 +1,7 @@
 import SpherePack.SPAux27
 
 /-!
-# Lemma 3 of the proof
+# Proposition 5.3 (with the case `l = 1` from (5.4))
 -/
 
 open Finset Module Submodule Real

@@ -1,7 +1,7 @@
 import SpherePack.EntXFin
 
 /-!
-# The block inequality (13) for one configuration: the error term and the assembly
+# The block inequality (7.3) for one configuration: the error term and the assembly
 -/
 
 open Finset Real
@@ -105,7 +105,7 @@ lemma sum_err :
   rw [e]
   exact mul_le_mul_of_nonneg_left (by linarith) hB.Cerr_nonneg
 
-/-- the error term of (9), summed -/
+/-- the remainder terms of (4.4), summed -/
 lemma sum_P4 (S : Finset c.Comp) :
     L / (16 * Q) * wI c m ∅ * (th S ∅ * (1 - th S ∅)) -
         1 / 8 * ∑ J ∈ (univ : Finset (Fin c.n)).powerset, Phi m δ L S J ≤
@@ -167,7 +167,7 @@ lemma sum_P4 (S : Finset c.Comp) :
     intro J hJ
     have hJ0 : J ≠ ∅ := Finset.ne_of_mem_erase hJ
     have e : ∀ j ∈ univ \ J, P4 m β L Cerr S (insert j J) j =
-        -(Cerr * β (J.card + 1) * L * wI c m J * (|th S J - th S ∅| + 2 * A0)) := by
+        -(Cerr * β (J.card + 1) * L * wI c m J * (Dl S J + 2 * A0)) := by
       intro j hj
       have hjJ := (Finset.mem_sdiff.1 hj).2
       have hc : (insert j J).card = J.card + 1 := Finset.card_insert_of_notMem hjJ
@@ -177,7 +177,7 @@ lemma sum_P4 (S : Finset c.Comp) :
       rw [if_neg hc1, Finset.erase_insert hjJ, hc, hA0]
       ring
     rw [Finset.sum_congr rfl e, Finset.sum_const, nsmul_eq_mul]
-    have hD0 := abs_nonneg (th S J - th S ∅)
+    have hD0 : 0 ≤ Dl S J := St.Dl_nonneg (LnC c) S J
     have hw := (wI_pos hB J).le
     have hC := hB.Cerr_nonneg
     by_cases hz : (univ \ J).card = 0
@@ -195,7 +195,7 @@ lemma sum_P4 (S : Finset c.Comp) :
       have := mul_le_mul_of_nonneg_right hcc (mul_nonneg hC hb0)
       linarith
     have h2 := mul_le_mul_of_nonneg_right h1 (mul_nonneg (mul_nonneg hL.le hw) hD0)
-    unfold Phi Dl
+    unfold Phi
     nlinarith [h2]
   have hsumN := Finset.sum_le_sum hN
   rw [Finset.sum_sub_distrib, Finset.sum_neg_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hsumN
@@ -261,8 +261,9 @@ lemma final_bound (S : Finset c.Comp) :
     have e : W * |θb - a| = |∑ I ∈ (univ : Finset (Fin c.n)).powerset, wI c m I * (th S I - a)| := by
       rw [e2, ← e1, abs_mul, abs_of_pos hWp]
     rw [e]
-    refine (Finset.abs_sum_le_sum_abs _ _).trans (le_of_eq (Finset.sum_congr rfl (fun I _ => ?_)))
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun I _ => ?_))
     rw [abs_mul, abs_of_pos (wI_pos hB I)]
+    exact mul_le_mul_of_nonneg_left (St.abs_θ_sub_le_Dl (LnC c) S I) (wI_pos hB I).le
   have hm1 : min C (W - C) ≤ 4 * wI c m ∅ * (a * (1 - a)) +
       2 * ∑ I ∈ (univ : Finset (Fin c.n)).powerset, wI c m I * Dl S I := by
     rw [hmin]
@@ -274,9 +275,9 @@ lemma final_bound (S : Finset c.Comp) :
       L / (32 * Q) * (wI c m I * Dl S I) ≤ 3 / 8 * Phi m δ L S I := by
     intro I _
     have hw := (wI_pos hB I).le
-    have hD := abs_nonneg (th S I - th S ∅)
+    have hD : 0 ≤ Dl S I := St.Dl_nonneg (LnC c) S I
     by_cases h0 : I = ∅
-    · subst h0; simp [Phi, Dl]
+    · subst h0; simp [Phi, Dl_empty S]
     have hc1 : 1 ≤ I.card := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 h0)
     have hcn : I.card ≤ c.n := by
       have := Finset.card_le_univ I; rwa [Fintype.card_fin] at this
@@ -311,7 +312,7 @@ open SpherePack.EntAux
 variable {c : Config} {m : Finset (Fin c.n) → ℝ} {z : ℕ → Fin c.n → ℝ} {δ β : ℕ → ℝ}
   {L Q Cerr ρ₂ ρ Amin : ℝ}
 
-/-- (13) for one configuration -/
+/-- (7.3) for one configuration -/
 theorem block (hB : BlkHyp c m z δ β L Q Cerr ρ₂ ρ Amin)
     (Hs : (j : Fin c.n) → Finset (Fin c.n) → Finset (Line (c.p j) (c.k j)) → Bool → ℝ)
     (hHs : ∀ j I 𝓛 e, j ∈ I → Rfib c m z δ β L Cerr j I 𝓛 e ≤ Hs j I 𝓛 e) (S : Finset c.Comp) :
@@ -326,7 +327,7 @@ theorem block (hB : BlkHyp c m z δ β L Q Cerr ρ₂ ρ Amin)
   have hfl : ∑ I ∈ (univ : Finset (Fin c.n)).powerset, ∑ j ∈ I,
       (wI c m (I.erase j) * St.EI (LnC c) I (fun x => negMulLog (St.tj (LnC c) S j x)) +
         (wI c m I * L * (z I.card j * St.dP (LnC c) S I + δ I.card * St.dM (LnC c) S I) -
-          wI c m I * L * ((z I.card j + δ I.card) * |th S (I.erase j) - th S ∅|)) +
+          wI c m I * L * ((z I.card j + δ I.card) * Dl S (I.erase j))) +
         P4 m β L Cerr S I j) ≤
       ∑ I ∈ (univ : Finset (Fin c.n)).powerset, ∑ j ∈ I, (∏ i ∈ univ \ I, Aj c i) *
         St.EI (LnC c) I (fun x =>

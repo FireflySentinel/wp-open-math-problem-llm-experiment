@@ -1,13 +1,15 @@
 import Mathlib
-import SpherePack.DigitSumAux5
+import SpherePack.DigitSumAux4
 
 /-!
-# Digit sums (§2.3 of the proof with explicit constants)
+# Digit sums (Lemma 6.3)
 
 For `0 ≤ u < P = p^k` let `σ(u)` be the base-`p` digit sum and `r_u = σ(u)/(p-1)`; `F(v) = Pr(r_u ≤ v)` for
-`u` uniform. There is `z₀ ≤ k/2 + 1` (a point of the grid `ℤ/(p-1)`) with `F(z₀) ≥ q = √(log k / k)` and
-`E[(z₀ + h + 2 - r_u)₊] = O(1)` for `h = O(log k)`. (Log-concavity of `F` on the grid via Cauchy–Binet, Hoeffding,
-and a fourth-moment lower bound on groups of digits.)
+`u` uniform. There is `z₀ ≤ k/2 + 1` (a point of the grid `ℤ/(p-1)`) with `F(z₀) ≥ α = √(log k / k)` and
+`E[(z₀ + h + 2 - r_u)₊] = O(1)` for `h ≤ log k`. (Log-concavity of `F` on the grid via Cauchy–Binet; with
+`m = k/2`, `y = √(k log k)` and `S = m - r_u`, the moment generating function bounds
+`e^{kt²/32} ≤ E e^{tS} ≤ e^{kt²/8}` give `F(m - y) ≤ k^{-2}` by Markov at `t = 4α` and `F(m - 2y) ≥ k^{-4376}`
+by splitting at `S = 2y` and Cauchy–Schwarz at `t = 100α`.)
 -/
 
 open Real
@@ -32,16 +34,15 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   classical
   obtain ⟨k₀, hk₀⟩ := asymK
   refine ⟨k₀, 17, fun p hp k hk h hh0 hh => ?_⟩
-  obtain ⟨hl64, hq8, hqk, hg2, hke4, hqlog, hq4⟩ := hk₀ k hk
+  obtain ⟨hl64, hq100, hqk, hk4, hqlog, hq4⟩ := hk₀ k hk
   set lk := Real.log k with hlk
   set q := √(lk / k) with hq
+  have hq8 : q ≤ 1 / 8 := by linarith
   have hp2 : 2 ≤ p := by omega
   have hpR : (3 : ℝ) ≤ p := by exact_mod_cast hp
   have hp1 : (2 : ℝ) ≤ (p : ℝ) - 1 := by linarith
-  have he4 : (0 : ℝ) < Real.exp 4 := Real.exp_pos 4
   have hk0 : (0 : ℝ) < k := by linarith
-  have hk1R : (1 : ℝ) ≤ k := by linarith only [hke4, Real.add_one_le_exp 4]
-  have hk1 : 1 ≤ k := by exact_mod_cast hk1R
+  have hk1R : (1 : ℝ) ≤ k := by linarith
   have hl0 : 0 < lk := by linarith
   set N : ℝ := (p : ℝ) ^ k with hNdef
   have hN : 0 < N := by positivity
@@ -60,6 +61,9 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     have h1 : (lk / sk) ^ 2 = q ^ 2 := by
       rw [div_pow, hsk2, hq, Real.sq_sqrt (by positivity)]; field_simp
     exact (pow_left_inj₀ (by positivity) hq0.le (by norm_num : 2 ≠ 0)).1 h1
+  have hq2 : q ^ 2 = lk / k := Real.sq_sqrt (by positivity)
+  have hkq : (k : ℝ) * q ^ 2 = lk := by rw [hq2]; field_simp
+  have hqs : q * sk = lk := by rw [← hqsk]; field_simp
   set Q := q * N with hQ
   -- the point t₂ near the median
   set t₂ : ℕ := (k * (p - 1) + 1) / 2 with ht₂def
@@ -84,96 +88,79 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   have ht₀ : Q ≤ G p k t₀ := Nat.find_spec hex
   have ht₀min : ∀ t < t₀, G p k t < Q := fun t ht => not_le.1 (Nat.find_min hex ht)
   have ht₀t₂ : t₀ ≤ t₂ := Nat.find_min' hex (by linarith)
-  -- Hoeffding
+  -- the first tail estimate `F(m - y) ≤ k^{-2}`: Markov at `t = 4α`
+  have hexp2 : Real.exp (-(2 * lk)) = 1 / (k : ℝ) ^ 2 := by
+    rw [Real.exp_neg, show 2 * lk = ((2 : ℕ) : ℝ) * lk by norm_num, Real.exp_nat_mul,
+      hlk, Real.exp_log hk0]; ring
   have hhoeff : ∀ t : ℤ, (t : ℝ) ≤ μ - ((p : ℝ) - 1) * sk → G p k t < Q := by
     intro t ht
-    have hsk' : 0 ≤ ((p : ℝ) - 1) * sk := by positivity
-    have h1 := G_hoeffding p hp k hk1 t (by rw [hμ] at ht; linarith)
-    have h2 : 2 * lk ≤ (k * cc p - t) ^ 2 / (2 * k * cc p ^ 2) := by
-      rw [le_div_iff₀ (by positivity)]
-      have h3 : 2 * cc p * sk ≤ k * cc p - t := by rw [hμ] at ht; rw [hc]; linarith
-      have h4 : (2 * cc p * sk) ^ 2 ≤ (k * cc p - t) ^ 2 := pow_le_pow_left₀ (by positivity) h3 2
-      have h5 : (2 * cc p * sk) ^ 2 = 4 * cc p ^ 2 * (k * lk) := by rw [mul_pow, hsk2]; ring
-      nlinarith only [h4, h5]
-    have h6 : Real.exp (-(k * cc p - t) ^ 2 / (2 * k * cc p ^ 2)) ≤ Real.exp (-(2 * lk)) := by
-      apply Real.exp_le_exp.2; rw [neg_div]; linarith
-    have h7 : Real.exp (-(2 * lk)) = 1 / (k : ℝ) ^ 2 := by
-      rw [Real.exp_neg, show 2 * lk = ((2 : ℕ) : ℝ) * lk by norm_num, Real.exp_nat_mul,
-        hlk, Real.exp_log hk0]; ring
-    calc G p k t ≤ N * Real.exp (-(k * cc p - t) ^ 2 / (2 * k * cc p ^ 2)) := h1
-      _ ≤ N * (1 / (k : ℝ) ^ 2) := by rw [← h7]; exact mul_le_mul_of_nonneg_left h6 hN.le
+    have h1 := G_markov p hp2 k (4 * q) sk (by positivity) t (by rw [hμ] at ht; exact ht)
+    have h2 := mgf_le p hp2 k (4 * q)
+    have h3 : Real.exp (-(4 * q * sk)) * ((p : ℝ) ^ k * Real.exp (k * (4 * q) ^ 2 / 8)) =
+        N * Real.exp (-(2 * lk)) := by
+      have e : -(4 * q * sk) + k * (4 * q) ^ 2 / 8 = -(2 * lk) := by
+        linear_combination (-4) * hqs + 2 * hkq
+      rw [← e, Real.exp_add, hNdef]; ring
+    calc G p k t ≤ Real.exp (-(4 * q * sk)) * mgf p k (4 * q) := h1
+      _ ≤ Real.exp (-(4 * q * sk)) * ((p : ℝ) ^ k * Real.exp (k * (4 * q) ^ 2 / 8)) :=
+          mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le
+      _ = N * (1 / (k : ℝ) ^ 2) := by rw [h3, hexp2]
       _ < N * q := mul_lt_mul_of_pos_left hqk hN
       _ = Q := by rw [hQ]; ring
   have ht₀low : μ - ((p : ℝ) - 1) * sk < t₀ := by
     by_contra hcon
     have := hhoeff t₀ (by push_cast; linarith)
-    push_cast at this
     linarith
-  -- groups of digits
-  set g : ℕ := ⌈200 * lk⌉₊ with hgdef
-  have hg1R : 200 * lk ≤ g := Nat.le_ceil _
-  have hg2R : (g : ℝ) ≤ 200 * lk + 1 := (Nat.ceil_lt_add_one (by positivity)).le
-  have hg1 : 1 ≤ g := by
-    have : (1 : ℝ) ≤ g := by linarith
-    exact_mod_cast this
-  have hgk : 2 * g ≤ k := by
-    have : (2 * g : ℝ) ≤ k := by linarith
-    exact_mod_cast this
-  set m : ℕ := k / g with hmdef
-  set r : ℕ := k - g * m with hrdef
-  have hgm : g * m ≤ k := Nat.mul_div_le k g
-  have hkgr : g * m + r = k := by omega
-  have hm2 : 2 ≤ m := (Nat.le_div_iff_mul_le (by omega)).2 (by linarith)
-  have hm1 : 1 ≤ m := by omega
-  have hgmR : (k : ℝ) / 2 ≤ g * m := by
-    have h1 : k < g * m + g := by
-      have := Nat.lt_div_mul_add (a := k) (show 0 < g by omega)
-      rw [Nat.mul_comm (k / g) g] at this; exact this
-    have h2 : ((k : ℕ) : ℝ) < (g * m + g : ℕ) := by exact_mod_cast h1
-    push_cast at h2
-    have h3 : (2 * g : ℝ) ≤ k := by exact_mod_cast hgk
-    linarith
-  set t₁' : ℤ := g * ⌊m * cc p - √(m * vv p / 2)⌋ + ⌊r * cc p⌋ with ht₁'def
-  have hGt₁ : N / (2 * 48 ^ g) ≤ G p k t₁' := by
-    have := G_group p hp g m r hm1
-    rw [hkgr] at this; exact this
-  have ht₁up : (t₁' : ℝ) ≤ μ - 2 * ((p : ℝ) - 1) * sk := by
-    set τ := √(m * vv p / 2) with hτ
-    have hfl1 := Int.floor_le ((m : ℝ) * cc p - τ)
-    have hfl2 := Int.floor_le ((r : ℝ) * cc p)
-    have hgR : (0 : ℝ) ≤ g := by positivity
-    have h1 : (t₁' : ℝ) ≤ g * ((m : ℝ) * cc p - τ) + r * cc p := by
-      rw [ht₁'def]; push_cast
-      have := mul_le_mul_of_nonneg_left hfl1 hgR
+  -- the second tail estimate `F(m - 2y) ≥ k^{-4376}`: split at `S = 2y`, Cauchy–Schwarz at `t = 100α`
+  set t₁' : ℤ := ⌊μ - 2 * ((p : ℝ) - 1) * sk⌋ with ht₁'def
+  have ht₁up : (t₁' : ℝ) ≤ μ - 2 * ((p : ℝ) - 1) * sk := Int.floor_le _
+  have ht₁lo : μ - 2 * ((p : ℝ) - 1) * sk < (t₁' : ℝ) + 1 := Int.lt_floor_add_one _
+  have hGt₁ : N * Real.exp (-(4376 * lk)) ≤ G p k t₁' := by
+    have ht : (100 * q) ^ 2 ≤ 1 := by nlinarith only [hq100, hq0]
+    have hlo := mgf_ge p hp2 k (100 * q) ht
+    have hup := mgf_le p hp2 k (2 * (100 * q))
+    rw [← hNdef] at hlo hup
+    have e1 : (k : ℝ) * (100 * q) ^ 2 / 32 = 625 / 2 * lk := by linear_combination (625 / 2) * hkq
+    have e2 : 100 * q * (2 * sk) = 200 * lk := by linear_combination 200 * hqs
+    have e3 : (k : ℝ) * (2 * (100 * q)) ^ 2 / 8 = 5000 * lk := by linear_combination 5000 * hkq
+    rw [e1] at hlo
+    rw [e3] at hup
+    have hAB : 2 * Real.exp (200 * lk) ≤ Real.exp (625 / 2 * lk) := by
+      have h1 : Real.exp (625 / 2 * lk) = Real.exp (200 * lk) * Real.exp (225 / 2 * lk) := by
+        rw [← Real.exp_add]; congr 1; ring
+      have h2 : 2 ≤ Real.exp (225 / 2 * lk) := by linarith [Real.add_one_le_exp (225 / 2 * lk)]
+      rw [h1]
+      have := mul_le_mul_of_nonneg_left h2 (Real.exp_pos (200 * lk)).le
       linarith
-    have hkR : (k : ℝ) = g * m + r := by exact_mod_cast hkgr.symm
-    have hτ2 : τ ^ 2 = m * vv p / 2 := Real.sq_sqrt (by have := vv_pos p hp2; positivity)
-    have hv := vv_ge p (by omega)
-    have h2 : 4 * cc p * sk ≤ g * τ :=
-      group_dev g m k lk (cc p) (vv p) τ sk hg1R hgmR hv hτ2 hsk2 hgR (by positivity) (by linarith)
-        (Real.sqrt_nonneg _) hsk0.le hk0.le hl0.le
-    have e1 : (μ : ℝ) - 2 * ((p : ℝ) - 1) * sk = (g * m + r) * cc p - 4 * cc p * sk := by
-      rw [hμ, hkR, ← hc]; ring
-    rw [e1]
-    have e2 : g * ((m : ℝ) * cc p - τ) + r * cc p = (g * m + r) * cc p - g * τ := by ring
-    linarith
-  have hG48 : 2 * (48 : ℝ) ^ g ≤ (k : ℝ) ^ 801 := by
-    have h48 : (48 : ℝ) ≤ Real.exp 4 := exp4_ge
-    have h1 : (48 : ℝ) ^ g ≤ Real.exp 4 ^ g := pow_le_pow_left₀ (by norm_num) h48 g
-    have h2 : Real.exp 4 ^ g = Real.exp (4 * g) := by rw [← Real.exp_nat_mul]; ring_nf
-    have h3 : Real.exp (4 * g) ≤ Real.exp (4 + 800 * lk) := Real.exp_le_exp.2 (by linarith)
-    have h4 : Real.exp (4 + 800 * lk) = Real.exp 4 * (k : ℝ) ^ 800 := by
-      rw [Real.exp_add, show 800 * lk = ((800 : ℕ) : ℝ) * lk by norm_num, Real.exp_nat_mul, hlk,
-        Real.exp_log hk0]
-    have h5 : (k : ℝ) ^ 801 = k * (k : ℝ) ^ 800 := by ring
-    have hk800 : 0 < (k : ℝ) ^ 800 := by positivity
-    have h6 : 2 * (Real.exp 4 * (k : ℝ) ^ 800) ≤ k * (k : ℝ) ^ 800 := by
-      have := mul_le_mul_of_nonneg_right hke4 hk800.le; linarith
-    linarith
+    have hNAB := mul_le_mul_of_nonneg_left hAB hN.le
+    have hBpos : 0 < N * Real.exp (200 * lk) := by positivity
+    have hcs := G_cs p hp2 k (100 * q) (2 * sk) (by positivity) t₁' (by rw [← hμ]; linarith)
+      (by rw [e2, ← hNdef]; linarith)
+    rw [e2, ← hNdef] at hcs
+    have hM : N * Real.exp (625 / 2 * lk) / 2 ≤ mgf p k (100 * q) - N * Real.exp (200 * lk) := by
+      linarith
+    have h4 : (N * Real.exp (625 / 2 * lk) / 2) ^ 2 ≤ G p k t₁' * (N * Real.exp (5000 * lk)) := by
+      calc (N * Real.exp (625 / 2 * lk) / 2) ^ 2
+          ≤ (mgf p k (100 * q) - N * Real.exp (200 * lk)) ^ 2 := pow_le_pow_left₀ (by positivity) hM 2
+        _ ≤ G p k t₁' * mgf p k (2 * (100 * q)) := hcs
+        _ ≤ G p k t₁' * (N * Real.exp (5000 * lk)) := mul_le_mul_of_nonneg_left hup (G_nonneg _ _ _)
+    have h5 : (N * Real.exp (625 / 2 * lk) / 2) ^ 2 =
+        N * Real.exp (-(4376 * lk)) * (N * Real.exp (5000 * lk)) * (Real.exp lk / 4) := by
+      have h6 : Real.exp (625 / 2 * lk) ^ 2 = Real.exp (-(4376 * lk)) * Real.exp (5000 * lk) * Real.exp lk := by
+        rw [← Real.exp_add, ← Real.exp_add, sq, ← Real.exp_add]; congr 1; ring
+      calc (N * Real.exp (625 / 2 * lk) / 2) ^ 2 = N ^ 2 * Real.exp (625 / 2 * lk) ^ 2 / 4 := by ring
+        _ = _ := by rw [h6]; ring
+    have hk4' : (1 : ℝ) ≤ Real.exp lk / 4 := by rw [hlk, Real.exp_log hk0]; linarith
+    have h7 : 0 ≤ N * Real.exp (-(4376 * lk)) * (N * Real.exp (5000 * lk)) := by positivity
+    have h8 := mul_le_mul_of_nonneg_left hk4' h7
+    have hND : 0 < N * Real.exp (5000 * lk) := by positivity
+    have h9 : N * Real.exp (-(4376 * lk)) * (N * Real.exp (5000 * lk)) ≤
+        G p k t₁' * (N * Real.exp (5000 * lk)) := by linarith
+    exact le_of_mul_le_mul_right h9 hND
   have ht₁pos : 0 ≤ t₁' := by
     by_contra hcon
     have := G_neg p k (not_le.1 hcon)
-    have hpos : 0 < N / (2 * 48 ^ g) := by positivity
+    have hpos : 0 < N * Real.exp (-(4376 * lk)) := by positivity
     linarith
   set t₁ : ℕ := t₁'.toNat with ht₁def
   have ht₁eq : (t₁ : ℤ) = t₁' := Int.toNat_of_nonneg ht₁pos
@@ -218,18 +205,15 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   have hL := slope f hfconc t₁ (t₀ - 1) Tw hxy (by omega)
   have hf1 : f (t₀ - 1) < Real.log Q :=
     Real.log_lt_log (hGpos _) (ht₀min (t₀ - 1) (by omega))
-  have hNk : N / (k : ℝ) ^ 801 ≤ G p k t₁ := by
-    have h1 : N / (k : ℝ) ^ 801 ≤ N / (2 * 48 ^ g) :=
-      div_le_div_of_nonneg_left hN.le (by positivity) hG48
-    rw [show ((t₁ : ℕ) : ℤ) = t₁' from ht₁eq]; linarith
-  have hf2 : Real.log N - 801 * lk ≤ f t₁ := by
-    have := Real.log_le_log (by positivity) hNk
-    rw [Real.log_div hN.ne' (by positivity)] at this
-    have hl801 : Real.log ((k : ℝ) ^ 801) = 801 * lk := by rw [Real.log_pow, hlk]; norm_num
+  have hf2 : Real.log N - 4376 * lk ≤ f t₁ := by
+    have h1 : N * Real.exp (-(4376 * lk)) ≤ G p k t₁ := by
+      rw [show ((t₁ : ℕ) : ℤ) = t₁' from ht₁eq]; exact hGt₁
+    have := Real.log_le_log (by positivity) h1
+    rw [Real.log_mul hN.ne' (Real.exp_pos _).ne', Real.log_exp] at this
     simp only [hfdef]; linarith
   have hlogQ : Real.log Q = Real.log q + Real.log N := by rw [hQ, Real.log_mul hq0.ne' hN.ne']
   have hlogq : Real.log q ≤ 0 := Real.log_nonpos hq0.le (by linarith)
-  have hdiffL : f (t₀ - 1) - f t₁ ≤ 801 * lk := by linarith
+  have hdiffL : f (t₀ - 1) - f t₁ ≤ 4376 * lk := by linarith
   have hTwd : ((Tw : ℝ) - ((t₀ - 1 : ℕ) : ℝ)) ≤ ((p : ℝ) - 1) * (lk + 3) := by
     rw [ht₀m1]
     have : ((p : ℝ) - 1) * (h + 2) + 1 ≤ ((p : ℝ) - 1) * (lk + 3) := by nlinarith only [hp1, hh]
@@ -238,13 +222,13 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     have : ((t₀ - 1 : ℕ) : ℝ) ≤ Tw := by exact_mod_cast (show t₀ - 1 ≤ Tw by omega)
     linarith
   have hfTw : f Tw ≤ Real.log (2 * Q) := by
-    have h1 : f Tw - f (t₀ - 1) ≤ (801 * lk) * (((p : ℝ) - 1) * (lk + 3)) / (((p : ℝ) - 1) * sk / 2) :=
+    have h1 : f Tw - f (t₀ - 1) ≤ (4376 * lk) * (((p : ℝ) - 1) * (lk + 3)) / (((p : ℝ) - 1) * sk / 2) :=
       chord_bound _ _ _ _ _ _ _ hTwd0 hL (by positivity) hdistL hdiffL hTwd (by positivity)
-    have h5 : (801 * lk) * (((p : ℝ) - 1) * (lk + 3)) / (((p : ℝ) - 1) * sk / 2) =
-        1602 * (lk / sk) * (lk + 3) := by
+    have h5 : (4376 * lk) * (((p : ℝ) - 1) * (lk + 3)) / (((p : ℝ) - 1) * sk / 2) =
+        8752 * (lk / sk) * (lk + 3) := by
       field_simp; ring
     rw [h5, hqsk] at h1
-    have h6 : 1602 * q * (lk + 3) ≤ Real.log 2 := by linarith
+    have h6 : 8752 * q * (lk + 3) ≤ Real.log 2 := by linarith
     rw [Real.log_mul (by norm_num) (by positivity)]
     linarith
   have hGTw : G p k Tw ≤ 2 * Q := by
@@ -273,8 +257,7 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     have h1 : q / (8 * ((p : ℝ) - 1)) * ((t₂ : ℝ) - Tw) ≤ q / (8 * ((p : ℝ) - 1)) * (2 * ((p : ℝ) - 1) * sk) :=
       mul_le_mul_of_nonneg_left hdistR (by positivity)
     have h2 : q / (8 * ((p : ℝ) - 1)) * (2 * ((p : ℝ) - 1) * sk) = 1 / 4 * (q * sk) := by field_simp; ring
-    have h3 : q * sk = lk := by rw [← hqsk]; field_simp
-    linarith
+    linarith [hqs]
   have hsR0 : 0 < sR := lt_of_lt_of_le (by positivity) hsR
   have hft : ∀ t : ℕ, t ≤ Tw → f t ≤ f Tw - ((Tw : ℝ) - t) * sR := by
     intro t ht

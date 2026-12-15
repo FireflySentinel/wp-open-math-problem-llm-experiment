@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux8
 
 /-!
-# Multiplication by `𝔽_P^×` on lines (back segment of Lemma 3)
+# Multiplication by `𝔽_P^×` on lines (proof of Proposition 6.1)
 
 `T_c y = e⁻¹(c⁻¹ e(y))`; a line `ℓ` goes to the line `π_c ℓ` of the functional `y ↦ ℓ·(T_c y)`, which equals
 `λ_c(ℓ) · (π_c ℓ)·y`. The `π_c` act transitively on lines; `PJ` and `KJ` of `π_c(𝓛)` pulled back along

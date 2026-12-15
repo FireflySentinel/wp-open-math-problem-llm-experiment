@@ -1,7 +1,7 @@
 import SpherePack.SPXBase
 
 /-!
-# Auxiliary lemmas for the assembly `SPX` of Lemma 3 (§2.4 of the proof with explicit constants)
+# Auxiliary lemmas for the assembly `SPX` of the local bound (4.4)
 -/
 
 open Module Real
@@ -10,7 +10,7 @@ namespace SpherePack
 namespace SPXAsm
 open SPX
 
-/-- the right-hand side of (9) decreases in the error constant -/
+/-- the right-hand side of (4.4) decreases in the error constant -/
 lemma rhs9_anti (p k : ℕ) [Fact p.Prime] (u v : ℕ) (fp : FibPar) (β C C' : ℝ) (hC : C ≤ C')
     (hβ : fp.l ≠ 1 → 0 ≤ β) (hL : 0 ≤ fp.L) (𝓛 : Finset (Line p k)) (e : Bool) :
     rhs9 p k u v fp β C' 𝓛 e ≤ rhs9 p k u v fp β C 𝓛 e := by

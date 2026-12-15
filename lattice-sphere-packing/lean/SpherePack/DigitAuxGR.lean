@@ -1,7 +1,7 @@
 import SpherePack.DigitAuxRing
 
 /-!
-# Characters, the group ring R[𝔽_P] and its eigenbasis E_u (§2.3 of the proof with explicit constants)
+# Characters, the group ring R[𝔽_P] and its eigenbasis E_u (proof of Lemma 6.2)
 -/
 
 open Finset

@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux14
 
 /-!
-# Choice of the digit data and of the number of groups (back segment of Lemma 3)
+# Choice of the digit data and of the number of groups (proof of Proposition 6.1)
 -/
 
 open Module Real

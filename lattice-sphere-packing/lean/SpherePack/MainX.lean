@@ -1,5 +1,5 @@
-import SpherePack.Main
-import SpherePack.General
+import SpherePack.Packing
+import SpherePack.MainAux
 import SpherePack.Machine
 import SpherePack.LatX
 import SpherePack.EntX
@@ -11,7 +11,7 @@ import SpherePack.AvgX
 import SpherePack.MainXAux
 
 /-!
-# Main theorem of the proof with explicit constants, (1)
+# Theorem 1.1
 
 `T = log d`, `H = log T`, `C_* = 3(169π/336)^{1/3}`:
 `Δ_d ≥ Δ_d^L ≥ 2^{-d} d³ exp(-C_* T^{2/3} H^{1/3} Ξ(H))`, `Ξ(H) = 1 - (76/273) log H/H + (32/91) log log H/H + O(1/H)`.
@@ -58,7 +58,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   have hT : Pm.T = Real.log d := hPm.1
   have hdpos : 0 < d := hd1
   have hdR : (0 : ℝ) < d := by exact_mod_cast hdpos
-  -- Lemma 3 at every fibre `(j, I)`
+  -- (4.4) at every fibre `(j, I)` ((5.4), Proposition 5.3, Proposition 6.1)
   have hL3 : ∀ (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)), j ∈ I →
       SPX.Hfib (Pm.c.p j) (Pm.c.k j) (Pm.u (I.erase j)) (Pm.u I) (Pm.fpar j I) Finset.univ true = 0 ∧
       ∀ 𝓛 e, SPX.rhs9 (Pm.c.p j) (Pm.c.k j) (Pm.u (I.erase j)) (Pm.u I) (Pm.fpar j I)
@@ -71,7 +71,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   -- the lattice `Γ₀`
   obtain ⟨⟨hdisc, hlat⟩, -, hrat, hcov, hsecf⟩ :=
     Pm.Gamma0_props d hfin hdpos hU (fun j I hj => (hL3 j I hj).1)
-  -- Lemma 5 for every prefix
+  -- (7.3) for every prefix (Proposition 7.2)
   have hH5 : ∀ (b : ℕ) (hb : b ≤ Pm.c.n), 1 ≤ b → ∀ S : Finset (Pm.c.pre b hb).Comp,
       ((Pm.c.pre b hb).dS (Pm.multPre b hb) S : ℝ) *
           Real.log (Pm.Cb b hb / (Pm.c.pre b hb).dS (Pm.multPre b hb) S) +
@@ -90,7 +90,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
       convert (Finset.map_erase (Fin.castLEEmb hb) I j).symm using 1 <;> rfl
     rw [herase] at h
     exact h
-  -- (20), (21): the proper supports
+  -- (1.1), (2.2): the proper supports
   have hasyd := hasy d hdA Pm hPm hepsle hCX hfin hU
     (fun b hb S => (Pm.c.pre b hb).fiberSum (Pm.HsX b hb) S) hH5
   have hprop : ∑ S ∈ Finset.univ.filter (fun S : Finset Pm.c.Comp => S.Nonempty ∧ S ≠ Finset.univ),
@@ -110,7 +110,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   have hMpos : (0 : ℝ) < Pm.c.M := by
     rw [← hcardG]
     exact_mod_cast Fintype.card_pos
-  -- §6: the final count
+  -- §8: the final count
   have hprod : (d : ℝ) ^ 3 * Real.exp (-(MainXAux.expo C₂ (Real.log d))) ≤
       (Pm.mult Pm.c.allTriv : ℝ) ^ 2 * Pm.c.M := by
     have h := hfinal d hdC Pm hPm hepsle hCX

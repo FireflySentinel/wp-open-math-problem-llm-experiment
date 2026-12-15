@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# The greedy decomposition (19): `d = ∑_{b=1}^n R_b C_b + R₀ U + R₋₁`
+# The greedy decomposition of the proof of Lemma 8.2: `d = ∑_{b=1}^n R_b C_b + R₀ U + R₋₁`
 -/
 
 open Finset Real

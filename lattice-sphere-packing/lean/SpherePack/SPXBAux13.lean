@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux12
 
 /-!
-# Values of the `J_*`-part section function (back segment of Lemma 3)
+# Values of the `J_*`-part section function (proof of Proposition 6.1)
 -/
 
 open Module Real

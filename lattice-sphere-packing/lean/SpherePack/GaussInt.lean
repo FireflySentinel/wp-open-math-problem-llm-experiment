@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Gaussian integrals on `Fin m → ℝ` used in `Concentration.lean`
+# Gaussian integrals on `Fin m → ℝ`
 -/
 
 open MeasureTheory Real

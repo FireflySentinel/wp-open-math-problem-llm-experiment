@@ -2,7 +2,7 @@ import SpherePack.ParamsX
 import SpherePack.PrimesLine
 
 /-!
-# Combinatorics for §6 of the proof with explicit constants
+# Combinatorics for §8
 
 * `r₀ ≥ R_n u_{[n]}`;
 * the dimension count `C_n = ∑_I u_I ∏_{j ∉ I} A_j'` (upper bound with weights).

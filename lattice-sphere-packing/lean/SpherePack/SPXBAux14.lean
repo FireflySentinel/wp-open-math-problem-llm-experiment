@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux13
 
 /-!
-# The main estimate for one back-segment datum (Lemma 3, `l > b_*`)
+# The main estimate for one back-segment datum (Proposition 6.1, `l > b_*`)
 -/
 
 open Module Real

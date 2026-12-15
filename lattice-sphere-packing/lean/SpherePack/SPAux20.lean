@@ -3,7 +3,7 @@ import SpherePack.SPLem2
 import SpherePack.SPAuxUnsplit
 
 /-!
-# Lemma 3: facts about the pieces of a section
+# Proposition 5.3: facts about the pieces of a section
 -/
 
 open Finset Module Submodule Real

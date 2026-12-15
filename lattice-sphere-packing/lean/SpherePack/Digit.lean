@@ -2,7 +2,7 @@ import SpherePack.DigitSum
 import SpherePack.DigitAuxMain
 
 /-!
-# Low digit sums and trivial quotients (§2.3 of the proof with explicit constants)
+# Low digit sums and trivial quotients (Lemma 6.2, with Lemma 6.3 and the carries (6.2))
 
 `P = p^k`, `A = (𝔽_P, +)`, `B` = sum-zero integer functions on `A`, `B^k` = `k` copies. With the Galois ring
 `R = (ℤ/p^k)[Z]/(f)` (`f` monic of degree `k`, irreducible mod `p`), Teichmüller lifts `[a]`,

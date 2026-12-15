@@ -1,7 +1,7 @@
 import SpherePack.PrimesX6Aux8
 
 /-!
-# §6.3 of the proof with explicit constants: the expansion in `H`
+# Proof of Theorem 1.1: the expansion in `H`
 
 `λ = 1/4 - (9/8) log H/H - (3/8) log log H/H + O(1/H)`, `A(t) = (3+t) x_* + π/(16(2-t) x_*²)`,
 `2(2/3)^{1/3} A(1/4) = C_*`, `A'(1/4)/A(1/4) = 36/91`, and

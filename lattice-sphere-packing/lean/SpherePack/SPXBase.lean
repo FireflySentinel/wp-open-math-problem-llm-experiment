@@ -3,7 +3,7 @@ import SpherePack.SPLem2
 import SpherePack.Digit
 
 /-!
-# The fibre lattice of the proof with explicit constants (§2.4, Lemma 3): shared definitions
+# The fibre lattices of the proof of Proposition 7.2: shared definitions
 
 Fibre of the prime `p` (group `(ZMod p)^k`) over a trivial set `I ∋ j`, `J = I \ {j}`, `l = |I|`: `u = u_J` copies of
 every line and `v = u_I` trivial copies. Layer `l = 1`: `u` copies of `Λ(k, k-1/2)` (`v = u`). Front segment
@@ -106,7 +106,8 @@ def fibTransl (u v : ℕ) (a : Fin k → ZMod p) : FibX p k u v ≃ FibX p k u v
     · simp
     · rfl
 
-/-- the right-hand side of (9) -/
+/-- the right-hand side of (4.4) with the coefficients of the proof of Proposition 7.2 (`a_{j,I} = zL`,
+`b_{j,I} = δL`, `h_{j,J} = Cerr·β·L`; for `l = 1` the term `u L t(1-t)/8` of (5.4)) -/
 def rhs9 (u v : ℕ) (fp : FibPar) (β Cerr : ℝ) (𝓛 : Finset (Line p k)) (e : Bool) : ℝ :=
   let A' : ℝ := (p : ℝ) ^ k - 1
   let t : ℝ := 𝓛.card / Fintype.card (Line p k)

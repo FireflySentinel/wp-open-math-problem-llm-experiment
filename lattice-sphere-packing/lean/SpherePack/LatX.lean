@@ -3,7 +3,7 @@ import SpherePack.SPX
 import SpherePack.LatXAuxCount
 
 /-!
-# The global lattice for the proof with explicit constants (§2.5, §4.1)
+# The global lattice (Lemma 4.2; proof of Lemma 8.2)
 
 As `Lat.lean`, with per-prime `k_j` and fibres indexed by `(j, I)`: the fibre of `p_j` over `i'` (trivial set `I ∋ j`,
 `J = I \ {j}`) is `SPX.FibX (p j) (k j) (u_J) (u_I)` tensored with the reference lattice of the other non-trivial

@@ -1,10 +1,10 @@
 import SpherePack.SPReg
 
 /-!
-# Auxiliary lemmas for Lemma 2 (§1.3 of the proof)
+# Auxiliary lemmas for Lemma 5.2
 
 Real inequalities (`ent_le`, `ent_le_add_one`, `ent_cmp`, `ent_le_sub`), the two numerical cores
-`core4`, `core5` for (4) and (5), and the combinatorial facts about line unions that feed them.
+`core4`, `core5` for (5.4) and (5.2), and the combinatorial facts about line unions that feed them.
 -/
 
 open Real
@@ -125,7 +125,7 @@ lemma numerics {u P k : ℝ} (hu : 576 ≤ u) (hP : P = u ^ 6) (hku : k ≤ u ^ 
   · have := mul_le_mul_of_nonneg_left hlog2 (show 0 ≤ P - 1 by linarith)
     linarith
 
-/-- The two bounds behind (4) and the bound for `Λ⁻(k)`: with `X = H_R(S) - A t log(1/t)`,
+/-- The two bounds behind (5.4) and the bound (5.3) for `Λ⁻(k)`: with `X = H_R(S) - A t log(1/t)`,
 `X ≥ k L t` if `e = 0` and `X ≥ (7/8) L (1 - t)` if `e = 1`. -/
 lemma core4main {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
     (N2 : (k:ℝ) * Real.log P ≤ P / 96)
@@ -135,10 +135,10 @@ lemma core4main {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
     (hcases : (b = B ∧ e = 1) ∨ (b = B - 1 ∧ e = 0) ∨ b ≤ B - (P - 1))
     (F1 : b * Real.log (B / b) ≤ H)
     (F2 : 0 < b → e = 0 → b * Real.log (B / b) + 1 / 4 ≤ H)
-    (F3 : 2 * B / P ≤ b → b ≤ B / 2 → b * Real.log (B / b) + b / 192 ≤ H)
+    (F3 : 2 * B / P ≤ b → b ≤ B / 2 → b * Real.log (B / b) + b / 40 ≤ H)
     (F4 : (B - b) * Real.log (B / (B - b)) ≤ H)
     (F5 : 2 * B / P ≤ B - b → B - b ≤ B / 2 →
-      (B - b) * Real.log (B / (B - b)) + (B - b) / 192 ≤ H) :
+      (B - b) * Real.log (B / (B - b)) + (B - b) / 40 ≤ H) :
     (e = 0 → (k:ℝ) * Real.log P * t ≤ H - A * (t * Real.log (1 / t))) ∧
       (e = 1 → 7 / 8 * Real.log P * (1 - t) ≤ H - A * (t * Real.log (1 / t))) := by
   have hk' : (2:ℝ) ≤ k := by exact_mod_cast hk
@@ -258,7 +258,7 @@ lemma core4main {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
           have := mul_le_mul_of_nonneg_right N3 hL0
           linarith
 
-/-- The numerical core of (4). -/
+/-- The numerical core of (5.4). -/
 lemma core4 {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
     (N2 : (k:ℝ) * Real.log P ≤ P / 96)
     (N3 : 2 * (k:ℝ) ≤ P - 1) (N4 : 16 ≤ Real.log P)
@@ -267,10 +267,10 @@ lemma core4 {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
     (hcases : (b = B ∧ e = 1) ∨ (b = B - 1 ∧ e = 0) ∨ b ≤ B - (P - 1))
     (F1 : b * Real.log (B / b) ≤ H)
     (F2 : 0 < b → e = 0 → b * Real.log (B / b) + 1 / 4 ≤ H)
-    (F3 : 2 * B / P ≤ b → b ≤ B / 2 → b * Real.log (B / b) + b / 192 ≤ H)
+    (F3 : 2 * B / P ≤ b → b ≤ B / 2 → b * Real.log (B / b) + b / 40 ≤ H)
     (F4 : (B - b) * Real.log (B / (B - b)) ≤ H)
     (F5 : 2 * B / P ≤ B - b → B - b ≤ B / 2 →
-      (B - b) * Real.log (B / (B - b)) + (B - b) / 192 ≤ H) :
+      (B - b) * Real.log (B / (B - b)) + (B - b) / 40 ≤ H) :
     A * (t * Real.log (1 / t)) + Real.log P * (((k:ℝ) + 1 / 4) * e * (1 - t) +
       1 / 4 * (1 - e) * t + 1 / 8 * t * (1 - t)) ≤
       H + ((k:ℝ) - 1 / 2) * Real.log P * (e - t) := by
@@ -286,7 +286,7 @@ lemma core4 {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
   · have := main.2 rfl
     linarith [mul_nonneg hL0 (sq_nonneg (1 - t))]
 
-/-- The numerical core of (5) (any `η`). -/
+/-- The numerical core of (5.2) (any `η`). -/
 lemma core5 {P B b H e A t η : ℝ} {w : ℕ} (hP2 : 2 ≤ P)
     (N5 : (w:ℝ) * Real.log P ≤ (P - 1) * Real.log 2)
     (hB : B = P ^ w) (hw : 1 ≤ w) (hA : A = B - 1) (ht : t = (b - e) / A)
@@ -464,7 +464,7 @@ lemma cases_compl (hp : 3 ≤ p) (S : Finset (Ag p v)) (hS : IsLineUnion p v S) 
     push_cast at this
     linarith
 
-/-! ### The inputs from (2) and Lemma 1 -/
+/-! ### The inputs from Lemma 5.1 -/
 
 lemma F1 (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
     (S.card : ℝ) * Real.log ((p : ℝ) ^ v / S.card) ≤ HR p v S := by
@@ -489,7 +489,7 @@ lemma F2 (hp : p ≠ 2) (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
 
 lemma F3 (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
     2 * (p : ℝ) ^ v / p ≤ S.card → (S.card : ℝ) ≤ (p : ℝ) ^ v / 2 →
-      (S.card : ℝ) * Real.log ((p : ℝ) ^ v / S.card) + S.card / 192 ≤ HR p v S := by
+      (S.card : ℝ) * Real.log ((p : ℝ) ^ v / S.card) + S.card / 40 ≤ HR p v S := by
   intro h1 h2
   have := lemma1_b p v S hS h1 h2
   unfold Dgap at this
@@ -498,7 +498,7 @@ lemma F3 (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
 lemma F5 (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
     2 * (p : ℝ) ^ v / p ≤ (p : ℝ) ^ v - S.card → (p : ℝ) ^ v - S.card ≤ (p : ℝ) ^ v / 2 →
       ((p : ℝ) ^ v - S.card) * Real.log ((p : ℝ) ^ v / ((p : ℝ) ^ v - S.card)) +
-        ((p : ℝ) ^ v - S.card) / 192 ≤ HR p v S := by
+        ((p : ℝ) ^ v - S.card) / 40 ≤ HR p v S := by
   intro h1 h2
   have := lemma1_b p v Sᶜ (isLineUnion_compl hS) (by rw [card_compl_real]; exact h1)
     (by rw [card_compl_real]; exact h2)

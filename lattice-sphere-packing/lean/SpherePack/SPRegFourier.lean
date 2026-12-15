@@ -6,7 +6,7 @@ import SpherePack.SPRegLat
 For a union `S` of lines through `0` (closed under non-zero scalars), the orthogonal projection onto
 `V_S` has the kernel `κ_S(x - y)` with `κ_S(u) = (p |S ∩ u^⊥| - |S|) / ((p - 1) p^v)`; hence
 `dim V_S = |S|`, `V_S` is rational, `V_{Sᶜ} = V_Sᗮ`, and `⟨u_x, u_y⟩ = κ_S(x - y)` for the projected
-coordinate vectors (§1.1, §1.2 of the proof).
+coordinate vectors (§5; proof of Lemma 5.1).
 -/
 
 open Module Matrix Finset Real

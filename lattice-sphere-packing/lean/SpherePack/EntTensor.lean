@@ -4,10 +4,15 @@ import Mathlib
 # Tensorization of entropy and of variance for indicator functions
 
 Product probabilities on (∀ i, β i), where the product structure is taken over blocks bl : ι → κ
-of coordinates.  For an indicator f of an event,
-negMulLog (E f) ≤ ∑_k E[negMulLog (avg_k f)]  (inequality (12) of the proof of the `d² (log log d)²` bound, also used
-over the blocks in §3.1), and E f (1 - E f) ≤ ∑_k E[avg_k f (1 - avg_k f)]  (the variance
-inequality used in (15)).
+of coordinates.  For an indicator f of an event of probability p = E f, with p_k = avg_k f its
+conditional probability given all blocks except k,
+negMulLog p ≤ ∑_k E[negMulLog p_k]  and  p (1 - p) ≤ ∑_k E[p_k (1 - p_k)].
+
+Both have one proof.  Let z_T = avg_T f be the conditional mean of f given the blocks outside T.
+For each of the jointly convex functions L(x,y) = x log(x/y) and L(x,y) = (x-y)², conditional
+Jensen gives E L(z_T, z_{T∪{k}}) ≤ E L(f, p_k), since z_{T∪{k}} = avg_T p_k.  With
+h(x) = x log x or x², E L(X,Y) = E h(X) - E h(Y) whenever Y is a conditional mean of X, so
+E h(z_T) - E h(z_{T∪{k}}) ≤ E h(f) - E h(p_k); summing over k and using f ∈ {0,1} gives both.
 -/
 
 open Finset Real
@@ -17,7 +22,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace SpherePack
 namespace EntAux
-
 section Merge
 variable {ι κ : Type*} [DecidableEq κ] {β : ι → Type*} (bl : ι → κ)
 
@@ -49,6 +53,87 @@ lemma mrg_univ [Fintype κ] (ω x : ∀ i, β i) : mrg bl (univ : Finset κ) ω 
   funext i; simp [mrg]
 
 end Merge
+
+section Convex
+
+/-- the domain of x log (x/y): 0 ≤ x, 0 ≤ y, and y = 0 only if x = 0 -/
+def RDom : Set (ℝ × ℝ) := {q | 0 ≤ q.1 ∧ 0 ≤ q.2 ∧ (q.2 = 0 → q.1 = 0)}
+
+/-- x log (x/y) is jointly convex -/
+lemma convexOn_relEnt : ConvexOn ℝ RDom (fun q : ℝ × ℝ => q.1 * log (q.1 / q.2)) := by
+  refine ⟨?_, ?_⟩
+  · intro p hp q hq a b ha hb hab
+    obtain ⟨hp1, hp2, hp⟩ := hp
+    obtain ⟨hq1, hq2, hq⟩ := hq
+    simp only [RDom, Set.mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
+      smul_eq_mul]
+    refine ⟨by positivity, by positivity, fun h0 => ?_⟩
+    have e1 : a * p.2 = 0 := by nlinarith [mul_nonneg ha hp2, mul_nonneg hb hq2]
+    have e2 : b * q.2 = 0 := by nlinarith [mul_nonneg ha hp2, mul_nonneg hb hq2]
+    have f1 : a * p.1 = 0 := by
+      rcases mul_eq_zero.1 e1 with h | h
+      · simp [h]
+      · simp [hp h]
+    have f2 : b * q.1 = 0 := by
+      rcases mul_eq_zero.1 e2 with h | h
+      · simp [h]
+      · simp [hq h]
+    linarith
+  · intro p hp q hq a b ha hb hab
+    obtain ⟨hp1, hp2, hp⟩ := hp
+    obtain ⟨hq1, hq2, hq⟩ := hq
+    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    rcases hp2.eq_or_lt with h2 | h2
+    · -- p = (0, 0)
+      rw [hp h2.symm, ← h2]
+      simp only [mul_zero, zero_add, zero_mul]
+      rcases eq_or_ne b 0 with hb0 | hb0
+      · simp [hb0]
+      · rw [mul_div_mul_left _ _ hb0]; ring_nf; exact le_refl _
+    rcases hq2.eq_or_lt with h2' | h2'
+    · -- q = (0, 0)
+      rw [hq h2'.symm, ← h2']
+      simp only [mul_zero, add_zero, zero_mul]
+      rcases eq_or_ne a 0 with ha0 | ha0
+      · simp [ha0]
+      · rw [mul_div_mul_left _ _ ha0]; ring_nf; exact le_refl _
+    -- both second coordinates positive: the perspective of t log t
+    have hY : 0 < a * p.2 + b * q.2 := by
+      rcases ha.eq_or_lt with ha0 | ha0
+      · rw [← ha0] at hab ⊢; rw [zero_add] at hab; rw [hab]; simpa using h2'
+      · exact add_pos_of_pos_of_nonneg (mul_pos ha0 h2) (mul_nonneg hb hq2)
+    have hw : a * p.2 / (a * p.2 + b * q.2) + b * q.2 / (a * p.2 + b * q.2) = 1 := by
+      field_simp
+    have key := convexOn_mul_log.2 (Set.mem_Ici.2 (div_nonneg hp1 h2.le))
+      (Set.mem_Ici.2 (div_nonneg hq1 h2'.le)) (div_nonneg (mul_nonneg ha h2.le) hY.le)
+      (div_nonneg (mul_nonneg hb h2'.le) hY.le) hw
+    simp only [smul_eq_mul] at key
+    have harg : a * p.2 / (a * p.2 + b * q.2) * (p.1 / p.2) +
+        b * q.2 / (a * p.2 + b * q.2) * (q.1 / q.2) =
+        (a * p.1 + b * q.1) / (a * p.2 + b * q.2) := by
+      field_simp
+    rw [harg] at key
+    have key2 := mul_le_mul_of_nonneg_left key hY.le
+    have e1 : (a * p.2 + b * q.2) * ((a * p.1 + b * q.1) / (a * p.2 + b * q.2) *
+        log ((a * p.1 + b * q.1) / (a * p.2 + b * q.2))) =
+        (a * p.1 + b * q.1) * log ((a * p.1 + b * q.1) / (a * p.2 + b * q.2)) := by
+      field_simp
+    have e2 : (a * p.2 + b * q.2) * (a * p.2 / (a * p.2 + b * q.2) * (p.1 / p.2 * log (p.1 / p.2)) +
+        b * q.2 / (a * p.2 + b * q.2) * (q.1 / q.2 * log (q.1 / q.2))) =
+        a * (p.1 * log (p.1 / p.2)) + b * (q.1 * log (q.1 / q.2)) := by
+      field_simp
+    rw [e1, e2] at key2
+    exact key2
+
+/-- (x - y)² is jointly convex -/
+lemma convexOn_sqDiff : ConvexOn ℝ Set.univ (fun q : ℝ × ℝ => (q.1 - q.2) ^ 2) := by
+  refine ⟨convex_univ, fun p _ q _ a b ha hb hab => ?_⟩
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  obtain rfl : b = 1 - a := by linarith
+  nlinarith [mul_nonneg (mul_nonneg ha hb) (sq_nonneg (p.1 - p.2 - (q.1 - q.2)))]
+
+end Convex
+
 
 section Measure
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq κ] {β : ι → Type*}
@@ -134,173 +219,173 @@ lemma avg_nonneg (hμ : IsProd bl μ) (T : Finset κ) {F : (∀ i, β i) → ℝ
     (ω : ∀ i, β i) : 0 ≤ avg bl μ T F ω :=
   Finset.sum_nonneg (fun x _ => mul_nonneg (hμ.nonneg x) (hF _))
 
-lemma avg_le_one (hμ : IsProd bl μ) (T : Finset κ) {F : (∀ i, β i) → ℝ} (hF : ∀ x, F x ≤ 1)
-    (ω : ∀ i, β i) : avg bl μ T F ω ≤ 1 := by
-  calc avg bl μ T F ω ≤ ∑ x, μ x * 1 :=
-        Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left (hF _) (hμ.nonneg x))
-    _ = 1 := by simp [hμ.sum_one]
+/-- a conditional mean vanishing at a point of positive mass forces a finer one to vanish there -/
+lemma avg_eq_zero (hμ : IsProd bl μ) {U V : Finset κ} (hUV : U ⊆ V) {F : (∀ i, β i) → ℝ}
+    (hF : ∀ x, 0 ≤ F x) (ω : ∀ i, β i) (hω : μ ω ≠ 0) (h0 : avg bl μ V F ω = 0) :
+    avg bl μ U F ω = 0 := by
+  have hV : avg bl μ V (avg bl μ U F) = avg bl μ V F := by
+    rw [avg_avg hμ, Finset.union_eq_right.2 hUV]
+  have h1 : μ ω * avg bl μ U F (mrg bl V ω ω) ≤ avg bl μ V (avg bl μ U F) ω :=
+    Finset.single_le_sum (f := fun x => μ x * avg bl μ U F (mrg bl V ω x))
+      (fun x _ => mul_nonneg (hμ.nonneg x) (avg_nonneg hμ U hF _)) (Finset.mem_univ ω)
+  rw [mrg_self, hV, h0] at h1
+  have hpos : 0 < μ ω := lt_of_le_of_ne (hμ.nonneg ω) (Ne.symm hω)
+  have h2 := avg_nonneg hμ U hF ω
+  nlinarith
 
-lemma avg_pos (hμ : IsProd bl μ) (T : Finset κ) {F : (∀ i, β i) → ℝ} (hF0 : ∀ x, 0 ≤ F x)
-    (ω : ∀ i, β i) (hω : μ ω ≠ 0) (hF : F ω = 1) : 0 < avg bl μ T F ω := by
-  have h1 : μ ω * F (mrg bl T ω ω) ≤ avg bl μ T F ω :=
-    Finset.single_le_sum (f := fun x => μ x * F (mrg bl T ω x))
-      (fun x _ => mul_nonneg (hμ.nonneg x) (hF0 _)) (Finset.mem_univ ω)
-  rw [mrg_self, hF, mul_one] at h1
-  exact lt_of_lt_of_le (lt_of_le_of_ne (hμ.nonneg ω) (Ne.symm hω)) h1
+/-- conditional Jensen inequality for a jointly convex L -/
+lemma ex_jensen (hμ : IsProd bl μ) {D : Set (ℝ × ℝ)} {L : ℝ × ℝ → ℝ} (hL : ConvexOn ℝ D L)
+    (T : Finset κ) (a b : (∀ i, β i) → ℝ) (hab : ∀ x, μ x ≠ 0 → (a x, b x) ∈ D) :
+    ex μ (fun x => L (avg bl μ T a x, avg bl μ T b x)) ≤ ex μ (fun x => L (a x, b x)) := by
+  classical
+  rw [← ex_avg hμ T (fun x => L (a x, b x))]
+  refine Finset.sum_le_sum (fun ω _ => ?_)
+  by_cases hω : μ ω = 0
+  · simp [hω]
+  refine mul_le_mul_of_nonneg_left ?_ (hμ.nonneg ω)
+  have hsplit : ∀ G : (∀ i, β i) → ℝ,
+      avg bl μ T G ω = ∑ x ∈ univ.filter (fun x => μ x ≠ 0), μ x * G (mrg bl T ω x) := by
+    intro G
+    simp only [avg]
+    exact (Finset.sum_filter_of_ne (fun x _ hx => left_ne_zero_of_mul hx)).symm
+  have h1 : ∑ x ∈ univ.filter (fun x => μ x ≠ 0), μ x = 1 := by
+    rw [Finset.sum_filter_ne_zero, hμ.sum_one]
+  have hmem : ∀ x ∈ univ.filter (fun x => μ x ≠ 0),
+      (a (mrg bl T ω x), b (mrg bl T ω x)) ∈ D := by
+    intro x hx
+    rw [Finset.mem_filter] at hx
+    have hne : μ ω * μ x ≠ 0 := mul_ne_zero hω hx.2
+    rw [hμ.swap T ω x] at hne
+    exact hab _ (left_ne_zero_of_mul hne)
+  have hJ := hL.map_sum_le (fun x _ => hμ.nonneg x) h1 hmem
+  have hpt : (∑ x ∈ univ.filter (fun x => μ x ≠ 0),
+      μ x • (a (mrg bl T ω x), b (mrg bl T ω x))) = (avg bl μ T a ω, avg bl μ T b ω) := by
+    rw [hsplit a, hsplit b]
+    ext <;> simp [Prod.fst_sum, Prod.snd_sum]
+  rw [hpt] at hJ
+  rw [hsplit (fun x => L (a x, b x))]
+  simpa only [smul_eq_mul] using hJ
 
-/-- the two-factor step for the entropy -/
-lemma ent_step (hμ : IsProd bl μ) (f : (∀ i, β i) → ℝ) (hf : ∀ x, f x = 0 ∨ f x = 1)
-    (T : Finset κ) (k : κ) :
-    ex μ (fun x => negMulLog (avg bl μ (insert k T) f x)) ≤
-      ex μ (fun x => negMulLog (avg bl μ T f x)) + ex μ (fun x => negMulLog (avg bl μ {k} f x)) := by
-  have f0 : ∀ x, 0 ≤ f x := fun x => by rcases hf x with h | h <;> simp [h]
-  have key : ∀ U : Finset κ, ex μ (fun x => negMulLog (avg bl μ U f x)) =
-      - ex μ (fun x => f x * Real.log (avg bl μ U f x)) := by
-    intro U
-    rw [ex_mul hμ U f (fun x => Real.log (avg bl μ U f x))
-      (fun ω y => by rw [avg_mrg (subset_refl U)])]
-    simp only [ex, negMulLog, ← Finset.sum_neg_distrib]
-    exact Finset.sum_congr rfl (fun x _ => by ring)
-  rw [key, key, key]
-  have ht0 := avg_nonneg hμ T f0
-  have hs0 := avg_nonneg hμ {k} f0
-  have ha0 := avg_nonneg hμ (insert k T) f0
-  have hpt : ∀ x, μ x * (f x * Real.log (avg bl μ T f x)) + μ x * (f x * Real.log (avg bl μ {k} f x))
-      - μ x * (f x * Real.log (avg bl μ (insert k T) f x)) ≤
-      μ x * (avg bl μ T f x * avg bl μ {k} f x / avg bl μ (insert k T) f x) - μ x * f x := by
+/-- if Y = avg_U X is a conditional mean of X and L(x,y) = h x - h y - g y (x - y) on D,
+then E L(X,Y) = E h(X) - E h(Y) -/
+lemma ex_cond_mean (hμ : IsProd bl μ) {D : Set (ℝ × ℝ)} {L : ℝ × ℝ → ℝ} (h g : ℝ → ℝ)
+    (hLh : ∀ q ∈ D, L q = h q.1 - h q.2 - g q.2 * (q.1 - q.2))
+    (U : Finset κ) (X : (∀ i, β i) → ℝ) (hD : ∀ x, μ x ≠ 0 → (X x, avg bl μ U X x) ∈ D) :
+    ex μ (fun x => L (X x, avg bl μ U X x)) =
+      ex μ (fun x => h (X x)) - ex μ (fun x => h (avg bl μ U X x)) := by
+  -- conditioning on Y: E[X g(Y)] = E[Y g(Y)]
+  have hc := ex_mul hμ U X (fun x => g (avg bl μ U X x))
+    (fun ω y => by rw [avg_mrg (subset_refl U)])
+  have hpt : ∀ x, μ x * L (X x, avg bl μ U X x) = μ x * h (X x) - μ x * h (avg bl μ U X x)
+      - (μ x * (X x * g (avg bl μ U X x)) - μ x * (avg bl μ U X x * g (avg bl μ U X x))) := by
     intro x
-    by_cases hμx : μ x = 0
-    · simp [hμx]
-    rcases hf x with hfx | hfx
-    · simp only [hfx, zero_mul, mul_zero, sub_zero, add_zero]
-      exact mul_nonneg (hμ.nonneg x) (div_nonneg (mul_nonneg (ht0 x) (hs0 x)) (ha0 x))
-    · have tp := avg_pos hμ T f0 x hμx hfx
-      have sp := avg_pos hμ {k} f0 x hμx hfx
-      have ap := avg_pos hμ (insert k T) f0 x hμx hfx
-      have hl : Real.log (avg bl μ T f x) + Real.log (avg bl μ {k} f x)
-          - Real.log (avg bl μ (insert k T) f x) ≤
-          avg bl μ T f x * avg bl μ {k} f x / avg bl μ (insert k T) f x - 1 := by
-        rw [← Real.log_mul tp.ne' sp.ne', ← Real.log_div (mul_pos tp sp).ne' ap.ne']
-        exact Real.log_le_sub_one_of_pos (div_pos (mul_pos tp sp) ap)
-      rw [hfx]
-      have := mul_le_mul_of_nonneg_left hl (hμ.nonneg x)
-      linarith
-  have hE : ex μ (fun x => avg bl μ T f x * avg bl μ {k} f x / avg bl μ (insert k T) f x)
-      ≤ ex μ f := by
-    have h1 := ex_mul hμ T (avg bl μ {k} f)
-      (fun x => avg bl μ T f x / avg bl μ (insert k T) f x)
-      (fun ω y => by
-        rw [avg_mrg (subset_refl T), avg_mrg (Finset.subset_insert k T)])
-    have h2 : avg bl μ T (avg bl μ {k} f) = avg bl μ (insert k T) f := by
-      rw [avg_avg hμ, ← Finset.insert_eq]
-    rw [h2] at h1
-    calc ex μ (fun x => avg bl μ T f x * avg bl μ {k} f x / avg bl μ (insert k T) f x)
-        = ex μ (fun x => avg bl μ {k} f x * (avg bl μ T f x / avg bl μ (insert k T) f x)) := by
-          simp only [ex]; exact Finset.sum_congr rfl (fun x _ => by ring)
-      _ = ex μ (fun x => avg bl μ (insert k T) f x *
-            (avg bl μ T f x / avg bl μ (insert k T) f x)) := h1
-      _ ≤ ex μ (avg bl μ T f) := by
-          simp only [ex]
-          refine Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left ?_ (hμ.nonneg x))
-          by_cases hax : avg bl μ (insert k T) f x = 0
-          · rw [hax]; simp only [div_zero, mul_zero]; exact ht0 x
-          · field_simp
-            exact le_refl _
-      _ = ex μ f := ex_avg hμ T f
-  have hsum := Finset.sum_le_sum (fun x (_ : x ∈ (univ : Finset (∀ i, β i))) => hpt x)
-  simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib] at hsum
-  simp only [ex] at hE ⊢
+    by_cases hx : μ x = 0
+    · simp [hx]
+    rw [hLh _ (hD x hx)]; ring
+  simp only [ex] at hc ⊢
+  rw [Finset.sum_congr rfl (fun x _ => hpt x)]
+  simp only [Finset.sum_sub_distrib]
+  rw [hc]; ring
+
+/-- one coordinate: with z = avg_T f, z' = avg_{T∪{k}} f and p_k = avg_{k} f,
+E h(z) - E h(z') ≤ E h(f) - E h(p_k) -/
+lemma tensor_step (hμ : IsProd bl μ) {D : Set (ℝ × ℝ)} {L : ℝ × ℝ → ℝ} (hL : ConvexOn ℝ D L)
+    (h g : ℝ → ℝ) (hLh : ∀ q ∈ D, L q = h q.1 - h q.2 - g q.2 * (q.1 - q.2))
+    (f : (∀ i, β i) → ℝ)
+    (hD : ∀ U V : Finset κ, U ⊆ V → ∀ x, μ x ≠ 0 → (avg bl μ U f x, avg bl μ V f x) ∈ D)
+    (T : Finset κ) (k : κ) :
+    ex μ (fun x => h (avg bl μ T f x)) - ex μ (fun x => h (avg bl μ (insert k T) f x)) ≤
+      ex μ (fun x => h (f x)) - ex μ (fun x => h (avg bl μ {k} f x)) := by
+  -- the k-th block is independent of the others: the conditional mean of p_k is z'
+  have hp : avg bl μ T (avg bl μ {k} f) = avg bl μ (insert k T) f := by
+    rw [avg_avg hμ, ← Finset.insert_eq]
+  -- z' is the conditional mean of z
+  have hz : avg bl μ {k} (avg bl μ T f) = avg bl μ (insert k T) f := by
+    rw [avg_avg hμ, Finset.union_comm, ← Finset.insert_eq]
+  have hfk : ∀ x, μ x ≠ 0 → (f x, avg bl μ {k} f x) ∈ D := by
+    intro x hx
+    have := hD ∅ {k} (Finset.empty_subset _) x hx
+    rwa [avg_empty hμ] at this
+  -- conditional Jensen: E L(z, z') ≤ E L(f, p_k)
+  have hJ := ex_jensen hμ hL T f (avg bl μ {k} f) hfk
+  rw [hp] at hJ
+  have e1 := ex_cond_mean hμ h g hLh {k} (avg bl μ T f) (fun x hx => by
+    rw [hz]; exact hD T (insert k T) (Finset.subset_insert k T) x hx)
+  rw [hz] at e1
+  have e2 := ex_cond_mean hμ h g hLh {k} f hfk
   linarith
 
-/-- the two-factor step for the variance -/
-lemma var_step (hμ : IsProd bl μ) (f : (∀ i, β i) → ℝ) (hf : ∀ x, f x = 0 ∨ f x = 1)
-    (T : Finset κ) (k : κ) :
-    ex μ (fun x => avg bl μ (insert k T) f x * (1 - avg bl μ (insert k T) f x)) ≤
-      ex μ (fun x => avg bl μ T f x * (1 - avg bl μ T f x)) +
-        ex μ (fun x => avg bl μ {k} f x * (1 - avg bl μ {k} f x)) := by
-  have f0 : ∀ x, 0 ≤ f x := fun x => by rcases hf x with h | h <;> simp [h]
-  have f1 : ∀ x, f x ≤ 1 := fun x => by rcases hf x with h | h <;> simp [h]
-  have key : ∀ U : Finset κ, ex μ (fun x => avg bl μ U f x * (1 - avg bl μ U f x)) =
-      ex μ f - ex μ (fun x => f x * avg bl μ U f x) := by
-    intro U
-    rw [ex_mul hμ U f (fun x => avg bl μ U f x) (fun ω y => by rw [avg_mrg (subset_refl U)])]
-    rw [← ex_avg hμ U f]
-    simp only [ex, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl (fun x _ => by ring)
-  rw [key, key, key]
-  have ht1 := avg_le_one hμ T f1
-  have hs1 := avg_le_one hμ {k} f1
-  have hs0 := avg_nonneg hμ {k} f0
-  have ht0 := avg_nonneg hμ T f0
-  have hts : ex μ (fun x => avg bl μ T f x * avg bl μ {k} f x) =
-      ex μ (fun x => f x * avg bl μ (insert k T) f x) := by
-    have h1 := ex_mul hμ T (avg bl μ {k} f) (fun x => avg bl μ T f x)
-      (fun ω y => by rw [avg_mrg (subset_refl T)])
-    have h2 : avg bl μ T (avg bl μ {k} f) = avg bl μ (insert k T) f := by
-      rw [avg_avg hμ, ← Finset.insert_eq]
-    rw [h2] at h1
-    have h3 := ex_mul hμ T f (fun x => avg bl μ (insert k T) f x)
-      (fun ω y => by rw [avg_mrg (Finset.subset_insert k T)])
-    calc ex μ (fun x => avg bl μ T f x * avg bl μ {k} f x)
-        = ex μ (fun x => avg bl μ {k} f x * avg bl μ T f x) := by
-          simp only [ex]; exact Finset.sum_congr rfl (fun x _ => by ring)
-      _ = ex μ (fun x => avg bl μ (insert k T) f x * avg bl μ T f x) := h1
-      _ = ex μ (fun x => avg bl μ T f x * avg bl μ (insert k T) f x) := by
-          simp only [ex]; exact Finset.sum_congr rfl (fun x _ => by ring)
-      _ = ex μ (fun x => f x * avg bl μ (insert k T) f x) := h3.symm
-  have hpt : ∀ x, μ x * (f x * avg bl μ T f x) + μ x * (f x * avg bl μ {k} f x) ≤
-      μ x * f x + μ x * (avg bl μ T f x * avg bl μ {k} f x) := by
-    intro x
-    have h1 : 0 ≤ f x * (1 - avg bl μ T f x) * (1 - avg bl μ {k} f x) :=
-      mul_nonneg (mul_nonneg (f0 x) (by linarith [ht1 x])) (by linarith [hs1 x])
-    have h2 : f x * (avg bl μ T f x * avg bl μ {k} f x) ≤ avg bl μ T f x * avg bl μ {k} f x := by
-      have := mul_le_mul_of_nonneg_right (f1 x) (mul_nonneg (ht0 x) (hs0 x))
-      linarith
-    have h3 : f x * avg bl μ T f x + f x * avg bl μ {k} f x ≤
-        f x + avg bl μ T f x * avg bl μ {k} f x := by nlinarith
-    have := mul_le_mul_of_nonneg_left h3 (hμ.nonneg x)
-    linarith
-  have hsum := Finset.sum_le_sum (fun x (_ : x ∈ (univ : Finset (∀ i, β i))) => hpt x)
-  simp only [Finset.sum_add_distrib] at hsum
-  simp only [ex] at hts ⊢
-  linarith
-
-lemma tensor_gen (hμ : IsProd bl μ) (Φ : ℝ → ℝ) (f : (∀ i, β i) → ℝ)
-    (hstep : ∀ (T : Finset κ) (k : κ), ex μ (fun x => Φ (avg bl μ (insert k T) f x)) ≤
-      ex μ (fun x => Φ (avg bl μ T f x)) + ex μ (fun x => Φ (avg bl μ {k} f x)))
-    (T : Finset κ) :
-    ex μ (fun x => Φ (avg bl μ T f x)) ≤
-      ex μ (fun x => Φ (f x)) + ∑ k ∈ T, ex μ (fun x => Φ (avg bl μ {k} f x)) := by
-  induction T using Finset.induction_on with
-  | empty => simp [avg_empty hμ]
-  | @insert k T hk ih =>
-    rw [Finset.sum_insert hk]
-    linarith [hstep T k]
+/-- the common proof: summing the steps over the blocks -/
+lemma tensor_common [Fintype κ] (hμ : IsProd bl μ) {D : Set (ℝ × ℝ)} {L : ℝ × ℝ → ℝ}
+    (hL : ConvexOn ℝ D L) (h g : ℝ → ℝ) (hLh : ∀ q ∈ D, L q = h q.1 - h q.2 - g q.2 * (q.1 - q.2))
+    (f : (∀ i, β i) → ℝ)
+    (hD : ∀ U V : Finset κ, U ⊆ V → ∀ x, μ x ≠ 0 → (avg bl μ U f x, avg bl μ V f x) ∈ D) :
+    ex μ (fun x => h (f x)) - h (ex μ f) ≤
+      ∑ k, (ex μ (fun x => h (f x)) - ex μ (fun x => h (avg bl μ {k} f x))) := by
+  have key : ∀ T : Finset κ, ex μ (fun x => h (f x)) - ex μ (fun x => h (avg bl μ T f x)) ≤
+      ∑ k ∈ T, (ex μ (fun x => h (f x)) - ex μ (fun x => h (avg bl μ {k} f x))) := by
+    intro T
+    induction T using Finset.induction_on with
+    | empty => simp [avg_empty hμ]
+    | @insert k T hk ih =>
+      rw [Finset.sum_insert hk]
+      linarith [tensor_step hμ hL h g hLh f hD T k]
+  have := key univ
+  simp only [avg_univ, ex_const hμ] at this
+  exact this
 
 theorem ent_tensor [Fintype κ] (hμ : IsProd bl μ) (f : (∀ i, β i) → ℝ)
     (hf : ∀ x, f x = 0 ∨ f x = 1) :
     negMulLog (ex μ f) ≤ ∑ k, ex μ (fun x => negMulLog (avg bl μ {k} f x)) := by
-  have h := tensor_gen hμ negMulLog f (ent_step hμ f hf) univ
-  have h0 : ex μ (fun x => negMulLog (f x)) = 0 := by
+  have f0 : ∀ x, 0 ≤ f x := fun x => by rcases hf x with h | h <;> simp [h]
+  have hLh : ∀ q ∈ RDom, q.1 * log (q.1 / q.2) =
+      q.1 * log q.1 - q.2 * log q.2 - log q.2 * (q.1 - q.2) := by
+    intro q hq
+    obtain ⟨_, _, h3⟩ := hq
+    by_cases h1 : q.1 = 0
+    · rw [h1]; ring_nf
+    · have h2 : q.2 ≠ 0 := fun h => h1 (h3 h)
+      rw [Real.log_div h1 h2]; ring
+  have h : ex μ (fun x => f x * log (f x)) - ex μ f * log (ex μ f) ≤
+      ∑ k, (ex μ (fun x => f x * log (f x)) -
+        ex μ (fun x => avg bl μ {k} f x * log (avg bl μ {k} f x))) :=
+    tensor_common hμ convexOn_relEnt (fun x => x * log x) log hLh f
+      (fun U V hUV x hx => ⟨avg_nonneg hμ U f0 x, avg_nonneg hμ V f0 x,
+        avg_eq_zero hμ hUV f0 x hx⟩)
+  -- f ∈ {0,1}
+  have e0 : ex μ (fun x => f x * log (f x)) = 0 := by
     simp only [ex]; refine Finset.sum_eq_zero (fun x _ => ?_)
     rcases hf x with h | h <;> simp [h]
-  have h1 : ex μ (fun x => negMulLog (avg bl μ univ f x)) = negMulLog (ex μ f) := by
-    simp only [avg_univ]; exact ex_const hμ _
-  rw [h1, h0, zero_add] at h; exact h
+  have hneg : ∀ k, ex μ (fun x => negMulLog (avg bl μ {k} f x)) =
+      ex μ (fun x => f x * log (f x)) - ex μ (fun x => avg bl μ {k} f x * log (avg bl μ {k} f x)) := by
+    intro k; rw [e0]; simp only [ex, negMulLog, zero_sub, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl (fun x _ => by ring)
+  rw [Finset.sum_congr rfl (fun k _ => hneg k), negMulLog]
+  rw [e0] at h ⊢
+  linarith
 
 theorem var_tensor [Fintype κ] (hμ : IsProd bl μ) (f : (∀ i, β i) → ℝ)
     (hf : ∀ x, f x = 0 ∨ f x = 1) :
     ex μ f * (1 - ex μ f) ≤ ∑ k, ex μ (fun x => avg bl μ {k} f x * (1 - avg bl μ {k} f x)) := by
-  have h := tensor_gen hμ (fun u => u * (1 - u)) f (var_step hμ f hf) univ
-  have h0 : ex μ (fun x => f x * (1 - f x)) = 0 := by
-    simp only [ex]; refine Finset.sum_eq_zero (fun x _ => ?_)
+  have h : ex μ (fun x => f x ^ 2) - ex μ f ^ 2 ≤
+      ∑ k, (ex μ (fun x => f x ^ 2) - ex μ (fun x => avg bl μ {k} f x ^ 2)) :=
+    tensor_common hμ convexOn_sqDiff (fun x => x ^ 2) (fun y => 2 * y)
+      (fun q _ => by ring) f (fun _ _ _ _ _ => Set.mem_univ _)
+  -- f ∈ {0,1}, and E p_k = E f
+  have e0 : ex μ (fun x => f x ^ 2) = ex μ f := by
+    simp only [ex]; refine Finset.sum_congr rfl (fun x _ => ?_)
     rcases hf x with h | h <;> simp [h]
-  have h1 : ex μ (fun x => avg bl μ univ f x * (1 - avg bl μ univ f x)) =
-      ex μ f * (1 - ex μ f) := by
-    simp only [avg_univ]; exact ex_const hμ _
-  rw [h1, h0, zero_add] at h; exact h
+  have hv : ∀ k, ex μ (fun x => avg bl μ {k} f x * (1 - avg bl μ {k} f x)) =
+      ex μ (fun x => f x ^ 2) - ex μ (fun x => avg bl μ {k} f x ^ 2) := by
+    intro k; rw [e0, ← ex_avg hμ {k} f]
+    simp only [ex, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun x _ => by ring)
+  rw [Finset.sum_congr rfl (fun k _ => hv k)]
+  rw [e0] at h ⊢
+  nlinarith
 
 end Measure
+
 
 section ProdMeasure
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq κ] {β : ι → Type*}

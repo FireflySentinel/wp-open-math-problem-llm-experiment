@@ -3,14 +3,14 @@ import SpherePack.PrimesXAuxFacts
 import SpherePack.PrimesXAuxExist
 
 /-!
-# Parameters exist, their consequences, and the final count (§2.1–2.2, (8), (19), §6 of
-the proof with explicit constants)
+# Parameters exist, their consequences, and the final count (Lemma 7.1, §7.1, (7.9), proof of Lemma 8.2,
+§8)
 
 * existence: primes in `[X, 16X]` with logarithms in a window `[L, L + w]` (via `D_{2m}/D_m ∣ C(2m,m) ∣ D_{2m}`), the
-  longest prefix with (6), the greedy decomposition (19);
+  longest prefix with (7.1), the greedy decomposition of the proof of Lemma 8.2;
 * consequences: dimension count, `r_i ≥ 2`, `M ≤ d`, the hypotheses of `SPX.lemma3` for every fibre `(j, I)`
-  ((6)–(8) and the bounds on `g`);
-* §6 is in `PrimesX6.lean`.
+  ((7.1), (7.6), (7.9), (7.10) and the bounds on `g`);
+* §8 is in `PrimesX6.lean`.
 -/
 
 open Module Real
@@ -86,7 +86,6 @@ theorem good_facts : ∀ (p₀ k₀ : ℕ) (β₀ eps₀ CXmax : ℝ), 0 < β₀
     { T1 := hT1, CX1 := hCX1, CX2 := hCX, e0 := he₀, eps0 := he, eps1 := heps1, n1 := hn1,
       Lw1 := hLw1, Lw2 := hLw2, pw := hpw, kf := hkf, sum1 := hs1, sum2 := hs2,
       H := hH₀ Pm.H (le_trans (le_max_left _ _) hHge) }
-  have hR := h.reg
   have hU := h.regU
   have hdT : (d : ℝ) = Real.exp Pm.T := by rw [hT, Real.exp_log hd0]
   -- M ≤ d e^{-10D}

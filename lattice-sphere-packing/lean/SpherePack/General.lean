@@ -1,8 +1,8 @@
-import SpherePack.Main
+import SpherePack.Packing
 import SpherePack.GenCount
 
 /-!
-# General packings: `Δ_d ≥ Δ_d^L` (first inequality of (1) in the proof)
+# General packings: `Δ_d ≥ Δ_d^L` (Theorem 1.1)
 
 A packing of balls of radius `1/2` is a set of centres at mutual distance `≥ 1`; its density is the upper
 density `limsup_{R→∞} vol((⋃_x B(x,1/2)) ∩ B(0,R)) / vol(B(0,R))`. For a lattice packing this equals
@@ -44,14 +44,5 @@ theorem latticeDensity_le_packingDensity (d : ℕ) (hd : 0 < d) :
   calc ENNReal.ofReal P.density ≤ Q.density := GenAux.le_limsup_lattice hd P.L P.sep
     _ ≤ packingDensity d := le_iSup (fun Q : BallPacking d => Q.density) Q
 
-/-- (1) of the proof, both inequalities. -/
-theorem main_general : ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    ENNReal.ofReal ((2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-C * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3))) ≤
-      ENNReal.ofReal (latticeDensity d) ∧
-    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d := by
-  obtain ⟨C, hC, d₀, h⟩ := main
-  refine ⟨C, hC, max d₀ 1, fun d hd => ⟨ENNReal.ofReal_le_ofReal (h d (le_of_max_le_left hd)),
-    latticeDensity_le_packingDensity d (by omega)⟩⟩
 
 end SpherePack

@@ -1,7 +1,7 @@
 import SpherePack.SPXFAux23
 
 /-!
-# Lemma 3 (assembly)
+# Proposition 5.3 (assembly)
 -/
 
 open Finset Module Submodule Real

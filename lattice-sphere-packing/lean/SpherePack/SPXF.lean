@@ -2,7 +2,7 @@ import SpherePack.SPXBase
 import SpherePack.SPXFAux28
 
 /-!
-# Lemma 3, layer `l = 1` and the front segment `2 ≤ l ≤ b_*` (graph subspaces, `Λ(s, s - δL/log p)`), §2.4 of the proof with explicit constants
+# The fibre lattice for `l = 1` ((5.4)) and for `2 ≤ l ≤ b_*` (Proposition 5.3: graph subspaces, `Λ(s, s - δL/log p)`)
 -/
 
 open Module Real

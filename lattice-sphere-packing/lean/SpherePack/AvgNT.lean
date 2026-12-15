@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Bad vectors are long (§4.2 of the proof of the `d² (log log d)²` bound)
+# Bad vectors are long (proof of Lemma 2.1)
 
 Let `J` be a set of primes `p_j` (distinct), `m = ∏_{j ∈ J} p_j`, and let `f` be an integer
 function of `t ∈ ∏_j ℤ/p_j` which is sum-zero in every `t_j` (`j ∈ J`) and independent of the

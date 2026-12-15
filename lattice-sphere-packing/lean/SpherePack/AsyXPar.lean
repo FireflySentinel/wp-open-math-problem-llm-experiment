@@ -2,9 +2,9 @@ import SpherePack.AsyXAux
 import SpherePack.PrimesX
 
 /-!
-# Parameter estimates used in AsyX.lean (the proof with explicit constants, sections 2.1-2.2, 4.1)
+# Parameter estimates used in AsyX.lean (Lemma 7.1, §7, proof of Lemma 8.2)
 
-With C_X bounded and T large: L ≥ 12, n ≤ T, M Q^10 ≤ d (from (6)), U ≤ Q^2 (log D_m ≤ (log 4 + 4) m,
+With C_X bounded and T large: L ≥ 12, n ≤ T, M Q^10 ≤ d (from (7.1)), U ≤ Q^2 (log D_m ≤ (log 4 + 4) m,
 Mathlib's Chebyshev bound), T^4 ≤ Q, p_j^2 ≥ T; from PrimesX.good_facts: u is monotone and
 u_I ≤ U ∏_{j ∈ I} p_j^{k_j - 2}.
 -/
@@ -303,28 +303,8 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
 lemma betaF_le_one (Pm : PX) (l : ℕ) (hl2 : 2 ≤ l) (hln : l ≤ Pm.c.n) (hL1 : 1 ≤ Pm.L)
     (hE0 : 0 ≤ Pm.E) : Pm.betaF l ≤ 1 := by
   unfold PX.betaF
-  have hn : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast (le_trans (by omega) hln)
-  have hl2' : (2 : ℝ) ≤ l := by exact_mod_cast hl2
-  have hln' : (l : ℝ) ≤ Pm.c.n := by exact_mod_cast hln
-  have h1 : Pm.L ^ (-(4 : ℝ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hL1 (by norm_num)
-  have h1' : 0 ≤ Pm.L ^ (-(4 : ℝ)) := Real.rpow_nonneg (by linarith) _
-  have h2 : ((l : ℝ) - 1) / Pm.c.n ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-  have h2' : 0 ≤ ((l : ℝ) - 1) / Pm.c.n := div_nonneg (by linarith) (by linarith)
-  have h3 : (if l = 2 then Real.exp (-2 * Pm.E) / Pm.c.n else 1) ≤ 1 := by
-    split_ifs
-    · rw [div_le_one (by linarith)]
-      have : Real.exp (-2 * Pm.E) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
-      linarith
-    · exact le_rfl
-  have h3' : 0 ≤ (if l = 2 then Real.exp (-2 * Pm.E) / Pm.c.n else 1) := by
-    split_ifs
-    · exact div_nonneg (Real.exp_pos _).le (by linarith)
-    · exact zero_le_one
-  calc Pm.L ^ (-(4 : ℝ)) * ((l : ℝ) - 1) / Pm.c.n * (if l = 2 then Real.exp (-2 * Pm.E) / Pm.c.n else 1)
-      = Pm.L ^ (-(4 : ℝ)) * (((l : ℝ) - 1) / Pm.c.n) *
-          (if l = 2 then Real.exp (-2 * Pm.E) / Pm.c.n else 1) := by ring
-    _ ≤ 1 * 1 * 1 := mul_le_mul (mul_le_mul h1 h2 h2' zero_le_one) h3 h3' (by norm_num)
-    _ = 1 := by norm_num
+  apply Real.exp_le_one_iff.mpr
+  split_ifs <;> linarith
 
 theorem u_facts (eps₀ CXmax : ℝ) (heps₀ : 0 < eps₀) : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ Pm : PX,
     Pm.Good d → eps₀ ≤ Pm.eps → Pm.CX ≤ CXmax → 1 ≤ Pm.L → 0 ≤ Pm.E →

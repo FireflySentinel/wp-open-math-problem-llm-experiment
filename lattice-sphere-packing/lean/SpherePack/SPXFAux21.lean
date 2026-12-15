@@ -1,7 +1,7 @@
 import SpherePack.SPXFAux20
 
 /-!
-# Lemma 3: lower bounds for the pieces
+# Proposition 5.3: lower bounds for the pieces
 -/
 
 open Finset Module Submodule Real
@@ -31,7 +31,7 @@ lemma valid_l1 (hl : l = 1) {κ : Fin u} {pc : PL p k s} : valid p k l u nt s κ
 lemma lamL_l1 (hl : l = 1) : lamL k l s η = (k : ℝ) - 1 / 2 := by simp [lamL, hl]
 lemma lamL_ne1 (hl : l ≠ 1) : lamL k l s η = (s : ℝ) - η := by simp [lamL, hl]
 
-/-- the bound for a piece with an attached trivial copy, from (4)/(5) -/
+/-- the bound for a piece with an attached trivial copy, from (5.4)/(5.2) -/
 lemma Hp_eq_att (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) {σ : Fin u × PL p k s}
     (hA : isAtt p k l u nt s σ.1 σ.2) :
     Hp p k l u nt s η h.hsk 𝓛 e σ = Hlam p (vdim p k s σ.2) (lamL k l s η) (lineSet (secLs h 𝓛 σ) e) := by
@@ -50,7 +50,7 @@ lemma Hp_eq_natt (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) 
     rw [secS_eq h]; congr 1; simp [hA]
   rw [Hp, if_neg hA, hS]
 
-/-- non-attached pieces of dimension `2 ≤ w ≤ k` have nonnegative section quantity (by (5)) -/
+/-- non-attached pieces of dimension `2 ≤ w ≤ k` have nonnegative section quantity (by (5.2)) -/
 lemma Hp_natt_nonneg (h5 : ∀ w : ℕ, 2 ≤ w → w ≤ k → ∀ η' : ℝ, 0 ≤ η' → η' ≤ 1 / 4 → ∀ S : Finset (Ag p w),
       IsLineUnion p w S →
       let e : ℝ := if (0 : Ag p w) ∈ S then 1 else 0

@@ -1,11 +1,10 @@
 import SpherePack.Lem2Aux
 
 /-!
-# Lemma 2 of the proof (§1.3) from (2) and Lemma 1
+# Lemma 5.2 from the symmetry `H(S) = H(S^c)` and Lemma 5.1
 
-Same statement as `SPReg.lemma2`; proved here from `HR_compl`, `Dgap_nonneg`, `lemma1_a`, `lemma1_b` (and
-`H_R(S) ≥ log B` for non-empty proper `S`, which follows from them). At merge time `SPReg.lemma2` is replaced
-by this theorem.
+Proved from `HR_compl`, `Dgap_nonneg`, `lemma1_a`, `lemma1_b` (and `H_R(S) ≥ log B` for non-empty proper
+`S`, which follows from them).
 -/
 
 open Module Real
@@ -13,8 +12,8 @@ noncomputable section
 namespace SpherePack
 namespace SPReg
 
-/-- Lemma 2 of the proof with explicit constants (§1.3): (4) for `16 ≤ k ≤ p^{2/3}`, the bound for `Λ⁻(k)`
-(`H_R(S) - k L_p t ≥ A t log(1/t)` for `S` without the zero character), and (5) with a parameter
+/-- Lemma 5.2: (5.4) for `16 ≤ k ≤ p^{2/3}`, the bound (5.3) for `Λ⁻(k)`
+(`H_R(S) - k L_p t ≥ A t log(1/t)` for `S` without the zero character), and (5.2) with a parameter
 `0 ≤ η ≤ 1/4`. It implies `lemma2_proof`. -/
 theorem lemma2_explicit : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p → ∀ k : ℕ, 16 ≤ k →
     (k : ℝ) ≤ (p : ℝ) ^ ((2 : ℝ) / 3) →
@@ -84,7 +83,7 @@ theorem lemma2_explicit : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤
       (Lem2Aux.card_le_real S) (Lem2Aux.full_e S) (Lem2Aux.e0_le S) (Lem2Aux.card_tri_real hS)
       hSc (Lem2Aux.F1 S hS) (Lem2Aux.F4 S hS)
 
-/-- Lemma 2 -/
+/-- Lemma 5.2 -/
 theorem lemma2_proof : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p → ∀ k : ℕ, 16 ≤ k →
     (k : ℝ) ≤ (p : ℝ) ^ ((1 : ℝ) / 10) →
     (∀ S : Finset (Ag p k), IsLineUnion p k S →

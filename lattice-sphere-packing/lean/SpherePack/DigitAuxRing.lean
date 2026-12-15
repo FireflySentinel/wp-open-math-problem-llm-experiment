@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# The Galois ring R = (ZMod p^k)[X]/(f) and Teichmüller lifts (§2.3 of the proof with explicit constants)
+# The Galois ring R = (ZMod p^k)[X]/(f) and Teichmüller lifts (proof of Lemma 6.2)
 -/
 
 open Polynomial

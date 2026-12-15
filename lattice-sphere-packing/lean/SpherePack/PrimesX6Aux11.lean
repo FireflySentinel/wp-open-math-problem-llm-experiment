@@ -1,7 +1,7 @@
 import SpherePack.PrimesX6Aux10
 
 /-!
-# The largeness conditions on `H = log log d` used in §6, and the fact that they hold eventually.
+# The largeness conditions on `H = log log d` used in §8, and the fact that they hold eventually.
 -/
 
 open Filter Real

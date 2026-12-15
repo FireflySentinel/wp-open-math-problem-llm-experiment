@@ -2,7 +2,7 @@ import SpherePack.PrimesX6Aux7
 import Mathlib.NumberTheory.Chebyshev
 
 /-!
-# Parameter facts from `Good` (§2.1 of the proof with explicit constants)
+# Parameter facts from `Good` (Lemma 7.1, (7.2))
 
 * `log D_m ≤ 6 m` (Chebyshev);
 * the window `L = (2/3) H + (1/3) log H + log log H + O(1)`;

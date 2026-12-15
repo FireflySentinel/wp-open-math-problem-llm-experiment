@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# General covolume facts for the back segment of Lemma 3 (§2.4 of the proof with explicit constants)
+# General covolume facts for the proof of Proposition 6.1
 
 Lattices in `ι → ℝ`: projection formula for a lattice in `α ⊕ β → ℝ` whose intersection with the
 `β`-coordinates is known, sublattice comparisons, empty index sets.

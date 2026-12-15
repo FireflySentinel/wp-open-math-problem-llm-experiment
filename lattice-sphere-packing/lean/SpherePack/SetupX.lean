@@ -1,7 +1,7 @@
 import SpherePack.Setup
 
 /-!
-# The global component model with per-prime group dimensions (§2.5 of the proof with explicit constants, §4)
+# The global component model with per-prime group dimensions (§2; beginning of §4)
 
 Same as `Setup.lean` but the group at the prime `p_j` is `(ZMod p_j)^{k_j}` with `k_j` depending on `j`.
 Uses `SpherePack.Line`, `SpherePack.lin` from `Setup.lean`.
@@ -250,7 +250,7 @@ def secCovol (Γ : Submodule ℤ (c.V mult)) (S : Finset c.Comp) : ℝ :=
 /-- `d_S = dim V_S = ∑_{i ∈ S} a_i · mult i` -/
 def dS (S : Finset c.Comp) : ℕ := ∑ i ∈ S, c.adim i * mult i
 
-/-- A lattice of rational type (§4.3): `Γ = T(Γr)` with `Γr` a `G`-invariant lattice between
+/-- A lattice of rational type (proof of Lemma 2.1): `Γ = T(Γr)` with `Γr` a `G`-invariant lattice between
 `N · Zint` and `N⁻¹ · Zint`, and `T` a `G`-equivariant automorphism preserving the components. -/
 def IsRatLattice (Γ : Submodule ℤ (c.V mult)) : Prop :=
   ∃ (Γr : Submodule ℤ (c.V mult)) (N : ℕ) (T : c.V mult ≃ₗ[ℝ] c.V mult), 0 < N ∧

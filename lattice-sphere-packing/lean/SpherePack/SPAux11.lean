@@ -13,7 +13,7 @@ open SPReg
 
 variable (p k : ℕ) [hp : Fact p.Prime] (l u g s : ℕ)
 
-/-- the parameter conditions of Lemma 3 -/
+/-- the parameter conditions of Proposition 5.3 (and of the case `l = 1`) -/
 def GoodL : Prop := 1 ≤ u ∧ 2 ≤ k ∧
   ((l = 1 ∧ g = 1 ∧ s = k) ∨ (l ≠ 1 ∧ 2 ≤ s ∧ 2 * s ≤ k ∧ 1 ≤ g ∧ hcp p k l u g s ≤ u))
 

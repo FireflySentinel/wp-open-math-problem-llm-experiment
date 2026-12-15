@@ -2,11 +2,11 @@ import SpherePack.SPReg
 import SpherePack.UnsplitAux
 
 /-!
-# Sections of `Λ⁻(k)` (the unsplit copies in Lemma 3 of the proof)
+# Sections of `Λ⁻(k)`: (5.3) (the unpartitioned copies in the proof of Proposition 5.3)
 
 For a union `S` of non-zero parts of lines in the dual of `(ZMod p)^k` (no zero character),
 `t = |S|/(p^k - 1)`: `H_R(S) - k L_p t ≥ (p^k - 1) t log(1/t)`. Follows from `SPReg.Dgap_nonneg`,
-`SPReg.lemma1_a`, `SPReg.lemma1_b` and `SPReg.HR_compl` by the case analysis of the proof of Lemma 2.
+`SPReg.lemma1_a`, `SPReg.lemma1_b` and `SPReg.HR_compl` by the case analysis of the proof of Lemma 5.2.
 -/
 
 open Real
@@ -101,7 +101,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
     push_cast at this
     rw [hA, ← hpkR]; push_cast; linarith
   by_cases hb2 : (S.card : ℝ) < 2 * B / p
-  · -- small `b`: Lemma 1 (a)
+  · -- small `b`: Lemma 5.1, case `0 ∉ S`
     have hDa := SPReg.lemma1_a p k S hS (Finset.card_pos.1 hbpos) h0 hp2
     have hb2' : (S.card : ℝ) * p < 2 * B := by rwa [lt_div_iff₀ hp0] at hb2
     have hkt : (k:ℝ) * Real.log p * t ≤ 1 / 4 := by
@@ -112,11 +112,11 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
     linarith
   push Not at hb2
   by_cases hb3 : (S.card : ℝ) ≤ B / 2
-  · -- middle `b`: Lemma 1 (b)
+  · -- middle `b`: Lemma 5.1, case `2P/p ≤ |S| ≤ P/2`
     have hDb := SPReg.lemma1_b p k S hS hb2 hb3
-    have hkt : (k:ℝ) * Real.log p * t ≤ S.card / 192 := by
+    have hkt : (k:ℝ) * Real.log p * t ≤ S.card / 40 := by
       rw [htb, div_le_iff₀ hA0]
-      have : 192 * ((k:ℝ) * Real.log p) ≤ A := by rw [hA]; nlinarith
+      have : 40 * ((k:ℝ) * Real.log p) ≤ A := by rw [hA]; nlinarith
       nlinarith
     linarith
   push Not at hb3
@@ -139,7 +139,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
     have hrp : 2 * (p:ℝ) ≤ Sᶜ.card := by
       refine le_trans ?_ hr3
       rw [le_div_iff₀ hp0]; nlinarith
-    have : 192 * ((k:ℝ) * Real.log p) ≤ Sᶜ.card := by linarith
+    have : 40 * ((k:ℝ) * Real.log p) ≤ Sᶜ.card := by linarith
     linarith
   · push Not at hr3
     obtain ⟨l, hl, hl0⟩ := Finset.exists_mem_ne (by omega : 1 < Sᶜ.card) (0 : SPReg.Ag p k)

@@ -2,7 +2,7 @@ import SpherePack.ParamsX
 import SpherePack.PrimesLine
 
 /-!
-# Dimension counts for the proof with explicit constants (§2.2, §4.1)
+# Dimension counts ((4.1), (7.9), proof of Lemma 8.2)
 
 `C_b = ∑_{I ⊆ [b]} u_I ∏_{j ∈ [b] \ I} A_j'`, its recursion in `b`, `dim V = ∑ R_b C_b + R₀ U + R₋₁`
 and `mult i ≥ R_n u_{I(i)}`.
@@ -286,7 +286,7 @@ lemma sum_trivFrom (b : ℕ) (hb : b ≤ Pm.c.n) :
     conv_lhs => rw [← e]
     rw [adim_ext, filter_ext_eq]
 
-/-- the dimension of the final space (19) -/
+/-- the dimension of the final space (proof of Lemma 8.2) -/
 theorem sum_adim_mult :
     ∑ i, Pm.c.adim i * Pm.mult i =
       (∑ b ∈ (Finset.Icc 1 Pm.c.n).attach, Pm.R b * Pm.Cb b (Finset.mem_Icc.mp b.2).2) +

@@ -2,7 +2,7 @@ import SpherePack.PrimesXAuxLayer
 import SpherePack.PrimesXAuxDim
 
 /-!
-# The multiplicities `u_I` (8) and the prefix dimensions `C_b`
+# The multiplicities `u_I` (7.9) and the prefix dimensions `C_b`
 -/
 
 open Finset Real
@@ -19,7 +19,7 @@ def xI (Pm : PX) (I : Finset (Fin Pm.c.n)) : ℝ :=
 
 /-- the hypotheses on the group orders used for `u` and `C_b` -/
 structure RegU (Pm : PX) : Prop where
-  reg : Reg Pm
+  rh : Pm.RecHyp
   pk : ∀ j, (Pm.c.p j : ℝ) ^ (Pm.c.k j) ≤ Real.exp Pm.D
   Alow : ∀ j, Pm.D - Pm.E ≤ Real.log (Pm.Aj j)
   A1 : ∀ j, 1 ≤ Pm.Aj j
@@ -56,9 +56,9 @@ lemma RegU.logA_le (h : RegU Pm) (j : Fin Pm.c.n) : Real.log (Pm.Aj j) ≤ Pm.D 
 /-- `x_I ≥ 1` for `2 ≤ |I| ≤ n` -/
 lemma RegU.xI_ge (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (hI : 2 ≤ I.card) (hIn : I.card ≤ Pm.c.n) :
     1 ≤ xI Pm I := by
-  have hF := h.reg.F_le I.card (by omega) hIn
-  have hL := h.reg.L0
-  have hK := h.reg.K0
+  have hF := rF_le h.rh I.card (by omega) hIn
+  have hL := rL0 h.rh
+  have hK := rK0 h.rh
   have hpos : ∀ j ∈ I, 0 < Pm.Aj j := fun j _ => lt_of_lt_of_le zero_lt_one (h.A1 j)
   unfold xI
   rw [← Real.exp_log (prod_pos hpos), ← Real.exp_add, Real.one_le_exp_iff,
@@ -105,10 +105,10 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
   have hJc : (I.erase j).card = I.card - 1 := card_erase_of_mem hj
   set g := Real.exp (-((Pm.F I.card - Pm.F (I.card - 1)) * Pm.L)) * Pm.Aj j with hg
   have hA := h.A1 j
-  have hL := h.reg.L0
+  have hL := rL0 h.rh
   -- g ≥ 1
   have hg1 : 1 ≤ g := by
-    have ha := h.reg.a_le I.card hI hIn
+    have ha := ra_le h.rh I.card hI hIn
     have hlog := h.Alow j
     have hD : Pm.D = Pm.K * Pm.L := rfl
     have hE := h.E3
@@ -116,7 +116,7 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
     rw [hg, ← Real.exp_log hApos, ← Real.exp_add, Real.one_le_exp_iff]
     have : (Pm.F I.card - Pm.F (I.card - 1)) * Pm.L ≤ 0.4 * Pm.K * Pm.L :=
       mul_le_mul_of_nonneg_right ha hL.le
-    have hD0 : 0 ≤ Pm.D := by rw [hD]; have := h.reg.K0; positivity
+    have hD0 : 0 ≤ Pm.D := by rw [hD]; have := rK0 h.rh; positivity
     nlinarith
   have hxI := xI_erase I j hj
   rw [← hg] at hxI
@@ -130,7 +130,7 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
       -- x_J = e^{-K L} A_{j'} ≤ 1
       have hxJ : xI Pm (I.erase j) ≤ 1 := by
         unfold xI
-        rw [hJc, show I.card - 1 = 1 by omega, F_one]
+        rw [hJc, show I.card - 1 = 1 by omega, PX.F_one]
         obtain ⟨j', hj'⟩ : ∃ j', I.erase j = {j'} := card_eq_one.1 (by omega)
         rw [hj', prod_singleton]
         have := h.A_le j'
@@ -172,30 +172,25 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
 /-- `C(n,m) e^{-F_{m+1} L} ≤ n e^{-D}` -/
 lemma RegU.binom_exp_le (h : RegU Pm) : ∀ m, 1 ≤ m → m + 1 ≤ Pm.c.n →
     (Pm.c.n.choose m : ℝ) * Real.exp (-Pm.F (m + 1) * Pm.L) ≤ Pm.c.n * Real.exp (-Pm.D) := by
-  have hL := h.reg.L0
+  have hL := rL0 h.rh
   intro m hm
   induction m, hm using Nat.le_induction with
   | base =>
     intro hn
-    obtain ⟨hF, -⟩ : Pm.F 2 = Pm.F 1 + (Pm.F 2 - Pm.F 1) ∧ True := ⟨by ring, trivial⟩
-    have ha : 0 ≤ Pm.F 2 - Pm.F 1 := by
-      have := (h.reg.inv 2 (by norm_num) hn).1
-      rw [F_one] at *; linarith
+    have hK2 : Pm.K ≤ Pm.F 2 := h.rh.F_pos 2 (by norm_num) hn
     rw [Nat.choose_one_right]
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     apply Real.exp_le_exp.mpr
     have hD : Pm.D = Pm.K * Pm.L := rfl
     rw [hD, show (1 + 1 : ℕ) = 2 from rfl]
-    have : Pm.K * Pm.L ≤ Pm.F 2 * Pm.L := by
-      apply mul_le_mul_of_nonneg_right _ hL.le
-      rw [F_one] at ha; linarith
+    have : Pm.K * Pm.L ≤ Pm.F 2 * Pm.L := mul_le_mul_of_nonneg_right hK2 hL.le
     linarith
   | succ m hm ih =>
     intro hmn
     have ih' := ih (by omega)
-    have hr := h.reg.exp_a_le (m + 2) (by omega) (by omega)
+    have hr := rexp_a_le h.rh (m + 2) (by omega) (by omega)
     rw [show m + 2 - 1 = m + 1 by omega] at hr
-    have hn : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.reg.n1
+    have hn : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.rh.n1
     have hch : (Pm.c.n.choose (m + 1) : ℝ) * (m + 1) = Pm.c.n.choose m * (Pm.c.n - m) := by
       have := Nat.choose_succ_right_eq Pm.c.n m
       have hmn' : m ≤ Pm.c.n := by omega

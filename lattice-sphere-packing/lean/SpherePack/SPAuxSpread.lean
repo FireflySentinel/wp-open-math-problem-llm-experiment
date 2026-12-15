@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# A spread set over `ZMod p` (used for the graph subspaces of §2.2 of the proof)
+# A spread set over `ZMod p` (used for the partial spread in the proof of Proposition 5.3)
 
 For `s ≤ n`, `n ≥ 1`, there are `p^n` linear maps `φ_c : 𝔽_p^s → 𝔽_p^n` whose pairwise differences are
 injective (e.g. `y ↦ c · i(y)` in `𝔽_{p^n}` for a linear injection `i : 𝔽_p^s → 𝔽_{p^n}`).

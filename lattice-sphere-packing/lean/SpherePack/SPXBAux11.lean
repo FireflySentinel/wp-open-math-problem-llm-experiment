@@ -3,7 +3,7 @@ import SpherePack.SPXBAuxSub
 import SpherePack.SecSubmod
 
 /-!
-# The symmetric lower bound for the `J_*`-part (back segment of Lemma 3)
+# The symmetric lower bound for the `J_*`-part ((6.3) in the proof of Proposition 6.1)
 
 `hJ(𝓛) = 2 log covol(PJ 𝓛)` (resp. `KJ`) is submodular (coordinate sections), vanishes at `∅`, and is invariant
 under the permutations `π_c` of the lines, which act transitively; hence `hJ(𝓛) ≥ (|𝓛|/N) hJ(all lines)`.

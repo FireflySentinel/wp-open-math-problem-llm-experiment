@@ -1,11 +1,11 @@
 import SpherePack.SP
 
 /-!
-# Parameters of the proof (§2.1, §4.1)
+# Parameters for a common exponent `k` (cf. Lemma 7.1, §7.1, (7.9) and the proof of Lemma 8.2)
 
 `T = log d`, `X = T^400`, `k = 2⌊(T/log X)^{1/3}/2⌋`, `X ≤ P ≤ X (log X)²`, primes `p_j ∈ [P, P(1+1/k)]` with
-`T - 12kL ≤ ∑ k log p_j ≤ T - 10kL` ((6), `L = log P`), `s_l` by (7), `U = ⌈T^8⌉`, `g_1 = 1`,
-`g_l = ⌊P^{k-s_l}/T^4⌋`, `u_l = U g_1 ⋯ g_l` (8), and the decomposition (19)
+`T - 12kL ≤ ∑ k log p_j ≤ T - 10kL` (cf. (7.1), `L = log P`), `s_l` (cf. (7.5)), `U = ⌈T^8⌉`, `g_1 = 1`,
+`g_l = ⌊P^{k-s_l}/T^4⌋`, `u_l = U g_1 ⋯ g_l` (cf. (7.9)), and the decomposition of the proof of Lemma 8.2
 `d = ∑_{b=1}^n R_b C_b + R₀ U + R₋₁` with `R_n = ⌊d/C_n⌋`.
 -/
 
@@ -13,7 +13,8 @@ open Module Real
 noncomputable section
 namespace SpherePack
 
-/-- `s_1 = k`, `s_2 = k/2`, `s_l = ⌈s̄_{l-1}/2⌉ + 1` (`l ≥ 3`), `s̄` the prefix average (7). -/
+/-- `s_1 = k`, `s_2 = k/2`, `s_l = ⌈s̄_{l-1}/2⌉ + 1` (`l ≥ 3`), `s̄` the prefix average
+(cf. (7.5)). -/
 def sSeq (k : ℕ) : ℕ → ℕ
   | 0 => 0
   | 1 => k
@@ -49,7 +50,7 @@ def multL (Ly : Layers) (i : c.Comp) : ℕ := Ly.u (c.trivSet i).card
 /-- `C = dim Λ` (one copy) -/
 def dimL (Ly : Layers) : ℕ := c.dS (c.multL Ly) Finset.univ
 
-/-- `∑_j ∑_{fibres} (dimension of the other factors) · H_{j,l}(fibre section)` (§2.3): the fibre of the
+/-- `∑_j ∑_{fibres} (dimension of the other factors) · H_{j,l}(fibre section)` ((4.3)): the fibre of the
 prime `j` over `i'` (`i' j = none`) has `l = |I(i')|` trivial coordinates (`j` included); its section is
 the set of lines `ℓ` with `update i' j (some ℓ) ∈ S` and `e = [i' ∈ S]`. -/
 def fiberSum (Hs : (j : Fin c.n) → ℕ → Finset (Line (c.p j) c.k) → Bool → ℝ) (S : Finset c.Comp) : ℝ :=
@@ -65,7 +66,7 @@ def TrivFrom (b : ℕ) (i : c.Comp) : Prop := ∀ j : Fin c.n, b ≤ j.val → i
 
 instance (b : ℕ) (i : c.Comp) : Decidable (c.TrivFrom b i) := by unfold TrivFrom; infer_instance
 
-/-- multiplicities in `Γ = ⊕_{b=-1}^{n} Λ_b^{R_b}` (§4.1): `Λ_b` (`1 ≤ b ≤ n`) contributes `R_b u_{|I ∩ [1,b]|}`
+/-- multiplicities in `Γ = ⊕_{b=-1}^{n} Λ_b^{R_b}` (proof of Lemma 8.2): `Λ_b` (`1 ≤ b ≤ n`) contributes `R_b u_{|I ∩ [1,b]|}`
 copies to every `i` trivial beyond `b`; `Λ₀ = ℤ^U` and `Λ₋₁ = ℤ` add `R₀ U + R₋₁` to the all-trivial index. -/
 def multG (Ly : Layers) (R : ℕ → ℕ) (R0 Rm1 : ℕ) (i : c.Comp) : ℕ :=
   (∑ b ∈ Finset.Icc 1 c.n, if c.TrivFrom b i then R b * Ly.u ((Finset.univ.filter
@@ -104,7 +105,7 @@ def X : ℝ := Pm.T ^ (400 : ℕ)
 /-- `C_b = dim Λ_b` -/
 def Cb (b : ℕ) (hb : b ≤ Pm.c.n) : ℕ := (Pm.c.pre b hb).dimL Pm.Ly
 
-/-- the conditions of §2.1 and (19) -/
+/-- the parameter conditions (cf. Lemma 7.1) and the decomposition of the proof of Lemma 8.2 -/
 def Good (d : ℕ) : Prop :=
   Pm.T = Real.log d ∧
   Pm.c.k = 2 * ⌊(Pm.T / Real.log Pm.X) ^ ((1 : ℝ) / 3) / 2⌋₊ ∧

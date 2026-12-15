@@ -2,7 +2,7 @@ import SpherePack.SPXBAux1
 import SpherePack.SPXBAux6
 
 /-!
-# Decomposition of the sections of the glued lattice (back segment of Lemma 3)
+# Decomposition of the sections of the glued lattice (proof of Proposition 6.1)
 
 In Y-coordinates, `Γ ∩ fibSec 𝓛 e` splits into the untouched copies (each `Rc 𝓛`), the `J_*`-part
 (`PJ 𝓛` if `e`, `KJ 𝓛` otherwise) and, if `e`, the trivial coordinates (`ℤ^v` after projection).

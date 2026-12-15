@@ -1,26 +1,27 @@
 import SpherePack.Shell
-import SpherePack.Walk
 import SpherePack.Net
 import SpherePack.MachCore
 
 /-!
-# The ellipsoid machine (§5 of the proof, abstracted from the lattice construction)
+# The ellipsoid machine (§3 of the paper, abstracted from the lattice construction)
 
 Input: a `d`-dimensional real inner product space `V` with an isometric action of a finite group
 `G`, a deformation family `H` (`IsDeformFamily`, commuting with `G`) of dimension `m`, a
 `G`- and `(-1)`-stable set `full` of vectors with free `G × {±1}` orbits, and a lattice-averaging
 hypothesis `AvgHyp`. Output: a lattice with minimum `≥ 1` and covolume `≤ e^9 v_d / (m |G|)`.
 Constraints: one per `full` orbit in the shell, one per non-`full` vector in the shell, and the operator-norm
-constraints from a `1/4`-net; `s = log(m d N/2) - 4`, `N = 2|G|`.
+constraints from a `1/4`-net; `s = log(m d N/2) - 4`, `N = 2|G|`. The deformation is chosen by
+Lemma 3.1 (`polytope_max`) and the cost of the shell is bounded by Lemma 3.2 (`shell_majorant`, via
+`Ell.shell_kernel`).
 -/
 
 open MeasureTheory Real Module Metric
 noncomputable section
 namespace SpherePack
 
-/-- Lattice-averaging hypothesis (§4.3 and Lemma 6 of the proof). The non-`full` vectors are
+/-- Lattice-averaging hypothesis (Lemma 2.1 and the proof of Theorem 1.2). The non-`full` vectors are
 controlled by finitely many subspaces `W α` (the proper supports `V_S`) with covolumes `D α`, and
-`∑_α v_{dim W α} / D α ≤ 1/(8 d²)` ((21)). For every radius `ρ`, error `ε` and Lipschitz constant `K` there
+`∑_α v_{dim W α} / D α ≤ 1/(8 d²)` ((2.2)). For every radius `ρ`, error `ε` and Lipschitz constant `K` there
 is a finite uniform family of `G`-invariant lattices of covolume `d v_d` whose `full` vectors and whose
 other non-zero vectors satisfy the Siegel-type upper bounds for `K`-Lipschitz test functions supported in
 the `ρ`-ball. -/
@@ -43,7 +44,7 @@ def AvgHyp {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDi
 
 namespace Mach
 
-/-- Selection of one lattice from the averaging hypothesis (Lemma 6): no nonzero vectors in the
+/-- Selection of one lattice from the averaging hypothesis (proof of Theorem 1.2): no nonzero vectors in the
 closed unit ball, every finite set of `full` lattice vectors has `g`-mass at most `4 I / d`, and
 every finite set of nonzero non-`full` lattice vectors has `g`-mass at most `τ₂`. -/
 theorem exists_good_lattice {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]

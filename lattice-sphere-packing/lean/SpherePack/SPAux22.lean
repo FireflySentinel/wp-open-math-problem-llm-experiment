@@ -1,7 +1,7 @@
 import SpherePack.SPAux21
 
 /-!
-# Lemma 3: counting lines in the graph pieces of a split copy
+# Proposition 5.3: counting lines in the graph pieces of a split copy
 -/
 
 open Finset Module Submodule Real

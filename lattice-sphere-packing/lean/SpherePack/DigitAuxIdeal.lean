@@ -1,7 +1,7 @@
 import SpherePack.DigitAuxDiv
 
 /-!
-# The ideal 𝔧 and the trivial quotient ψ (§2.3 of the proof with explicit constants)
+# The ideal 𝔧 and the trivial quotient ψ (proof of Lemma 6.2)
 -/
 
 open Finset

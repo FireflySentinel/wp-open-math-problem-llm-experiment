@@ -3,7 +3,7 @@ import SpherePack.PrimesXAuxPrime
 import SpherePack.PrimesXAuxGreedy
 
 /-!
-# Existence of good parameters (§2.1, (6), (19) of the proof with explicit constants)
+# Existence of good parameters (Lemma 7.1, (7.1), and the decomposition of the proof of Lemma 8.2)
 
 The primes of a window `[L, L + w]` in `[X, 16X]`, sorted, the longest prefix with
 `∑ k_j L_j ≤ T - 10 D`, and the greedy decomposition of `d`.
@@ -234,7 +234,6 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
       sum1 := by rw [hsumc]; exact hS1
       sum2 := by rw [hsumc]; exact hS2 }
   have hU := hInp.regU
-  have hR := hInp.reg
   -- the greedy decomposition
   set U := Pm₁.U with hUdef
   set C : ℕ → ℕ := fun b => if h : b ≤ n then Pm₁.Cb b h else 1 with hC

@@ -2,12 +2,13 @@ import SpherePack.LatX
 import SpherePack.EntXSz
 import SpherePack.EntXHyp2
 import SpherePack.EntXBlk
+import SpherePack.RecXHyp
 
 /-!
-# The section inequality for the proof with explicit constants (Lemmas 4, 5, §3)
+# The section inequality (7.3) of Proposition 7.2 (via Proposition 4.3)
 
-For every prefix `b` and every set `S` of its indices, the fibre sum of any section functions satisfying (9)
-(`SPX.rhs9` with the parameters of `(j, I)`) is at least `c(S) log(W/c(S)) + c₀ L Q⁻¹ min(c(S), W - c(S))` (13).
+For every prefix `b` and every set `S` of its indices, the fibre sum of any section functions satisfying (4.4)
+(`SPX.rhs9` with the parameters of `(j, I)`) is at least `c(S) log(W/c(S)) + c₀ L Q⁻¹ min(c(S), W - c(S))` (7.3).
 -/
 
 open Module Real
@@ -33,12 +34,16 @@ theorem lemma5 : ∀ Cerr eps₀ CXmax : ℝ, 0 ≤ Cerr → 0 < eps₀ → ∃ 
       (Pm.c.pre b hb).fiberSum Hs S := by
   intro Cerr eps₀ CXmax hC0 he0
   obtain ⟨t₀, ht₀⟩ := Filter.eventually_atTop.1 (EntXAux.ev_reg Cerr eps₀ CXmax)
-  refine ⟨1 / 64, ⌈Real.exp (Real.exp (max t₀ 1))⌉₊ + 1, by norm_num, ?_⟩
+  obtain ⟨d₁, hd₁⟩ := rechyp_eventually eps₀ CXmax he0
+  refine ⟨1 / 64, max (⌈Real.exp (Real.exp (max t₀ 1))⌉₊ + 1) d₁, by norm_num, ?_⟩
   intro d hd Pm hG heps hCX hCe b hb hb1 Hs hHs S
+  -- Lemma 7.3
+  have hRec : Pm.RecHyp := hd₁ d (le_trans (le_max_right _ _) hd) Pm hG heps hCX
   -- the regime
   have hd' : Real.exp (Real.exp (max t₀ 1)) < d := by
     have h1 := Nat.le_ceil (Real.exp (Real.exp (max t₀ 1)))
-    have h2 : ((⌈Real.exp (Real.exp (max t₀ 1))⌉₊ + 1 : ℕ) : ℝ) ≤ d := by exact_mod_cast hd
+    have h2 : ((⌈Real.exp (Real.exp (max t₀ 1))⌉₊ + 1 : ℕ) : ℝ) ≤ d := by
+      exact_mod_cast le_trans (le_max_left _ _) hd
     push_cast at h2
     linarith
   have hT : Pm.T = Real.log d := hG.1
@@ -56,11 +61,11 @@ theorem lemma5 : ∀ Cerr eps₀ CXmax : ℝ, 0 ≤ Cerr → 0 < eps₀ → ∃ 
     have h2 := Real.add_one_le_exp (1 : ℝ)
     linarith
   have B := EntXAux.basic_of_good Pm d hG hCX hT1' hR
-  have hS := EntXAux.sz_of B hR he0 heps
+  have hS := EntXAux.sz_of B hR
   have hC64 := EntXAux.s_L4 B hR
-  have hB := EntXAux.blkhyp hS (Pm.c.pre b hb) (Fin.castLEEmb hb) (fun _ => rfl) (fun _ => rfl)
+  have hB := EntXAux.blkhyp hRec hS (Pm.c.pre b hb) (Fin.castLEEmb hb) (fun _ => rfl) (fun _ => rfl)
     Cerr hC0 hC64 hCe
-  -- (9) in the abstract form
+  -- (4.4) in the abstract form
   have hHs' : ∀ j I 𝓛 e, j ∈ I →
       EntXAux.Rfib (Pm.c.pre b hb) (fun I => (Pm.u (I.map (Fin.castLEEmb hb)) : ℝ))
         (fun l j => Pm.z l (Fin.castLEEmb hb j)) Pm.delta Pm.beta Pm.L Cerr j I 𝓛 e ≤ Hs j I 𝓛 e := by

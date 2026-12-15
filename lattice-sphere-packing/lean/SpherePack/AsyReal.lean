@@ -1,7 +1,7 @@
 import SpherePack.AsyAux
 
 /-!
-# Real-variable estimates for (20)-(21) of the proof
+# Real-variable estimates for the proof of Lemma 8.2 and for (2.2)
 
 Lipschitz bound for x log(1/x) on {0} ∪ [1/D, 1], the comparison of d phi(d_S/d) with the weighted sum
 of the prefix entropies, the Stirling part of one term, and the count over the proper supports.

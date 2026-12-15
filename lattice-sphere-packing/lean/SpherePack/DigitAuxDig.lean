@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Base-p digits (for §2.3 of the proof with explicit constants)
+# Base-p digits (for the proof of Lemma 6.2)
 -/
 
 open Finset

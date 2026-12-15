@@ -1,11 +1,7 @@
 import SpherePack.DigitSumAux2
 
 /-!
-# Digit sums: Paley–Zygmund for a block of digits and the group lower bound
-
-For `m` digits, `#{u : Y_m(σ(u)) ≤ -√(m v/2)} ≥ p^m/48` (fourth moment and symmetry); splitting `k` digits
-into `g` blocks of `m` and a remainder gives
-`G(g⌊mc - √(mv/2)⌋ + ⌊rc⌋) ≥ p^k/(2·48^g)`.
+# Digit sums: discrete concavity slopes and the asymptotic facts in `k`
 -/
 
 open Finset Real
@@ -13,200 +9,140 @@ noncomputable section
 namespace SpherePack
 namespace DigitSumAux
 
-lemma cc_nonneg (p : ℕ) (hp : 1 ≤ p) : 0 ≤ cc p := by
-  unfold cc; have : (1 : ℝ) ≤ p := by exact_mod_cast hp
-  linarith
+/-- chord slopes of a discretely concave function decrease -/
+lemma slope (f : ℕ → ℝ) (hf : ∀ n, 1 ≤ n → f (n - 1) + f (n + 1) ≤ 2 * f n) (x y z : ℕ)
+    (hxy : x < y) (hyz : y < z) :
+    (f z - f y) * ((y : ℝ) - x) ≤ (f y - f x) * ((z : ℝ) - y) := by
+  set Δ : ℕ → ℝ := fun n => f (n + 1) - f n with hΔ
+  have hanti : Antitone Δ := by
+    apply antitone_nat_of_succ_le; intro n
+    have := hf (n + 1) (by omega)
+    simp only [hΔ, Nat.add_sub_cancel] at this ⊢
+    linarith
+  have tele : ∀ a b, a ≤ b → f b - f a = ∑ n ∈ Ico a b, Δ n := by
+    intro a b hab
+    induction b, hab using Nat.le_induction with
+    | base => simp
+    | succ b hab ih => rw [sum_Ico_succ_top hab, ← ih]; simp only [hΔ]; ring
+  have h1 : ((y : ℝ) - x) * Δ (y - 1) ≤ f y - f x := by
+    rw [tele x y hxy.le]
+    calc ((y : ℝ) - x) * Δ (y - 1) = ∑ _n ∈ Ico x y, Δ (y - 1) := by
+          rw [sum_const, Nat.card_Ico, nsmul_eq_mul, Nat.cast_sub hxy.le]
+      _ ≤ ∑ n ∈ Ico x y, Δ n := by
+          apply sum_le_sum; intro n hn
+          exact hanti (by have := (mem_Ico.1 hn).2; omega)
+  have h2 : f z - f y ≤ ((z : ℝ) - y) * Δ (y - 1) := by
+    rw [tele y z hyz.le]
+    calc ∑ n ∈ Ico y z, Δ n ≤ ∑ _n ∈ Ico y z, Δ (y - 1) := by
+          apply sum_le_sum; intro n hn
+          exact hanti (by have := (mem_Ico.1 hn).1; omega)
+      _ = ((z : ℝ) - y) * Δ (y - 1) := by
+          rw [sum_const, Nat.card_Ico, nsmul_eq_mul, Nat.cast_sub hyz.le]
+  have hyx : (0 : ℝ) < (y : ℝ) - x := by
+    have : (x : ℝ) < y := by exact_mod_cast hxy
+    linarith
+  have hzy : (0 : ℝ) < (z : ℝ) - y := by
+    have : (y : ℝ) < z := by exact_mod_cast hyz
+    linarith
+  calc (f z - f y) * ((y : ℝ) - x) ≤ (((z : ℝ) - y) * Δ (y - 1)) * ((y : ℝ) - x) :=
+        mul_le_mul_of_nonneg_right h2 hyx.le
+    _ = (((y : ℝ) - x) * Δ (y - 1)) * ((z : ℝ) - y) := by ring
+    _ ≤ (f y - f x) * ((z : ℝ) - y) := mul_le_mul_of_nonneg_right h1 hzy.le
 
-lemma vv_ge (p : ℕ) (hp : 1 ≤ p) : cc p ^ 2 / 3 ≤ vv p := by
-  unfold cc vv; have : (1 : ℝ) ≤ p := by exact_mod_cast hp
+lemma log_le_quarter (y : ℝ) (hy : 64 ≤ y) : Real.log y ≤ y / 4 := by
+  have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 (by linarith : (0 : ℝ) < y))
+  rw [Real.log_sqrt (by linarith)] at h
+  have h8 : 8 ≤ √y := by
+    rw [show (8 : ℝ) = √64 by rw [show (64 : ℝ) = 8 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    exact Real.sqrt_le_sqrt hy
+  have hs : √y * √y = y := Real.mul_self_sqrt (by linarith)
   nlinarith
 
-lemma vv_pos (p : ℕ) (hp : 2 ≤ p) : 0 < vv p := by
-  unfold vv; have : (2 : ℝ) ≤ p := by exact_mod_cast hp
-  nlinarith
-
-lemma fourth_le (p : ℕ) (hp : 2 ≤ p) :
-    (∑ d ∈ range p, ((d : ℝ) - cc p) ^ 4) / p ≤ cc p ^ 2 * vv p := by
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast (show 0 < p by omega)
-  rw [div_le_iff₀ hp0]
-  have h : ∀ d ∈ range p, ((d : ℝ) - cc p) ^ 4 ≤ cc p ^ 2 * ((d : ℝ) - cc p) ^ 2 := by
-    intro d hd
-    have hd' := mem_range.1 hd
-    have hdR : (d : ℝ) ≤ p - 1 := by
-      have : d ≤ p - 1 := by omega
-      have h := (Nat.cast_le (α := ℝ)).2 this
-      rwa [Nat.cast_sub (by omega : 1 ≤ p), Nat.cast_one] at h
-    have hsq : ((d : ℝ) - cc p) ^ 2 ≤ cc p ^ 2 := by
-      have := cc_nonneg p (by omega)
-      unfold cc at this ⊢
-      have : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+/-- the asymptotic facts in `k` -/
+theorem asymK : ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
+    64 ≤ Real.log k ∧ √(Real.log k / k) ≤ 1 / 100 ∧ 1 / (k : ℝ) ^ 2 < √(Real.log k / k) ∧
+    (4 : ℝ) ≤ k ∧
+    (Real.log k + 3) * 8752 * √(Real.log k / k) ≤ Real.log 2 ∧
+    1 / 4 * Real.log k ≤ Real.log (1 / (4 * √(Real.log k / k))) := by
+  have e1 : ∀ᶠ x : ℝ in Filter.atTop, Real.log x ≤ 1 / 10000 * x := by
+    have := Real.isLittleO_log_id_atTop.bound (show (0 : ℝ) < 1 / 10000 by norm_num)
+    filter_upwards [this, Filter.eventually_ge_atTop 1] with x hx hx1
+    rwa [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg hx1), id,
+      abs_of_nonneg (by linarith)] at hx
+  have e2 : ∀ᶠ x : ℝ in Filter.atTop, Real.log x ≤ 1 / 1000 * x ^ ((1 : ℝ) / 3) := by
+    have := (isLittleO_log_rpow_atTop (show (0 : ℝ) < 1 / 3 by norm_num)).bound
+      (show (0 : ℝ) < 1 / 1000 by norm_num)
+    filter_upwards [this, Filter.eventually_ge_atTop 1] with x hx hx1
+    rwa [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg hx1),
+      abs_of_nonneg (by positivity)] at hx
+  have e3 : ∀ᶠ x : ℝ in Filter.atTop, Real.exp 64 ≤ x := Filter.eventually_ge_atTop _
+  obtain ⟨X₀, hX₀⟩ := Filter.eventually_atTop.1 (e1.and (e2.and e3))
+  refine ⟨⌈X₀⌉₊, fun k hk => ?_⟩
+  have hkX : X₀ ≤ k := le_trans (Nat.le_ceil X₀) (by exact_mod_cast hk)
+  obtain ⟨h1, h2, h3⟩ := hX₀ k hkX
+  set x : ℝ := (k : ℝ) with hx
+  have hx64 : Real.exp 64 ≤ x := h3
+  have hx0 : 0 < x := lt_of_lt_of_le (Real.exp_pos _) hx64
+  have hl64 : 64 ≤ Real.log x := by
+    rw [← Real.log_exp 64]; exact Real.log_le_log (Real.exp_pos _) hx64
+  have hx1 : 1 ≤ x := by have := Real.add_one_le_exp 64; linarith
+  set lk := Real.log x with hlk
+  set q := √(lk / x) with hq
+  have hq0 : 0 < q := Real.sqrt_pos.2 (by positivity)
+  have hq2 : q ^ 2 = lk / x := Real.sq_sqrt (by positivity)
+  refine ⟨hl64, ?_, ?_, by linarith [Real.add_one_le_exp 64], ?_, ?_⟩
+  · -- q ≤ 1/100
+    have : q ^ 2 ≤ (1 / 100) ^ 2 := by
+      rw [hq2, div_le_iff₀ hx0]; linarith
+    exact (pow_le_pow_iff_left₀ hq0.le (by norm_num) (by norm_num)).1 this
+  · -- 1/x² < q
+    have hxx : 1 < x := by linarith
+    have hA : 0 < 1 / x ^ 2 := by positivity
+    have : (1 / x ^ 2) ^ 2 < q ^ 2 := by
+      rw [hq2, lt_div_iff₀ hx0]
+      have : (1 / x ^ 2) ^ 2 * x = 1 / x ^ 3 := by field_simp
+      rw [this]
+      have : 1 / x ^ 3 < 1 := by
+        rw [div_lt_one (by positivity)]; nlinarith
+      linarith
+    exact (pow_lt_pow_iff_left₀ hA.le hq0.le (by norm_num)).1 this
+  · -- (lk + 3) · 8752 · q ≤ log 2
+    have hc : lk ^ 3 ≤ (1 / 1000) ^ 3 * x := by
+      have h3' := pow_le_pow_left₀ (by linarith) h2 3
+      rw [mul_pow, ← Real.rpow_natCast (x ^ ((1 : ℝ) / 3)), ← Real.rpow_mul hx0.le] at h3'
+      norm_num at h3'
+      linarith
+    have hql : (q * lk) ^ 2 ≤ (1 / 1000) ^ 3 * lk / lk := by
+      rw [mul_pow, hq2]
+      have hl0 : 0 < lk := by linarith
+      rw [div_mul_eq_mul_div, div_le_div_iff₀ hx0 hl0]
       nlinarith
-    have e : ((d : ℝ) - cc p) ^ 4 = ((d : ℝ) - cc p) ^ 2 * ((d : ℝ) - cc p) ^ 2 := by ring
-    rw [e]; exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
-  calc ∑ d ∈ range p, ((d : ℝ) - cc p) ^ 4 ≤ ∑ d ∈ range p, cc p ^ 2 * ((d : ℝ) - cc p) ^ 2 := sum_le_sum h
-    _ = cc p ^ 2 * (p * vv p) := by rw [← mul_sum, sum_sq_dev]
-    _ = cc p ^ 2 * vv p * p := by ring
-
-lemma S_Y4_le (p : ℕ) (hp : 2 ≤ p) (m : ℕ) (hm : 1 ≤ m) :
-    S p m (fun t => Yc p m t ^ 4) ≤ 6 * (p : ℝ) ^ m * (m * vv p) ^ 2 := by
-  rw [(moments p hp m).2.2.2]
-  have hw := fourth_le p hp
-  have hv := vv_ge p (by omega)
-  have hv0 := vv_pos p hp
-  have hmR : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hw' : (∑ d ∈ range p, ((d : ℝ) - cc p) ^ 4) / p ≤ 3 * vv p ^ 2 := by
-    have : cc p ^ 2 * vv p ≤ 3 * vv p * vv p := mul_le_mul_of_nonneg_right (by linarith) hv0.le
+    have hl0 : 0 < lk := by linarith
+    have hql' : q * lk ≤ 1 / 30000 := by
+      have h' : (q * lk) ^ 2 ≤ (1 / 30000) ^ 2 := by
+        calc (q * lk) ^ 2 ≤ (1 / 1000) ^ 3 * lk / lk := hql
+          _ = (1 / 1000) ^ 3 := by field_simp
+          _ ≤ (1 / 30000) ^ 2 := by norm_num
+      exact (pow_le_pow_iff_left₀ (by positivity) (by norm_num) (by norm_num)).1 h'
+    have hlog2 := Real.log_two_gt_d9
+    have : (lk + 3) * 8752 * q ≤ 2 * lk * 8752 * q := by
+      apply mul_le_mul_of_nonneg_right _ hq0.le
+      apply mul_le_mul_of_nonneg_right _ (by norm_num); linarith
     nlinarith
-  have hpm : (0 : ℝ) < (p : ℝ) ^ m := by positivity
-  have h1 : (m : ℝ) * ((∑ d ∈ range p, ((d : ℝ) - cc p) ^ 4) / p) + 3 * m * (m - 1) * vv p ^ 2 ≤
-      6 * (m * vv p) ^ 2 := by
-    have h2 : (m : ℝ) * ((∑ d ∈ range p, ((d : ℝ) - cc p) ^ 4) / p) ≤ m * (3 * vv p ^ 2) :=
-      mul_le_mul_of_nonneg_left hw' (by positivity)
-    have h3 : (m : ℝ) * (3 * vv p ^ 2) ≤ m * m * (3 * vv p ^ 2) := by
-      have := mul_le_mul_of_nonneg_right hmR (by positivity : (0 : ℝ) ≤ m * (3 * vv p ^ 2))
-      nlinarith
-    nlinarith
-  calc (p : ℝ) ^ m * ((m : ℝ) * ((∑ d ∈ range p, ((d : ℝ) - cc p) ^ 4) / p) + 3 * m * (m - 1) * vv p ^ 2)
-      ≤ (p : ℝ) ^ m * (6 * (m * vv p) ^ 2) := mul_le_mul_of_nonneg_left h1 hpm.le
-    _ = 6 * (p : ℝ) ^ m * (m * vv p) ^ 2 := by ring
-
-lemma S_indicator (p k : ℕ) (P : ℤ → Prop) [DecidablePred P] :
-    S p k (fun t => if P t then 1 else 0) = (((range (p ^ k)).filter (fun u => P (sig p u))).card : ℝ) := by
-  unfold S; rw [← sum_boole]
-
-/-- Paley–Zygmund for one block -/
-theorem paley_zygmund (p : ℕ) (hp : 2 ≤ p) (m : ℕ) (hm : 1 ≤ m) :
-    (p : ℝ) ^ m / 24 ≤ S p m (fun t => if m * vv p / 2 ≤ Yc p m t ^ 2 then 1 else 0) := by
-  classical
-  rw [S_indicator]
-  set Z : ℕ → ℝ := fun u => Yc p m (sig p u) ^ 2 with hZ
-  set a : ℝ := m * vv p / 2 with ha
-  set A := (range (p ^ m)).filter (fun u => a ≤ Z u) with hA
-  have hv0 := vv_pos p hp
-  have hmR : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hpm : (0 : ℝ) < (p : ℝ) ^ m := by positivity
-  have hsum : ∑ u ∈ range (p ^ m), Z u = (p : ℝ) ^ m * (m * vv p) := (moments p hp m).2.1
-  have hsum2 : ∑ u ∈ range (p ^ m), Z u ^ 2 ≤ 6 * (p : ℝ) ^ m * (m * vv p) ^ 2 := by
-    have := S_Y4_le p hp m hm
-    unfold S at this
-    calc ∑ u ∈ range (p ^ m), Z u ^ 2 = ∑ u ∈ range (p ^ m), Yc p m (sig p u) ^ 4 := by
-          apply sum_congr rfl; intro u _; simp only [hZ]; ring
-      _ ≤ _ := this
-  have hsplit := sum_filter_add_sum_filter_not (range (p ^ m)) (fun u => a ≤ Z u) Z
-  have hnot : ∑ u ∈ (range (p ^ m)).filter (fun u => ¬ a ≤ Z u), Z u ≤ (p : ℝ) ^ m * a := by
-    calc ∑ u ∈ (range (p ^ m)).filter (fun u => ¬ a ≤ Z u), Z u
-        ≤ ∑ u ∈ (range (p ^ m)).filter (fun u => ¬ a ≤ Z u), a :=
-          sum_le_sum (fun u hu => (not_le.1 (mem_filter.1 hu).2).le)
-      _ = ((range (p ^ m)).filter (fun u => ¬ a ≤ Z u)).card * a := by rw [sum_const, nsmul_eq_mul]
-      _ ≤ (p : ℝ) ^ m * a := by
-          apply mul_le_mul_of_nonneg_right _ (by positivity)
-          have := card_filter_le (range (p ^ m)) (fun u => ¬ a ≤ Z u)
-          rw [card_range] at this
-          exact_mod_cast this
-  have hA1 : (p : ℝ) ^ m * (m * vv p) / 2 ≤ ∑ u ∈ A, Z u := by
-    have : ∑ u ∈ A, Z u = (p : ℝ) ^ m * (m * vv p) - ∑ u ∈ (range (p ^ m)).filter (fun u => ¬ a ≤ Z u), Z u := by
-      rw [← hsum, ← hsplit]; ring
-    rw [this, ha] at *; linarith
-  have hCS : (∑ u ∈ A, Z u) ^ 2 ≤ A.card * ∑ u ∈ A, Z u ^ 2 := sq_sum_le_card_mul_sum_sq
-  have hA2 : ∑ u ∈ A, Z u ^ 2 ≤ ∑ u ∈ range (p ^ m), Z u ^ 2 :=
-    sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun u _ _ => sq_nonneg _)
-  have hpos : 0 < (p : ℝ) ^ m * (m * vv p) / 2 := by positivity
-  have h1 : ((p : ℝ) ^ m * (m * vv p) / 2) ^ 2 ≤ A.card * (6 * (p : ℝ) ^ m * (m * vv p) ^ 2) := by
-    calc ((p : ℝ) ^ m * (m * vv p) / 2) ^ 2 ≤ (∑ u ∈ A, Z u) ^ 2 := pow_le_pow_left₀ hpos.le hA1 2
-      _ ≤ A.card * ∑ u ∈ A, Z u ^ 2 := hCS
-      _ ≤ A.card * (6 * (p : ℝ) ^ m * (m * vv p) ^ 2) :=
-          mul_le_mul_of_nonneg_left (hA2.trans hsum2) (by positivity)
-  have hmv : 0 < (m : ℝ) * vv p := by positivity
-  have h2 : ((p : ℝ) ^ m * (m * vv p) / 2) ^ 2 = (p : ℝ) ^ m / 24 * (6 * (p : ℝ) ^ m * (m * vv p) ^ 2) := by ring
-  rw [h2] at h1
-  have h3 : 0 < 6 * (p : ℝ) ^ m * (m * vv p) ^ 2 := by positivity
-  exact le_of_mul_le_mul_right h1 h3
-
-/-- the lower half: `#{Y ≤ -√(mv/2)} ≥ p^m/48` -/
-theorem lower_half (p : ℕ) (hp : 2 ≤ p) (m : ℕ) (hm : 1 ≤ m) :
-    (p : ℝ) ^ m / 48 ≤ S p m (fun t => if Yc p m t ≤ -√(m * vv p / 2) then 1 else 0) := by
-  set τ := √(m * vv p / 2) with hτ
-  have hτ0 : 0 ≤ τ := Real.sqrt_nonneg _
-  have hv0 := vv_pos p hp
-  have hτ2 : τ ^ 2 = m * vv p / 2 := Real.sq_sqrt (by positivity)
-  have hsym : S p m (fun t => if Yc p m t ≤ -τ then 1 else 0) =
-      S p m (fun t => if τ ≤ Yc p m t then 1 else 0) := by
-    rw [S_reflect p hp m]
-    congr 1; funext t
-    have : Yc p m (m * ((p : ℤ) - 1) - t) = -Yc p m t := by
-      simp only [Yc, cc]; push_cast; ring
-    rw [this]
-    congr 1; apply propext; constructor <;> intro h <;> linarith
-  have hle : S p m (fun t => if m * vv p / 2 ≤ Yc p m t ^ 2 then 1 else 0) ≤
-      S p m (fun t => if Yc p m t ≤ -τ then 1 else 0) + S p m (fun t => if τ ≤ Yc p m t then 1 else 0) := by
-    rw [← S_add]
-    apply S_mono; intro t
-    split_ifs with h1 h2 h3 h3 <;> try norm_num
-    exfalso
-    have hab : τ ≤ |Yc p m t| := by
-      rw [← Real.sqrt_sq_eq_abs, hτ]; exact Real.sqrt_le_sqrt h1
-    rcases abs_cases (Yc p m t) with ⟨h, _⟩ | ⟨h, _⟩ <;> [exact h3 (by linarith); exact h2 (by linarith)]
-  have := paley_zygmund p hp m hm
-  linarith
-
-/-! ### Blocks -/
-
-lemma G_mul (p : ℕ) (hp : 2 ≤ p) (a b : ℕ) (s₁ s₂ : ℤ) :
-    G p a s₁ * G p b s₂ ≤ G p (a + b) (s₁ + s₂) := by
-  unfold G
-  rw [S_split p hp a b, mul_comm, ← S_smul]
-  apply S_mono; intro t₁
-  split_ifs with h
-  · rw [mul_one]
-    apply S_mono; intro t₂
-    split_ifs with h1 h2 <;> first | (exfalso; omega) | norm_num
-  · rw [mul_zero]; exact S_nonneg p b (fun t => by split_ifs <;> norm_num)
-
-lemma G_pow (p : ℕ) (hp : 2 ≤ p) (g m : ℕ) (s : ℤ) : G p m s ^ g ≤ G p (g * m) (g * s) := by
-  induction g with
-  | zero => simp [G_zero]
-  | succ g ih =>
-    rw [pow_succ]
-    calc G p m s ^ g * G p m s ≤ G p (g * m) (g * s) * G p m s :=
-          mul_le_mul_of_nonneg_right ih (G_nonneg _ _ _)
-      _ ≤ G p (g * m + m) (g * s + s) := G_mul p hp _ _ _ _
-      _ = G p ((g + 1) * m) (((g + 1 : ℕ) : ℤ) * s) := by
-          congr 1
-          · ring
-          · push_cast; ring
-
-/-- the group lower bound -/
-theorem G_group (p : ℕ) (hp : 3 ≤ p) (g m r : ℕ) (hm : 1 ≤ m) :
-    (p : ℝ) ^ (g * m + r) / (2 * 48 ^ g) ≤
-      G p (g * m + r) (g * ⌊m * cc p - √(m * vv p / 2)⌋ + ⌊r * cc p⌋) := by
-  have h1 : (p : ℝ) ^ m / 48 ≤ G p m ⌊m * cc p - √(m * vv p / 2)⌋ := by
-    have := lower_half p (by omega) m hm
-    unfold G
-    convert this using 2
-    funext t
-    congr 1; apply propext
-    rw [Int.le_floor]; simp only [Yc]; constructor <;> intro h <;> linarith
-  have h2 : (p : ℝ) ^ r / 2 ≤ G p r ⌊r * cc p⌋ := by
-    apply G_half p r (by omega)
-    have h := Int.sub_one_lt_floor ((r : ℝ) * cc p)
-    have e : (r : ℝ) * ((p : ℝ) - 1) = 2 * ((r : ℝ) * cc p) := by unfold cc; ring
-    have : ((r : ℤ) * ((p : ℤ) - 1) : ℝ) < 2 * ⌊(r : ℝ) * cc p⌋ + 2 := by
-      push_cast; linarith
-    have h' : (r : ℤ) * ((p : ℤ) - 1) < 2 * ⌊(r : ℝ) * cc p⌋ + 2 := by exact_mod_cast this
-    omega
-  have h3 := G_pow p (by omega) g m ⌊m * cc p - √(m * vv p / 2)⌋
-  have h4 := G_mul p (by omega) (g * m) r (g * ⌊m * cc p - √(m * vv p / 2)⌋) ⌊r * cc p⌋
-  have hpm : (0 : ℝ) ≤ (p : ℝ) ^ m / 48 := by positivity
-  have h5 : ((p : ℝ) ^ m / 48) ^ g ≤ G p m ⌊m * cc p - √(m * vv p / 2)⌋ ^ g := pow_le_pow_left₀ hpm h1 g
-  have e : (p : ℝ) ^ (g * m + r) / (2 * 48 ^ g) = ((p : ℝ) ^ m / 48) ^ g * ((p : ℝ) ^ r / 2) := by
-    rw [pow_add, div_pow, ← pow_mul, mul_comm m g]; field_simp
-  rw [e]
-  calc ((p : ℝ) ^ m / 48) ^ g * ((p : ℝ) ^ r / 2)
-      ≤ G p m ⌊m * cc p - √(m * vv p / 2)⌋ ^ g * G p r ⌊r * cc p⌋ :=
-        mul_le_mul h5 h2 (by positivity) (pow_nonneg (G_nonneg _ _ _) _)
-    _ ≤ G p (g * m) (g * ⌊m * cc p - √(m * vv p / 2)⌋) * G p r ⌊r * cc p⌋ :=
-        mul_le_mul_of_nonneg_right h3 (G_nonneg _ _ _)
-    _ ≤ _ := h4
+  · -- (1/4) lk ≤ log (1/(4q))
+    have hl0 : 0 < lk := by linarith
+    have hlogq : Real.log q = (Real.log lk - lk) / 2 := by
+      rw [hq, Real.log_sqrt (by positivity), Real.log_div hl0.ne' hx0.ne']
+    have h4 : Real.log (1 / (4 * q)) = -Real.log 4 - Real.log q := by
+      rw [one_div, Real.log_inv, Real.log_mul (by norm_num) hq0.ne']; ring
+    rw [h4, hlogq]
+    have h5 := log_le_quarter lk hl64
+    have h6 : Real.log 4 ≤ 2 := by
+      have : Real.log 4 = 2 * Real.log 2 := by
+        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+      have := Real.log_two_lt_d9
+      linarith
+    linarith
 
 end DigitSumAux
 end SpherePack

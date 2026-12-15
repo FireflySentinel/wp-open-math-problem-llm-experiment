@@ -4,7 +4,7 @@ import SpherePack.SecSubmodAux2
 
 /-!
 # Submodularity of section covolumes and its symmetric consequence
-(used in the back segment of Lemma 3, §2.4 of the proof with explicit constants)
+(the inequality (6.3), used in the proof of Proposition 6.1)
 
 `h(S) = 2 log covol(Λ ∩ V_S)` for an orthogonal decomposition `E = ⊕_i V_i` and a lattice `Λ` all of whose sections
 are full rank is submodular: `h(S) + h(S') ≥ h(S ∪ S') + h(S ∩ S')` (extend a basis of the intersection section to bases

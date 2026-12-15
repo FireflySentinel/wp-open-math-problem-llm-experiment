@@ -1,10 +1,11 @@
 import SpherePack.CommAuxX
 
 /-!
-# The deformation family and free orbits (§4.2 of the proof)
+# The deformation family and free orbits (§2; end of the proof of Lemma 8.2)
 
 Deformations: traceless symmetric matrices on the multiplicity space of the all-trivial component
-(`G` acts trivially there), normalised for `tr(HK)`: `m ≥ r₀(r₀+1)/2 - 1 ≥ r₀²/4` (22).
+(`G` acts trivially there), normalised for `tr(HK)`: `m ≥ r₀(r₀+1)/2 - 1 ≥ r₀²/4`
+(end of the proof of Lemma 8.2).
 The off-diagonal ones `(E_{κκ'} + E_{κ'κ})/√2` already give `m = r₀(r₀-1)/2 ≥ r₀²/4` (`r₀ ≥ 2`).
 
 Free orbits: if `a ≠ 0` fixes `v` then on a component with a single non-trivial prime `j` and a line `ℓ` with

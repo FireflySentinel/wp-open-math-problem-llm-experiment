@@ -1,7 +1,7 @@
 import SpherePack.SPXBAux11
 
 /-!
-# The section function of the scaled glued lattice (back segment of Lemma 3)
+# The section function of the scaled glued lattice (proof of Proposition 6.1)
 
 With the scaling `μ` on the non-trivial coordinates and `p^{z/2}` on the trivial ones,
 `Hsec(𝓛, e) = u |𝓛| (p - 1)(2ψ₀ + 2 log μ) + e v z log p + #Unt · r(𝓛) + hJ(e, 𝓛)`.

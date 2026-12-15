@@ -1,12 +1,12 @@
 import Mathlib
 
 /-!
-# Abstract analysis for §6 of the proof with explicit constants
+# Abstract analysis for §8 of the paper (Proposition 8.1)
 
-* the products `Qw l = ∏_{i<l} (2i+2)/(2i+1)` and their Wallis bounds;
-* the front recursion `F_l ≤ (2l/(2l-1)) F_{l-1} + c_l`;
-* the piecewise linear `Ψ` and the back recursion `l ξ_l = (l-1) ξ_{l-1} + s_l + λ + ε_l` (32), (34);
-* the potential bound for `∑ s_l log⁺(1/(θ_l + η))` used in (33).
+* the piecewise linear `Ψ` and the back recursion `l ξ_l = (l-1) ξ_{l-1} + s_l + λ + ε_l` (8.1), (8.2),
+  under the facts of Lemma 7.3: `ξ_l` decreases on the whole back range, `s_l ≥ 2`,
+  `s_l/5 ≤ l(ξ_{l-1} - ξ_l) ≤ 2 s_l`;
+* the potential bound for `∑ s_l log⁺(1/(θ_l + η))` used in (8.3).
 -/
 
 open Finset Real
@@ -14,86 +14,6 @@ noncomputable section
 namespace SpherePack
 namespace X
 namespace PrimesX6Aux
-
-/-! ### Products -/
-
-/-- `Qw l = ∏_{i=1}^{l} 2i/(2i-1)` -/
-def Qw (l : ℕ) : ℝ := ∏ i ∈ range l, ((2 * i + 2 : ℝ) / (2 * i + 1))
-
-lemma Qw_zero : Qw 0 = 1 := by simp [Qw]
-
-lemma Qw_succ (l : ℕ) : Qw (l + 1) = Qw l * ((2 * l + 2 : ℝ) / (2 * l + 1)) := by
-  unfold Qw; rw [prod_range_succ]
-
-lemma Qw_one : Qw 1 = 2 := by rw [Qw_succ, Qw_zero]; norm_num
-
-lemma Qw_pos (l : ℕ) : 0 < Qw l := by
-  unfold Qw; apply prod_pos; intro i _; positivity
-
-lemma Qw_sq_eq (l : ℕ) : Qw l ^ 2 = (2 * l + 1) * Real.Wallis.W l := by
-  induction l with
-  | zero => simp [Qw_zero, Real.Wallis.W]
-  | succ l ih =>
-    rw [Qw_succ, Real.Wallis.W_succ, mul_pow, ih]
-    push_cast
-    field_simp
-    ring
-
-lemma Qw_sq_le (l : ℕ) : Qw l ^ 2 ≤ (2 * l + 1) * (π / 2) := by
-  rw [Qw_sq_eq]; gcongr; exact Real.Wallis.W_le l
-
-lemma Qw_sq_ge (l : ℕ) : π * l ≤ Qw l ^ 2 := by
-  rw [Qw_sq_eq]
-  have h := Real.Wallis.le_W l
-  have hl : (0 : ℝ) ≤ l := Nat.cast_nonneg l
-  calc π * l ≤ (2 * l + 1) * (((2 : ℝ) * l + 1) / (2 * l + 2) * (π / 2)) := by
-        rw [show (2 * (l : ℝ) + 1) * ((2 * l + 1) / (2 * l + 2) * (π / 2)) =
-          π * ((2 * l + 1) ^ 2 / (4 * (l + 1))) by field_simp; ring]
-        gcongr
-        rw [le_div_iff₀ (by positivity)]
-        nlinarith
-    _ ≤ _ := by gcongr
-
-lemma Qw_ge (l : ℕ) : √(π * l) ≤ Qw l := by
-  rw [show Qw l = √(Qw l ^ 2) by rw [Real.sqrt_sq (Qw_pos l).le]]
-  exact Real.sqrt_le_sqrt (Qw_sq_ge l)
-
-/-- front recursion, upper bound -/
-lemma front_upper (F c : ℕ → ℝ) (N : ℕ)
-    (h : ∀ l, 2 ≤ l → l ≤ N → F l ≤ (2 * l / (2 * l - 1)) * F (l - 1) + c l) :
-    ∀ m, 1 ≤ m → m ≤ N → F m / Qw m ≤ F 1 / Qw 1 + ∑ l ∈ Icc 2 m, c l / Qw l := by
-  intro m hm1 hmN
-  induction m with
-  | zero => omega
-  | succ m ih =>
-    rcases Nat.eq_zero_or_pos m with hm0 | hm0
-    · subst hm0; simp
-    have ih' := ih hm0 (by omega)
-    have hl := h (m + 1) (by omega) hmN
-    have hQ : Qw (m + 1) = Qw m * ((2 * m + 2 : ℝ) / (2 * m + 1)) := Qw_succ m
-    have hQm := Qw_pos m
-    have hQm1 := Qw_pos (m + 1)
-    rw [Finset.sum_Icc_succ_top (by omega)]
-    have e : (2 * ((m + 1 : ℕ) : ℝ) / (2 * ((m + 1 : ℕ) : ℝ) - 1)) = (2 * m + 2) / (2 * m + 1) := by
-      push_cast; ring_nf
-    rw [e, Nat.add_sub_cancel] at hl
-    have key : F (m + 1) / Qw (m + 1) ≤ F m / Qw m + c (m + 1) / Qw (m + 1) := by
-      calc F (m + 1) / Qw (m + 1) ≤ ((2 * m + 2) / (2 * m + 1) * F m + c (m + 1)) / Qw (m + 1) :=
-            div_le_div_of_nonneg_right hl hQm1.le
-        _ = F m / Qw m + c (m + 1) / Qw (m + 1) := by
-            rw [hQ]; field_simp
-    linarith
-
-/-- front recursion, lower bound -/
-lemma front_lower (F : ℕ → ℝ) (N : ℕ)
-    (h : ∀ l, 2 ≤ l → l ≤ N → (2 * l / (2 * l - 1)) * F (l - 1) ≤ F l) :
-    ∀ m, 1 ≤ m → m ≤ N → F 1 / Qw 1 ≤ F m / Qw m := by
-  have := front_upper (fun l => -F l) (fun _ => 0) N (fun l h2 hN => by
-    have := h l h2 hN; simp only [add_zero]; linarith)
-  intro m hm1 hmN
-  have h' := this m hm1 hmN
-  simp only [zero_div, sum_const_zero, add_zero, neg_div] at h'
-  linarith
 
 /-! ### The piecewise linear `Ψ` -/
 
@@ -149,64 +69,103 @@ lemma Psi_le_sq (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) {t : ℝ} (ht : 2 
 
 /-! ### The back recursion -/
 
-/-- (34) with the crossing errors: an upper bound for `N Ψ(ξ_N)`. -/
-theorem back_segment (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax : ℕ) (hl₀ : 1 ≤ l₀)
-    (hlam : 0 ≤ lam)
-    (hs : ∀ l, l₀ < l → l ≤ Nmax → s l = ⌈ξ (l - 1) / 2⌉₊)
-    (hrec : ∀ l, l₀ < l → l ≤ Nmax → (l : ℝ) * ξ l = ((l : ℝ) - 1) * ξ (l - 1) + s l + lam + ε l)
-    (hε : ∀ l, l₀ < l → l ≤ Nmax → 0 ≤ ε l ∧ lam + ε l ≤ 1 / 2) :
-    ∀ N, l₀ ≤ N → N ≤ Nmax → (∀ l, l₀ < l → l ≤ N → 4 < ξ (l - 1)) →
-      ξ N ≤ ξ l₀ ∧
-      (N : ℝ) * Psi lam (ξ N) + (ξ l₀ / 2 + 1) * ⌈ξ N / 2⌉₊ ≤
-        l₀ * Psi lam (ξ l₀) + (ξ l₀ / 2 + 1) * ⌈ξ l₀ / 2⌉₊ +
-          ∑ l ∈ Ioc l₀ N, ((s l : ℝ) - 1 - lam) * ε l := by
-  intro N hN hNm h4
+/-- the back recursion `l ξ_l = (l-1) ξ_{l-1} + s_l + λ + ε_l`, `s_l = ⌈ξ_{l-1}/2⌉`, with the facts of Lemma 7.3 -/
+structure BackHyp (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax : ℕ) : Prop where
+  hs : ∀ l, l₀ < l → l ≤ Nmax → s l = ⌈ξ (l - 1) / 2⌉₊
+  hrec : ∀ l, l₀ < l → l ≤ Nmax → (l : ℝ) * ξ l = ((l : ℝ) - 1) * ξ (l - 1) + s l + lam + ε l
+  hpos : ∀ l, l₀ ≤ l → l ≤ Nmax → 0 < ξ l
+  hs2 : ∀ l, l₀ < l → l ≤ Nmax → 2 ≤ s l
+  hstep1 : ∀ l, l₀ < l → l ≤ Nmax → (s l : ℝ) / 5 ≤ l * (ξ (l - 1) - ξ l)
+  hstep2 : ∀ l, l₀ < l → l ≤ Nmax → (l : ℝ) * (ξ (l - 1) - ξ l) ≤ 2 * s l
+
+namespace BackHyp
+variable {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l₀ Nmax : ℕ}
+
+lemma dec (h : BackHyp lam ξ ε s l₀ Nmax) (l : ℕ) (hl : l₀ < l) (hlN : l ≤ Nmax) :
+    ξ l < ξ (l - 1) := by
+  have h1 := h.hstep1 l hl hlN
+  have h2 : (2 : ℝ) ≤ s l := by exact_mod_cast h.hs2 l hl hlN
+  have hlpos : (0 : ℝ) < l := by exact_mod_cast (show 0 < l by omega)
+  have h3 : 0 < (l : ℝ) * (ξ (l - 1) - ξ l) := by linarith
+  have := pos_of_mul_pos_right h3 hlpos.le
+  linarith
+
+lemma le_start (h : BackHyp lam ξ ε s l₀ Nmax) : ∀ N, l₀ ≤ N → N ≤ Nmax → ξ N ≤ ξ l₀ := by
+  intro N hN hNm
   induction N with
   | zero =>
     have : l₀ = 0 := by omega
-    omega
+    subst this; exact le_rfl
+  | succ N ih =>
+    rcases eq_or_lt_of_le hN with heq | hlt
+    · rw [← heq]
+    have := h.dec (N + 1) hlt hNm
+    simp only [Nat.add_sub_cancel] at this
+    linarith [ih (by omega) (by omega)]
+
+lemma ceil_spec (h : BackHyp lam ξ ε s l₀ Nmax) (l : ℕ) (hl : l₀ < l) (hlN : l ≤ Nmax) :
+    2 * (s l : ℝ) - 2 < ξ (l - 1) ∧ ξ (l - 1) ≤ 2 * (s l : ℝ) := by
+  rw [h.hs l hl hlN]; exact ceil_half_spec (h.hpos (l - 1) (by omega) (by omega))
+
+lemma s_le (h : BackHyp lam ξ ε s l₀ Nmax) (l : ℕ) (hl : l₀ < l) (hlN : l ≤ Nmax) :
+    (s l : ℝ) ≤ ξ l₀ / 2 + 1 := by
+  have h1 := (h.ceil_spec l hl hlN).1
+  have h2 := h.le_start (l - 1) (by omega) (by omega)
+  linarith
+
+lemma s_anti (h : BackHyp lam ξ ε s l₀ Nmax) (l : ℕ) (hl : l₀ < l) (hlN : l + 1 ≤ Nmax) :
+    s (l + 1) ≤ s l := by
+  rw [h.hs (l + 1) (by omega) hlN, h.hs l hl (by omega)]
+  apply Nat.ceil_mono
+  have := h.dec l hl (by omega)
+  simp only [Nat.add_sub_cancel]
+  linarith
+
+/-- (8.2) with the crossing errors: an upper bound for `N Ψ(ξ_N)`. -/
+theorem segment (h : BackHyp lam ξ ε s l₀ Nmax) :
+    ∀ N, l₀ ≤ N → N ≤ Nmax →
+      (N : ℝ) * Psi lam (ξ N) + 2 * (ξ l₀ / 2 + 1) * ⌈ξ N / 2⌉₊ ≤
+        l₀ * Psi lam (ξ l₀) + 2 * (ξ l₀ / 2 + 1) * ⌈ξ l₀ / 2⌉₊ +
+          ∑ l ∈ Ioc l₀ N, ((s l : ℝ) - 1 - lam) * ε l := by
+  intro N hN hNm
+  induction N with
+  | zero =>
+    have : l₀ = 0 := by omega
+    subst this; simp
   | succ N ih =>
     rcases eq_or_lt_of_le hN with heq | hlt
     · rw [← heq]; simp
     have hN' : l₀ ≤ N := by omega
-    obtain ⟨ihm, ih⟩ := ih hN' (by omega) (fun l h1 h2 => h4 l h1 (by omega))
-    have hξ4 : 4 < ξ N := by simpa using h4 (N + 1) hlt le_rfl
-    have hsN := hs (N + 1) hlt hNm
+    have ih := ih hN' (by omega)
+    set M := ξ l₀ / 2 + 1 with hM
+    have hsN := h.hs (N + 1) hlt hNm
     simp only [Nat.add_sub_cancel] at hsN
-    have hrN := hrec (N + 1) hlt hNm
+    have hrN := h.hrec (N + 1) hlt hNm
     simp only [Nat.add_sub_cancel] at hrN
     push_cast at hrN
-    obtain ⟨hε0, hε1⟩ := hε (N + 1) hlt hNm
-    obtain ⟨hc1, hc2⟩ := ceil_half_spec (show 0 < ξ N by linarith)
-    rw [← hsN] at hc1 hc2
-    have hσ3 : (3 : ℝ) ≤ s (N + 1) := by
-      have h' : 2 < s (N + 1) := (Nat.cast_lt (α := ℝ)).1 (by push_cast; linarith)
-      exact_mod_cast (show 3 ≤ s (N + 1) from h')
-    have hNpos : (0 : ℝ) < N + 1 := by positivity
+    obtain ⟨hc1, hc2⟩ := h.ceil_spec (N + 1) hlt hNm
+    simp only [Nat.add_sub_cancel] at hc1 hc2
+    have hst := h.hstep2 (N + 1) hlt hNm
+    simp only [Nat.add_sub_cancel] at hst
+    push_cast at hst
+    have hξN1 := h.hpos (N + 1) (by omega) hNm
+    have hξN := h.le_start N hN' (by omega)
+    have hsM : (s (N + 1) : ℝ) ≤ M := by rw [hM]; linarith
     have hrN' : ((N : ℝ) + 1) * ξ (N + 1) = N * ξ N + s (N + 1) + lam + ε (N + 1) := by
       rw [hrN]; ring
-    -- monotonicity
-    have hmono : ξ (N + 1) < ξ N := by
-      have : ((N : ℝ) + 1) * (ξ (N + 1) - ξ N) < 0 := by nlinarith
-      nlinarith
-    -- the linear identity
     have hlin : ((N : ℝ) + 1) * psiL lam (s (N + 1)) (ξ (N + 1)) =
         (N : ℝ) * psiL lam (s (N + 1)) (ξ N) + ((s (N + 1) : ℝ) - 1 - lam) * ε (N + 1) := by
       unfold psiL
       linear_combination ((s (N + 1) : ℝ) - 1 - lam) * hrN'
     have hPsiN : Psi lam (ξ N) = psiL lam (s (N + 1)) (ξ N) := by unfold Psi; rw [← hsN]
-    -- the crossing error
-    have hξpos : 0 < ξ (N + 1) := by
-      have : 0 < ((N : ℝ) + 1) * ξ (N + 1) := by rw [hrN']; positivity
-      exact pos_of_mul_pos_right this hNpos.le
-    obtain ⟨hd1, hd2⟩ := ceil_half_spec hξpos
     have hσ'le : (⌈ξ (N + 1) / 2⌉₊ : ℝ) ≤ s (N + 1) := by
+      have hmono := h.dec (N + 1) hlt hNm
+      simp only [Nat.add_sub_cancel] at hmono
       have : ⌈ξ (N + 1) / 2⌉₊ ≤ s (N + 1) := by
         rw [hsN]; exact Nat.ceil_mono (by linarith)
       exact_mod_cast this
-    have hσM : (s (N + 1) : ℝ) ≤ ξ l₀ / 2 + 1 := by linarith
     have hcross : ((N : ℝ) + 1) * (Psi lam (ξ (N + 1)) - psiL lam (s (N + 1)) (ξ (N + 1))) ≤
-        (ξ l₀ / 2 + 1) * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by
+        2 * M * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by
       have e := psiL_sub lam (ξ (N + 1)) ⌈ξ (N + 1) / 2⌉₊ (s (N + 1))
       unfold Psi
       rw [e]
@@ -215,79 +174,34 @@ theorem back_segment (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ N
       · have h1 : (⌈ξ (N + 1) / 2⌉₊ : ℝ) + 1 ≤ s (N + 1) := by
           have h' : ⌈ξ (N + 1) / 2⌉₊ < s (N + 1) := by exact_mod_cast hlt'
           exact_mod_cast (show ⌈ξ (N + 1) / 2⌉₊ + 1 ≤ s (N + 1) from h')
-        have key : ((N : ℝ) + 1) * ((s (N + 1) : ℝ) + ⌈ξ (N + 1) / 2⌉₊ - 1 - ξ (N + 1)) ≤
-            s (N + 1) := by nlinarith
+        have hN0 : (0 : ℝ) ≤ (N : ℝ) + 1 := by positivity
+        have key : ((N : ℝ) + 1) * ((s (N + 1) : ℝ) + ⌈ξ (N + 1) / 2⌉₊ - 1 - ξ (N + 1)) ≤ 2 * M := by
+          have h2 : (s (N + 1) : ℝ) + ⌈ξ (N + 1) / 2⌉₊ - 1 - ξ (N + 1) ≤ ξ N - ξ (N + 1) := by
+            linarith
+          calc ((N : ℝ) + 1) * ((s (N + 1) : ℝ) + ⌈ξ (N + 1) / 2⌉₊ - 1 - ξ (N + 1))
+              ≤ ((N : ℝ) + 1) * (ξ N - ξ (N + 1)) := mul_le_mul_of_nonneg_left h2 hN0
+            _ ≤ 2 * s (N + 1) := hst
+            _ ≤ 2 * M := by linarith
         have hpos : 0 ≤ (s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊ := by linarith
         calc ((N : ℝ) + 1) * (((⌈ξ (N + 1) / 2⌉₊ : ℝ) - s (N + 1)) *
               (ξ (N + 1) - ⌈ξ (N + 1) / 2⌉₊ - s (N + 1) + 1))
             = (((N : ℝ) + 1) * ((s (N + 1) : ℝ) + ⌈ξ (N + 1) / 2⌉₊ - 1 - ξ (N + 1))) *
                 ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by ring
-          _ ≤ s (N + 1) * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by gcongr
-          _ ≤ (ξ l₀ / 2 + 1) * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by gcongr
-    refine ⟨by linarith, ?_⟩
+          _ ≤ (2 * M) * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) :=
+              mul_le_mul_of_nonneg_right key hpos
     rw [Finset.sum_Ioc_succ_top (by omega)]
     push_cast
     have : ((N : ℝ) + 1) * Psi lam (ξ (N + 1)) ≤
         N * Psi lam (ξ N) + ((s (N + 1) : ℝ) - 1 - lam) * ε (N + 1) +
-          (ξ l₀ / 2 + 1) * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by
+          2 * M * ((s (N + 1) : ℝ) - ⌈ξ (N + 1) / 2⌉₊) := by
       rw [hPsiN]; linarith
     have hceilN : (⌈ξ N / 2⌉₊ : ℝ) = s (N + 1) := by rw [hsN]
     rw [hceilN] at ih
     linarith
 
-/-- `(2l+1)(ξ_l - 3)²` is non-increasing along the back recursion. -/
-theorem back_decay (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax : ℕ)
-    (hlam : 0 ≤ lam)
-    (hs : ∀ l, l₀ < l → l ≤ Nmax → s l = ⌈ξ (l - 1) / 2⌉₊)
-    (hrec : ∀ l, l₀ < l → l ≤ Nmax → (l : ℝ) * ξ l = ((l : ℝ) - 1) * ξ (l - 1) + s l + lam + ε l)
-    (hε : ∀ l, l₀ < l → l ≤ Nmax → 0 ≤ ε l ∧ lam + ε l ≤ 1 / 2) :
-    ∀ N, l₀ ≤ N → N ≤ Nmax → (∀ l, l₀ < l → l ≤ N → 4 < ξ (l - 1)) → 3 ≤ ξ N →
-      (2 * N + 1) * (ξ N - 3) ^ 2 ≤ (2 * l₀ + 1) * (ξ l₀ - 3) ^ 2 := by
-  intro N hN hNm h4 h3
-  induction N with
-  | zero =>
-    have : l₀ = 0 := by omega
-    subst this; simp
-  | succ N ih =>
-    rcases eq_or_lt_of_le hN with heq | hlt
-    · rw [← heq]
-    have hN' : l₀ ≤ N := by omega
-    have hξ4 : 4 < ξ N := by simpa using h4 (N + 1) hlt le_rfl
-    have ih' := ih hN' (by omega) (fun l h1 h2 => h4 l h1 (by omega)) (by linarith)
-    have hsN := hs (N + 1) hlt hNm
-    simp only [Nat.add_sub_cancel] at hsN
-    have hrN := hrec (N + 1) hlt hNm
-    simp only [Nat.add_sub_cancel] at hrN
-    push_cast at hrN
-    obtain ⟨hε0, hε1⟩ := hε (N + 1) hlt hNm
-    obtain ⟨hc1, hc2⟩ := ceil_half_spec (show 0 < ξ N by linarith)
-    rw [← hsN] at hc1 hc2
-    have hNpos : (0 : ℝ) < N + 1 := by positivity
-    -- ξ_{N+1} - 3 ≤ (1 - 1/(2(N+1))) (ξ_N - 3)
-    have h1 : ((N : ℝ) + 1) * (ξ (N + 1) - 3) ≤ ((N : ℝ) + 1 / 2) * (ξ N - 3) := by
-      have : ((N : ℝ) + 1) * ξ (N + 1) = N * ξ N + s (N + 1) + lam + ε (N + 1) := by
-        rw [hrN]; ring
-      nlinarith
-    have hb : 0 ≤ ξ (N + 1) - 3 := by linarith
-    have hb' : 0 ≤ ξ N - 3 := by linarith
-    have h2 : ((N : ℝ) + 1) ^ 2 * (ξ (N + 1) - 3) ^ 2 ≤ ((N : ℝ) + 1 / 2) ^ 2 * (ξ N - 3) ^ 2 := by
-      have := mul_le_mul h1 h1 (by positivity) (by positivity)
-      nlinarith
-    have h3' : (2 * ((N : ℝ) + 1) + 1) * ((N : ℝ) + 1 / 2) ^ 2 ≤ (2 * N + 1) * ((N : ℝ) + 1) ^ 2 := by
-      nlinarith
-    push_cast
-    have hq : (2 * ((N : ℝ) + 1) + 1) * (ξ (N + 1) - 3) ^ 2 ≤ (2 * N + 1) * (ξ N - 3) ^ 2 := by
-      have hNN : (0 : ℝ) < ((N : ℝ) + 1) ^ 2 := by positivity
-      rw [← mul_le_mul_iff_of_pos_left hNN]
-      calc ((N : ℝ) + 1) ^ 2 * ((2 * ((N : ℝ) + 1) + 1) * (ξ (N + 1) - 3) ^ 2)
-          = (2 * ((N : ℝ) + 1) + 1) * (((N : ℝ) + 1) ^ 2 * (ξ (N + 1) - 3) ^ 2) := by ring
-        _ ≤ (2 * ((N : ℝ) + 1) + 1) * (((N : ℝ) + 1 / 2) ^ 2 * (ξ N - 3) ^ 2) := by gcongr
-        _ = ((2 * ((N : ℝ) + 1) + 1) * ((N : ℝ) + 1 / 2) ^ 2) * (ξ N - 3) ^ 2 := by ring
-        _ ≤ ((2 * N + 1) * ((N : ℝ) + 1) ^ 2) * (ξ N - 3) ^ 2 := by gcongr
-        _ = ((N : ℝ) + 1) ^ 2 * ((2 * N + 1) * (ξ N - 3) ^ 2) := by ring
-    linarith
+end BackHyp
 
-/-! ### The potential for `∑ s_l log⁺(1/(θ_l + η))` (33) -/
+/-! ### The potential for `∑ s_l log⁺(1/(θ_l + η))` (for (8.3)) -/
 
 /-- `log⁺(1/x)` -/
 def logp (x : ℝ) : ℝ := max 0 (-Real.log x)
@@ -364,44 +278,24 @@ lemma Gf_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
     rw [mul_div_cancel₀ _ h0.ne'] at this
     nlinarith
 
-/-- (33): the sum of `s_l log⁺(1/(θ_l + η))`, `θ_l = 2 s_l - ξ_{l-1}`, along the back recursion. -/
-theorem delta_sum (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax : ℕ) (hl₀ : 1 ≤ l₀)
-    (hlam : 0 ≤ lam)
-    (hs : ∀ l, l₀ < l → l ≤ Nmax → s l = ⌈ξ (l - 1) / 2⌉₊)
-    (hrec : ∀ l, l₀ < l → l ≤ Nmax → (l : ℝ) * ξ l = ((l : ℝ) - 1) * ξ (l - 1) + s l + lam + ε l)
-    (hε : ∀ l, l₀ < l → l ≤ Nmax → 0 ≤ ε l ∧ lam + ε l ≤ 1 / 2)
-    (η A : ℝ) (hη : 0 < η) :
-    ∀ N, l₀ < N → N ≤ Nmax → (∀ l, l₀ < l → l ≤ N → 4 < ξ (l - 1)) →
-      (∀ l, l₀ < l → l ≤ N → 6 * (s l : ℝ) ^ 2 * l ≤ A) →
+/-- (8.3): the sum of `s_l log⁺(1/(θ_l + η))`, `θ_l = 2 s_l - ξ_{l-1}`, along the back recursion. -/
+theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l₀ Nmax : ℕ}
+    (h : BackHyp lam ξ ε s l₀ Nmax) (η A : ℝ) (hη : 0 < η) :
+    ∀ N, l₀ < N → N ≤ Nmax →
+      (∀ l, l₀ < l → l ≤ N → 5 * (s l : ℝ) ^ 2 * l ≤ A) →
       ∑ l ∈ Icc (l₀ + 1) N, (s l : ℝ) * logp (2 * s l - ξ (l - 1) + η) ≤
         A * (Gf (2 * s N - ξ (N - 1)) / (s N : ℝ) ^ 2 + 1 / s N) +
           (ξ l₀ / 2 + 1) * logp η * ((s (l₀ + 1) : ℝ) - s N + 1) := by
-  have hmono := back_segment lam ξ ε s l₀ Nmax hl₀ hlam hs hrec hε
-  -- basic facts at an index
   have hθ : ∀ l, l₀ < l → l ≤ Nmax → 0 ≤ 2 * (s l : ℝ) - ξ (l - 1) := by
-    intro l hl hlN
-    rcases le_or_gt (ξ (l - 1)) 0 with h | h
-    · have : (0 : ℝ) ≤ s l := Nat.cast_nonneg _
-      linarith
-    · have := (ceil_half_spec h).2
-      rw [← hs l hl hlN] at this; linarith
-  have hsM : ∀ N, N ≤ Nmax → (∀ l, l₀ < l → l ≤ N → 4 < ξ (l - 1)) →
-      ∀ l, l₀ < l → l ≤ N → (s l : ℝ) ≤ ξ l₀ / 2 + 1 := by
-    intro N hNm h4 l hl hlN
-    have h1 := (hmono (l - 1) (by omega) (by omega) (fun l' h1 h2 => h4 l' h1 (by omega))).1
-    have h2 := (ceil_half_spec (show 0 < ξ (l - 1) by linarith [h4 l hl hlN])).1
-    rw [← hs l hl (by omega)] at h2; linarith
-  have hs3 : ∀ N, N ≤ Nmax → (∀ l, l₀ < l → l ≤ N → 4 < ξ (l - 1)) →
-      ∀ l, l₀ < l → l ≤ N → (3 : ℝ) ≤ s l := by
-    intro N hNm h4 l hl hlN
-    have := (ceil_half_spec (show 0 < ξ (l - 1) by linarith [h4 l hl hlN])).2
-    rw [← hs l hl (by omega)] at this
-    have h' : 2 < s l := (Nat.cast_lt (α := ℝ)).1 (by push_cast; linarith [h4 l hl hlN])
-    exact_mod_cast (show 3 ≤ s l from h')
-  intro N hN hNm h4 hA
+    intro l hl hlN; have := (h.ceil_spec l hl hlN).2; linarith
+  have hsM : ∀ l, l₀ < l → l ≤ Nmax → (s l : ℝ) ≤ ξ l₀ / 2 + 1 := h.s_le
+  have hs2 : ∀ l, l₀ < l → l ≤ Nmax → (2 : ℝ) ≤ s l := fun l hl hlN => by
+    exact_mod_cast h.hs2 l hl hlN
+  intro N hN hNm hA
   have hM0 : 0 ≤ ξ l₀ / 2 + 1 := by
-    have := hsM N hNm h4 (l₀ + 1) (by omega) (by omega)
-    linarith [(Nat.cast_nonneg (s (l₀ + 1)) : (0 : ℝ) ≤ _)]
+    have := hsM (l₀ + 1) (by omega) (by omega)
+    have := hs2 (l₀ + 1) (by omega) (by omega)
+    linarith
   induction N with
   | zero => omega
   | succ N ih =>
@@ -410,17 +304,19 @@ theorem delta_sum (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax
       rw [← heq]
       have hl : l₀ < l₀ + 1 := by omega
       simp only [Icc_self, sum_singleton]
-      have h3 := hs3 _ hNm h4 (l₀ + 1) hl (by omega)
       have hθ0 := hθ (l₀ + 1) hl (by omega)
       have hG := Gf_nonneg hθ0
+      have hs20 := hs2 (l₀ + 1) hl (by omega)
       have hAt : 0 ≤ A * (Gf (2 * s (l₀ + 1) - ξ (l₀ + 1 - 1)) / (s (l₀ + 1) : ℝ) ^ 2 +
           1 / s (l₀ + 1)) := by
         have hA0 : 0 ≤ A := by
-          have := hA (l₀ + 1) hl (by omega); nlinarith [sq_nonneg (s (l₀ + 1) : ℝ)]
+          have h1 := hA (l₀ + 1) hl (by omega)
+          have h2 : (0 : ℝ) ≤ 5 * (s (l₀ + 1) : ℝ) ^ 2 * ((l₀ + 1 : ℕ) : ℝ) := by positivity
+          linarith
         positivity
       have hlog : logp (2 * s (l₀ + 1) - ξ (l₀ + 1 - 1) + η) ≤ logp η :=
         logp_anti hη (by linarith)
-      have hsm := hsM _ hNm h4 (l₀ + 1) hl (by omega)
+      have hsm := hsM (l₀ + 1) hl (by omega)
       have := logp_nonneg η
       have : (s (l₀ + 1) : ℝ) * logp (2 * s (l₀ + 1) - ξ (l₀ + 1 - 1) + η) ≤
           (ξ l₀ / 2 + 1) * logp η := by
@@ -428,34 +324,26 @@ theorem delta_sum (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax
           _ ≤ _ := by gcongr
       nlinarith
     have hN1 : l₀ < N := by omega
-    have ih' := ih hN1 (by omega) (fun l h1 h2 => h4 l h1 (by omega))
-      (fun l h1 h2 => hA l h1 (by omega))
+    have ih' := ih hN1 (by omega) (fun l h1 h2 => hA l h1 (by omega))
     rw [Finset.sum_Icc_succ_top (by omega)]
     simp only [Nat.add_sub_cancel] at ih' ⊢
     -- notation
-    have hsN1 := hs (N + 1) (by omega) hNm
+    have hsN1 := h.hs (N + 1) (by omega) hNm
     simp only [Nat.add_sub_cancel] at hsN1
-    have hsN := hs N hN1 (by omega)
-    have hrN := hrec N hN1 (by omega)
-    obtain ⟨hε0, hε1⟩ := hε N hN1 (by omega)
-    have h4N := h4 N hN1 (by omega)
-    have h4N1 : 4 < ξ N := by simpa using h4 (N + 1) (by omega) le_rfl
-    obtain ⟨hc1, hc2⟩ := ceil_half_spec (show 0 < ξ (N - 1) by linarith)
-    rw [← hsN] at hc1 hc2
-    have hs3N := hs3 _ hNm h4 N hN1 (by omega)
-    have hs3N1 := hs3 _ hNm h4 (N + 1) (by omega) le_rfl
-    have hNpos : (0 : ℝ) < N := by have : 0 < N := by omega
-                                   exact_mod_cast this
-    have hNc : ((N : ℝ) - 1) + 1 = N := by ring
-    -- the decrement `Δ = ξ_{N-1} - ξ_N ≥ s_N/(6N)`
-    have hΔ : (s N : ℝ) / (6 * N) ≤ ξ (N - 1) - ξ N := by
+    have hsN := h.hs N hN1 (by omega)
+    obtain ⟨hc1, hc2⟩ := h.ceil_spec N hN1 (by omega)
+    have hs3N := hs2 N hN1 (by omega)
+    have hs3N1 := hs2 (N + 1) (by omega) hNm
+    have hNpos : (0 : ℝ) < N := by
+      have : 0 < N := by omega
+      exact_mod_cast this
+    -- the decrement `Δ = ξ_{N-1} - ξ_N ≥ s_N/(5N)`
+    have hΔ : (s N : ℝ) / (5 * N) ≤ ξ (N - 1) - ξ N := by
       rw [div_le_iff₀ (by positivity)]
-      have : (N : ℝ) * (ξ (N - 1) - ξ N) = ξ (N - 1) - s N - lam - ε N := by
-        rw [mul_sub, hrN]; ring
+      have := h.hstep1 N hN1 (by omega)
       nlinarith
-    have hmonoN : ξ N ≤ ξ (N - 1) := by
-      have : 0 < (s N : ℝ) / (6 * N) := by positivity
-      linarith
+    have hΔ0 : 0 < (s N : ℝ) / (5 * N) := div_pos (by linarith) (by positivity)
+    have hmonoN : ξ N ≤ ξ (N - 1) := by linarith
     have hs'le : s (N + 1) ≤ s N := by
       rw [hsN1, hsN]; exact Nat.ceil_mono (by linarith)
     have hlogη := logp_nonneg η
@@ -467,9 +355,7 @@ theorem delta_sum (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax
       have hdiff : (2 * (σ : ℝ) - ξ N) - (2 * σ - ξ (N - 1)) = ξ (N - 1) - ξ N := by ring
       have hG := Gf_mono hθN (show 2 * (σ : ℝ) - ξ (N - 1) ≤ 2 * σ - ξ N by linarith)
       rw [hdiff] at hG
-      have hΔpos : 0 < ξ (N - 1) - ξ N := by
-        have : 0 < (σ : ℝ) / (6 * N) := by positivity
-        linarith
+      have hΔpos : 0 < ξ (N - 1) - ξ N := by linarith
       have hθN1pos : 0 < 2 * (σ : ℝ) - ξ N := by linarith
       have hterm : (σ : ℝ) * logp (2 * σ - ξ N + η) ≤
           A * (Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / (σ : ℝ) ^ 2 := by
@@ -485,9 +371,9 @@ theorem delta_sum (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax
           nlinarith
         calc (σ : ℝ) * logp (2 * σ - ξ N + η) ≤ σ * logp (2 * σ - ξ N) := by gcongr
           _ ≤ σ * ((Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / (ξ (N - 1) - ξ N)) := by gcongr
-          _ ≤ σ * ((Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / ((σ : ℝ) / (6 * N))) := by
+          _ ≤ σ * ((Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / ((σ : ℝ) / (5 * N))) := by
               gcongr
-          _ = (6 * σ ^ 2 * N) * (Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / (σ : ℝ) ^ 2 := by
+          _ = (5 * σ ^ 2 * N) * (Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / (σ : ℝ) ^ 2 := by
               field_simp
           _ ≤ A * (Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / (σ : ℝ) ^ 2 := by
               gcongr
@@ -501,17 +387,19 @@ theorem delta_sum (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax
       have hs1 : (s (N + 1) : ℝ) + 1 ≤ s N := by
         exact_mod_cast (show s (N + 1) + 1 ≤ s N from hlt')
       have hAN := hA N hN1 (by omega)
-      have hA0 : 0 ≤ A := by nlinarith [sq_nonneg (s N : ℝ)]
+      have hA0 : 0 ≤ A := by
+        have : (0 : ℝ) ≤ 5 * (s N : ℝ) ^ 2 * N := by positivity
+        linarith
       have hsN1pos : (0 : ℝ) < s (N + 1) := by linarith
+      have hM0' : 0 ≤ (ξ l₀ / 2 + 1) * logp η := by positivity
       have hterm : (s (N + 1) : ℝ) * logp (2 * s (N + 1) - ξ N + η) ≤
           (ξ l₀ / 2 + 1) * logp η * ((s N : ℝ) - s (N + 1)) := by
         have h1 : logp (2 * s (N + 1) - ξ N + η) ≤ logp η := logp_anti hη (by linarith)
-        have hsm := hsM _ hNm h4 (N + 1) (by omega) le_rfl
+        have hsm := hsM (N + 1) (by omega) hNm
         calc (s (N + 1) : ℝ) * logp (2 * s (N + 1) - ξ N + η) ≤ (ξ l₀ / 2 + 1) * logp η :=
               mul_le_mul hsm h1 (logp_nonneg _) hM0
           _ ≤ (ξ l₀ / 2 + 1) * logp η * ((s N : ℝ) - s (N + 1)) := by
               have : (1 : ℝ) ≤ (s N : ℝ) - s (N + 1) := by linarith
-              have : 0 ≤ (ξ l₀ / 2 + 1) * logp η := by positivity
               nlinarith
       have hGN := Gf_le_one (hθ N hN1 (by omega))
       have hGN1 := Gf_nonneg hθN1

@@ -3,7 +3,7 @@ import SpherePack.Machine
 import SpherePack.AvgMainX
 
 /-!
-# The averaging family (§4.3 of the proof)
+# The averaging family (Lemma 2.1)
 
 Each non-trivial component `i` (rational structure `K_i^{r_i}`, `K_i = ℚ(ζ_{m_i})`, `m_i = ∏_{j ∈ i} p_j`)
 is identified via `F ↦ ∑_t F(t) ζ^{∑_j t_j m_i/p_j}`; reduce modulo a prime `𝔭_i ∣ ℓ` of `ℤ[ζ_{m_i}]`, choose

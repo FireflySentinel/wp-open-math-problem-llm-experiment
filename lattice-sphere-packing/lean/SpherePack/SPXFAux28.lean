@@ -1,7 +1,7 @@
 import SpherePack.SPXFAux27
 
 /-!
-# Lemma 3 (layer 1 and front segment), assembly (§2.4 of the proof with explicit constants)
+# The fibre bound for `l = 1` ((5.4)) and for `2 ≤ l ≤ b_*` (Proposition 5.3): assembly
 -/
 
 open Finset Module Submodule Real

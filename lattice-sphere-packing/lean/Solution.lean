@@ -4,7 +4,7 @@ import SpherePack
 # Main results
 
 A lattice packing in `ℝ^d` is a full-rank lattice `L` all of whose non-zero vectors have norm at least
-`1` (`LatticePacking`, `SpherePack/Main.lean`); its density is `vol(B(1/2)) / covol(L)`, and
+`1` (`LatticePacking`, `SpherePack/Packing.lean`); its density is `vol(B(1/2)) / covol(L)`, and
 `SpherePack.latticeDensity d` is the supremum `Δ_d^L` of these densities.  A packing is a set of
 centres at mutual distance at least `1` (`BallPacking`, `SpherePack/General.lean`); its density is the
 upper density `limsup_{R → ∞} vol((⋃_x B(x, 1/2)) ∩ B(0, R)) / vol(B(0, R))`, and
@@ -22,7 +22,6 @@ upper density `limsup_{R → ∞} vol((⋃_x B(x, 1/2)) ∩ B(0, R)) / vol(B(0, 
 * `SpherePack.X.main_explicit_clean`: there is `d₀` such that
   `Δ_d^L ≥ 2^{-d} d³ exp(-C_* (log d)^{2/3} (log log d)^{1/3})` for all `d ≥ d₀`.
 
-The section, lemma and equation numbers in the comments of the files (§1–§6, Lemmas 1–6, (1)–(27)) refer
-to the written proof from which the formalization was made; they do not coincide with the numbering of
+The section, theorem, lemma, proposition and equation numbers in the comments of the files refer to
 the paper (`lattice-sphere-packing/paper`).
 -/

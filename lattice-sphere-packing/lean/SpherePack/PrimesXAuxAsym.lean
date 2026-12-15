@@ -1,7 +1,7 @@
 import SpherePack.PrimesXAuxU
 
 /-!
-# Asymptotic facts for §2.1 of the proof with explicit constants: from `Good d` and `d` large to the regime
+# Asymptotic facts for Lemma 7.1: from `Good d` and `d` large to the regime
 -/
 
 open Finset Real Filter
@@ -505,7 +505,7 @@ lemma Inp.log_n (hn : 1 ≤ Pm.c.n) : Real.log Pm.c.n ≤ Pm.H := by
   rw [h.H_eq]
   exact Real.log_le_log (by exact_mod_cast hn) h.n_le_T
 
-lemma Inp.nK : 11 * (Pm.c.n : ℝ) ≤ Pm.K ^ 2 := by
+lemma Inp.nK : 14 * (Pm.c.n : ℝ) ≤ Pm.K ^ 2 := by
   have hs := h.sum2
   have hE := h.E_le
   have hD0 : 0 < Pm.D := by rw [h.D_eq]; have := h.K_pos; have := h.L0; positivity
@@ -543,190 +543,110 @@ lemma Inp.log4 : Real.log 4 ≤ 1.4 := by
 lemma Inp.L4' : Pm.L ^ (-(4 : ℝ)) = 1 / Pm.L ^ 4 := by
   rw [Real.rpow_neg h.L0.le, show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, one_div]
 
-lemma Inp.reg_BF2 : 0 ≤ Pm.BF 2 ∧ Pm.BF 2 ≤ Pm.K / 100 := by
+/-- the sizes of Lemma 7.3 -/
+lemma Inp.rechyp : Pm.RecHyp := by
   have hHb := h.Hbig
   have hlH := h.logH
-  have hlL := h.logL
-  have hlK := h.logK
+  have hlH1 := h.logH1
+  have hLb := h.L_bounds
+  have hKH := h.K_ge_H
   have hK := h.K_pos
   have hL := h.L0
-  have hKH := h.K_ge_H
   have hE := h.E_le
-  have hD : Pm.D = Pm.K * Pm.L := rfl
-  have hln := h.log_n h.n1
-  have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.n1
-  have hlog4 := h.log4
-  have hL4 := h.L4'
-  have hb : Pm.betaF 2 = Real.exp (-2 * Pm.E) / (Pm.L ^ 4 * Pm.c.n ^ 2) := by
-    unfold PX.betaF
-    rw [if_pos rfl, hL4]
-    push_cast
-    field_simp
-    ring
-  have hq : 4 * Pm.K / Pm.betaF 2 = 4 * Pm.K * Pm.L ^ 4 * Pm.c.n ^ 2 * Real.exp (2 * Pm.E) := by
-    rw [hb, div_div_eq_mul_div]
-    have : Real.exp (-2 * Pm.E) = (Real.exp (2 * Pm.E))⁻¹ := by rw [← Real.exp_neg]; ring_nf
-    rw [this]
-    field_simp
-  have hlog : Real.log (4 * Pm.K / Pm.betaF 2) =
-      Real.log 4 + Real.log Pm.K + 4 * Real.log Pm.L + 2 * Real.log Pm.c.n + 2 * Pm.E := by
-    rw [hq, Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-      Real.log_exp, Real.log_pow, Real.log_pow]
-    push_cast; ring
-  unfold PX.BF
-  rw [hlog]
   have hE2 := h.E_ge
-  have hlK0 : 0 ≤ Real.log Pm.K := Real.log_nonneg (by linarith)
-  have hlog40 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
-  have hln0 : 0 ≤ Real.log Pm.c.n := Real.log_nonneg hn1
-  constructor
-  · apply div_nonneg _ hL.le; nlinarith
-  · rw [div_le_iff₀ hL]
-    have hL4000 := h.L4000
-    nlinarith
-
-lemma Inp.reg_BF3 (l : ℕ) (h3 : 3 ≤ l) (hln' : l ≤ Pm.c.n) : 0 ≤ Pm.BF l ∧ Pm.BF l ≤ 3 := by
-  have hHb := h.Hbig
-  have hlH := h.logH
-  have hLb := h.L_bounds
-  have hlL := h.logL
+  have hhs := h.hstar_le
   have hlK := h.logK
-  have hK := h.K_pos
-  have hL := h.L0
-  have hKH := h.K_ge_H
-  have hln := h.log_n h.n1
-  have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.n1
-  have hlog4 := h.log4
-  have hL4 := h.L4'
-  have hl1 : (2 : ℝ) ≤ (l : ℝ) - 1 := by
-    have : (3 : ℝ) ≤ l := by exact_mod_cast h3
-    linarith
-  have hl1n : (l : ℝ) - 1 ≤ Pm.c.n := by
-    have : (l : ℝ) ≤ Pm.c.n := by exact_mod_cast hln'
-    linarith
-  have hb : Pm.betaF l = ((l : ℝ) - 1) / (Pm.L ^ 4 * Pm.c.n) := by
-    unfold PX.betaF
-    rw [if_neg (by omega), hL4]
-    field_simp
-  have hq : 4 * Pm.K / Pm.betaF l = 4 * Pm.K * Pm.L ^ 4 * (Pm.c.n / ((l : ℝ) - 1)) := by
-    rw [hb]; field_simp
-  have hq1 : 1 ≤ (Pm.c.n : ℝ) / ((l : ℝ) - 1) := by rw [le_div_iff₀ (by linarith)]; linarith
-  have hq2 : (Pm.c.n : ℝ) / ((l : ℝ) - 1) ≤ Pm.c.n := by
-    rw [div_le_iff₀ (by linarith)]; nlinarith
-  unfold PX.BF
-  rw [hq]
-  have hpos : 0 < 4 * Pm.K * Pm.L ^ 4 := by positivity
-  have hA : 1 ≤ 4 * Pm.K * Pm.L ^ 4 := by
-    have : 1 ≤ Pm.K := by linarith
-    have : 1 ≤ Pm.L ^ 4 := one_le_pow₀ (by linarith [h.L4000])
-    nlinarith
-  constructor
-  · apply div_nonneg _ hL.le
-    apply Real.log_nonneg
-    nlinarith
-  · rw [div_le_iff₀ hL]
-    have hle : Real.log (4 * Pm.K * Pm.L ^ 4 * (Pm.c.n / ((l : ℝ) - 1))) ≤
-        Real.log (4 * Pm.K * Pm.L ^ 4 * Pm.c.n) := by
-      apply Real.log_le_log (by positivity)
-      exact mul_le_mul_of_nonneg_left hq2 hpos.le
-    have he : Real.log (4 * Pm.K * Pm.L ^ 4 * Pm.c.n) =
-        Real.log 4 + Real.log Pm.K + 4 * Real.log Pm.L + Real.log Pm.c.n := by
-      rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-        Real.log_mul (by positivity) (by positivity), Real.log_pow]
-      push_cast; ring
-    nlinarith
-
-lemma Inp.reg_Bb (l : ℕ) (h2 : 2 ≤ l) (hln' : l ≤ Pm.c.n) (δ : ℝ) (hδ1 : 10 / (16 * Pm.L) ≤ δ)
-    (hδ2 : δ ≤ 1 / 8) :
-    0 ≤ Real.log (4 / Pm.betaB l δ) ∧ Real.log (4 / Pm.betaB l δ) / Pm.L ≤ 3 := by
-  have hHb := h.Hbig
-  have hlH := h.logH
-  have hLb := h.L_bounds
-  have hlL := h.logL
-  have hL := h.L0
-  have hln := h.log_n h.n1
-  have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.n1
-  have hl1 : (1 : ℝ) ≤ (l : ℝ) - 1 := by
-    have : (2 : ℝ) ≤ l := by exact_mod_cast h2
-    linarith
-  have hl1n : (l : ℝ) - 1 ≤ Pm.c.n := by
-    have : (l : ℝ) ≤ Pm.c.n := by exact_mod_cast hln'
-    linarith
-  have hδ0 : 0 < δ := lt_of_lt_of_le (by positivity) hδ1
+  have hD : Pm.D = Pm.K * Pm.L := rfl
   have heps0 : 0 < Pm.eps := lt_of_lt_of_le h.e0 h.eps0
-  have he0 := h.e0
-  have hq : 4 / Pm.betaB l δ = 4 * Pm.c.n / (Pm.eps * ((l : ℝ) - 1) * δ) := by
-    unfold PX.betaB; rw [div_div_eq_mul_div]
-  have hden0 : 0 < Pm.eps * ((l : ℝ) - 1) * δ := by positivity
-  constructor
-  · apply Real.log_nonneg
-    rw [hq, le_div_iff₀ hden0]
-    have h1 : Pm.eps * ((l : ℝ) - 1) * δ ≤ 1 / 16 * Pm.c.n * (1 / 8) :=
-      mul_le_mul (mul_le_mul h.eps1 hl1n (by linarith) (by norm_num)) hδ2 hδ0.le (by positivity)
+  have hn0 : (0 : ℝ) < Pm.c.n := by exact_mod_cast h.n1
+  -- `h_*`
+  have hh1 : Pm.L / 100 < Pm.hstar + 1 := Nat.lt_floor_add_one _
+  have h40 : 40 ≤ Pm.hstar := by
+    unfold PX.hstar; apply Nat.le_floor; push_cast; linarith [h.L4000]
+  have hhR : (40 : ℝ) ≤ Pm.hstar := by exact_mod_cast h40
+  have hK2 : (10 : ℝ) ^ 6 ≤ Pm.K ^ 2 := by nlinarith
+  -- `n`
+  have hsumU : ∑ j, (Pm.c.k j : ℝ) * Pm.Lj j ≤ Pm.c.n * Pm.D := by
+    have : ∑ j, (Pm.c.k j : ℝ) * Pm.Lj j ≤ ∑ _j : Fin Pm.c.n, Pm.D :=
+      sum_le_sum fun j _ => (h.kL j).2
+    rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at this
+    exact this
+  have hnlow : Pm.T - 11 * Pm.D ≤ Pm.c.n * Pm.D := le_trans h.sum1 hsumU
+  have hnK2 : Pm.K ^ 2 * (2 * π / 91) - 11 ≤ Pm.c.n := by
+    have hKL : 0 < Pm.K * Pm.L := by positivity
+    rw [h.T_K, xstar_cube, hD] at hnlow
+    have e : Pm.K ^ 3 * (2 * π / 91) * Pm.L - 11 * (Pm.K * Pm.L) =
+        (Pm.K ^ 2 * (2 * π / 91) - 11) * (Pm.K * Pm.L) := by ring
+    rw [e] at hnlow
+    exact le_of_mul_le_mul_right hnlow hKL
+  have hpiK : 3 * Pm.K ^ 2 ≤ π * Pm.K ^ 2 :=
+    mul_le_mul_of_nonneg_right Real.pi_gt_three.le (sq_nonneg _)
+  have hnK1 := h.nK
+  -- `b_*`
+  have hhpos : (0 : ℝ) < Pm.hstar := by linarith
+  have hbs : (Pm.bstar : ℝ) < Pm.K ^ 2 / (Pm.hstar : ℝ) ^ 2 + 1 := Nat.ceil_lt_add_one (by positivity)
+  have hbge : Pm.K ^ 2 / (Pm.hstar : ℝ) ^ 2 ≤ Pm.bstar := Nat.le_ceil _
+  have hdiv : Pm.K ^ 2 / (Pm.hstar : ℝ) ^ 2 ≤ Pm.K ^ 2 / 1600 := by
+    apply div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num); nlinarith
+  have hb0 : (0 : ℝ) < Pm.bstar :=
+    lt_of_lt_of_le (div_pos (pow_pos hK 2) (pow_pos hhpos 2)) hbge
+  have bn : Pm.bstar < Pm.c.n := by
+    have : (Pm.bstar : ℝ) < Pm.c.n := by linarith
+    exact_mod_cast this
+  -- `λ_*`
+  have hlK1 : 1 ≤ Real.log Pm.K := by linarith
+  have hllK : Real.log (Real.log Pm.K) ≤ Real.log Pm.H := Real.log_le_log (by linarith) (by linarith)
+  have hllK0 : 0 ≤ Real.log (Real.log Pm.K) := Real.log_nonneg hlK1
+  have hlam : Pm.lam = (Real.log Pm.K - Real.log (Real.log Pm.K)) / (2 * Pm.L) := by
+    unfold PX.lam; rw [Real.log_div hK.ne' (by linarith)]
+  -- `log(8nL/(ε b_*))`
+  have hq : 8 * Pm.c.n * Pm.L / (Pm.eps * Pm.bstar) ≤ Pm.L ^ 3 / eps₀ := by
+    rw [div_le_div_iff₀ (mul_pos heps0 hb0) h.e0]
+    have h1 : Pm.K ^ 2 ≤ Pm.bstar * (Pm.hstar : ℝ) ^ 2 := by
+      rwa [div_le_iff₀ (pow_pos hhpos 2)] at hbge
+    have h2 : (Pm.hstar : ℝ) ^ 2 ≤ (Pm.L / 100) ^ 2 := pow_le_pow_left₀ hhpos.le hhs 2
+    have h3 : 14 * (Pm.c.n : ℝ) ≤ Pm.bstar * (Pm.L / 100) ^ 2 := by
+      nlinarith [mul_le_mul_of_nonneg_left h2 hb0.le]
+    have h4 := mul_le_mul_of_nonneg_right h3 (mul_nonneg hL.le h.e0.le)
+    have h5 := mul_le_mul_of_nonneg_left h.eps0 (mul_nonneg (pow_pos hL 3).le hb0.le)
+    have h6 : 0 ≤ Pm.L ^ 3 * Pm.bstar * eps₀ := mul_nonneg (mul_nonneg (pow_pos hL 3).le hb0.le) h.e0.le
     nlinarith
-  · rw [div_le_iff₀ hL]
-    have h1 : eps₀ * (10 / (16 * Pm.L)) ≤ Pm.eps * ((l : ℝ) - 1) * δ := by
-      calc eps₀ * (10 / (16 * Pm.L)) ≤ Pm.eps * 1 * δ := by
-            rw [mul_one]; exact mul_le_mul h.eps0 hδ1 (by positivity) heps0.le
-        _ ≤ Pm.eps * ((l : ℝ) - 1) * δ := by
-            apply mul_le_mul_of_nonneg_right _ hδ0.le
-            exact mul_le_mul_of_nonneg_left hl1 heps0.le
-    have hden1 : 0 < eps₀ * (10 / (16 * Pm.L)) := by positivity
-    have hup : 4 / Pm.betaB l δ ≤ 6.4 * Pm.c.n * Pm.L * (1 / eps₀) := by
-      rw [hq]
-      calc 4 * (Pm.c.n : ℝ) / (Pm.eps * ((l : ℝ) - 1) * δ) ≤ 4 * Pm.c.n / (eps₀ * (10 / (16 * Pm.L))) :=
-            div_le_div_of_nonneg_left (by positivity) hden1 h1
-        _ = 6.4 * Pm.c.n * Pm.L * (1 / eps₀) := by field_simp; ring
-    have hbpos : 0 < 4 / Pm.betaB l δ := by rw [hq]; positivity
-    have hle := Real.log_le_log hbpos hup
-    have he : Real.log (6.4 * Pm.c.n * Pm.L * (1 / eps₀)) =
-        Real.log 6.4 + Real.log Pm.c.n + Real.log Pm.L + Real.log (1 / eps₀) := by
-      rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-        Real.log_mul (by positivity) (by positivity)]
-    have h64 : Real.log 6.4 ≤ 2 := by
-      rw [Real.log_le_iff_le_exp (by norm_num)]
-      have e2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
-      have he : (2.718 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-      rw [e2]
-      calc (6.4 : ℝ) ≤ 2.718 ^ 2 := by norm_num
-        _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) he 2
-    have hle2 := h.logeps
-    nlinarith
-
-lemma Inp.reg_lam : 0 ≤ Pm.lam ∧ Pm.lam ≤ 1 / 2 := by
-  have hHb := h.Hbig
-  have hlH := h.logH
-  have hLb := h.L_bounds
-  have hlK := h.logK
-  have hK := h.K_pos
-  have hL := h.L0
-  have hlK1 : 1 ≤ Real.log Pm.K := by nlinarith
-  unfold PX.lam
-  constructor
-  · apply div_nonneg _ (by positivity)
-    apply Real.log_nonneg
-    rw [le_div_iff₀ (by linarith)]
-    have := Real.log_le_sub_one_of_pos hK
-    linarith
-  · rw [div_le_iff₀ (by positivity)]
-    have : Real.log (Pm.K / Real.log Pm.K) ≤ Real.log Pm.K := by
-      rw [Real.log_div hK.ne' (by linarith)]
-      have := Real.log_nonneg hlK1
-      linarith
-    nlinarith
-
-/-- the layer regime -/
-lemma Inp.reg : Reg Pm := by
-  have hHb := h.Hbig
-  have hlH := h.logH
-  have hLb := h.L_bounds
-  have hKH := h.K_ge_H
-  refine ⟨h.n1, h.L4000, h.w0, h.w1, fun j => ⟨(h.pw j).2.2.1, (h.pw j).2.2.2⟩,
-    lt_of_lt_of_le h.e0 h.eps0, h.eps1, by linarith, ?_, h.reg_BF2, h.reg_BF3, h.reg_Bb,
-    h.reg_lam.1, h.reg_lam.2, h.nK⟩
-  have := h.hstar_le
-  nlinarith
+  have hpos : 0 < 8 * Pm.c.n * Pm.L / (Pm.eps * Pm.bstar) :=
+    div_pos (mul_pos (mul_pos (by norm_num) hn0) hL) (mul_pos heps0 hb0)
+  have hle := h.logeps
+  have hleps : Real.log (1 / eps₀) = -Real.log eps₀ := by rw [one_div, Real.log_inv]
+  have hlL := h.logL
+  exact
+    { n1 := h.n1
+      L_big := by linarith
+      w0 := h.w0
+      w1 := h.w1
+      Lj := fun j => ⟨(h.pw j).2.2.1, (h.pw j).2.2.2⟩
+      kL := fun j => ⟨by linarith [(h.kL j).1], (h.kL j).2⟩
+      E0 := by linarith
+      EK := by rw [hD] at hE; linarith
+      h40 := h40
+      hL := by linarith
+      hK := by linarith
+      KL3 := by
+        rw [← Real.exp_log (pow_pos hL 3), ← Real.exp_log hK, Real.exp_le_exp, Real.log_pow]
+        push_cast
+        linarith
+      bn := bn
+      nK1 := hnK1
+      nK2 := by linarith
+      lam0 := by rw [hlam, le_div_iff₀ (by positivity)]; linarith
+      lam1 := by rw [hlam, div_le_iff₀ (by positivity)]; linarith
+      eps0 := heps0
+      eps1 := h.eps1
+      logn := by
+        refine le_trans (Real.log_le_log hpos hq) ?_
+        rw [Real.log_div (pow_pos hL 3).ne' h.e0.ne', Real.log_pow]
+        push_cast
+        linarith
+      logK := by
+        rw [Real.log_mul two_ne_zero hK.ne']
+        linarith [Real.log_two_lt_d9] }
 
 lemma Inp.p_pos (j : Fin Pm.c.n) : (2 : ℝ) ≤ Pm.c.p j := by
   exact_mod_cast (Pm.c.prime j).two_le
@@ -740,7 +660,7 @@ lemma Inp.regU : RegU Pm := by
   have hE := h.E_le
   have hE2 := h.E_ge
   have hD0 : 0 < Pm.D := by rw [h.D_eq]; have := h.K_pos; have := h.L0; positivity
-  refine ⟨h.reg, ?_, ?_, ?_, by linarith, ?_, ?_⟩
+  refine ⟨h.rechyp, ?_, ?_, ?_, by linarith, ?_, ?_⟩
   · intro j
     rw [h.pk_eq j]
     exact Real.exp_le_exp.mpr (h.kL j).2
@@ -833,90 +753,27 @@ lemma Inp.U_up : 6 * (Pm.U : ℝ) ≤ Real.exp (10 * Pm.D) := by
         rw [h.D_eq] at hE ⊢
         nlinarith
 
-lemma Inp.betaU_front (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) : Pm.K ≤ Pm.betaF l * Pm.U := by
-  have hL := h.L0
-  have hn := h.n_le_T
-  have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.n1
-  have hT1 := h.T1
+lemma Inp.betaU_front (l : ℕ) : Pm.K ≤ Pm.betaF l * Pm.U := by
   have hU := h.U_low
-  have hL4 := h.L4'
-  have hLT : Pm.L ≤ Pm.T := by
-    rw [h.T_eq]; have := h.L_bounds; have := Real.add_one_le_exp Pm.H; linarith
   have hE0 : 0 ≤ Pm.E := by linarith [h.E_ge]
-  -- β_l ≥ e^{-2E}/(L⁴ n²)
-  have hb : Real.exp (-2 * Pm.E) / (Pm.L ^ 4 * Pm.c.n ^ 2) ≤ Pm.betaF l := by
+  have hLb := h.L_bounds
+  have hHb := h.Hbig
+  have hb : Real.exp (-(4 * Pm.L) - 2 * Pm.E) ≤ Pm.betaF l := by
     unfold PX.betaF
-    rw [hL4]
-    by_cases hl : l = 2
-    · subst hl; rw [if_pos rfl]; push_cast; field_simp; ring_nf; rfl
-    · rw [if_neg hl, mul_one]
-      have hl3 : (2 : ℝ) ≤ (l : ℝ) - 1 := by
-        have : (3 : ℝ) ≤ l := by exact_mod_cast (show 3 ≤ l by omega)
+    apply Real.exp_le_exp.mpr
+    split_ifs <;> linarith
+  calc Pm.K ≤ Real.exp (2 * Pm.H) := le_trans h.K_le_exp (Real.exp_le_exp.mpr (by linarith))
+    _ ≤ Real.exp (-(4 * Pm.L) - 2 * Pm.E) * (Pm.T ^ (8 : ℕ) * Real.exp (4 * Pm.E)) := by
+        rw [h.T_eq, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+        apply Real.exp_le_exp.mpr
+        push_cast
         linarith
-      have he : Real.exp (-2 * Pm.E) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
-      rw [div_le_iff₀ (by positivity)]
-      have e : 1 / Pm.L ^ 4 * ((l : ℝ) - 1) / Pm.c.n * (Pm.L ^ 4 * Pm.c.n ^ 2) = ((l : ℝ) - 1) * Pm.c.n := by
-        field_simp
-      rw [e]
-      nlinarith
-  have hpos : 0 < Real.exp (-2 * Pm.E) / (Pm.L ^ 4 * Pm.c.n ^ 2) := by positivity
-  calc Pm.K ≤ Pm.T ^ 2 := by
-        rw [h.T_eq, ← Real.exp_nat_mul]
-        refine le_trans h.K_le_exp (Real.exp_le_exp.mpr ?_)
-        have := h.Hbig; push_cast; linarith
-    _ ≤ Real.exp (-2 * Pm.E) / (Pm.L ^ 4 * Pm.c.n ^ 2) * (Pm.T ^ (8 : ℕ) * Real.exp (4 * Pm.E)) := by
-        have e : Real.exp (-2 * Pm.E) / (Pm.L ^ 4 * Pm.c.n ^ 2) * (Pm.T ^ (8 : ℕ) * Real.exp (4 * Pm.E)) =
-            Pm.T ^ 8 / (Pm.L ^ 4 * Pm.c.n ^ 2) * (Real.exp (-2 * Pm.E) * Real.exp (4 * Pm.E)) := by
-          ring
-        have he2 : Real.exp (-2 * Pm.E) * Real.exp (4 * Pm.E) = Real.exp (2 * Pm.E) := by
-          rw [← Real.exp_add]; ring_nf
-        rw [e, he2]
-        have hq : Pm.T ^ 2 ≤ Pm.T ^ 8 / (Pm.L ^ 4 * Pm.c.n ^ 2) := by
-          rw [le_div_iff₀ (by positivity)]
-          have h1 : Pm.L ^ 4 * (Pm.c.n : ℝ) ^ 2 ≤ Pm.T ^ 4 * Pm.T ^ 2 := by
-            apply mul_le_mul (pow_le_pow_left₀ hL.le hLT 4) (pow_le_pow_left₀ (by positivity) hn 2)
-              (by positivity) (by positivity)
-          have hT0 : 0 < Pm.T := by linarith
-          calc Pm.T ^ 2 * (Pm.L ^ 4 * Pm.c.n ^ 2) ≤ Pm.T ^ 2 * (Pm.T ^ 4 * Pm.T ^ 2) := by gcongr
-            _ = Pm.T ^ 8 := by ring
-        have h2 : (1 : ℝ) ≤ Real.exp (2 * Pm.E) := Real.one_le_exp (by linarith)
-        have : 0 ≤ Pm.T ^ 8 / (Pm.L ^ 4 * Pm.c.n ^ 2) := by positivity
-        nlinarith
-    _ ≤ Pm.betaF l * Pm.U := mul_le_mul hb hU (by positivity) (le_trans hpos.le hb)
+    _ ≤ Pm.betaF l * Pm.U := mul_le_mul hb hU (by positivity) (Real.exp_pos _).le
 
-lemma Inp.betaU_back (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) (δ : ℝ) (hδ : 10 / (16 * Pm.L) ≤ δ) :
-    Pm.K ≤ Pm.betaB l δ * Pm.U := by
-  have hL := h.L0
-  have hn := h.n_le_T
-  have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast h.n1
+lemma Inp.betaU_low (β : ℝ) (hb : eps₀ / (2 * Pm.T ^ 2) ≤ β) : Pm.K ≤ β * Pm.U := by
   have hT1 := h.T1
   have hU := h.U_low
-  have hLT : Pm.L ≤ Pm.T := by
-    rw [h.T_eq]; have := h.L_bounds; have := Real.add_one_le_exp Pm.H; linarith
   have he0 := h.e0
-  have heps0 : 0 < Pm.eps := lt_of_lt_of_le h.e0 h.eps0
-  have hl1 : (1 : ℝ) ≤ (l : ℝ) - 1 := by
-    have : (2 : ℝ) ≤ l := by exact_mod_cast h2
-    linarith
-  have hδ0 : 0 < δ := lt_of_lt_of_le (by positivity) hδ
-  have hb : eps₀ / (2 * Pm.T ^ 2) ≤ Pm.betaB l δ := by
-    unfold PX.betaB
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    have h1 : eps₀ * (10 / (16 * Pm.L)) ≤ Pm.eps * ((l : ℝ) - 1) * δ := by
-      calc eps₀ * (10 / (16 * Pm.L)) ≤ Pm.eps * 1 * δ := by
-            rw [mul_one]; exact mul_le_mul h.eps0 hδ (by positivity) heps0.le
-        _ ≤ Pm.eps * ((l : ℝ) - 1) * δ := by
-            apply mul_le_mul_of_nonneg_right _ hδ0.le
-            exact mul_le_mul_of_nonneg_left hl1 heps0.le
-    have h2' : eps₀ * Pm.c.n ≤ eps₀ * (10 / (16 * Pm.L)) * (2 * Pm.T ^ 2) := by
-      have e : eps₀ * (10 / (16 * Pm.L)) * (2 * Pm.T ^ 2) = eps₀ * (1.25 * Pm.T ^ 2 / Pm.L) := by
-        field_simp; ring
-      rw [e]
-      apply mul_le_mul_of_nonneg_left _ he0.le
-      rw [le_div_iff₀ hL]
-      have : (Pm.c.n : ℝ) * Pm.L ≤ Pm.T * Pm.T := mul_le_mul hn hLT hL.le (by linarith)
-      nlinarith
-    nlinarith
   have hT0 : 0 < Pm.T := by linarith
   have hpos : 0 < eps₀ / (2 * Pm.T ^ 2) := by positivity
   have hTe : 2 / eps₀ ≤ Pm.T ^ 4 := by
@@ -939,14 +796,14 @@ lemma Inp.betaU_back (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) (δ : ℝ) (h
         rw [e]
         have : 0 ≤ Pm.T ^ 4 := by positivity
         nlinarith
-    _ ≤ Pm.betaB l δ * Pm.U := by
+    _ ≤ β * Pm.U := by
         apply mul_le_mul hb _ (by positivity) (le_trans hpos.le hb)
         refine le_trans ?_ hU
         have : (1 : ℝ) ≤ Real.exp (4 * Pm.E) := Real.one_le_exp (by linarith [h.E_ge])
         have : 0 ≤ Pm.T ^ (8 : ℕ) := by positivity
         nlinarith
 
-lemma Inp.logk (j : Fin Pm.c.n) : 5.1 * (Pm.hstar : ℝ) + 82 ≤ Real.log (Pm.c.k j) := by
+lemma Inp.logk (j : Fin Pm.c.n) : 10 * (Pm.hstar : ℝ) ≤ Real.log (Pm.c.k j) := by
   have hk := (h.k_K j).1
   have hK := h.K_pos
   have hlK := h.logK.1

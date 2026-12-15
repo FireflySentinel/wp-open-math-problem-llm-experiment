@@ -2,7 +2,7 @@ import SpherePack.ParamsX
 import SpherePack.AsyComb
 
 /-!
-# Combinatorics of the prefix decomposition for the proof with explicit constants (section 4.1)
+# Combinatorics of the prefix decomposition (proof of Lemma 8.2)
 
 Same as AsyComb.lean, for the per-prime group dimensions k_j and a multiplicity function u on sets of primes.
 Dw c u b i is the dimension that one copy of Lambda_b gives to the full-length index i.

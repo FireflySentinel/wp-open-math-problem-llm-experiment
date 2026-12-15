@@ -2,7 +2,7 @@ import SpherePack.SPXBase
 import SpherePack.SPAux14
 
 /-!
-# The glued lattice of the back segment of Lemma 3 (§2.4 of the proof with explicit constants)
+# The glued lattice (6.1) of the proof of Proposition 6.1
 
 `u` copies of the regular representation of `(ZMod p)^k ≅ 𝔽_{p^k}` in line coordinates, `v` trivial
 coordinates. The copy function of copy `κ` is `G_κ(y) = ∑_ℓ x(ℓ, κ, ℓ·y)`. The lattice: every `G_κ` is

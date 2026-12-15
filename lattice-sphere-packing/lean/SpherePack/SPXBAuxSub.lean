@@ -2,7 +2,7 @@ import Mathlib
 import SpherePack.SPXBAuxSubAux
 
 /-!
-# Submodularity of coordinate sections of a lattice in `ι → ℝ` (back segment of Lemma 3)
+# Submodularity of coordinate sections of a lattice in `ι → ℝ` (for (6.3) in the proof of Proposition 6.1)
 
 `β : ι → α` partitions the coordinates; `csec β Λ S` is the lattice of functions on the coordinates over
 `S ⊆ α` whose extension by zero lies in `Λ`; `hc β Λ S = 2 log covol (csec β Λ S)` is submodular in `S`.

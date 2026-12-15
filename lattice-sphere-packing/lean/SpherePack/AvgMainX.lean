@@ -3,7 +3,7 @@ import SpherePack.AvgLat
 import SpherePack.Machine
 
 /-!
-# Assembly of the averaging family (§4.3 of the proof)
+# Assembly of the averaging family (proof of Lemma 2.1)
 -/
 
 open Module Real Finset MeasureTheory

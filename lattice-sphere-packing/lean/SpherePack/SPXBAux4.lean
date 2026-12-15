@@ -3,7 +3,7 @@ import SpherePack.SPXBAux3
 import SpherePack.LatGen
 
 /-!
-# One copy of the regular representation in Y-coordinates (back segment of Lemma 3)
+# One copy of the regular representation in Y-coordinates (proof of Proposition 6.1)
 
 Y-points of a copy: `(ℓ, t)` with `ℓ ∈ 𝓛`, `t ≠ 0`. A function `g` on them is completed to a line function
 (sum zero on each line, zero off `𝓛`) and synthesised to a group function `gf g`. `Rc 𝓛`: the `g` with

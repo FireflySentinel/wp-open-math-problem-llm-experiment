@@ -1,7 +1,7 @@
 import SpherePack.PrimesX6Aux9
 
 /-!
-# §6.3 of the proof with explicit constants: the final real inequality
+# Proof of Theorem 1.1: the final real inequality
 
 `2 L^{1/3} A(λ) ≤ C_* H^{1/3} (1 - (76/273) log H/H + (32/91) log log H/H + (c_L/2 + 4)/H)`, and the
 bound for `2 F_n L + 11 D + extra`.

@@ -1,14 +1,16 @@
 import SpherePack.ParamsX
 import SpherePack.PrimesX6Aux14
+import SpherePack.RecXHyp
 
 /-!
-# §6 of the proof with explicit constants: the layer sum and the final count
+# §8 of the paper: the layer sum and the final count
 
-`F_n = (3+λ) n + π K²/(16(2-λ)) + O(n/L)` (31) via (32)–(34) (the piecewise linear `Ψ`), `log(C/u_{[n]}) = F_n L + o(1)`,
+Proposition 8.1 `F_n ≤ (3+λ) n + π K²/(16(2-λ)) + O(n/L)` (the piecewise linear `Ψ`, Lemma 7.3 from `RecX`),
+`log(C/u_{[n]}) = F_n L + o(1)`,
 `r₀ ≥ R_n u_{[n]}`, and with `L = (2H + log H)/3 + log log H + O(1)`, `λ = 1/4 - (9/8) log H/H - (3/8) log log H/H + O(1/H)`:
 `r₀² M ≥ d³ exp(-C_* T^{2/3} H^{1/3} (1 - (76/273) log H/H + (32/91) log log H/H + C₂/H))`.
 
-The constant `C_X` of §2.1 is an absolute constant; the window `L = (2H + log H)/3 + log log H + O(1)` needs
+The constant `C_X` of §7 (before Lemma 7.1) is an absolute constant; the window `L = (2H + log H)/3 + log log H + O(1)` needs
 `C_X ≤ C_X^{max}`, which is part of the hypotheses (the constant `C₂` depends on `ε₀` and `C_X^{max}`).
 -/
 
@@ -27,9 +29,13 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
       (Pm.mult Pm.c.allTriv : ℝ) ^ 2 * Pm.c.M := by
   intro eps₀ heps₀ CXmax hCX
   obtain ⟨H₀, hH₀⟩ := Filter.eventually_atTop.1 (ev_HBig eps₀ CXmax hCX)
+  obtain ⟨d₁, hd₁⟩ := rechyp_eventually eps₀ CXmax heps₀
   set H₁ := max H₀ 1 with hH₁
-  refine ⟨cLc CXmax / 2 + 7 + 2 * CF eps₀, ⌈Real.exp (Real.exp H₁)⌉₊ + 1, ?_⟩
-  intro d hd Pm hGood heps hCXle
+  refine ⟨cLc CXmax / 2 + 7 + 2 * CF eps₀, max (⌈Real.exp (Real.exp H₁)⌉₊ + 1) d₁, ?_⟩
+  intro d hd' Pm hGood heps hCXle
+  have hd : ⌈Real.exp (Real.exp H₁)⌉₊ + 1 ≤ d := le_trans (le_max_left _ _) hd'
+  -- Lemma 7.3
+  have hr : Pm.RecHyp := hd₁ d (le_trans (le_max_right _ _) hd') Pm hGood heps hCXle
   have hg := goodFacts hGood
   -- `H ≥ H₀`
   have hHge : H₀ ≤ Pm.H := by
@@ -45,10 +51,10 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
   have hHB : HBig Pm.H eps₀ CXmax := hH₀ _ hHge
   have hp := pfacts hg eps₀ CXmax hCXle hHB
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB
-  have hN := hp.numHyp hg hHB heps₀ heps
+  have hN := hp.numHyp hg hHB hr heps₀ heps
   have hFn := hN.F_n_final
-  obtain ⟨hCpos, h2C, hCn⟩ := hp.Cn_le hg hHB heps₀ heps
-  have hfl := hp.floor_arg hg hHB heps₀ heps
+  obtain ⟨hCpos, h2C, hCn⟩ := hp.Cn_le hg hHB hr heps₀ heps
+  have hfl := hp.floor_arg hg hHB hr heps₀ heps
   have hsm := hp.small hHB
   have hn2 : 2 ≤ Pm.c.n := by have := hp.bstar_range hHB; omega
   have hn0 : (0 : ℝ) ≤ Pm.c.n := Nat.cast_nonneg _

@@ -16,11 +16,11 @@ open SpherePack.EntAux
 variable {c : Config} {m : Finset (Fin c.n) → ℝ} {z : ℕ → Fin c.n → ℝ} {δ β : ℕ → ℝ}
   {L Q Cerr ρ₂ ρ Amin : ℝ}
 
-/-- `Φ_I = δ_{|I|} |I| L w_I |θ_I - a|` -/
+/-- `Φ_I = δ_{|I|} |I| L w_I E|f_I - g|` -/
 def Phi (m : Finset (Fin c.n) → ℝ) (δ : ℕ → ℝ) (L : ℝ) (S : Finset c.Comp) (I : Finset (Fin c.n)) : ℝ :=
   δ I.card * I.card * L * wI c m I * Dl S I
 
-lemma Dl_empty (S : Finset c.Comp) : Dl S (∅ : Finset (Fin c.n)) = 0 := by simp [Dl]
+lemma Dl_empty (S : Finset c.Comp) : Dl S (∅ : Finset (Fin c.n)) = 0 := St.Dl_empty (LnC c) S
 
 lemma sum_P1 (m : Finset (Fin c.n) → ℝ) (S : Finset c.Comp) :
     ∑ I ∈ (univ : Finset (Fin c.n)).powerset, ∑ j ∈ I,

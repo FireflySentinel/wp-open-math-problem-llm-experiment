@@ -4,7 +4,7 @@ import SpherePack.AsyXPar
 import SpherePack.AsyReal
 
 /-!
-# (19)–(21) for the proof with explicit constants (§4.1): as `Asy.lean` with `Q = e^D` in place of `P^k`.
+# The decomposition of the proof of Lemma 8.2, the criterion (1.1) and the bound (2.2): as `Asy.lean` with `Q = e^D` in place of `P^k`.
 -/
 
 open Module Real

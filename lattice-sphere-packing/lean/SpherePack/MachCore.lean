@@ -1,4 +1,5 @@
-import SpherePack.Walk
+import SpherePack.PolyMax
+import SpherePack.Eigen
 import SpherePack.Net
 import SpherePack.MachAux
 
@@ -6,7 +7,8 @@ import SpherePack.MachAux
 # The ellipsoid machine, core step
 
 From a single `G`-invariant lattice without short vectors (other than the shell of `full`
-vectors), build the deformed lattice `A^{1/2} L` using the constrained walk.
+vectors), build the deformed lattice `A^{1/2} L`, choosing the deformation by Lemma 3.1 (the maximum
+principle on the polytope cut out by the shell constraints and the net constraints).
 -/
 
 open MeasureTheory Real Module Metric
@@ -51,6 +53,22 @@ lemma inner_Xop {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (x : EuclideanSpace �
   simp [Xop, inner_cvec, sum_inner, real_inner_smul_left, Finset.mul_sum, mul_assoc]
 
 end Coords
+
+/-- A symmetric operator whose quadratic form is bounded by `κ` has `tr X² ≤ dim · κ²`. -/
+theorem trace_sq_le_of_quad {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] {X : V →ₗ[ℝ] V} (hX : X.IsSymmetric) {κ : ℝ}
+    (hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2) :
+    LinearMap.trace ℝ V (X ∘ₗ X) ≤ finrank ℝ V * κ ^ 2 := by
+  obtain ⟨hμ, -, hsq⟩ := Conc.eigen_facts X hX
+  rw [hsq]
+  have hb : ∀ i, |hX.eigenvalues rfl i| ≤ κ := by
+    intro i
+    have h := hop (hX.eigenvectorBasis rfl i)
+    rwa [← hμ i, (hX.eigenvectorBasis rfl).orthonormal.1 i, one_pow, mul_one] at h
+  calc ∑ i, (hX.eigenvalues rfl i) ^ 2 ≤ ∑ _i : Fin (finrank ℝ V), κ ^ 2 :=
+        Finset.sum_le_sum fun i _ => by
+          rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hb i) 2
+    _ = finrank ℝ V * κ ^ 2 := by simp
 
 theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
@@ -267,60 +285,93 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     have hB := hle C₂ C₃ (fun p hp => hFnn p (Finset.mem_union_right _ hp))
     have : ∑ p ∈ C, Ft s p.2 = ∑ p ∈ C₁ ∪ (C₂ ∪ C₃), Ft s p.2 := rfl
     linarith
-  -- the walk
-  obtain ⟨x, hx, hxn⟩ := constrained_walk hm hs (J := C) (fun j => j.1.1)
-    (fun j => (hCprop j.1 j.2).1) (fun j => j.1.2) (fun j => (hCprop j.1 j.2).2)
-    (by rw [Finset.sum_coe_sort C (fun p : EuclideanSpace ℝ (Fin m) × ℝ => Ft s p.2)]
-        exact hsum)
+  -- the deformation of a point `y` of the deformation space
+  have hXXy : ∀ y : EuclideanSpace ℝ (Fin m),
+      LinearMap.trace ℝ V (Xop H y ∘ₗ Xop H y) = 2 / m * ‖y‖ ^ 2 := by
+    intro y
+    rw [Xop, IsDeformFamily.trace_sum_comp hH, EuclideanSpace.real_norm_sq_eq, Finset.mul_sum]
+    congr 1; ext k
+    rw [mul_pow, Real.sq_sqrt (by positivity)]
+  -- operator norm control via the net, at every point of the polytope
+  have hopC : ∀ y : EuclideanSpace ℝ (Fin m), (∀ p ∈ C, inner ℝ p.1 y ≤ p.2) →
+      ∀ v, |inner ℝ (Xop H y v) v| ≤ κ * ‖v‖ ^ 2 := by
+    intro y hyC
+    have hnet : ∀ ω ∈ S, |inner ℝ (Xop H y ω) ω| ≤ κ / 2 := by
+      intro ω hω
+      rw [inner_Xop]
+      by_cases h0 : ∑ k, (inner ℝ (H k ω) ω) ^ 2 = 0
+      · rw [cvec_eq_zero H ω h0, inner_zero_left, mul_zero, abs_zero]
+        positivity
+      · have hc := norm_cvec_pos H ω h0
+        have hmemT : ν (ω, true) ∈ C := Finset.mem_union_right _ (Finset.mem_union_left _
+          (Finset.mem_image_of_mem ν (Finset.mem_filter.2
+            ⟨Finset.mem_product.2 ⟨hω, Finset.mem_univ _⟩, h0⟩)))
+        have hmemF : ν (ω, false) ∈ C := Finset.mem_union_right _ (Finset.mem_union_left _
+          (Finset.mem_image_of_mem ν (Finset.mem_filter.2
+            ⟨Finset.mem_product.2 ⟨hω, Finset.mem_univ _⟩, h0⟩)))
+        have hT := hyC _ hmemT
+        have hF := hyC _ hmemF
+        simp only [ν, if_true, one_smul, real_inner_smul_left] at hT
+        simp only [ν, Bool.false_eq_true, if_false, neg_smul, one_smul, inner_neg_left,
+          real_inner_smul_left] at hF
+        have hb : |inner ℝ (cvec H ω) y| ≤ κ / 2 * √(m / 2) := by
+          rw [abs_le]
+          constructor
+          · have := mul_le_mul_of_nonneg_left hF hc.le
+            rw [mul_div_cancel₀ _ hc.ne'] at this
+            have e : ‖cvec H ω‖ * -(‖cvec H ω‖⁻¹ * inner ℝ (cvec H ω) y) =
+                -inner ℝ (cvec H ω) y := by field_simp
+            linarith
+          · have := mul_le_mul_of_nonneg_left hT hc.le
+            rw [mul_div_cancel₀ _ hc.ne'] at this
+            have e : ‖cvec H ω‖ * (‖cvec H ω‖⁻¹ * inner ℝ (cvec H ω) y) =
+                inner ℝ (cvec H ω) y := by field_simp
+            linarith
+        calc |√(2 / m) * inner ℝ (cvec H ω) y| = √(2 / m) * |inner ℝ (cvec H ω) y| := by
+              rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
+          _ ≤ √(2 / m) * (κ / 2 * √(m / 2)) := by gcongr
+          _ = κ / 2 * (√(2 / m) * √(m / 2)) := by ring
+          _ = κ / 2 := by rw [hsq, mul_one]
+    intro v
+    calc |inner ℝ (Xop H y v) v| ≤ 2 * (κ / 2) * ‖v‖ ^ 2 :=
+          hSnet (Xop H y) (IsDeformFamily.isSymmetric_sum hH _) (κ / 2) hnet v
+      _ = κ * ‖v‖ ^ 2 := by ring
+  -- the polytope is bounded
+  have hbdd : Bornology.IsBounded
+      {y : EuclideanSpace ℝ (Fin m) | ∀ j : C, inner ℝ j.1.1 y ≤ j.1.2} := by
+    rw [Metric.isBounded_iff_subset_closedBall 0]
+    refine ⟨√(m * finrank ℝ V), fun y hy => ?_⟩
+    have hyC : ∀ p ∈ C, inner ℝ p.1 y ≤ p.2 := fun p hp => hy ⟨p, hp⟩
+    have htr := trace_sq_le_of_quad (X := Xop H y) (IsDeformFamily.isSymmetric_sum hH _) (hopC y hyC)
+    rw [hXXy] at htr
+    rw [mem_closedBall_zero_iff]
+    apply Real.le_sqrt_of_sq_le
+    have hk2 : κ ^ 2 ≤ 1 := by nlinarith
+    have hd0 : (0 : ℝ) ≤ finrank ℝ V := Nat.cast_nonneg _
+    have h1 : ‖y‖ ^ 2 ≤ m / 2 * (finrank ℝ V * κ ^ 2) := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
+      have := mul_le_mul_of_nonneg_left htr (show (0 : ℝ) ≤ m by positivity)
+      rw [← mul_assoc, mul_div_cancel₀ _ hm'.ne'] at this
+      linarith
+    calc ‖y‖ ^ 2 ≤ m / 2 * (finrank ℝ V * κ ^ 2) := h1
+      _ ≤ m / 2 * (finrank ℝ V * 1) := by gcongr
+      _ ≤ m * finrank ℝ V := by nlinarith
+  -- Lemma 3.1 on the polytope
+  obtain ⟨x, hx, hxF⟩ := polytope_max (J := C) (fun j => j.1.1)
+    (fun j => (hCprop j.1 j.2).1) (fun j => j.1.2) (fun j => (hCprop j.1 j.2).2) hbdd
+    (s := s) (by linarith)
+  have hxn : 2 * m * (s - 3) ≤ ‖x‖ ^ 2 := by
+    rw [finrank_euclideanSpace_fin] at hxF
+    have h1 : ∑ j : C, Ft s j.1.2 ≤ m := by
+      rw [Finset.sum_coe_sort C (fun p : EuclideanSpace ℝ (Fin m) × ℝ => Ft s p.2)]
+      exact hsum
+    nlinarith
   have hxC : ∀ p ∈ C, inner ℝ p.1 x ≤ p.2 := fun p hp => hx ⟨p, hp⟩
   set X := Xop H x with hXdef
   have hXs : X.IsSymmetric := IsDeformFamily.isSymmetric_sum hH _
   have hXtr : LinearMap.trace ℝ V X = 0 := IsDeformFamily.trace_sum hH _
-  have hXX : LinearMap.trace ℝ V (X ∘ₗ X) = 2 / m * ‖x‖ ^ 2 := by
-    rw [hXdef, Xop, IsDeformFamily.trace_sum_comp hH, EuclideanSpace.real_norm_sq_eq, Finset.mul_sum]
-    congr 1; ext k
-    rw [mul_pow, Real.sq_sqrt (by positivity)]
-  -- operator norm control via the net
-  have hnet : ∀ ω ∈ S, |inner ℝ (X ω) ω| ≤ κ / 2 := by
-    intro ω hω
-    rw [hXdef, inner_Xop]
-    by_cases h0 : ∑ k, (inner ℝ (H k ω) ω) ^ 2 = 0
-    · rw [cvec_eq_zero H ω h0, inner_zero_left, mul_zero, abs_zero]
-      positivity
-    · have hc := norm_cvec_pos H ω h0
-      have hmemT : ν (ω, true) ∈ C := Finset.mem_union_right _ (Finset.mem_union_left _
-        (Finset.mem_image_of_mem ν (Finset.mem_filter.2
-          ⟨Finset.mem_product.2 ⟨hω, Finset.mem_univ _⟩, h0⟩)))
-      have hmemF : ν (ω, false) ∈ C := Finset.mem_union_right _ (Finset.mem_union_left _
-        (Finset.mem_image_of_mem ν (Finset.mem_filter.2
-          ⟨Finset.mem_product.2 ⟨hω, Finset.mem_univ _⟩, h0⟩)))
-      have hT := hxC _ hmemT
-      have hF := hxC _ hmemF
-      simp only [ν, if_true, one_smul, real_inner_smul_left] at hT
-      simp only [ν, Bool.false_eq_true, if_false, neg_smul, one_smul, inner_neg_left,
-        real_inner_smul_left] at hF
-      have hb : |inner ℝ (cvec H ω) x| ≤ κ / 2 * √(m / 2) := by
-        rw [abs_le]
-        constructor
-        · have := mul_le_mul_of_nonneg_left hF hc.le
-          rw [mul_div_cancel₀ _ hc.ne'] at this
-          have e : ‖cvec H ω‖ * -(‖cvec H ω‖⁻¹ * inner ℝ (cvec H ω) x) =
-              -inner ℝ (cvec H ω) x := by field_simp
-          linarith
-        · have := mul_le_mul_of_nonneg_left hT hc.le
-          rw [mul_div_cancel₀ _ hc.ne'] at this
-          have e : ‖cvec H ω‖ * (‖cvec H ω‖⁻¹ * inner ℝ (cvec H ω) x) =
-              inner ℝ (cvec H ω) x := by field_simp
-          linarith
-      calc |√(2 / m) * inner ℝ (cvec H ω) x| = √(2 / m) * |inner ℝ (cvec H ω) x| := by
-            rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
-        _ ≤ √(2 / m) * (κ / 2 * √(m / 2)) := by gcongr
-        _ = κ / 2 * (√(2 / m) * √(m / 2)) := by ring
-        _ = κ / 2 := by rw [hsq, mul_one]
-  have hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2 := by
-    intro v
-    calc |inner ℝ (X v) v| ≤ 2 * (κ / 2) * ‖v‖ ^ 2 := hSnet X hXs (κ / 2) hnet v
-      _ = κ * ‖v‖ ^ 2 := by ring
+  have hXX : LinearMap.trace ℝ V (X ∘ₗ X) = 2 / m * ‖x‖ ^ 2 := hXXy x
+  have hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2 := hopC x hxC
   obtain ⟨hdet, hlog⟩ := log_det_le hXs hXtr hκ0.le hκ hop
   -- the positive operator `A = 1 + X` and its square root
   set A : V →ₗ[ℝ] V := 1 + X with hA

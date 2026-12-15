@@ -1,7 +1,7 @@
 import SpherePack.DigitAuxPsi
 
 /-!
-# Choice of the parameters (§2.3) and the assembled statement
+# Choice of the parameters (proof of Lemma 6.2, using Lemma 6.3) and the assembled statement (Lemma 6.2)
 -/
 
 open Finset

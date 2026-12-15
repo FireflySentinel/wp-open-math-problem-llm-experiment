@@ -1,7 +1,8 @@
-import SpherePack.ConcSphere
+import SpherePack.Eigen
+import SpherePack.Defs
 
 /-!
-# Auxiliary lemmas for `Concentration.lean`: deformation families, Bessel, Fubini
+# Deformation families: combinations, traces, Bessel
 -/
 
 open MeasureTheory Real Module Metric Set
@@ -94,46 +95,5 @@ lemma sum_sq_inner_le (hH : IsDeformFamily H) (v : V) :
 
 end Deform
 
-section Fubini
-
-variable {Ω : Type*} [MeasurableSpace Ω] {m : ℕ}
-
-/-- Fubini–Tonelli with the Gaussian in `ξ`. -/
-lemma fubini_gauss (σ : Measure Ω) [SFinite σ] (a : Ω → Fin m → ℝ)
-    (ha : ∀ k, Measurable fun ω => a ω k) (b : Fin m → ℝ) (c₀ : ℝ) :
-    ∫⁻ ξ : Fin m → ℝ, ENNReal.ofReal (Real.exp (c₀ + ∑ k, (-(ξ k) ^ 2 / 2 + b k * ξ k))) *
-        ∫⁻ ω, ENNReal.ofReal (Real.exp (∑ k, ξ k * a ω k)) ∂σ =
-      ∫⁻ ω, ENNReal.ofReal (√(2 * π) ^ m * Real.exp (c₀ + ∑ k, (b k + a ω k) ^ 2 / 2)) ∂σ := by
-  have hjoint : Measurable fun p : (Fin m → ℝ) × Ω =>
-      ENNReal.ofReal (Real.exp (c₀ + ∑ k, (-(p.1 k) ^ 2 / 2 + (b k + a p.2 k) * p.1 k))) := by
-    refine ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp ?_)
-    refine measurable_const.add (Finset.measurable_sum _ fun k _ => ?_)
-    have h1 : Measurable fun p : (Fin m → ℝ) × Ω => p.1 k := (measurable_pi_apply k).comp measurable_fst
-    have h2 : Measurable fun p : (Fin m → ℝ) × Ω => a p.2 k := (ha k).comp measurable_snd
-    exact ((h1.pow_const 2).neg.div_const 2).add ((measurable_const.add h2).mul h1)
-  calc _ = ∫⁻ ξ : Fin m → ℝ, ∫⁻ ω, ENNReal.ofReal
-          (Real.exp (c₀ + ∑ k, (-(ξ k) ^ 2 / 2 + (b k + a ω k) * ξ k))) ∂σ := by
-        refine lintegral_congr fun ξ => ?_
-        rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-        refine lintegral_congr fun ω => ?_
-        rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
-        congr 2
-        rw [add_assoc, ← Finset.sum_add_distrib]
-        congr 1
-        exact Finset.sum_congr rfl fun k _ => by ring
-    _ = ∫⁻ ω, (∫⁻ ξ : Fin m → ℝ, ENNReal.ofReal
-          (Real.exp (c₀ + ∑ k, (-(ξ k) ^ 2 / 2 + (b k + a ω k) * ξ k)))) ∂σ := by
-        rw [lintegral_lintegral_swap]
-        exact hjoint.aemeasurable
-    _ = _ := by
-        refine lintegral_congr fun ω => ?_
-        simp_rw [Real.exp_add c₀]
-        simp_rw [ENNReal.ofReal_mul (Real.exp_pos c₀).le]
-        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
-          lintegral_gauss_lin (fun k => b k + a ω k), ← ENNReal.ofReal_mul (Real.exp_pos c₀).le]
-        congr 1
-        ring
-
-end Fubini
 
 end SpherePack.Conc

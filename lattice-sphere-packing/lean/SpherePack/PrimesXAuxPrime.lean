@@ -1,8 +1,8 @@
 import Mathlib
 
 /-!
-# Many primes in `[X, 16X]` with logarithms in a window of width `w` (§2.1 of
-the proof with explicit constants)
+# Many primes in `[X, 16X]` with logarithms in a window of width `w` (proof of
+Lemma 7.1)
 
 From Chebyshev's bounds `θ(16X) ≥ 16X log 2 - O(√X log X)` and `θ(X) ≤ X log 4` the primes in
 `(X, 16X]` carry weight `∑ log p ≥ 9X`; sorting them by `⌊(log p - log X)/w⌋` gives a window of width
