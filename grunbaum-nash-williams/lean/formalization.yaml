@@ -17,12 +17,12 @@ classification:
 sources:
   - title: "Four-connected toroidal graphs are Hamiltonian: a proof of the Grünbaum–Nash-Williams conjecture"
     authors:
-      - "Alex Gu"
+      - "Qiyuan (Alex) Gu"
     id: "hexagon:2612.01537"
     type: "paper"
     location: "https://hexagonmath.org/2612.01537, Theorem 1.2"
     relationship: "formalizes"
-    note: "The main theorem of the paper and every step of its proof, including the planar results it uses, are formalized. The paper is also in the Zenodo record https://doi.org/10.5281/zenodo.25141030."
+    note: "The main theorem of the paper and every step of its proof, including the planar results it uses, are formalized. The paper is also in the Zenodo record https://doi.org/10.5281/zenodo.25141029."
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Polytopes, graphs, and complexes"

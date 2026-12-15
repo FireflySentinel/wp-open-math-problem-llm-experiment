@@ -6,7 +6,7 @@ Lean 4 formalization of the Grünbaum–Nash-Williams conjecture: every finite 4
 
 Tutte proved in 1956 that every 4-connected planar graph has a Hamilton cycle. Grünbaum (1970) and Nash-Williams (1973) independently conjectured that the same holds for 4-connected graphs embedded in the torus. Thomas and Yu proved it in 1997 for 5-connected toroidal graphs. This repository proves the conjecture.
 
-The paper is [hexagon:2612.01537](https://hexagonmath.org/2612.01537) (Alex Gu, *Four-connected toroidal graphs are Hamiltonian: a proof of the Grünbaum–Nash-Williams conjecture*); it is also in the Zenodo record [10.5281/zenodo.25141030](https://doi.org/10.5281/zenodo.25141030).
+The paper is [hexagon:2612.01537](https://hexagonmath.org/2612.01537) (Qiyuan (Alex) Gu, *Four-connected toroidal graphs are Hamiltonian: a proof of the Grünbaum–Nash-Williams conjecture*). The paper is also available on Zenodo at [10.5281/zenodo.25141029](https://doi.org/10.5281/zenodo.25141029).
 
 ## Statement
 
