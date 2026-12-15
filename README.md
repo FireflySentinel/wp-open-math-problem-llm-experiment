@@ -6,14 +6,14 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 
 | Problem | Result | Files |
 |---|---|---|
-| Scholz conjecture | False: some n has ℓ(2ⁿ−1) > n−1+ℓ(n) | [paper](scholz-conjecture/paper/scholz-counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25144489) · [Lean](scholz-conjecture/lean) |
-| Černý conjecture | Reset words of length ≤ (1/8−δ)n³ for all large n | [paper](cerny-conjecture/paper/cerny-below-one-eighth.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25196200) · [Lean](cerny-conjecture/lean) |
-| Lattice sphere packing | Density ≥ 2⁻ᵈ·d³·exp(−C(log d)^(2/3)(log log d)^(1/3)), C = 3(169π/336)^(1/3) | [paper](lattice-sphere-packing/paper/lattice-packing-d3-explicit.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25202659) · [Lean](lattice-sphere-packing/lean) |
-| Graham's pebbling conjecture | False: π(K₂□H) > π(K₂)π(H) for some H | [paper](graham-pebbling/paper/graham_pebbling_counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25141603) · [Lean](graham-pebbling/lean) |
-| Grünbaum–Nash-Williams conjecture | True: every 4-connected toroidal graph is Hamiltonian | [paper](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25141029) · [Lean](grunbaum-nash-williams/lean) |
-| Leinster groups | There are infinitely many | [paper](leinster-groups/paper/leinster.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25152349) |
-| Toffoli–Margolus conjecture | False: a 3D reversible cellular automaton that is not locally reversible | [paper](reversible-cellular-automata/paper/revca.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25150493) · [Lean](reversible-cellular-automata/lean) |
-| Periodicity of octal games | False: a finite octal game with unbounded nim-sequence | [paper](octal-games/paper/octal_nonperiodic.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25185172) · [Lean](octal-games/lean) |
-| Lander's conjecture | False: a Hadamard difference set in C₉ × C₈³ × C₂⁵ | [paper](lander-conjecture/paper/lander_counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25184584) · [Lean](lander-conjecture/lean) |
-| Universal C-free graphs | Existence is Π¹₁-complete, hence undecidable | [paper](cfree-universality/paper/cfree-universal.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25185069) · [Lean](cfree-universality/lean) |
+| Scholz conjecture | False: some n has ℓ(2ⁿ−1) > n−1+ℓ(n) | [paper](scholz-conjecture/paper/scholz-counterexample.pdf) · [Lean](scholz-conjecture/lean) |
+| Černý conjecture | Reset words of length ≤ (1/8−δ)n³ for all large n | [paper](cerny-conjecture/paper/cerny-below-one-eighth.pdf) · [Lean](cerny-conjecture/lean) |
+| Lattice sphere packing | Density ≥ 2⁻ᵈ·d³·exp(−C(log d)^(2/3)(log log d)^(1/3)), C = 3(169π/336)^(1/3) | [paper](lattice-sphere-packing/paper/lattice-packing-d3-explicit.pdf) · [Lean](lattice-sphere-packing/lean) |
+| Graham's pebbling conjecture | False: π(K₂□H) > π(K₂)π(H) for some H | [paper](graham-pebbling/paper/graham_pebbling_counterexample.pdf) · [Lean](graham-pebbling/lean) |
+| Grünbaum–Nash-Williams conjecture | True: every 4-connected toroidal graph is Hamiltonian | [paper](grunbaum-nash-williams/paper/grunbaum-nash-williams.pdf) · [Lean](grunbaum-nash-williams/lean) |
+| Leinster groups | There are infinitely many | [paper](leinster-groups/paper/leinster.pdf) |
+| Toffoli–Margolus conjecture | False: a 3D reversible cellular automaton that is not locally reversible | [paper](reversible-cellular-automata/paper/revca.pdf) · [Lean](reversible-cellular-automata/lean) |
+| Periodicity of octal games | False: a finite octal game with unbounded nim-sequence | [paper](octal-games/paper/octal_nonperiodic.pdf) · [Lean](octal-games/lean) |
+| Lander's conjecture | False: a Hadamard difference set in C₉ × C₈³ × C₂⁵ | [paper](lander-conjecture/paper/lander_counterexample.pdf) · [Lean](lander-conjecture/lean) |
+| Universal C-free graphs | Existence is Π¹₁-complete, hence undecidable | [paper](cfree-universality/paper/cfree-universal.pdf) · [Lean](cfree-universality/lean) |
 
