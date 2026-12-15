@@ -3,847 +3,546 @@
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[hyphens]{url}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
-\usepackage{cite,xcolor}
-\usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage{enumitem}
-\usepackage{graphicx}
-\usepackage{thm-restate}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{observation}[theorem]{Observation}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,hypertexnames=false,pdfauthor={Qiyuan (Alex) Gu},pdftitle={A counterexample to Graham's pebbling conjecture}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{thm-restate}
 
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{question}[theorem]{Question}
-
-\theoremstyle{plain}
-
-\Crefname{theorem}{Theorem}{Theorems}
-\Crefname{lemma}{Lemma}{Lemmas}
-\Crefname{proposition}{Proposition}{Propositions}
-\Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{conjecture}{Conjecture}{Conjectures}
-\Crefname{remark}{Remark}{Remarks}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
 \Crefname{example}{Example}{Examples}
-\Crefname{section}{Section}{Sections}
-\Crefname{figure}{Figure}{Figures}
-\Crefname{observation}{Observation}{Observations}
-
+\Crefname{question}{Question}{Questions}
 \numberwithin{equation}{section}
-
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\cG}{\mathcal G}
-\newcommand{\cK}{\mathcal K}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\loc}{\operatorname{loc}}
-\newcommand{\Ex}{\mathbb E}
 \newcommand{\cart}{\mathbin{\square}}
+\newcommand{\F}{\mathcal F}
 \newcommand{\ps}{p_*}
-\newcommand{\Km}{\cK^{-}}
+\setlength{\footskip}{33pt}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\de}{\delta}
+\newcommand{\inter}[2]{[#1,#2]}
 
 \title{A counterexample to Graham's pebbling conjecture}
-\author{Qiyuan Gu\thanks{%
-University of Chicago,
-Chicago, IL, USA.
-Email: \texttt{phoenix1203@uchicago.edu}.}
-}
+\author{Qiyuan (Alex) Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A pebbling move on a graph removes two pebbles from a vertex and places one pebble on an adjacent vertex, and the pebbling number $\pi(G)$ of a connected graph $G$ is the least $k$ such that from every distribution of $k$ pebbles a pebble can be moved to any given vertex. Graham's pebbling conjecture, recorded by Chung in 1989, asserts that $\pi(G\cart H)\le\pi(G)\,\pi(H)$ for the Cartesian product of any two connected graphs. We disprove this conjecture by constructing a connected graph $H$ and an integer $D$ such that $\pi(H)=2^D$ and $\pi(K_2\cart H)>2^{D+1}=\pi(K_2)\,\pi(H)$. The graph $H$ consists of levels between two vertices $x$ and $s$ at distance $D$. In $H$, pebbles next to $x$ which do not lie on the chosen shortest path from $x$ to $s$ can still replace pebbles of $x$, by a move inside a level. In $K_2\cart H$ we distribute these pebbles over the two copies of $H$, and then every move that is not along a shortest path can be replaced by pebbles of the vertex $(0,x)$.
+Graham conjectured that the pebbling number of a Cartesian product of connected graphs is at most the product of their pebbling numbers. We disprove the conjecture even when one factor is a single edge. We construct a finite connected graph $H$ of diameter $D$ with $\pi(H)=2^D$ and $\pi(K_2\cart H)>2^{D+1}$. In $H$, pebbles on different shortest paths can be brought together by a move within a distance level. We give a configuration on the product for which every solution would yield one using only shortest paths. We show that neither possible type of last move can then draw on enough initial weight to reach the target.
 \end{abstract}
 
 \section{Introduction}
 
-Graph pebbling is a game played with pebbles on the vertices of a connected graph $G$. A \emph{pebbling move} removes two pebbles from a vertex and places one pebble on an adjacent vertex. The \emph{pebbling number} $\pi(G)$ is the least integer $k$ such that, for every distribution of $k$ pebbles on the vertices of $G$ and every vertex $v$, a pebble can be moved to $v$ by a sequence of pebbling moves. The game was suggested by Lagarias and Saks in connection with an addition theorem of Lemke and Kleitman, and Chung~\cite{Chu89} proved that the pebbling number of the $n$-dimensional cube $Q_n$ is $2^n$.
+The $d$-dimensional cube has $2^d$ vertices. Place $2^d$ pebbles on its vertices in any way, and prescribe a vertex $v$. Chung~\cite{Chu89} proved that one can always get a pebble to $v$ by repeatedly removing two pebbles from a vertex and placing one on a neighbour. Both the number of vertices and the diameter give sharp lower bounds here. One pebble on every vertex except $v$ allows no move, and a pile of $2^d-1$ pebbles on the vertex opposite $v$ falls one pebble short.
 
-The cube $Q_n$ is the Cartesian product of $n$ copies of $K_2$, and $\pi(K_2)=2$. Here the \emph{Cartesian product} $G\cart H$ of two graphs $G$ and $H$ has vertex set $V(G)\times V(H)$, and $(g,h)$ is adjacent to $(g',h')$ if $g=g'$ and $hh'\in E(H)$, or $h=h'$ and $gg'\in E(G)$. More generally, Chung determined the pebbling numbers of all products of paths and of all products of complete graphs~\cite{Chu89}; in both cases the pebbling number of the product is the product of the pebbling numbers of the factors. The following conjecture of Graham, which appears as Question~3 in~\cite{Chu89}, asserts that one of the two inequalities holds for all graphs.
+For a connected graph $G$, the least number of pebbles that suffices for every placement and every choice of $v$ is the \emph{pebbling number} $\pi(G)$. All graphs in this paper are finite and simple. The \emph{Cartesian product} $G\cart H$ has vertex set $V(G)\times V(H)$, with two vertices adjacent if they agree in one coordinate and are adjacent in the other. Thus the cube is a product of $d$ copies of $K_2$, each of pebbling number two. Chung's result gives equality in the following conjecture, recorded as Question~3 in~\cite{Chu89}.
 
-\begin{conjecture}[Graham's pebbling conjecture~\cite{Chu89}]\label{conj:graham}
+\begin{conjecture}[Graham]\label{conj:graham}
 For all connected graphs $G$ and $H$,
 \[
- \pi(G\cart H)\le\pi(G)\,\pi(H).
+  \pi(G\cart H)\le \pi(G)\,\pi(H).
 \]
 \end{conjecture}
 
-The conjecture is supported by the fact that it holds for products of trees~\cite{Moe92} and for products of cycles~\cite{Her03}. A graph $G$ has the \emph{$2$-pebbling property} if two pebbles can be moved to any vertex from any distribution of $2\pi(G)-q+1$ pebbles, where $q$ is the number of vertices with at least one pebble. Chung proved the conjecture when $G$ is a complete graph and $H$ has the $2$-pebbling property \cite[Theorem~5]{Chu89}, and Moews proved it when $G$ is a tree and $H$ has the $2$-pebbling property~\cite{Moe92}. For arbitrary connected graphs, Asplund, Hurlbert and Kenter proved that $\pi(G\cart H)\le2\,\pi(G)\,\pi(H)$ \cite[Theorem~3.1]{AHK18}.
+The conjecture holds for products of trees~\cite{Moe92} and for products of cycles~\cite{Her03}. Even for a product with $K_2$, there is a distinction between reaching a vertex and bringing two pebbles to it. Indeed, if the prescribed vertex is $(1,s)$, two pebbles at $(0,s)$ suffice, whereas one pebble there may be of no use. A graph $H$ has the \emph{$2$-pebbling property} if, from any placement on $q$ occupied vertices with more than $2\pi(H)-q$ pebbles, two pebbles can be brought to any prescribed vertex. Chung~\cite[Theorem~5]{Chu89} proved \Cref{conj:graham} for $K_m\cart H$ whenever $H$ has this property. Moews~\cite{Moe92} extended this result to $T\cart H$ for every tree $T$.
 
-We disprove \Cref{conj:graham}.
+We show that the inequality can fail even for $T=K_2$.
 
-\begin{restatable}{theorem}{mainThm}\label{thm:main}
-There exist a finite connected graph $H$ and a positive integer $D$ such that
+\begin{restatable}{theorem}{mainTheorem}\label{thm:main}
+There is a connected graph $H$ of diameter $D=10^{32}$ such that
 \[
- \pi(H)=2^{D}\qquad\text{and}\qquad \pi(K_2\cart H)\ge 2^{D+1}+1 .
+  \pi(H)=2^D \qquad\text{and}\qquad
+  \pi(K_2\cart H)>2^{D+1}=\pi(K_2)\,\pi(H).
 \]
-In particular, $\pi(K_2\cart H)>\pi(K_2)\,\pi(H)$.
 \end{restatable}
 
-The graph $H$ is given by explicit formulas in \Cref{sec:graph}; for this graph, $D=10^{32}$ and $|V(H)|<2^{4\cdot10^{29}}$. By the theorem of Chung quoted above, $H$ does not have the $2$-pebbling property. Together with the theorem of Asplund, Hurlbert and Kenter, \Cref{thm:main} leaves the following question.
+In particular, $H$ does not have the $2$-pebbling property. The graph has fewer than $2^{4\cdot10^{29}}$ vertices. A Lean~4 formalization of the counterexample is available with the paper.\footnote{\url{https://doi.org/10.5281/zenodo.25141603}. The statements and proofs are in \texttt{Challenge.lean} and \texttt{Solution.lean}, respectively.}
+
+For arbitrary connected graphs, Asplund, Hurlbert and Kenter~\cite[Theorem~3.1]{AHK18} proved the bound $\pi(G\cart H)\le 2\pi(G)\pi(H)$. Together with \Cref{thm:main} this gives $1<\beta\le 2$ for the constant in the following question.
 
 \begin{question}
-What is the smallest $\beta$ such that $\pi(G\cart H)\le\beta\,\pi(G)\,\pi(H)$ for all connected graphs $G$ and $H$?
+What is the least $\beta$ for which $\pi(G\cart H)\le\beta\,\pi(G)\pi(H)$ holds for all connected graphs $G$ and $H$?
 \end{question}
 
-The proof of \Cref{thm:main} has been formalized in Lean~4 with Mathlib; the formalization is available at \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/graham-pebbling/lean}. It proves the negation of \Cref{conj:graham} as stated in the Formal Conjectures project, and the existence of a connected finite graph $H$ with $\pi(K_2\cart H)>\pi(K_2)\,\pi(H)$. It contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Our example combines the two extreme placements on the cube. Almost all the pebbles lie at one vertex, and the rest occupy distinct vertices near it. A single pebble at a neighbour can replace two pebbles from the pile. The issue is which single pebbles one can use together.
 
-We now describe the graph $H$ and the proof of \Cref{thm:main}. The graph $H$ has two vertices $x$ and $s$ at distance $D$, and every vertex lies on a shortest path from $x$ to $s$. The \emph{level} of a vertex is its distance from $x$. Since $2^D-1$ pebbles on $x$ cannot move a pebble to $s$, we have $\pi(H)\ge2^D$, and one half of the proof shows that $2^D$ pebbles always suffice. The main case is that of the vertex $s$ and a distribution which has all but a small number $M$ of its pebbles on $x$. When pebbles are moved from $x$ to $s$ along a shortest path, a pebble on a vertex of level $j$ of this path replaces $2^j$ pebbles of $x$. The $M$ pebbles outside $x$ have to replace $M$ pebbles of $x$ between them, and only pebbles on shortest paths with a common upper part can be used in this way.
+Fix $x,s$ at distance $D$ in $H$. For each neighbour of $s$ we record the possible first steps of shortest $x$--$s$ paths through it. In the product we put the pile at $(0,x)$ and prescribe $(1,s)$. If every move increases distance from the pile, the last move uses either one neighbour of $s$ in copy~$1$ or two arrivals at $s$ in copy~$0$. We must therefore bound both an individual set and the union of two sets. Splitting the single pebbles between the two copies makes these bounds effective even for arbitrary moves.
 
-Level~$1$ of $H$ is the union of three sets $P$, $R$ and $Z$ with $|P|=n$, $|R|=y$ and $|Z|=n-2m$, where $n$ is much larger than $y$, and $m=20$. From each vertex $v\in P\cup Z$ a path $U_v$ leads upwards to level $L-1$, and for each pair $(q,p)\in R\times P$ a path $W_{q,p}$ leads upwards from a common neighbour of $q$ and $p$ in level~$2$. Above level $L-1$ the graph consists of paths to $s$, one for each triple $(A,I,B)$ of a family $\cG$, where $A\subseteq P$, $I\subseteq R$ and $B\subseteq Z$. The path of the triple $(A,I,B)$ is attached to the paths $U_v$ with $v\in A\cup B$ and to the paths $W_{q,p}$ with $(q,p)\in I\times A$, so that the shortest paths from $x$ to $s$ through it meet level~$1$ in the vertices of $A\cup I\cup B$. The vertices of $P\cup Z$ are pairwise adjacent, and so are the vertices of each of the levels $2,\dots,D-1$; see \Cref{fig:H}. Every triple of $\cG$ satisfies $|A|+3|I|+2|B|\le r-1$, where $r=n+y-m$, and any two triples $(A,I,B)$ and $(A',I',B')$ of $\cG$ satisfy $|A\cup A'|+|I\cup I'|\le r-1$.
+In $H$ itself, suppose two neighbours $p,q$ of $x$ carry one and two pebbles, respectively. Use two pebbles from $x$ to put a second pebble on $p$. Now $p$ and $q$ can each send a pebble to a common neighbour $w$, which in turn can send one to any neighbour of $w$. If the latter is at distance two from $x$, we have saved two of the four pebbles needed from $x$ alone. Providing such a $w$ for every pair $(q,p)$ in a complete bipartite graph allows us to match vertices carrying two pebbles with vertices carrying one.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  vtx/.style={circle,fill,inner sep=1.5pt},
-  lev/.style={gray!55,very thin}]
- \foreach \yy/\lab in {0/0, 1.3/1, 2.5/2, 4.4/L-1, 5.6/L, 7.5/D-1, 8.7/D} {
-   \draw[lev] (-5.6,\yy) -- (5.0,\yy);
-   \node[right,font=\small] at (5.0,\yy) {level $\lab$};
- }
- \draw[rounded corners=3pt,fill=white] (-5.2,0.95) rectangle (-1.9,1.65);
- \draw[rounded corners=3pt,fill=white] (-0.9,0.95) rectangle (0.9,1.65);
- \draw[rounded corners=3pt,fill=white] (2.0,0.95) rectangle (4.2,1.65);
- \node[font=\small] at (-2.25,1.3) {$P$};
- \node[font=\small] at (0.55,1.3) {$R$};
- \node[font=\small] at (3.85,1.3) {$Z$};
- \node[vtx,label=below:$x$] (x) at (-0.5,0) {};
- \node[vtx,label={[font=\small]left:$\ps$}] (ps) at (-4.3,1.3) {};
- \node[vtx,label={[font=\small]left:$p$}] (p) at (-3.0,1.3) {};
- \node[vtx,label={[font=\small]left:$q$}] (q) at (-0.2,1.3) {};
- \node[vtx,label={[font=\small]right:$v$}] (v) at (3.0,1.3) {};
- \foreach \a in {ps,p,q,v} \draw (x) -- (\a);
- \node[vtx] (ups2) at (-4.3,2.5) {};
- \node[vtx] (upsL) at (-4.3,4.4) {};
- \node[vtx] (up2) at (-3.0,2.5) {};
- \node[vtx] (upL) at (-3.0,4.4) {};
- \node[vtx] (w2) at (-1.5,2.5) {};
- \node[vtx] (wL) at (-1.5,4.4) {};
- \node[vtx] (uv2) at (3.0,2.5) {};
- \node[vtx] (uvL) at (3.0,4.4) {};
- \draw (ps) -- (ups2); \draw (p) -- (up2); \draw (v) -- (uv2);
- \draw (q) -- (w2); \draw (p) -- (w2);
- \draw[densely dashed] (ups2) -- (upsL) node[midway,left,font=\small] {$U_{\ps}$};
- \draw[densely dashed] (up2) -- (upL) node[midway,left,font=\small] {$U_{p}$};
- \draw[densely dashed] (w2) -- (wL) node[midway,right,font=\small] {$W_{q,p}$};
- \draw[densely dashed] (uv2) -- (uvL) node[midway,right,font=\small] {$U_{v}$};
- \node[vtx,label={[font=\small,label distance=-1pt]above left:$g_1^{L}$}] (gL) at (-2.6,5.6) {};
- \node[vtx,label={[font=\small]above left:$g_1^{D-1}$}] (gD) at (-2.6,7.5) {};
- \node[vtx,label={[font=\small,label distance=-1pt]above right:$g_2^{L}$}] (hL) at (1.4,5.6) {};
- \node[vtx,label={[font=\small]above right:$g_2^{D-1}$}] (hD) at (1.4,7.5) {};
- \draw[densely dashed] (gL) -- (gD);
- \draw[densely dashed] (hL) -- (hD);
- \draw (upsL) -- (gL); \draw (upL) -- (gL); \draw (wL) -- (gL);
- \draw (upsL) -- (hL); \draw (uvL) -- (hL);
- \node[vtx,label=above:$s$] (s) at (-0.5,8.7) {};
- \draw (gD) -- (s); \draw (hD) -- (s);
-\end{tikzpicture}
-\caption{The graph $H$, with the paths of two triples of $\cG$, namely $g_1=(\{\ps,p\},\{q\},\emptyset)$ and $g_2=(\{\ps\},\emptyset,\{v\})$. Dashed lines are paths. The vertices of $P\cup Z$ are pairwise adjacent, and so are the vertices of each of the levels $2,\dots,D-1$; these edges are not drawn.}
-\label{fig:H}
-\end{figure}
+\section{Pebbling along shortest paths}\label{sec:prelim}
 
-The vertices of $K_2\cart H$ are the pairs $(\varepsilon,v)$ with $\varepsilon\in\{0,1\}$ and $v\in V(H)$. Let $C^*$ be the distribution on $K_2\cart H$ which has $2^{D+1}-2r$ pebbles on $(0,x)$, one pebble on $(0,v)$ for each $v\in P\cup R$, and one pebble on $(1,v)$ for each $v\in R\cup Z$. It has $2^{D+1}$ pebbles, and we show that it cannot move a pebble to $(1,s)$, a vertex at distance $D+1$ from $(0,x)$. The $2r$ pebbles outside $(0,x)$ would have to replace $2r$ pebbles of $(0,x)$. On a shortest path from $(0,x)$, a pebble on $(0,v)$ with $v$ in level~$1$ replaces two pebbles of $(0,x)$, and a pebble on $(1,v)$ replaces four. If the last move is made inside the copy $\{1\}\times H$, then the two pebbles removed by it have come through the path of one triple $(A,I,B)$, and the pebbles of $C^*$ on shortest paths through this triple replace at most $2|A|+6|I|+4|B|\le 2r-2$ pebbles of $(0,x)$. If the last move leads from $(0,s)$ to $(1,s)$, then two triples are involved, only the pebbles in the copy $\{0\}\times H$ can be used, and they replace at most $2|A\cup A'|+2|I\cup I'|\le 2r-2$ pebbles. Hence $C^*$ cannot move a pebble to $(1,s)$ by moves each of which increases the distance from $(0,x)$. In \Cref{sec:product} we show that other moves do not help: the pebble produced by a move which does not increase the distance from $(0,x)$ can be produced from pebbles of $(0,x)$ alone, using no more of them.
+A \emph{configuration} $C$ on $G$ assigns a nonnegative integer $C(v)$ to each vertex $v$, and has size $|C|=\sum_v C(v)$. Write $\de_v$ for a single pebble at $v$. A \emph{pebbling move} from $v$ to a neighbour $w$ replaces $C$ by $C-2\de_v+\de_w$ provided $C(v)\ge2$. We say that $C$ \emph{reaches} $s$ if some sequence of moves, possibly empty, leaves a pebble at $s$. Sequences using disjoint groups of initial pebbles can be performed independently, even if they visit the same vertices.
 
-In $H$ itself, moves inside a level do help, and this is why $2^D$ pebbles suffice. Suppose that a vertex $q\in R$ carries two pebbles and a vertex $p\in P$ carries one. With two pebbles of $x$ we obtain a second pebble on $p$, then one pebble on the first vertex $w$ of $W_{q,p}$ from each of $p$ and $q$, and then, by a move inside level~$2$, a pebble on any other vertex of level~$2$; see \Cref{fig:three}. A pebble of level~$2$ replaces four pebbles of $x$, so the three pebbles have replaced two pebbles of $x$, and the shortest path along which the pebbles are moved need not pass through $q$ or $p$. In $K_2\cart H$ the two pebbles of $C^*$ over $q$ lie in different copies of $H$. To make the same moves in the copy $\{1\}\times H$, the pebble on $(0,q)$ has to be moved to $(1,q)$, which takes two pebbles of $(0,x)$, and the pebble on $(0,p)$ has to be made into a pebble on $(1,w)$, which takes six. This is as much as the eight pebbles of $(0,x)$ that a pebble of level~$2$ in $\{1\}\times H$ replaces.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  vtx/.style={circle,draw,inner sep=1.3pt,minimum size=16pt,font=\small},
-  arr/.style={-{Latex[length=2mm]},semithick}]
- \node[vtx,label=below:$x$] (x) at (0,0) {$2$};
- \node[vtx,label=left:$q$] (q) at (-1.6,1.4) {$2$};
- \node[vtx,label=right:$p$] (p) at (1.6,1.4) {$1$};
- \node[vtx,label=left:$w$] (w) at (0,2.8) {};
- \node[vtx,label=right:$u$] (u) at (3.2,2.8) {};
- \draw[arr] (x) -- (p);
- \draw[arr] (q) -- (w);
- \draw[arr] (p) -- (w);
- \draw[arr] (w) -- (u);
-\end{tikzpicture}
-\caption{Two pebbles on $q\in R$, one pebble on $p\in P$ and two pebbles of $x$ give a pebble on an arbitrary vertex $u$ of level~$2$. Each arrow is a pebbling move, and $w$ is the common neighbour of $q$ and $p$ in level~$2$.}
-\label{fig:three}
-\end{figure}
-
-For the upper bound $\pi(H)\le2^D$ we show that a distribution of $2^D$ pebbles which cannot move a pebble to $s$ has fewer than $2^{L-1}$ pebbles outside $x$, all of them below level $L-1$. For such a distribution we choose a triple of $\cG$ depending on the positions of these pebbles, and use the pebbles outside $x$ to replace pebbles of $x$ on the shortest paths through this triple. The family $\cG$ contains triples of two kinds: those in which $I$ is a small part of $R$ and $A$ may be almost all of $P$, and those in which $A$ is less than half of $P$ and $I$ may be large.
-
-The paper is organized as follows. \Cref{sec:prelim} contains the facts on pebbling that we use, and \Cref{sec:graph} the definition of $H$. In \Cref{sec:outline} we state the two bounds on which \Cref{thm:main} rests, \Cref{thm:product,thm:piH}, and deduce \Cref{thm:main} from them. \Cref{thm:product} is proved in \Cref{sec:product}. \Cref{thm:piH} is proved in \Cref{sec:upper,sec:savings,sec:choice}: \Cref{sec:upper} treats the vertices other than $s$ and reduces the case of $s$ to \Cref{prop:roots}, \Cref{sec:savings} reduces the choice of the triple to an inequality between a few parameters of the distribution and of the triple (\Cref{lem:ineq}), and \Cref{sec:choice} chooses the triple.
-
-\section{Preliminaries}\label{sec:prelim}
-
-All graphs are finite and simple. We write $\dist_G(v,w)$ for the distance between two vertices of a connected graph $G$, and $\Z_{\ge0}$ for the set of nonnegative integers. The vertices of $K_2$ are $0$ and $1$.
-
-A \emph{configuration} on a graph $G$ is a function $C\colon V(G)\to\Z_{\ge0}$. We say that $C$ has $C(v)$ pebbles on $v$, and we call $|C|=\sum_{v}C(v)$ the \emph{size} of $C$. For a vertex $v$ we write $\delta_v$ for the configuration which consists of one pebble on $v$. Configurations are added, multiplied by nonnegative integers and compared pointwise. If $v$ and $w$ are adjacent vertices and $C(v)\ge2$, the \emph{pebbling move} from $v$ to $w$ replaces $C$ by $C-2\delta_v+\delta_w$. A configuration $C'$ is \emph{reachable} from $C$ if it is obtained from $C$ by a sequence of pebbling moves, which may be empty. Let $v_1,\dots,v_k$ be vertices of $G$, not necessarily distinct. We say that $C$ \emph{can move pebbles to $v_1,\dots,v_k$} if some configuration $C'\ge\delta_{v_1}+\dots+\delta_{v_k}$ is reachable from $C$. For $k=1$ we say that $C$ can move a pebble to $v_1$, and if $v_1=\dots=v_k=v$ we say that $C$ can move $k$ pebbles to $v$. The pebbling number $\pi(G)$ of a connected graph $G$ is the least integer $k$ such that every configuration of size $k$ on $G$ can move a pebble to every vertex of $G$.
-
-\begin{lemma}\label{lem:super}
-Let $C$, $C^+$ and $C_1,\dots,C_k$ be configurations on a graph $G$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item If $C'$ is reachable from $C$ and $C\le C^+$, then $C'+(C^+-C)$ is reachable from $C^+$.
-\item If $C_i$ can move pebbles to $v_{i,1},\dots,v_{i,k_i}$ for $i=1,\dots,k$, then $C_1+\dots+C_k$ can move pebbles to all the vertices $v_{i,j}$ with $1\le i\le k$ and $1\le j\le k_i$.
-\item If $C$ can move pebbles to $v_1,\dots,v_k$ and $\delta_{v_1}+\dots+\delta_{v_k}$ can move a pebble to $w$, then $C$ can move a pebble to $w$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-For (i), the sequence of pebbling moves which leads from $C$ to $C'$ can be performed starting from $C^+$. For (ii), we apply (i) $k$ times: starting from $C_1+\dots+C_k$, we perform for $i=1,\dots,k$ in turn the moves by which $C_i$ moves pebbles to $v_{i,1},\dots,v_{i,k_i}$; the pebbles obtained for smaller indices are not touched. Part (iii) follows from (i).
-\end{proof}
-
-\begin{lemma}\label{lem:path}
-Let $v_0v_1\dots v_j$ be a path in a graph $G$ and let $C$ be a configuration on $G$. Then $C$ can move
+For vertices $a,b$ write $d(a,b)$ for their distance and
 \[
- \Big\lfloor\,\sum_{i=0}^{j}2^{\,i-j}\,C(v_i)\Big\rfloor
+ \inter{a}{b}=\{v:d(a,v)+d(v,b)=d(a,b)\}
 \]
-pebbles to $v_j$.
-\end{lemma}
+for their \emph{interval}, the set of vertices on shortest $a$--$b$ paths. Fix $a$ and give each pebble at $v$ weight $w(v)=2^{d(a,v)}$. A move preserves total weight if it increases distance from $a$, and decreases total weight otherwise. Taking $a$ and the target at opposite ends of a diameter gives $\pi(G)\ge 2^{\operatorname{diam}G}$.
 
-\begin{proof}
-We use induction on $j$. For $j=0$ there is nothing to prove. Let $j\ge1$ and put $\Sigma=\sum_{i=0}^{j}2^{i}C(v_i)$. We perform $\lfloor C(v_0)/2\rfloor$ pebbling moves from $v_0$ to $v_1$ and obtain a configuration $C_1$ with $C_1(v_1)=C(v_1)+\lfloor C(v_0)/2\rfloor$ and $C_1(v_i)=C(v_i)$ for $i\ge2$. Then $\sum_{i=1}^{j}2^{i-1}C_1(v_i)=\lfloor\Sigma/2\rfloor$, because $\sum_{i\ge1}2^iC(v_i)$ is even. By induction, applied to the path $v_1\dots v_j$, the configuration $C_1$ can move $\lfloor\lfloor\Sigma/2\rfloor/2^{j-1}\rfloor=\lfloor\Sigma/2^{j}\rfloor$ pebbles to $v_j$.
-\end{proof}
-
-\begin{lemma}\label{lem:weight}
-Let $a$ and $w$ be vertices of a connected graph $G$ and let $d=\dist_G(a,w)$. Then the configuration $(2^d-1)\,\delta_a$ cannot move a pebble to $w$. In particular, $\pi(G)\ge2^{d}$.
-\end{lemma}
-
-\begin{proof}
-A pebbling move from $v$ to $v'$ does not increase the number $\sum_{u}C(u)\,2^{-\dist_G(u,w)}$, because $\dist_G(v',w)\ge\dist_G(v,w)-1$. This number is at least $1$ for every configuration with a pebble on $w$, and it is $(2^d-1)2^{-d}<1$ for $(2^d-1)\delta_a$.
-\end{proof}
-
-In \Cref{sec:product} we shall need a record of the way in which a pebble has been produced. Let $C$ be a configuration on $G$ and let $a$ be a vertex. A \emph{derivation tree} for $a$ with respect to $C$ is a finite rooted tree $\cT$ together with a map $\loc$ from the nodes of $\cT$ to $V(G)$ such that
-\begin{enumerate}[label=\textup{(D\arabic*)}]
-\item the root $\nu_0$ of $\cT$ satisfies $\loc(\nu_0)=a$;
-\item every node $\nu$ which is not a leaf has exactly two children $\nu',\nu''$, and $\loc(\nu')=\loc(\nu'')$ is a neighbour of $\loc(\nu)$;
-\item for every vertex $v$, the number of leaves $\lambda$ of $\cT$ with $\loc(\lambda)=v$ is at most $C(v)$.
-\end{enumerate}
-A leaf $\lambda$ stands for a pebble of $C$ on $\loc(\lambda)$, and by (D3) different leaves stand for different pebbles. A node $\nu$ which is not a leaf stands for a pebbling move to $\loc(\nu)$ from the vertex at which its two children are located.
-
-\begin{lemma}\label{lem:tree}
-A configuration $C$ on $G$ can move a pebble to a vertex $a$ if and only if there is a derivation tree for $a$ with respect to $C$.
-\end{lemma}
-
-\begin{proof}
-Suppose that there is a derivation tree $\cT$ for $a$ with respect to $C$; we show by induction on the number of nodes that $C$ can move a pebble to $a$. If the root is a leaf, then $C(a)\ge1$. Otherwise let $\nu',\nu''$ be the children of the root, located at a neighbour $v$ of $a$. The subtrees of $\cT$ rooted at $\nu'$ and $\nu''$ are derivation trees for $v$ with respect to configurations $C'$ and $C''$ with $C'+C''\le C$, where $C'(u)$ and $C''(u)$ are the numbers of leaves of the two subtrees located at $u$. By induction and by \Cref{lem:super}, $C$ can move two pebbles to $v$, and one pebbling move from $v$ to $a$ gives a pebble on $a$.
-
-Conversely, suppose that a configuration with a pebble on $a$ is reached from $C$ by $T$ pebbling moves; we use induction on $T$. If $T=0$, then the tree with a single node located at $a$ is a derivation tree. Let $T\ge1$, let the first move lead from $v$ to $w$, and let $C_1=C-2\delta_v+\delta_w$. By induction there is a derivation tree $\cT_1$ for $a$ with respect to $C_1$. If at most $C(w)$ leaves of $\cT_1$ are located at $w$, then $\cT_1$ is a derivation tree with respect to $C$. Otherwise exactly $C(w)+1$ leaves of $\cT_1$ are located at $w$. We attach two children, both located at $v$, to one of these leaves. The new tree has at most $C_1(v)+2=C(v)$ leaves located at $v$ and $C(w)$ leaves located at $w$, so it is a derivation tree for $a$ with respect to $C$.
-\end{proof}
-
-\section{The graph $H$}\label{sec:graph}
-
-\subsection{Parameters}
-Throughout the paper we fix the integers
-\begin{gather*}
- m=20,\quad t=10,\quad y=10^{20},\quad n=10^{9}\,y,\quad z=n-2m,\quad b=y-m,\quad r=n+b,\\
- c=0.36\,y,\quad c'=b-1-c,\quad L=100\,n,\quad D=10\,L,\quad Q=2^{D}.
-\end{gather*}
-Decimal fractions denote exact rational numbers. The products of $y$ or $n$ with decimal fractions which are used as cardinalities below, namely $0.36\,y$, $0.35\,y$, $0.639\,y$ and $0.499\,n$, are integers. For a real number $\xi$ we write $\xi_+=\max(\xi,0)$.
-
-\subsection{The family $\cG$}
-Let $P$, $R$ and $Z$ be pairwise disjoint sets with $|P|=n$, $|R|=y$ and $|Z|=z$, and fix an element $\ps\in P$. Let $\cG$ be the set of all triples $g=(A,I,B)$ with $A\subseteq P$, $I\subseteq R$ and $B\subseteq Z$ such that
-\begin{equation}\label{eq:gate}
- \ps\in A\qquad\text{and}\qquad |A|+3|I|+2|B|\le r-1,
+For a path $v_0\ldots v_k$, the number of pebbles one can bring to $v_k$ by moving pairs successively from $v_j$ to $v_{j+1}$ is
+\begin{equation}\label{eq:path}
+ \left\lfloor 2^{-k}\sum_{j=0}^k 2^j C(v_j)\right\rfloor .
 \end{equation}
-and such that at least one of the following two conditions holds:
-\begin{enumerate}[label=\textup{(G\arabic*)}]
-\item $|I|\le c$ and $|A|\le n-|I|-t$;
-\item $|A|\le\lfloor(n-m-1)/2\rfloor$, and $|I|\le c'$ or $|A|+|I|\le b+t$.
-\end{enumerate}
+Indeed, after exhausting the pairs at each vertex, the pebbles left behind have total weight at most $1+2+\cdots+2^{k-1}$ in the sum with weights $2^j$. In particular, if $v\in\inter{a}{b}$, one pebble at $v$ and $w(b)-w(v)$ pebbles at $a$ suffice to reach $b$.
 
-\begin{lemma}\label{lem:pairs}
-Any two triples $(A_1,I_1,B_1)$ and $(A_2,I_2,B_2)$ of $\cG$, which need not be distinct, satisfy
+A move is \emph{increasing} if it goes farther from $a$. For a configuration $C$ put
 \[
- |A_1\cup A_2|+|I_1\cup I_2|\le r-1 .
+  W_C(v)=\sum_{u\in\inter{a}{v}\setminus\{a\}}w(u)C(u).
 \]
+
+\begin{lemma}\label{lem:increasing}
+Suppose that for every ordered pair of adjacent vertices $v,u$ with $d(a,u)\le d(a,v)$ we have
+\begin{equation}\label{eq:local}
+  W_C(v)\le 2w(v)-w(u).
+\end{equation}
+If $C$ reaches $b$, then it reaches $b$ by increasing moves.
 \end{lemma}
 
 \begin{proof}
-If both triples satisfy (G1), then the left-hand side is at most $n+2c=n+0.72\,y\le n+y-m-1=r-1$. If both satisfy (G2), then it is at most $2\lfloor(n-m-1)/2\rfloor+y\le n-m-1+y=r-1$. Suppose now that the first triple satisfies (G1) and the second satisfies (G2). If $|I_2|\le c'$, then the left-hand side is at most $n+c+c'=n+b-1=r-1$. If $|A_2|+|I_2|\le b+t$, then, since $\ps\in A_1\cap A_2$, the left-hand side is at most
-\[
- |A_1|+|A_2|-1+|I_1|+|I_2|\le(n-|I_1|-t)+|I_1|+(b+t)-1=r-1 .\qedhere
-\]
+Distinguish the original pebbles. At every stage of a sequence of moves, assign to each current pebble a set of original pebbles from which it can be obtained by increasing moves alone. We keep these sets pairwise disjoint. Initially each pebble is assigned to itself. For an increasing move take the union of the sets assigned to its two inputs.
+
+Consider any other move $v\to u$. The two sets assigned to its inputs have total weight $2w(v)$, since the moves witnessing the assignments preserve weight. Every original pebble in those sets started in $\inter{a}{v}$. Hence at least $2w(v)-W_C(v)$ of them started at $a$. By~\eqref{eq:local} we can choose $w(u)$ of these and use a shortest $a$--$u$ path to obtain the output. Assign just these pebbles to it. The assignment to the first pebble obtained at $b$ proves the lemma.
 \end{proof}
 
-\subsection{Definition of $H$}
-The vertices of $H$ are the following, each with its \emph{level} $\ell$:
-\begin{itemize}
-\item a vertex $x$ of level $0$;
-\item the elements of $P\cup R\cup Z$, of level $1$;
-\item a vertex $u_v^{j}$ of level $j$ for each $v\in P\cup Z$ and each $j$ with $2\le j\le L-1$;
-\item a vertex $w_{q,p}^{j}$ of level $j$ for each pair $(q,p)\in R\times P$ and each $j$ with $2\le j\le L-1$;
-\item a vertex $g^{j}$ of level $j$ for each $g\in\cG$ and each $j$ with $L\le j\le D-1$;
-\item a vertex $s$ of level $D$.
+For the upper bound we use a complementary observation. Several paths may end at the same vertex $b$ on the way to the target $s$, and we can use a different one for each pebble brought to $b$.
+
+\begin{lemma}\label{lem:join}
+Let $d(a,s)=D$, $b\in\inter{a}{s}$ and $d(a,b)=k$. Suppose that $C$ consists of $2^D-M$ pebbles at $a$ and $M\le 2^{D-k}$ other pebbles. For each of several disjoint nonempty groups of the other pebbles, suppose that the group together with $u_i$ pebbles at $a$ can reach some $v_i\in\inter{a}{b}$. If
+\[
+ \sum_i (2^{d(a,v_i)}-u_i)\ge M,
+\]
+then $C$ reaches $s$.
+\end{lemma}
+
+\begin{proof}
+We need $2^{D-k}$ pebbles at $b$. For each group, use~\eqref{eq:path} on a shortest $a$--$b$ path through $v_i$. This gives one pebble at $b$ at a cost of $u_i+2^k-2^{d(a,v_i)}$ pebbles from $a$. There are at most $M$ groups. Obtain the remaining pebbles at $b$ using $2^k$ pebbles from $a$ apiece. The total required at $a$ is $2^D-\sum_i(2^{d(a,v_i)}-u_i)\le 2^D-M$.
+\end{proof}
+
+\section{A graph associated with a family of sets}\label{sec:graph}
+
+Let $P,R,Z$ be disjoint nonempty sets, fix $\ps\in P$, and let $\F$ be a family of triples
+\[
+ g=(A,I,B),\qquad \ps\in A\subseteq P,\quad I\subseteq R,\quad B\subseteq Z .
+\]
+We identify $g$ with the subset $A\cup I\cup B$ of $P\cup R\cup Z$. Assume that the sets $B$ cover $Z$ and the rectangles $I\times A$ cover $R\times P$ as $g$ ranges over $\F$.
+
+Choose integers $L\ge4$ and $D\ge 2L$. We define a graph $H=H(\F)$ with levels $0,\ldots,D$. The two extreme levels consist of single vertices $x$ and $s$, respectively. The neighbours of $x$ form level~$1$ and are precisely $P\cup R\cup Z$. Within this level we make $P\cup Z$ a clique and leave the vertices of $R$ isolated.
+
+Between level~$1$ and $s$ there are two collections of disjoint paths, each path having one vertex in each of the indicated levels.
+\begin{itemize}[leftmargin=1.6em]
+\item In levels $2,\ldots,L-1$ take a path $U_v$ for each $v\in P\cup Z$ and a path $W_{qp}$ for each $(q,p)\in R\times P$. Join the first vertex of $U_v$ to $v$ and the first vertex of $W_{qp}$ to both $q$ and $p$.
+\item In levels $L,\ldots,D-1$ take a path for each $g=(A,I,B)\in\F$, with first vertex $b_g$ and last vertex $t_g$. Join $t_g$ to $s$. Join $b_g$ to the last vertex of each of the paths
+\begin{equation}\label{eq:incidence}
+ U_v\quad(v\in A\cup B),\qquad W_{qp}\quad((q,p)\in I\times A).
+\end{equation}
 \end{itemize}
-The edges of $H$ are the following.
-\begin{enumerate}[label=\textup{(E\arabic*)}]
-\item The vertex $x$ is adjacent to every vertex of $P\cup R\cup Z$.
-\item Any two vertices of $P\cup Z$ are adjacent.
-\item For $v\in P\cup Z$, the vertex $u_v^{2}$ is adjacent to $v$. For $(q,p)\in R\times P$, the vertex $w_{q,p}^{2}$ is adjacent to $q$ and to $p$.
-\item For $2\le j\le L-2$, $u_v^{j}$ is adjacent to $u_v^{j+1}$ and $w_{q,p}^{j}$ is adjacent to $w_{q,p}^{j+1}$.
-\item For $g=(A,I,B)\in\cG$, the vertex $g^{L}$ is adjacent to $u_v^{L-1}$ for all $v\in A\cup B$ and to $w_{q,p}^{L-1}$ for all $(q,p)\in I\times A$.
-\item For $g\in\cG$ and $L\le j\le D-2$, $g^{j}$ is adjacent to $g^{j+1}$.
-\item The vertex $s$ is adjacent to $g^{D-1}$ for every $g\in\cG$.
-\item For $2\le j\le D-1$, any two vertices of level $j$ are adjacent.
-\end{enumerate}
-There are no other edges; see \Cref{fig:H}. For $v\in P\cup Z$ we write $U_v$ for the path $u_v^{2}u_v^{3}\cdots u_v^{L-1}$, and for $(q,p)\in R\times P$ we write $W_{q,p}$ for the path $w_{q,p}^{2}w_{q,p}^{3}\cdots w_{q,p}^{L-1}$. Every edge of $H$ joins two vertices of the same level or of consecutive levels; the edges of the first kind are those in (E2) and (E8). In particular, no vertex of $R$ has a neighbour in level $1$, and $x$ and $s$ are the only vertices of their levels.
+Finally, make each level from $2$ to $D-1$ a clique. There are no other edges. See \Cref{fig:graph} for two intersecting sets and the paths they determine.
 
-\subsection{Monotone paths}
-A path $v_0v_1\dots v_k$ in $H$ is \emph{monotone} if $\ell(v_i)=\ell(v_0)+i$ for $0\le i\le k$; a path with one vertex is monotone.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,pt/.style={circle,fill,inner sep=1.65pt},every label/.style={font=\small},font=\small]
+ \node[pt,label=left:$x$] (x) at (0,0) {};
+ \node[pt,label=right:$s$] (s) at (13,0) {};
+ \foreach \id/\val/\yy in {a/p_*/2,b/p/0.7,c/q/-0.7,d/z/-2}{
+  \node[pt,label=above:$\val$] (\id) at (1.65,\yy) {};
+  \draw (x)--(\id);
+ }
+ \foreach \id/\val/\yy in {A/U_{p_*}/2,B/U_p/1,C/{W_{qp}}/0,E/{W_{q p_*}}/-1,F/U_z/-2}{
+  \node[pt] (\id l) at (4,\yy) {};
+  \node[pt] (\id r) at (6.4,\yy) {};
+  \draw[densely dashed] (\id l)--node[above] {$\val$} (\id r);
+ }
+ \draw (a)--(Al) (b)--(Bl) (b)--(Cl) (c)--(Cl) (d)--(Fl) (c)--(El);
+ \draw[preaction={draw=white,line width=2pt}] (a)--(El);
+ \foreach \id/\yy in {g/1,h/-1.25}{
+  \node[pt,label=above:$b_{\id}$] (\id b) at (8.55,\yy) {};
+  \node[pt,label=above:$t_{\id}$] (\id t) at (11.2,\yy) {};
+  \draw[densely dashed] (\id b)--(\id t);
+  \draw (\id t)--(s);
+ }
+ \foreach \id in {A,B,C,E} \draw (\id r)--(gb);
+ \draw[preaction={draw=white,line width=2pt}] (Ar)--(hb);
+ \draw (Fr)--(hb);
+ \foreach \xx/\lab in {0/0,1.65/1,4/2,6.4/{L-1},8.55/L,11.2/{D-1},13/D}{
+  \draw[gray] (\xx,-2.35)--++(0,-.13) node[below,black] {$\lab$};
+ }
+\end{tikzpicture}
+\caption{Paths in $H(\F)$ for $g=(\{\ps,p\},\{q\},\varnothing)$ and $h=(\{\ps\},\varnothing,\{z\})$. The numbers below indicate levels. Dashed segments represent paths, and edges within levels are omitted. Both $W_{qp}$ and $W_{q\ps}$ lead to $b_g$.}
+\label{fig:graph}
+\end{figure}
 
-\begin{lemma}\label{lem:levels}
-The graph $H$ has the following properties.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item Every vertex of $H$ lies on a monotone path from $x$ to $s$. Hence $H$ is connected, and every vertex $v$ satisfies $\dist_H(x,v)=\ell(v)$ and $\dist_H(v,s)=D-\ell(v)$. In particular, $\dist_H(x,s)=D$.
-\item A monotone path from a vertex of level $1$ to a vertex of $U_v$ starts at $v$, and a monotone path from a vertex of level $1$ to a vertex of $W_{q,p}$ starts at $q$ or at $p$.
-\item Let $g=(A,I,B)\in\cG$, and let $V_g$ be the set of all vertices which lie on monotone paths from $x$ to $g^{L}$. Then $V_g$ consists of $x$, the vertices of $A\cup I\cup B$, the vertices of the paths $U_v$ with $v\in A\cup B$, the vertices of the paths $W_{q,p}$ with $(q,p)\in I\times A$, and $g^{L}$.
-\item If a monotone path ends at $g^{j}$, where $g\in\cG$ and $L\le j\le D-1$, then it contains $g^{L}$ or starts at a vertex $g^{i}$ with $L<i\le j$. If it starts in level $1$, then it starts at a vertex of $A\cup I\cup B$, where $g=(A,I,B)$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-The edges between consecutive levels are those in (E1) and (E3)--(E7). Thus the only neighbour of $u_v^{j}$ in level $j-1$ is $u_v^{j-1}$ if $j\ge3$ and $v$ if $j=2$; the only neighbours of $w_{q,p}^{j}$ in level $j-1$ are $w_{q,p}^{j-1}$ if $j\ge3$, and $q$ and $p$ if $j=2$; and the only neighbour of $g^{j}$ in level $j-1$ is $g^{j-1}$ if $j>L$. This gives (ii) and the first part of (iv). The neighbours of $g^{L}$ in level $L-1$ are the last vertices of the paths $U_v$ with $v\in A\cup B$ and $W_{q,p}$ with $(q,p)\in I\times A$. With (ii) it follows that every vertex of $V_g$ is of the kind listed in (iii), and that the second part of (iv) holds. Conversely, the vertices listed in (iii) lie on monotone paths from $x$ to $g^{L}$; for a vertex $q\in I$ we use the path $W_{q,\ps}$, and $(q,\ps)\in I\times A$ because $\ps\in A$.
-
-For (i), let $v\in P\cup Z$, and let $g=(A,\emptyset,B)$, where $A=\{\ps\}\cup(\{v\}\cap P)$ and $B=\{v\}\cap Z$. Then $g\in\cG$ by \eqref{eq:gate} and (G1). The path which runs from $x$ to $v$, along $U_v$ to $g^{L}$, along $g^{L}g^{L+1}\cdots g^{D-1}$ and to $s$ is monotone, and it contains $v$ and $U_v$. For $(q,p)\in R\times P$ the triple $g=(\{\ps,p\},\{q\},\emptyset)$ belongs to $\cG$, again by \eqref{eq:gate} and (G1), and the path from $x$ to $q$, along $W_{q,p}$ to $g^{L}$, and on to $s$ is monotone and contains $q$ and $W_{q,p}$. For $g\in\cG$, the path from $x$ to $\ps$, along $U_{\ps}$ to $g^{L}$, and on to $s$ is monotone and contains all vertices $g^{j}$. Since the levels of adjacent vertices differ by at most $1$, we have $\dist_H(x,v)\ge\ell(v)$ and $\dist_H(v,s)\ge D-\ell(v)$ for every vertex $v$, and a monotone path from $x$ to $s$ through $v$ shows that equality holds.
-\end{proof}
-
-\begin{lemma}\label{lem:size}
-The number $N=|V(H)|$ of vertices of $H$ satisfies
-\begin{equation}\label{eq:size}
- N<2^{4n}\qquad\text{and}\qquad 3N^2<2^{L-1}.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-We have $|\cG|\le2^{|P|+|R|+|Z|}\le2^{3n}$, and therefore $N\le2+3n+L(2n+ny)+D\,2^{3n}<2^{4n}$. Hence $3N^2<2^{8n+2}\le2^{L-1}$.
-\end{proof}
-
-\section{Structure of the proof}\label{sec:outline}
-
-From now on, $H$ is the graph defined in \Cref{sec:graph}. It is finite, and it is connected by \Cref{lem:levels}. \Cref{thm:main} follows from the next two theorems.
-
-\begin{theorem}\label{thm:product}
-$\pi(K_2\cart H)\ge2^{D+1}+1$.
-\end{theorem}
-
-\begin{theorem}\label{thm:piH}
-The pebbling number of $H$ is $\pi(H)=2^{D}$.
-\end{theorem}
-
-\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{thm:product,thm:piH}]
-By \Cref{thm:piH} we have $\pi(H)=2^{D}$, and by \Cref{thm:product} we have $\pi(K_2\cart H)\ge2^{D+1}+1$. Since $\pi(K_2)=2$, this is greater than $\pi(K_2)\,\pi(H)=2^{D+1}$.
-\end{proof}
-
-\Cref{thm:product} is proved in \Cref{sec:product}, where we exhibit a configuration of $2^{D+1}$ pebbles on $K_2\cart H$ which cannot move a pebble to $(1,s)$. In \Cref{thm:piH}, the lower bound $\pi(H)\ge2^{D}$ holds because $\dist_H(x,s)=D$; the upper bound is proved in \Cref{sec:upper,sec:savings,sec:choice}.
-
-\section{A configuration on $K_2\cart H$}\label{sec:product}
-
-The vertices of $K_2\cart H$ are the pairs $(\varepsilon,v)$ with $\varepsilon\in\{0,1\}$ and $v\in V(H)$. We put $\eta(\varepsilon,v)=\varepsilon+\ell(v)$. By \Cref{lem:levels}, $\eta(a)$ is the distance of the vertex $a$ from $(0,x)$, and $\eta(1,s)=D+1$. Let
+Write $\ell(v)$ for the level of $v$. The covering assumptions imply that every vertex lies on an $x$--$s$ path visiting each level once. For the paths starting at $b_g$ we can always enter from $U_{\ps}$. As no edge skips a level, we have
 \[
- C^*=(2Q-2r)\,\delta_{(0,x)}+C^*_1,\qquad\text{where}\qquad C^*_1=\sum_{v\in P\cup R}\delta_{(0,v)}+\sum_{v\in R\cup Z}\delta_{(1,v)} .
+ d(x,v)=\ell(v),\qquad d(v,s)=D-\ell(v).
 \]
-Since $|C^*_1|=(n+y)+(y+z)=2r$, the configuration $C^*$ has size $2Q=2^{D+1}$.
+In particular $H$ is connected and has diameter $D$. Indeed, the two walks between $v$ and $w$ via $x$ and via $s$ have lengths summing to $2D$ when we use shortest paths to the two endpoints. Every shortest path from $x$ to $b_g$ must increase the level at each step. Thus $\inter{x}{b_g}$ contains precisely the paths in~\eqref{eq:incidence} between levels $2$ and $L-1$, and meets level~$1$ in $A\cup I\cup B$. Here each $q\in I$ can use $W_{q\ps}$. The interval $\inter{x}{t_g}$ adds just the path from $b_g$ to $t_g$.
+
+We write $N=|V(H)|$ and $Q=2^D$. Throughout we assume
+\begin{equation}\label{eq:size}
+ 3N^2<2^{L-1}.
+\end{equation}
+The role of the long paths is to make this inequality possible while keeping all the incidences in~\eqref{eq:incidence}.
 
 \begin{proposition}\label{prop:product}
-The configuration $C^*$ cannot move a pebble to the vertex $(1,s)$.
+Suppose $|P|+2|R|+|Z|=2r$. If for all $g=(A,I,B)$ and $g'=(A',I',B')$ in $\F$ we have
+\begin{align}
+ |A|+3|I|+2|B|&\le r-1,\label{eq:one}\\
+ |A\cup A'|+|I\cup I'|&\le r-1,\label{eq:two}
+\end{align}
+then $\pi(K_2\cart H)>2Q$.
 \end{proposition}
 
-Since $|C^*|=2^{D+1}$, \Cref{prop:product} implies \Cref{thm:product}.
-
-The proof uses the derivation trees of \Cref{sec:prelim}. Adjacent vertices $a,a'$ of $K_2\cart H$ satisfy $|\eta(a)-\eta(a')|\le1$. A path $a_0a_1\dots a_k$ in $K_2\cart H$ is \emph{ascending} if $\eta(a_i)=\eta(a_0)+i$ for $0\le i\le k$. A derivation tree is \emph{ascending} if every node $\nu$ which is not a leaf satisfies $\eta(\loc(\nu'))=\eta(\loc(\nu))-1$ for its children $\nu'$. The \emph{cost} of a node $\nu$ is $2^{\eta(\loc(\nu))}$.
-
-\begin{lemma}\label{lem:ascending}
-The following holds in $K_2\cart H$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item In an ascending derivation tree for a vertex $a$, the costs of the leaves add up to $2^{\eta(a)}$, and for every leaf $\lambda$ there is an ascending path from $\loc(\lambda)$ to $a$.
-\item For every vertex $a$ there is an ascending derivation tree for $a$ with respect to $2^{\eta(a)}\delta_{(0,x)}$.
-\item If there is an ascending path from $(\varepsilon',v')$ to $(\varepsilon,v)$, then $\varepsilon'\le\varepsilon$ and there is a monotone path from $v'$ to $v$ in $H$.
-\end{enumerate}
-\end{lemma}
-
 \begin{proof}
-In an ascending derivation tree, the cost of a node which is not a leaf is the sum of the costs of its two children, and the locations of the nodes on the path in the tree from a leaf to the root form an ascending path; this gives (i). For (ii), let $a_0a_1\dots a_k$ be a shortest path from $a_0=(0,x)$ to $a_k=a$, so that $k=\eta(a)$ and $\eta(a_i)=i$. In the complete binary tree of depth $k$ we locate the nodes of depth $i$ at $a_{k-i}$; this is an ascending derivation tree whose $2^k$ leaves are located at $(0,x)$. For (iii), note that a step of an ascending path either changes the first coordinate from $0$ to $1$ and keeps the second, or keeps the first coordinate and replaces the second by one of its neighbours in the next level of $H$.
-\end{proof}
-
-For a vertex $a$ of $K_2\cart H$ let $\chi(a)$ be the sum of the numbers $2^{\eta(a')}$ over all vertices $a'$ with $C^*_1(a')=1$ from which there is an ascending path to $a$. By \Cref{lem:ascending}(i), $\chi(a)$ is an upper bound for the total cost of those leaves of an ascending derivation tree for $a$ with respect to $C^*$ which are not located at $(0,x)$.
-
-\begin{lemma}\label{lem:chi}
-Let $a=(\varepsilon,v)$ be a vertex of $K_2\cart H$. Then $\chi(a)\le\tfrac32\,2^{\eta(a)}$. Moreover, $\chi(a)\le2^{\eta(a)}$ unless $\varepsilon=1$ and $v\in R$.
-\end{lemma}
-
-\begin{proof}
-Let $a'=(\varepsilon',v')$ be a vertex with $C^*_1(a')=1$ from which there is an ascending path to $a$. Then $\ell(v')=1$, and by \Cref{lem:ascending}(iii) we have $\varepsilon'\le\varepsilon$ and there is a monotone path from $v'$ to $v$. In particular $\ell(v)\ge1$, so $\chi(a)=0$ if $v=x$.
-
-Let $\ell(v)=1$. Then $v'=v$. If $v\in P$, then only $a'=(0,v)$ is possible and $\chi(a)\le2\le2^{\eta(a)}$. If $v\in Z$, then only $a'=(1,v)$ is possible, so $\chi(0,v)=0$ and $\chi(1,v)=4=2^{\eta(1,v)}$. If $v\in R$, then $\chi(0,v)=2=2^{\eta(0,v)}$ and $\chi(1,v)=2+4=\tfrac32\,2^{\eta(1,v)}$.
-
-Let $2\le\ell(v)\le L-1$. If $v$ lies on $U_{v_1}$, then $v'=v_1$ by \Cref{lem:levels}(ii), and $\chi(a)\le2$ if $\varepsilon=0$ and $\chi(a)\le4$ if $\varepsilon=1$. If $v$ lies on $W_{q,p}$, then $v'\in\{q,p\}$, and the possible vertices $a'$ are $(0,q)$ and $(0,p)$, and also $(1,q)$ if $\varepsilon=1$; hence $\chi(a)\le4$ if $\varepsilon=0$ and $\chi(a)\le8$ if $\varepsilon=1$. In all these cases $\chi(a)\le2^{\varepsilon+2}\le2^{\eta(a)}$.
-
-Finally, if $\ell(v)\ge L$, then $\chi(a)\le2(n+y)+4(y+z)<2^{L}\le2^{\eta(a)}$.
-\end{proof}
-
-\begin{lemma}\label{lem:asctree}
-Let $a$ be a vertex of $K_2\cart H$. If there is a derivation tree for $a$ with respect to $C^*$, then there is an ascending derivation tree for $a$ with respect to $C^*$.
-\end{lemma}
-
-\begin{proof}
-Call a node of a derivation tree \emph{bad} if it is not a leaf and violates the condition in the definition of ascending trees. Among all derivation trees for $a$ with respect to $C^*$, let $\cT$ be one with the smallest number of bad nodes, and suppose that $\cT$ has a bad node. Let $\nu$ be a bad node such that no other node of the subtree rooted at $\nu$ is bad. Let $a'=\loc(\nu)$, and let $a_1$ be the common location of the two children $\nu',\nu''$ of $\nu$. Then $a_1$ is adjacent to $a'$ and $\eta(a')\le\eta(a_1)$. The subtrees $\cT'$ and $\cT''$ rooted at $\nu'$ and $\nu''$ are ascending derivation trees for $a_1$, and their leaves stand for different pebbles of $C^*$. By \Cref{lem:ascending}(i) the costs of the leaves of $\cT'$ and $\cT''$ add up to $2\cdot2^{\eta(a_1)}$, and the leaves which are not located at $(0,x)$ have total cost at most $\chi(a_1)$. A leaf at $(0,x)$ has cost $1$. Hence at least $2^{\eta(a_1)+1}-\chi(a_1)$ leaves of $\cT'$ and $\cT''$ are located at $(0,x)$.
-
-We claim that this number is at least $2^{\eta(a')}$. If $\eta(a')=\eta(a_1)-1$, this follows from $\chi(a_1)\le\tfrac32\,2^{\eta(a_1)}$. If $\eta(a')=\eta(a_1)$, then $a'$ and $a_1$ have the same first coordinate, and their second coordinates are adjacent vertices of the same level of $H$. Then the second coordinate of $a_1$ is not in $R$, because no vertex of $R$ has a neighbour of its own level, and \Cref{lem:chi} gives $\chi(a_1)\le2^{\eta(a_1)}$.
-
-By \Cref{lem:ascending}(ii) there is an ascending derivation tree for $a'$ all of whose $2^{\eta(a')}$ leaves are located at $(0,x)$. We replace the subtree of $\cT$ rooted at $\nu$ by this tree. By the claim, the number of leaves located at $(0,x)$ does not increase, and no leaves at other vertices are added. So the new tree is a derivation tree for $a$ with respect to $C^*$, and it has fewer bad nodes than $\cT$, a contradiction.
-\end{proof}
-
-\begin{lemma}\label{lem:noasc}
-There is no ascending derivation tree for $(1,s)$ with respect to $C^*$.
-\end{lemma}
-
-\begin{proof}
-Suppose that $\cT$ is such a tree. Since $C^*$ has no pebble on $(1,s)$, the root has two children, located at a neighbour $a_1$ of $(1,s)$ with $\eta(a_1)=D$. By \Cref{lem:ascending}(i) the costs of the leaves of $\cT$ add up to $2^{D+1}=2Q$. The leaves located at $(0,x)$ have total cost at most $2Q-2r$. Every other leaf is located at a vertex $(\varepsilon',v')$ with $C_1^*(\varepsilon',v')=1$, and different leaves are located at different vertices. We show that the total cost of these leaves is at most $2(r-1)$, which is a contradiction.
-
-Suppose first that $a_1=(1,g^{D-1})$ for some $g=(A,I,B)\in\cG$. From the location $(\varepsilon',v')$ of each leaf there is an ascending path to $(1,g^{D-1})$, so there is a monotone path from $v'$ to $g^{D-1}$ by \Cref{lem:ascending}(iii), and $v'\in A\cup I\cup B$ by \Cref{lem:levels}(iv). The vertices $(0,v')$ with $C_1^*(0,v')=1$ and $v'\in A\cup I\cup B$ are those with $v'\in A\cup I$, and they have cost $2$. The vertices $(1,v')$ with $C_1^*(1,v')=1$ and $v'\in A\cup I\cup B$ are those with $v'\in I\cup B$, and they have cost $4$. By \eqref{eq:gate} the total cost is at most $2|A|+2|I|+4|I|+4|B|\le2(r-1)$.
-
-The only other neighbour of $(1,s)$ is $a_1=(0,s)$. In this case all nodes of the two subtrees rooted at the children of the root are located in $\{0\}\times V(H)$, by \Cref{lem:ascending}(iii). Neither of the two children is a leaf, because $C^*$ has no pebble on $(0,s)$. So the children of these two nodes are located at vertices $(0,g_1^{D-1})$ and $(0,g_2^{D-1})$ with $g_i=(A_i,I_i,B_i)\in\cG$. As in the first case, every leaf which is not located at $(0,x)$ is located at a vertex $(0,v')$ with $v'\in(A_1\cup I_1)\cup(A_2\cup I_2)$, and has cost $2$. By \Cref{lem:pairs} the total cost of these leaves is at most $2|A_1\cup A_2|+2|I_1\cup I_2|\le2(r-1)$.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:product}]
-If $C^*$ could move a pebble to $(1,s)$, then by \Cref{lem:tree} there would be a derivation tree for $(1,s)$ with respect to $C^*$, and by \Cref{lem:asctree} an ascending one, contrary to \Cref{lem:noasc}.
-\end{proof}
-
-\section{The pebbling number of $H$}\label{sec:upper}
-
-In this section we prove \Cref{thm:piH}. Since $\dist_H(x,s)=D$, \Cref{lem:weight} gives $\pi(H)\ge2^{D}$. For the upper bound we have to show that every configuration of size $Q=2^D$ on $H$ can move a pebble to every vertex $a$. This is done in \Cref{lem:interior} for $a\notin\{x,s\}$, in \Cref{lem:rootx} for $a=x$, and in \Cref{prop:roots} for $a=s$; the proof of \Cref{prop:roots} occupies \Cref{sec:savings,sec:choice}.
-
-Let $C$ be a configuration on $H$ and let $\Pi=v_0v_1\dots v_D$ be a monotone path from $x$ to $s$, so that $\ell(v_j)=j$. We shall move pebbles of $C$ onto $\Pi$ by the following pebbling moves, which are made for every vertex $v$ outside $\Pi$.
-\begin{enumerate}[label=\textup{(M\arabic*)}]
-\item If $2\le\ell(v)\le D-1$ and $j=\ell(v)$, make $\lfloor C(v)/2\rfloor$ moves from $v$ to $v_j$.
-\item If $\ell(v)=1$, choose a neighbour $v'$ of $v$ in level $2$, make $2\lfloor C(v)/4\rfloor$ moves from $v$ to $v'$ and then, if $v'\ne v_2$, make $\lfloor C(v)/4\rfloor$ moves from $v'$ to $v_2$.
-\item If $\ell(v)=1$, make $\lfloor C(v)/2\rfloor$ moves from $v$ to $x$.
-\end{enumerate}
-We always use (M1) together with one of (M2) and (M3). The moves in (M1) are possible by (E8), and every vertex of level $1$ has a neighbour in level $2$ by (E3). We say that a pebble of $C$ is \emph{used} if it lies on $\Pi$ or is removed by one of these moves. At most three pebbles on each vertex outside $\Pi$ are not used, so more than $|C|-3N$ pebbles of $C$ are used. Every pebble placed on $\Pi$ by (M1) or (M3) comes from two used pebbles, and every pebble placed on $v_2$ by (M2) comes from at most four.
-
-\begin{lemma}\label{lem:interior}
-Let $a$ be a vertex of $H$ with $1\le\ell(a)\le D-1$. Then every configuration of size $Q$ on $H$ can move a pebble to $a$.
-\end{lemma}
-
-\begin{proof}
-Let $C$ be a configuration of size $Q$ with $C(a)=0$, and let $k=\ell(a)$. By \Cref{lem:levels} there is a monotone path $\Pi=v_0\dots v_D$ from $x$ to $s$ with $v_k=a$. We apply (M1), together with (M2) if $k\ge2$ and with (M3) if $k=1$. Let $C_1$ be the resulting configuration and $c_j=C_1(v_j)$. If $c_k\ge1$ we are done. Otherwise, by \Cref{lem:path} applied to the paths $v_0v_1\dots v_k$ and $v_Dv_{D-1}\dots v_k$, it suffices to show that one of the numbers
+Put $2Q-2r$ pebbles at $a=(0,x)$ and one pebble at each vertex in
 \[
- \Omega^-=\sum_{j<k}c_j\,2^{\,j-k},\qquad \Omega^+=\sum_{j>k}c_j\,2^{\,k-j}
+ \bigl(\{0\}\times(P\cup R)\bigr)\ \cup\
+ \bigl(\{1\}\times(R\cup Z)\bigr).
 \]
-is at least $1$. Recall from \eqref{eq:size} that $Q>2^{L}>6N+4$.
+Call this configuration $C$. It has size $2Q$. The weight of $(\varepsilon,v)$ with respect to $a$ is $2^{\varepsilon+\ell(v)}$. We verify \Cref{lem:increasing}. An increasing path may change copies only from $0$ to $1$, and its projection onto $H$, with repetitions suppressed, increases the level at each step.
 
-Suppose first that $2\le k\le D-2$. A pebble of $C$ on $v_j$ contributes $2^{-|j-k|}\ge2^{-(D-2)}$ to $\Omega^-+\Omega^+$. A pebble placed on $v_j$ by (M1) has $2\le j\le D-1$ and $j\ne k$; it contributes $2^{-|j-k|}\ge2^{-(D-3)}$ and comes from two used pebbles. A pebble placed on $v_2$ by (M2) contributes $2^{-(k-2)}\ge2^{-(D-4)}$ and comes from at most four used pebbles. Hence $\Omega^-+\Omega^+\ge(Q-3N)\,2^{-(D-2)}=4(Q-3N)/Q>2$, and one of $\Omega^-$, $\Omega^+$ is at least $1$.
+At $(\varepsilon,x)$ the quantity $W_C$ vanishes. At a vertex over level~$1$ only pebbles over the same vertex of $H$ contribute to $W_C$. Thus $W_C\le w$ there except at $(1,q)$ for $q\in R$, where $W_C=2+4=3w/2$. There is no edge from such a vertex to another vertex of the same weight.
 
-Suppose next that $k=1$. Then $\Omega^-=c_0/2$, and we are done if $c_0\ge2$. Let $c_0\le1$. Then at most two used pebbles lie on $x$ or are removed by (M3). Every other used pebble lies on a vertex $v_j$ with $j\ge2$, and contributes $2^{1-j}\ge2^{-(D-1)}$ to $\Omega^+$, or is one of the two pebbles from which (M1) places a pebble on a vertex $v_j$ with $2\le j\le D-1$, which contributes $2^{1-j}\ge2^{-(D-2)}$. Hence $\Omega^+\ge(Q-3N-2)\,2^{-(D-1)}=2(Q-3N-2)/Q>1$.
+On a path $W_{qp}$ only pebbles over $q$ and $p$ can contribute. Their total contribution is at most $2+2=4$ in copy~$0$ and $2+2+4=8$ in copy~$1$. These bounds are at most the respective weights already at level~$2$. On $U_v$ only pebbles over $v$ can contribute. From level~$L$ onwards the total weight of all the single pebbles is at most $8r<2^L$ by~\eqref{eq:size}. Thus $W_C\le w$ whenever a move to a vertex of the same weight is possible, and $W_C\le 3w/2$ everywhere. These are precisely the bounds needed in~\eqref{eq:local}.
 
-Suppose finally that $k=D-1$. Then $\Omega^+=C(s)/2$, and we are done if $C(s)\ge2$. Let $C(s)\le1$. A pebble of $C$ on $v_j$ with $j\le D-2$ contributes $2^{\,j-(D-1)}\ge2^{-(D-1)}$ to $\Omega^-$. A pebble placed on $v_j$ by (M1) has $2\le j\le D-2$, contributes at least $2^{-(D-3)}$ and comes from two used pebbles, and a pebble placed on $v_2$ by (M2) contributes $2^{-(D-3)}$ and comes from at most four. Hence $\Omega^-\ge(Q-3N-1)\,2^{-(D-1)}>1$.
+If $C$ reaches $(1,s)$, we may therefore use increasing moves alone. Trace the two inputs of the last move back to the initial pebbles consumed in producing them. These are disjoint sets of pebbles of combined weight $2Q$. At least $2r$ of this weight must come from the single pebbles.
+
+If the last move is from $(1,t_g)$, the single pebbles used in copy~$0$ lie over $A\cup I$, and those in copy~$1$ over $I\cup B$. Their total weight is at most
+\[
+ 2(|A|+|I|)+4(|I|+|B|)\le 2r-2
+\]
+by~\eqref{eq:one}. If the last move is from $(0,s)$, each input came from some $(0,t_g)$, possibly with different $g,g'$ for the two inputs. Only copy~$0$ can have been used. By~\eqref{eq:two} the weight of the single pebbles used is at most
+\[
+ 2\bigl(|A\cup A'|+|I\cup I'|\bigr)\le 2r-2 .
+\]
+Both possibilities contradict the required weight.
 \end{proof}
 
-\begin{lemma}\label{lem:few}
-Let $\{\varrho,\bar\varrho\}=\{x,s\}$, and let $C$ be a configuration of size $Q$ on $H$ which cannot move a pebble to $\varrho$. Then every vertex $v\ne\bar\varrho$ satisfies
-\begin{equation}\label{eq:few}
- \big(2^{\dist_H(\bar\varrho,v)}-1\big)\,C(v)<3N .
+\section{The pebbling number of the factor}\label{sec:factor}
+
+Only one target in $H(\F)$ requires a choice among the members of $\F$.
+
+\begin{lemma}\label{lem:reduction}
+If a configuration $C$ of size $Q$ fails to reach a vertex of $H$, that vertex is $s$. Moreover, fewer than $2^{L-1}$ pebbles of $C$ lie outside $x$, and these all lie in levels $1,\ldots,L-2$.
+\end{lemma}
+
+\begin{proof}
+Let the target be at level $k$, and take a shortest path $v_0\ldots v_D$ from $x$ to $s$ through it. At each vertex off the path in level $j\ge 2$, send one pebble to $v_j$ for each pair there. At each vertex off the path in level~$1$, if $k\ge 2$, use each group of four pebbles to put one on $v_2$. This is possible by first sending two to a neighbour in level~$2$, which is either $v_2$ or adjacent to it. If $k\le 1$, send one pebble to $x$ for each pair instead. Count only the indicated outputs and the original pebbles on the path. They account for more than $Q-3N$ original pebbles, since fewer than four per vertex off the path were left ungrouped.
+
+Let $c_j$ be the resulting counts. If the target is unreachable then $c_k=0$, and by~\eqref{eq:path} applied from the two ends,
+\begin{equation}\label{eq:sides}
+ \sum_{j<k} 2^j c_j< 2^k,\qquad
+ \sum_{j>k} 2^{D-j} c_j< 2^{D-k}.
 \end{equation}
-Consequently, $\sum_{v\ne\bar\varrho}C(v)<3N^2<2^{L-1}$, and $C(v)=0$ for every vertex $v\ne\bar\varrho$ with $\dist_H(\bar\varrho,v)\ge L-1$.
-\end{lemma}
-
-\begin{proof}
-Let $v\ne\bar\varrho$ be a vertex with $C(v)\ge1$; then $v\ne\varrho$. Let $\Pi=v_0\dots v_D$ be a monotone path from $x$ to $s$ through $v$, and put $d_j=\dist_H(\bar\varrho,v_j)$, so that $d_j=j$ if $\varrho=s$ and $d_j=D-j$ if $\varrho=x$. We apply (M1), together with (M2) if $\varrho=s$ and with (M3) if $\varrho=x$, and obtain a configuration $C_1$. Since $C_1$ cannot move a pebble to $\varrho$, \Cref{lem:path}, applied to the path $\Pi$ traversed from $\bar\varrho$ to $\varrho$, gives
+A pebble counted at an internal vertex $v_j$ accounts for at most $\min(2^j,2^{D-j})$ original pebbles. In fact it accounts for at most two, except at $v_2$ where it may account for four. At $s$ it accounts for one. At $x$ it may account for two if $k=1$, but in this case $c_0\le 1$. For $0<k<D$, allowing for this extra pebble in the strict bounds~\eqref{eq:sides}, we account for at most
 \[
- \sum_{j=0}^{D}C_1(v_j)\,2^{d_j}<2^{D}=Q .
+ 2^k+2^{D-k}\le 2^{D-1}+2<Q-3N,
 \]
-A pebble of $C$ on $v_j$ contributes $2^{d_j}\ge1$ to the left-hand side, and each of the $C(v)$ pebbles on $v$ contributes $2^{\dist_H(\bar\varrho,v)}$. A pebble placed on $v_j$ by (M1) has $2\le j\le D-1$, so it contributes $2^{d_j}\ge2$, and it comes from two used pebbles. If $\varrho=s$, a pebble placed on $v_2$ by (M2) contributes $4$ and comes from at most four used pebbles. If $\varrho=x$, a pebble placed on $x$ by (M3) contributes $2^{D}\ge2$ and comes from two used pebbles. Since more than $Q-3N$ pebbles are used, the left-hand side is greater than $Q-3N+(2^{\dist_H(\bar\varrho,v)}-1)\,C(v)$, and \eqref{eq:few} follows.
+a contradiction.
 
-Since $\dist_H(\bar\varrho,v)\ge1$ for $v\ne\bar\varrho$, \eqref{eq:few} gives $C(v)<3N$, and the sum of these numbers is less than $3N^2<2^{L-1}$ by \eqref{eq:size}. If $\dist_H(\bar\varrho,v)\ge L-1$, then $2^{\dist_H(\bar\varrho,v)}-1\ge2^{L-2}>3N$, so $C(v)=0$.
+Now let $a$ be the endpoint opposite the target. We may choose our path through any given vertex $v\ne a$. The nonempty side of~\eqref{eq:sides} counts each group with weight at least its size, and counts each original pebble at $v$ with weight $2^{d(a,v)}$. Consequently
+\[
+ Q-3N+(2^{d(a,v)}-1)C(v)<Q .
+\]
+Summing the bounds $C(v)<3N$ gives $M=\sum_{v\ne a}C(v)<3N^2<2^{L-1}$. Also $C(v)=0$ if $d(a,v)\ge L-1$.
+
+If the target is $x$, all $M$ pebbles outside $s$ must therefore lie on the paths from $t_g$ to $b_g$. The last vertex $b$ of $U_{\ps}$ is adjacent to every $b_g$, so all these pebbles lie in $\inter{s}{b}$. Since $d(s,b)=D-L+1$, we can use \Cref{lem:join} with $a=s$, taking each of the $M$ pebbles as a separate group with $u_i=0$. This reaches $x$, a contradiction. The remaining possibility is exactly the one claimed.
 \end{proof}
 
-\begin{lemma}\label{lem:rootx}
-Every configuration of size $Q$ on $H$ can move a pebble to $x$.
-\end{lemma}
-
-\begin{proof}
-Suppose that $C$ is a configuration of size $Q$ which cannot move a pebble to $x$. By \Cref{lem:few} with $\varrho=x$ we can write $C=(Q-M)\,\delta_s+C'$, where $C'(s)=0$, $M=|C'|<2^{L-1}$, and every vertex $v$ with $C'(v)\ge1$ satisfies $1\le\dist_H(s,v)\le L-2$. Such a vertex has level at least $D-L+2>L$, so it is of the form $g^{j}$. Let $a_1,\dots,a_M$ be the vertices on which the pebbles of $C'$ lie, listed with multiplicity, and let $a_i=g_i^{\,j_i}$ with $g_i\in\cG$.
-
-Let $u=u_{\ps}^{L-1}$. Since $\ps\in A$ for every $(A,I,B)\in\cG$, the vertex $u$ is adjacent to $g^{L}$ for every $g\in\cG$. The path from $s$ along $g_i^{D-1},g_i^{D-2},\dots,g_i^{L}$ to $u$ has length $D-L+1$ and contains $a_i$ at distance $D-j_i\ge1$ from $s$. By \Cref{lem:path}, the configuration $\delta_{a_i}+(2^{D-L+1}-2^{D-j_i})\,\delta_s$ can move a pebble to $u$, and so can $2^{D-L+1}\delta_s$. Since $M<2^{L-1}$, it follows from \Cref{lem:super} that the configuration
+For the target $s$ consider the following placement outside $x$. Take disjoint $X,V\subseteq P$, a set $Y\subseteq Z$, disjoint $S,F\subseteq R$ and a set of pairs $\Gamma\subseteq (R\setminus(S\cup F))\times P$. Place one pebble at each vertex of $X\cup Y\cup S$ and two at each vertex of $F$. Place one more on each path $U_p$ with $p\in V$ and each path $W_{qp}$ with $(q,p)\in\Gamma$. The number placed is
 \[
- C'+\Big(2^{L-1}\cdot2^{D-L+1}-\sum_{i=1}^{M}2^{D-j_i}\Big)\delta_s
+  m_0=|X|+|V|+|Y|+|S|+2|F|+|\Gamma|.
 \]
-can move $2^{L-1}$ pebbles to $u$. It has at most $2^{D}-M=Q-M$ pebbles on $s$, so $C$ can move $2^{L-1}$ pebbles to $u$. The path from $u$ along $U_{\ps}$ to $\ps$ and then to $x$ has length $L-1$, so by \Cref{lem:path} $C$ can move a pebble to $x$, a contradiction.
-\end{proof}
+Suppose these pebbles are to replace $m_0$ pebbles at $x$. For $g=(A,I,B)\in\F$ put
+\begin{equation}\label{eq:weight}
+\begin{aligned}
+ w_g={}&2|A\cap X|+4|A\cap V|+2|B\cap Y|\\
+       &+2|I\cap S|+4|I\cap F|+4|\Gamma\cap(I\times A)|\\
+       &+2\min\{|X\setminus A|,|F\setminus I|\}.
+\end{aligned}
+\end{equation}
+The first two lines give lower bounds on the savings from pebbles in $\inter{x}{b_g}$. The last line measures what we can gain by moving across level~$2$.
 
-\begin{proposition}\label{prop:roots}
-Let $C'$ be a configuration on $H$ such that $C'(v)=0$ unless $1\le\ell(v)\le L-2$, and such that $M=|C'|$ is less than $2^{L-1}$. Then the configuration $(Q-M)\,\delta_x+C'$ can move a pebble to $s$.
+\begin{example}\label{ex:pair}
+Let $p\in X\setminus A$ and $q\in F\setminus I$. We can use the pebble at $p$ and the pair at $q$ together as in \Cref{fig:pair}. Write $u$ for the first vertex of $U_{\ps}$, so that $u\in\inter{x}{b_g}$ for every $g$. The three pebbles together with two from $x$ reach $u$. In \Cref{lem:join} this group contributes $2^2-2=2$, even though neither $p$ nor $q$ belongs to $\inter{x}{b_g}$. Since $W_{qp}$ exists for every $(q,p)$, the most such disjoint groups we can form is the smaller of the two set sizes in~\eqref{eq:weight}.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,cell/.style={draw,circle,inner sep=0pt,minimum size=17pt},move/.style={-{Latex[length=2mm]},semithick}]
+ \node[cell,label=left:$x$] (x) at (0,0) {$2$};
+ \node[cell,label=above:$p$] (p) at (2.25,.9) {$1$};
+ \node[cell,label=below:$q$] (q) at (2.25,-.9) {$2$};
+ \node[cell,label=above:$w$] (w) at (4.5,0) {$0$};
+ \node[cell,label=above:$u$] (u) at (7.5,0) {$0$};
+ \draw[move] (x)--(p);
+ \draw[move] (p)--(w);
+ \draw[move] (q)--(w);
+ \draw[move] (w)--node[below] {level $2$} (u);
+\end{tikzpicture}
+\caption{The numbers are initial counts and each arrow is one move. The first vertex $w$ of $W_{qp}$ receives two pebbles, enough to move one to $u$ on $U_{\ps}$.}
+\label{fig:pair}
+\end{figure}
+
+\begin{proposition}\label{prop:factor}
+If for every choice of $X,V,Y,S,F,\Gamma$ as above there is a $g\in\F$ with $w_g\ge m_0$, then $\pi(H)=Q$.
 \end{proposition}
 
-\begin{proof}[Proof of \Cref{thm:piH}, assuming \Cref{prop:roots}]
-It remains to show that every configuration $C$ of size $Q$ can move a pebble to $s$. If $C$ cannot, then by \Cref{lem:few} with $\varrho=s$ we have $C=(Q-M)\,\delta_x+C'$, where $C'(x)=0$, $M=|C'|<2^{L-1}$, and $C'(v)=0$ whenever $\ell(v)=\dist_H(x,v)\ge L-1$. This contradicts \Cref{prop:roots}.
-\end{proof}
-
-\section{Pebbles near $x$}\label{sec:savings}
-
-In this section and the next, $C'$ is a configuration on $H$ as in \Cref{prop:roots}, and $M=|C'|$. Recall from \Cref{lem:levels}(iii) the set $V_g$ of the vertices on monotone paths from $x$ to $g^{L}$.
-
-\subsection{Savings}
-Let $g\in\cG$, let $S$ be a configuration on $H$, and let $\sigma$ be an integer. We say that $S$ \emph{saves $\sigma$ with respect to $g$} if there are integers $\rho\ge0$ and $j\ge1$ with $2^{j}-\rho\ge\sigma$ such that $S+\rho\,\delta_x$ can move a pebble to a vertex of $V_g$ of level $j$. If $S$ saves $\sigma$, then every configuration $S^+\ge S$ saves $\sigma$, by \Cref{lem:super}.
-
-\begin{lemma}\label{lem:saving}
-Let $g\in\cG$, and let $S_1,\dots,S_k$ be nonzero configurations with $S_1+\dots+S_k\le C'$ such that $S_i$ saves $\sigma_i$ with respect to $g$. If $\sigma_1+\dots+\sigma_k\ge M$, then $(Q-M)\,\delta_x+C'$ can move a pebble to $s$.
-\end{lemma}
-
 \begin{proof}
-For each $i$ there are $\rho_i\ge0$, $j_i\ge1$ and a vertex $a_i\in V_g$ of level $j_i$ such that $2^{j_i}-\rho_i\ge\sigma_i$ and $S_i+\rho_i\delta_x$ can move a pebble to $a_i$. There is a monotone path from $x$ to $g^{L}$ through $a_i$; it has length $L$ and contains $a_i$ at distance $j_i$ from $x$. By \Cref{lem:path}, $\delta_{a_i}+(2^{L}-2^{j_i})\,\delta_x$ can move a pebble to $g^{L}$. By \Cref{lem:super}, $S_i+(\rho_i+2^{L}-2^{j_i})\,\delta_x$ can move a pebble to $g^{L}$, and here $\rho_i+2^{L}-2^{j_i}\le2^{L}-\sigma_i$. Also $2^{L}\delta_x$ can move a pebble to $g^{L}$. Since the $S_i$ are nonzero, $k\le M<2^{D-L}$. By \Cref{lem:super}, the configuration
+The diameter gives the lower bound. For the other direction suppose that a configuration fails to reach $s$ as in \Cref{lem:reduction}. Let $M$ count the pebbles outside $x$. Since $M<2^{L-1}<2^{D-L}$, we can use \Cref{lem:join} with $a=x$ and $b=b_g$ for any $g$. A group that reaches a vertex of $\inter{x}{b_g}$ at level $j$ with the aid of $u$ pebbles from $x$ \emph{saves} $2^j-u$ pebbles at $x$. We need total savings of at least $M$.
+
+First set aside groups that save at least their size for every $g$. Two pebbles together at level $j$, $2\le j<L$, give one on $U_{\ps}$ at that level by at most one move. More generally, for two pebbles on the same path $U_v$ or $W_{qp}$ in levels $j\le k$, use $2^k-2^j$ pebbles from $x$ to bring the lower one to the other by~\eqref{eq:path}. Moving across level $k$ then saves $2^j$. The same argument works with $j=1$ if the lower pebble is at a neighbour in level~$1$ of the first vertex of the path.
+
+Pair off pebbles on each $U_v$ and $W_{qp}$ in this way. Also set aside pairs at each $v\in P\cup Z$, which can send a pebble to $\ps$, and groups of four at each $q\in R$, which can send two pebbles to the first vertex of $W_{q\ps}$. If $v\in P\cup Z$ and both $v$ and $U_v$ still carry a pebble, set these two aside together by the argument with $j=1$. We are left with at most one pebble on each path, at most one on each $\{v\}\cup V(U_v)$, and at most three at any $q\in R$.
+
+If a vertex $q\in R$ and some $W_{qp}$ both carry pebbles, group all the pebbles at $q$ with the one on one such path. With one pebble at $q$ the saving is two as before. With two or three, send a pair to the first vertex of $W_{qp}$ and use the argument with $j=2$. The saving of four covers the entire group, including any third pebble at $q$.
+
+The remaining pebbles determine the sets in~\eqref{eq:weight}. Take $X$ to consist of the occupied vertices of $P$, and $V$ of those $p\in P$ with an occupied $U_p$. For $z\in Z$ include $z$ in $Y$ if there is a pebble at $z$ or on $U_z$. Take $\Gamma$ to consist of the pairs $(q,p)$ for which $W_{qp}$ is occupied. Finally let $S$ consist of the vertices of $R$ with one or three pebbles, and $F$ of those with two. These sets have the stated disjointness properties.
+
+Choose $g$ with $w_g\ge m_0$. Each pebble at a vertex of $A\cup I\cup B$ saves two by itself, and each pebble on a path in~\eqref{eq:incidence} saves at least four. This gives the first two lines of~\eqref{eq:weight}, counting just one pebble at each vertex of $S\cap I$. For $q\in S$ with three pebbles, we can save an additional two whether or not $q\in I$. If $q\in I$, simply count the other two pebbles there as well. Otherwise use two pebbles from $x$ to obtain a fourth pebble at $q$ and proceed as for a group of four. Thus each triple at a vertex of $S$ contributes at least the two extra units omitted from $m_0$.
+
+Use \Cref{ex:pair} for the last line of~\eqref{eq:weight}. The groups used there are disjoint from all those previously counted. Hence the savings cover all remaining pebbles and, together with the groups set aside, are at least $M$. By \Cref{lem:join} the configuration reaches $s$, a contradiction.
+\end{proof}
+
+\section{Rectangles in a bipartite graph}\label{sec:rectangles}
+
+To estimate $|\Gamma\cap(I\times A)|$ in~\eqref{eq:weight}, we use two kinds of rectangles. With almost all columns available, we control how many new columns a set of rows requires. With only half the columns available, we allow more rows.
+
+Let $|R|=y=10^{20}$ and $|P|=n=10^9y$. Decimal fractions stand for exact rational numbers. Consider a bipartite graph with row set $J\subseteq R$, column set $P$ and edge set $E\subseteq J\times P$. For $I\subseteq J$ and $A\subseteq P$ write
 \[
- S_1+\dots+S_k+\Big(\sum_{i=1}^{k}(2^{L}-\sigma_i)+(2^{D-L}-k)\,2^{L}\Big)\delta_x
+ e(I,A)=|E\cap(I\times A)|,\qquad T(I)=e(I,P),\qquad K=|E|.
 \]
-can move $2^{D-L}$ pebbles to $g^{L}$. It has $2^{D}-\sum_i\sigma_i\le Q-M$ pebbles on $x$, so $(Q-M)\,\delta_x+C'$ can move $2^{D-L}$ pebbles to $g^{L}$, and then a pebble to $s$ by \Cref{lem:path}, applied to the path $g^{L}g^{L+1}\cdots g^{D-1}s$ of length $D-L$.
-\end{proof}
-
-To prove \Cref{prop:roots} we have to find a triple $g\in\cG$ and configurations $S_i$ as in \Cref{lem:saving}. We shall use the identity
-\begin{equation}\label{eq:balance}
- \sum_{i=1}^{k}\sigma_i-|C'|=\sum_{i=1}^{k}\big(\sigma_i-|S_i|\big)-\Big|C'-\sum_{i=1}^{k}S_i\Big| .
-\end{equation}
-The next two lemmas list the configurations $S_i$ that we use. We write $u_*^{j}=u_{\ps}^{j}$, and we shall often use the following observation.
-
-\begin{observation}\label{obs:star}
-Let $g\in\cG$, let $S$ be a configuration on $H$, and let $\rho\ge0$ be an integer. If $S+\rho\,\delta_x$ can move two pebbles to a vertex of $P\cup Z$, then $S$ saves $2-\rho$ with respect to $g$. If $S+\rho\,\delta_x$ can move two pebbles to a vertex of level $j$, where $2\le j\le L-1$, then $S$ saves $2^{j}-\rho$ with respect to $g$.
-\end{observation}
-
-\begin{proof}
-The vertices $\ps$ and $u_*^{j}$ belong to $V_g$ by \Cref{lem:levels}(iii), because $\ps\in A$ for every $(A,I,B)\in\cG$; their levels are $1$ and $j$. By (E2) every vertex of $P\cup Z$ is equal or adjacent to $\ps$, and by (E8) every vertex of level $j$ with $2\le j\le L-1$ is equal or adjacent to $u_*^{j}$. So two pebbles on such a vertex give a pebble on $\ps$, respectively on $u_*^{j}$, by at most one further pebbling move, and the observation follows from \Cref{lem:super}.
-\end{proof}
-
-\begin{lemma}\label{lem:pieces}
-The following holds with respect to every $g\in\cG$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item If $a$ and $a'$ are vertices of one of the paths $U_v$ or $W_{q,p}$, possibly $a=a'$, then $\delta_a+\delta_{a'}$ saves $4$.
-\item If $v\in P\cup Z$, then $2\delta_v$ saves $2$.
-\item If $q\in R$, then $4\delta_q$ saves $4$ and $3\delta_q$ saves $2$.
-\item If $v\in P\cup Z$ and $a$ is a vertex of $U_v$, then $\delta_v+\delta_a$ saves $2$.
-\item If $(q,p)\in R\times P$ and $a$ is a vertex of $W_{q,p}$, then $\delta_q+\delta_a$ saves $2$ and $2\delta_q+\delta_a$ saves $4$.
-\item If $(q,p)\in R\times P$, then $2\delta_q+\delta_p$ saves $2$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-We use \Cref{obs:star} throughout.
-
-(i) Let $j_1\le j_2$ be the levels of $a$ and $a'$, and let $v_1$ be a neighbour in level $1$ of the first vertex of the path. The path from $x$ to $v_1$ and then along $U_v$ or $W_{q,p}$ to $a'$ has length $j_2$ and contains $a$ at distance $j_1$ from $x$. By \Cref{lem:path}, the configuration $\delta_a+\delta_{a'}+(2^{j_2}-2^{j_1})\,\delta_x$ can move $\lfloor(2^{j_2}-2^{j_1}+2^{j_1}+2^{j_2})/2^{j_2}\rfloor=2$ pebbles to $a'$. So $\delta_a+\delta_{a'}$ saves $2^{j_2}-(2^{j_2}-2^{j_1})=2^{j_1}\ge4$.
-
-(ii) This is \Cref{obs:star} with $\rho=0$.
-
-(iii) Two moves from $q$ to $w_{q,\ps}^{2}$ show that $4\delta_q$ can move two pebbles to a vertex of level $2$, so it saves $4$. One move from $x$ to $q$ leads from $3\delta_q+2\delta_x$ to $4\delta_q$, so $3\delta_q$ saves $4-2=2$.
-
-(iv) Let $j$ be the level of $a$. By \Cref{lem:path}, applied to the path from $x$ to $v$ and along $U_v$ to $a$, the configuration $\delta_v+\delta_a+(2^{j}-2)\,\delta_x$ can move $\lfloor(2^{j}-2+2+2^{j})/2^{j}\rfloor=2$ pebbles to $a$. So $\delta_v+\delta_a$ saves $2$.
-
-(v) Let $j$ be the level of $a$. By \Cref{lem:path}, applied to the path from $x$ to $q$ and along $W_{q,p}$ to $a$, the configurations $\delta_q+\delta_a+(2^{j}-2)\,\delta_x$ and $2\delta_q+\delta_a+(2^{j}-4)\,\delta_x$ can move two pebbles to $a$.
-
-(vi) From $2\delta_q+\delta_p+2\delta_x$, a move from $x$ to $p$, a move from $p$ to $w_{q,p}^{2}$ and a move from $q$ to $w_{q,p}^{2}$ give two pebbles on $w_{q,p}^{2}$. So $2\delta_q+\delta_p$ saves $4-2=2$.
-\end{proof}
-
-\begin{lemma}\label{lem:gpieces}
-Let $g=(A,I,B)\in\cG$. The following holds with respect to $g$.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item If $v\in A\cup I\cup B$, then $\delta_v$ saves $2$.
-\item If $a$ is a vertex of a path $U_v$ with $v\in A\cup B$, or of a path $W_{q,p}$ with $(q,p)\in I\times A$, then $\delta_a$ saves $4$.
-\item If $q\in I$, then $2\delta_q$ saves $4$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-In (i) and (ii) the vertex belongs to $V_g$ by \Cref{lem:levels}(iii), and we take $\rho=0$. For (iii), one move from $q$ to $w_{q,\ps}^{2}$ gives a pebble on a vertex of $V_g$ of level $2$.
-\end{proof}
-
-\subsection{Reduction}
-We first remove from $C'$ some pebbles which can be used with every triple.
-
-\begin{lemma}\label{lem:reduce}
-There are nonzero configurations $S_1,\dots,S_k$ with $S_1+\dots+S_k\le C'$, each of which saves at least $|S_i|$ with respect to every $g\in\cG$, such that $C''=C'-(S_1+\dots+S_k)$ has the following properties.
-\begin{enumerate}[label=\textup{(R\arabic*)}]
-\item Each of the paths $U_v$ and $W_{q,p}$ contains at most one vertex with a pebble of $C''$, and this vertex has exactly one pebble.
-\item $C''(v)\le1$ for $v\in P\cup Z$, and $C''(q)\le3$ for $q\in R$.
-\item For every $v\in Z$, either $C''(v)=0$ or no vertex of $U_v$ has a pebble of $C''$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-As long as one of (R1)--(R3) fails, the current configuration contains a configuration $\delta_a+\delta_{a'}$ as in \Cref{lem:pieces}(i), or $2\delta_v$ with $v\in P\cup Z$, or $4\delta_q$ with $q\in R$, or $\delta_v+\delta_a$ with $v\in Z$ and $a$ on $U_v$. By \Cref{lem:pieces}, these save $4$, $2$, $4$ and $2$, which is at least their size. We remove such configurations one by one until (R1)--(R3) hold.
-\end{proof}
-
-\begin{proposition}\label{prop:reduced}
-Let $C''$ be a configuration on $H$ such that $C''(v)=0$ unless $1\le\ell(v)\le L-2$, and which satisfies \textup{(R1)--(R3)}. Then there are a triple $g\in\cG$ and nonzero configurations $S_1,\dots,S_k$ with $S_1+\dots+S_k\le C''$ such that $S_i$ saves $\sigma_i$ with respect to $g$ and $\sigma_1+\dots+\sigma_k\ge|C''|$.
-\end{proposition}
-
-\begin{proof}[Proof of \Cref{prop:roots}, assuming \Cref{prop:reduced}]
-Let $S_1,\dots,S_k$ and $C''$ be as in \Cref{lem:reduce}, and apply \Cref{prop:reduced} to $C''$. This gives a triple $g$ and configurations $S_{k+1},\dots,S_{k'}$ with sum at most $C''$ which save $\sigma_{k+1},\dots,\sigma_{k'}$ with respect to $g$, where $\sigma_{k+1}+\dots+\sigma_{k'}\ge|C''|$. With $\sigma_i=|S_i|$ for $i\le k$ we obtain $\sigma_1+\dots+\sigma_{k'}\ge|C'-C''|+|C''|=M$, and \Cref{lem:saving} shows that $(Q-M)\,\delta_x+C'$ can move a pebble to $s$.
-\end{proof}
-
-\subsection{Parameters of a configuration}
-From now on, $C''$ is a configuration as in \Cref{prop:reduced}. All pebbles of $C''$ lie on vertices of $P\cup R\cup Z$ and of the paths $U_v$ and $W_{q,p}$. We say that a path $U_v$ or $W_{q,p}$ \emph{carries a pebble} if one of its vertices has a pebble of $C''$; by (R1) this pebble is unique. We define
-\begin{align*}
- P_2&=\{p\in P: U_p\text{ carries a pebble}\}, & V&=|P_2|,\\
- P_1&=\{p\in P\setminus P_2: C''(p)=1\}, & X&=|P_1|,\\
- P_0&=P\setminus(P_1\cup P_2), & &\\
- Z'&=\{v\in Z: C''(v)=1\text{ or }U_v\text{ carries a pebble}\}, & Z_0&=|Z'|,\\
- \cK&=\{(q,p)\in R\times P: W_{q,p}\text{ carries a pebble}\}. & &
-\end{align*}
-By (R3), for each $v\in Z'$ there is exactly one pebble of $C''$ on $v$ and $U_v$ together. In view of \eqref{eq:balance}, we call the number $\sum_i\sigma_i-|C''|$ in \Cref{prop:reduced} the \emph{balance} of the triple $g$ and the configurations $S_i$; we have to make it nonnegative.
-
-\begin{lemma}\label{lem:firstcase}
-If $X<10^{4}y$, $V<10^{4}y$ and $Z_0<5y$, then the conclusion of \Cref{prop:reduced} holds.
-\end{lemma}
-
-\begin{proof}
-Let $\Pi$ be a subset of $P$ of size $0.499\,n$ and $I$ a subset of $R$ of size $0.639\,y$, both chosen uniformly at random and independently. Let $A=P_1\cup P_2\cup\{\ps\}\cup\Pi$ and $B=Z'$. Then $|A|\le0.499\,n+2\cdot10^{4}y+1\le\lfloor(n-m-1)/2\rfloor$ and $|I|=0.639\,y\le0.64\,y-m-1=c'$, so (G2) holds, and $|A|+3|I|+2|B|\le0.499\,n+2\cdot10^{4}y+1+1.917\,y+10\,y\le r-1$. Hence $g=(A,I,B)\in\cG$.
-
-With respect to $g$ we use the following configurations, all given by \Cref{lem:gpieces}: for $p\in P_1\cup P_2$, the pebble on $p$, if there is one, which saves $2$, and the pebble on $U_p$, if there is one, which saves $4$; for $v\in Z'$, the pebble on $v$ or on $U_v$, which saves at least $2$; for $q\in I$, each of the $C''(q)$ pebbles on $q$ separately, each of which saves $2$; and for $(q,p)\in\cK\cap(I\times A)$, the pebble on $W_{q,p}$, which saves $4$. The pebbles of $C''$ which are not used lie on vertices $q\in R\setminus I$ and on paths $W_{q,p}$ with $(q,p)\in\cK\setminus(I\times A)$. By \eqref{eq:balance} the balance is at least
-\[
- \sum_{q\in R}C''(q)\,\big(2\cdot\mathbf 1[q\in I]-1\big)+\sum_{(q,p)\in\cK}\big(4\cdot\mathbf 1[q\in I,\ p\in A]-1\big).
-\]
-Every $q\in R$ lies in $I$ with probability $0.639$, and every $p\in P$ lies in $A$ with probability at least $0.499$, independently of $I$. So the expectation of this number is at least
-\[
- \sum_{q\in R}C''(q)\,(2\cdot0.639-1)+|\cK|\,(4\cdot0.639\cdot0.499-1)\ge0,
-\]
-and for some choice of $\Pi$ and $I$ the balance is nonnegative.
-\end{proof}
-
-For the remaining cases we need further notation. For $q\in R$ let $\cK(q)=\{p\in P:(q,p)\in\cK\}$. Let $R^+$ be the set of all $q\in R$ with $C''(q)\ge1$ and $\cK(q)\ne\emptyset$, and for each $q\in R^+$ fix an element $p_q\in\cK(q)$. We put
-\begin{gather*}
- \Km=\cK\setminus\{(q,p_q):q\in R^+\},\qquad k_q=|\{p\in P:(q,p)\in\Km\}|\quad(q\in R),\\
- J=\{q\in R:k_q\ge2\},\qquad l=|J|,\qquad K=\sum_{q\in J}k_q,\qquad E=K-l,\\
- R_2=\{q\in R:C''(q)=2\text{ and }\cK(q)=\emptyset\},\qquad h=|R_2| .
-\end{gather*}
-The sets $J$ and $R_2$ are disjoint, so $l+h\le y$. Moreover $E\ge l$ and $K\le2E$, because $k_q\ge2$ for $q\in J$.
-
-\begin{lemma}\label{lem:ineq}
-Let $A\subseteq P$ and $I\subseteq R$ be sets such that $\ps\in A$, $|A|+3|I|\le r-1$, and \textup{(G1)} or \textup{(G2)} holds. Suppose that $Z_0\ge5y$ or $|A|\ge y+m$. Let $\varphi$ be an injective map from a set $R_2^{\varphi}\subseteq R_2\setminus I$ into $P_1\setminus A$. Put
-\begin{gather*}
- a=|A|,\quad i=|I|,\quad d=|R_2^{\varphi}|,\quad e=|P_1\setminus A|-d,\quad f=|P_2\setminus A|,\quad\omega=|P_0\cap A|,\\
- i_0=|R_2\cap I|,\qquad \kappa=|\{(q,p)\in\Km:q\in J\cap I,\ p\in A\}| .
-\end{gather*}
-If
-\begin{equation}\label{eq:ineq}
- m-2+2V+d-e-4f+4i_0+4\kappa-3i-\omega\ \ge\ h+E ,
-\end{equation}
-then the conclusion of \Cref{prop:reduced} holds, with a triple of the form $g=(A,I,B)$.
-\end{lemma}
-
-\begin{proof}
-Let $\beta=\min\{Z_0,\lfloor(r-1-a-3i)/2\rfloor\}$, let $B$ be a subset of $Z'$ of size $\beta$, and let $g=(A,I,B)$. Then \eqref{eq:gate} holds, so $g\in\cG$. We claim that
-\begin{equation}\label{eq:beta}
- 2\beta-Z_0\ge y+m-2-a-3i .
-\end{equation}
-If $\beta=\lfloor(r-1-a-3i)/2\rfloor$, then $2\beta\ge r-2-a-3i$, and \eqref{eq:beta} follows from $Z_0\le z=n-2m$ and $r=n+y-m$. If $\beta=Z_0$, then $2\beta-Z_0=Z_0\ge0$, and \eqref{eq:beta} holds because $Z_0\ge5y$ or $a\ge y+m$.
-
-We use the following configurations; the numbers they save with respect to $g$ are given by \Cref{lem:pieces,lem:gpieces}.
-\begin{enumerate}[label=\textup{(\arabic*)}]
-\item For $p\in P_1\cap A$, the pebble on $p$; it saves $2$.
-\item For $p\in P_2\cap A$, the pebble on $U_p$, which saves $4$, and the pebble on $p$ if $C''(p)=1$, which saves $2$.
-\item For $v\in B$, the pebble on $v$ or on $U_v$; it saves at least $2$.
-\item For $q\in R^+$, the pebble on $W_{q,p_q}$ together with the $C''(q)$ pebbles on $q$; this configuration saves $2$ if $C''(q)=1$ and $4$ if $C''(q)\in\{2,3\}$, which is at least its size $C''(q)+1$.
-\item For $q\in R\setminus R^+$ with $C''(q)=3$, the configuration $3\delta_q$; it saves $2$.
-\item For $(q,p)\in\Km$ with $q\in J\cap I$ and $p\in A$, the pebble on $W_{q,p}$; it saves $4$.
-\item For $q\in R_2\cap I$, the configuration $2\delta_q$; it saves $4$.
-\item For $q\in R_2^{\varphi}$, the configuration $2\delta_q+\delta_{\varphi(q)}$; it saves $2$.
-\end{enumerate}
-No pebble of $C''$ occurs in two of these configurations. We compute the balance by \eqref{eq:balance}, collecting for each part of $H$ the numbers $\sigma_i-|S_i|$ and subtracting the number of pebbles which are not used.
-
-The pebbles on $P$ and on the paths $U_p$ with $p\in P$, other than the pebbles on the vertices $\varphi(q)$, give $+1$ for each $p\in P_1\cap A$ and at least $+3$ for each $p\in P_2\cap A$; at most one pebble is not used for each $p\in P_1\setminus(A\cup\varphi(R_2^{\varphi}))$, and at most two for each $p\in P_2\setminus A$. Since $|P_1\cap A|=X-d-e$ and $|P_2\cap A|=V-f$, their contribution is at least $(X-d-e)-e+3(V-f)-2f$. The pebbles on $Z$ and on the paths $U_v$ with $v\in Z$ contribute at least $\beta-(Z_0-\beta)$.
-
-Now consider the pebbles on a vertex $q\in R$ and on the paths $W_{q,p}$ with $p\in P$. If $q\in R_2$, they contribute $+2$ if $q\in I$, they contribute $-1$ together with the pebble on $\varphi(q)$ if $q\in R_2^{\varphi}$, and $-2$ otherwise; in total this is $2i_0-d-2(h-i_0-d)$. If $q\in J$, the configuration in (4), if there is one, contributes at least $0$, the pebbles in (6) contribute $+3$ each, and the other pebbles on paths $W_{q,p}$ with $(q,p)\in\Km$ are not used; in total this is at least $3\kappa-(K-\kappa)$. If $q\notin J\cup R_2$, the contribution is at least $-1$: the configuration in (4) or (5) contributes at least $-1$ and at most one further pebble, on a path $W_{q,p}$ with $(q,p)\in\Km$, is not used if $q\in R^+$; if $q\notin R^+$ and $C''(q)\ne3$, then at most one pebble lies on $q$ and the paths $W_{q,p}$ altogether, since $q\notin J\cup R_2$. There are $y-l-h$ such vertices $q$.
-
-Altogether the balance is at least
-\[
- (X-d-2e)+(3V-5f)+(2\beta-Z_0)+(4i_0+d-2h)+(4\kappa-K)-(y-l-h).
-\]
-We insert \eqref{eq:beta} and $a=X+V-d-e-f+\omega$, and obtain that the balance is at least
-\[
- m-2+2V+d-e-4f+4i_0+4\kappa-3i-\omega-h-E ,
-\]
-which is nonnegative by \eqref{eq:ineq}.
-\end{proof}
-
-\section{The choice of the triple}\label{sec:choice}
-
-We keep the notation of \Cref{sec:savings} and complete the proof of \Cref{prop:reduced} by choosing the sets $A$ and $I$ and the map $\varphi$ in \Cref{lem:ineq}. The case not covered by \Cref{lem:firstcase} splits into two: in \Cref{lem:manyP} many vertices of $P$ carry pebbles and we use triples with \textup{(G1)}, and in \Cref{lem:fewP} we use triples with \textup{(G2)}.
-
-\subsection{A choice of the set $I$}
-For $I\subseteq J$ let
-\[
- T(I)=\sum_{q\in I}k_q,\qquad P_0(I)=\{p\in P_0:(q,p)\in\Km\text{ for some }q\in I\},\qquad\omega_0(I)=|P_0(I)|,
-\]
-and
-\[
- \Phi(I)=3.999\,T(I)-3|I|-\omega_0(I)-\big(|I|-|P_0|+\omega_0(I)\big)_+ .
-\]
+Let $N(I)$ be the set of neighbours of $I$ in $P$ and write $z_+=\max(z,0)$.
 
 \begin{lemma}\label{lem:rows}
-There is a set $I\subseteq J$ with $|I|\le c$ and $\Phi(I)\ge E$.
+Suppose each row of $J$ has degree at least two. Given $U\subseteq P$, one can choose $I\subseteq J$ of size $i\le 0.36y$ such that, writing $w=|N(I)\cap U|$, we have
+\begin{equation}\label{eq:rows}
+ 3.99\,T(I)-3i-w-(i+w-|U|)_+\ \ge\ K-|J|.
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-For every $I\subseteq J$ we have $\omega_0(I)\le T(I)$ and $\omega_0(I)\le|P_0|$, hence $(|I|-|P_0|+\omega_0(I))_+\le|I|$ and
-\begin{equation}\label{eq:phi}
- \Phi(I)\ge2.999\,T(I)-4|I| .
+Let $\Phi(I)$ denote the left side. Since $w\le T(I)$ and $w\le |U|$, we have $\Phi(I)\ge 2.99\,T(I)-4i$. If $|J|\le 0.36y$, take $I=J$ and use $K\ge 2|J|$.
+
+Otherwise list the rows in nonincreasing order of degree. Set aside the first $200$ rows, of total degree $K_0$. Write $l$ and $K_1$ for the number and total degree of the remaining rows. Divide these $l$ rows in order into blocks of $100$, completing the last block with rows of degree zero if necessary. In each block choose $35$ rows uniformly and independently of the choices in the other blocks. Discard the added rows and call the resulting set $I_1$. Write $i_1=|I_1|$ and $T_1=T(I_1)$.
+
+For every outcome we have
+\begin{equation}\label{eq:blocks}
+ i_1\le 0.35l+35,\qquad
+ T_1\ge 0.35K_1-0.175K_0 .
 \end{equation}
+Indeed, if the largest and smallest degrees in a block are $a$ and $b$, the chosen rows fall short of $0.35$ times the total degree in that block by at most $35(a-b)$. The sum of the differences $a-b$ is at most the largest remaining degree, which is at most $K_0/200$.
 
-\emph{Case 1: $l\le c$.} Let $I=J$. By \eqref{eq:phi}, $\Phi(J)\ge2.999K-4l=E+(1.999K-3l)\ge E$, because $K\ge2l$.
-
-\emph{Case 2: $l>c$ and $E\ge10y$.} Let $I$ consist of $c$ elements of $J$ with the largest values of $k_q$. The average of $k_q-1$ over $I$ is at least its average over $J$, so $T(I)-c\ge(c/l)E\ge0.36E$, as $l\le y$. By \eqref{eq:phi},
+Put $w_1=|N(I_1)\cap U|$. For a column $p$ with $d$ neighbours among the $l$ rows we claim
+\begin{equation}\label{eq:touch}
+ \Pr\bigl(p\in N(I_1)\bigr)\le \tfrac12+0.0875d .
+\end{equation} This is immediate for $d=0$ or $d\ge6$. For $1\le d\le5$, if $j$ of the neighbours are in a particular block, the probability of missing all $j$ there is
 \[
- \Phi(I)\ge2.999\,(T(I)-c)-1.001\,c\ge1.07964\,E-0.36036\,y\ge E .
+ \prod_{\nu=0}^{j-1}\left(1-\frac{35}{100-\nu}\right)\ge 0.63^j .
 \]
+By independence the column is missed with probability at least $0.63^d$. For $d=1,\ldots,5$ we have $0.63^d\ge \tfrac12-0.0875d$, proving~\eqref{eq:touch}. Summing over $U$ gives $2\EE w_1\le |U|+0.175K_1$.
 
-\emph{Case 3: $l>c$ and $E<10y$.} Then $K=E+l<11y$. Let $J_{\mathrm b}=\{q\in J:k_q>10^{4}\}$ and $J_{\mathrm s}=J\setminus J_{\mathrm b}$, and put $l_{\mathrm s}=|J_{\mathrm s}|$, $K_{\mathrm s}=\sum_{q\in J_{\mathrm s}}k_q$ and $E_{\mathrm s}=K_{\mathrm s}-l_{\mathrm s}$. Then $|J_{\mathrm b}|<K/10^{4}<0.0011\,y$, so $l_{\mathrm s}>0.358\,y$, and $E_{\mathrm s}\ge l_{\mathrm s}$ and $K_{\mathrm s}\le2E_{\mathrm s}$.
-
-Let $\tau=0.35\,y$, let $(\rho_1,\dots,\rho_\tau)$ be a uniformly random sequence of $\tau$ distinct elements of $R$, and let $I_{\mathrm s}=J_{\mathrm s}\cap\{\rho_1,\dots,\rho_\tau\}$. We write $i=|I_{\mathrm s}|$, $T=T(I_{\mathrm s})$, $\omega_0=\omega_0(I_{\mathrm s})$ and $Y=i+\omega_0$. Every element of $R$ occurs among $\rho_1,\dots,\rho_\tau$ with probability $0.35$, so $\Ex[i]=0.35\,l_{\mathrm s}$ and $\Ex[T]=0.35\,K_{\mathrm s}$.
-
-For $p\in P_0$ let $\gamma_p$ be the number of $q\in J_{\mathrm s}$ with $(q,p)\in\Km$; then $\sum_{p\in P_0}\gamma_p\le K_{\mathrm s}$. We claim that
-\begin{equation}\label{eq:hit}
- \Pr[p\in P_0(I_{\mathrm s})]\le\tfrac12+0.0875\,\gamma_p .
-\end{equation}
-This is clear if $\gamma_p=0$, when the probability is $0$, and if $\gamma_p\ge6$, when the right-hand side exceeds $1$. Let $1\le\gamma_p\le5$. The probability that none of $\gamma_p$ given elements of $R$ occurs among $\rho_1,\dots,\rho_\tau$ is $\prod_{\iota=0}^{\gamma_p-1}\big(1-\tau/(y-\iota)\big)\ge0.649^{\gamma_p}$. For $\gamma_p=1,\dots,5$ the numbers $1-0.649^{\gamma_p}$ are less than $0.36$, $0.58$, $0.73$, $0.83$, $0.89$, and the right-hand side of \eqref{eq:hit} is $0.5875$, $0.675$, $0.7625$, $0.85$, $0.9375$. This proves \eqref{eq:hit}. Summing over $p\in P_0$ we obtain $\Ex[\omega_0]\le\tfrac12|P_0|+0.0875\,K_{\mathrm s}$, and therefore
+Choose an outcome with $w_1\le\EE w_1$. As $2l\le K_1$, we obtain
 \[
- \Ex[\omega_0]+\Ex[Y]-|P_0|=\Ex[2\omega_0+i]-|P_0|\le0.175\,K_{\mathrm s}+0.35\,l_{\mathrm s}\le0.35\,K_{\mathrm s}.
+ w_1+(i_1+w_1-|U|)_+
+   =\max\{w_1,2w_1+i_1-|U|\}
+   \le\max\{T_1,0.35K_1+35\}.
 \]
-Also $\Ex[\omega_0]\le\Ex[T]=0.35\,K_{\mathrm s}$. Hence
-\begin{equation}\label{eq:means}
- \Ex[\omega_0]+\big(\Ex[Y]-|P_0|\big)_+\le0.35\,K_{\mathrm s}.
-\end{equation}
+Using~\eqref{eq:blocks} in the two alternatives yields
+\begin{align*}
+ \Phi(I_1)
+ &\ge 0.35(2.99K_1-3l)-0.7K_0-140\\
+ &\ge 1.043(K_1-l)-0.7K_0-140,
+\end{align*}
+where $K_1\le 2(K_1-l)$ in the last step.
 
-Next we show that
-\begin{equation}\label{eq:conc}
- \Ex\big|Y-\Ex[Y]\big|\le2\,(10^{4}+1)\sqrt y .
-\end{equation}
-For $0\le\iota\le\tau$ let $Y_\iota=\Ex[Y\mid\rho_1,\dots,\rho_\iota]$, so that $Y_0=\Ex[Y]$ and $Y_\tau=Y$. Fix $\rho_1,\dots,\rho_{\iota-1}$ and two possible values $\alpha,\alpha'$ of $\rho_\iota$. Exchanging $\alpha$ and $\alpha'$ in $(\rho_{\iota+1},\dots,\rho_\tau)$ is a bijection between the continuations of the sequence with $\rho_\iota=\alpha$ and those with $\rho_\iota=\alpha'$, and the sets of elements of two corresponding sequences are equal or differ by replacing $\alpha$ with $\alpha'$. Removing an element $q$ of $J_{\mathrm s}$ from a subset of $J_{\mathrm s}$, or adding one, changes $i$ by $1$ and $\omega_0$ by at most $k_q\le10^{4}$. So the values of $Y$ for corresponding sequences differ by at most $2(10^{4}+1)$, and the conditional expectations of $Y$ given $\rho_\iota=\alpha$ and given $\rho_\iota=\alpha'$ differ by at most this number. Since $Y_{\iota-1}$ is an average of such conditional expectations, $|Y_\iota-Y_{\iota-1}|\le2(10^{4}+1)$. The differences $Y_\iota-Y_{\iota-1}$ are orthogonal, so $\Ex[(Y-\Ex[Y])^2]=\sum_{\iota=1}^{\tau}\Ex[(Y_\iota-Y_{\iota-1})^2]\le4\,(10^{4}+1)^2\,y$, and \eqref{eq:conc} follows by the Cauchy--Schwarz inequality.
-
-Since $(\xi+\zeta)_+\le\xi_++|\zeta|$ for real numbers $\xi,\zeta$, we obtain from \eqref{eq:means} and \eqref{eq:conc} that
+Add the $200$ rows set aside at the beginning. Adding a row of degree $k$ increases $w$ by at most $k$, and the positive part in~\eqref{eq:rows} by at most $k+1$. Thus the increase in $\Phi$ is at least $1.99k-4$. For the resulting set $I$ we have $|I|\le 0.35y+235\le 0.36y$ and
 \[
- \Ex\big[\omega_0+(Y-|P_0|)_+\big]\le0.35\,K_{\mathrm s}+2\,(10^{4}+1)\sqrt y ,
+ \Phi(I)-(K-|J|)\ge 0.043(K_1-l)+0.29K_0-740>0 ,
 \]
-and therefore
-\[
- \Ex[\Phi(I_{\mathrm s})]\ge0.35\,(3.999\,K_{\mathrm s}-3\,l_{\mathrm s}-K_{\mathrm s})-2\,(10^{4}+1)\sqrt y
- \ge1.0493\,E_{\mathrm s}-2\,(10^{4}+1)\sqrt y\ge E_{\mathrm s}.
-\]
-Here we used $2.999K_{\mathrm s}-3l_{\mathrm s}=3E_{\mathrm s}-0.001K_{\mathrm s}\ge2.998E_{\mathrm s}$ and $0.0493\,E_{\mathrm s}>0.0493\cdot0.358\,y>2\,(10^{4}+1)\sqrt y$. We fix a sequence for which $\Phi(I_{\mathrm s})\ge E_{\mathrm s}$ and let $I=I_{\mathrm s}\cup J_{\mathrm b}$. When an element $q\in J_{\mathrm b}$ is added to a subset of $J$, the number $T$ increases by $k_q$, the size by $1$, and $\omega_0$ by at most $k_q$, so the last term of $\Phi$ increases by at most $1+k_q$. Hence $\Phi$ increases by at least $3.999k_q-3-k_q-(1+k_q)=1.999k_q-4\ge k_q-1$. It follows that $\Phi(I)\ge E_{\mathrm s}+\sum_{q\in J_{\mathrm b}}(k_q-1)=E$, and $|I|\le0.35\,y+0.0011\,y\le c$.
+since $K_1-l\ge l>0.36y-200$.
 \end{proof}
 
-\subsection{Many pebbles on $P$}
-
-\begin{lemma}\label{lem:manyP}
-If $X\ge10^{4}y$ or $V\ge10^{4}y$, then the conclusion of \Cref{prop:reduced} holds.
+\begin{lemma}\label{lem:half}
+If $K\ge 0.1n$, there are $I\subseteq J$ and $A_0\subseteq P$ with $|I|\le 0.63y$ and $|A_0|\le 0.499n$ such that
+\[
+ 4e(I,A_0)-|A_0|\ge K+3y .
+\]
 \end{lemma}
 
 \begin{proof}
-Let $I$ be as in \Cref{lem:rows}, and write $i=|I|$, $T=T(I)$ and $\omega_0=\omega_0(I)$. Let $A_0=P_1\cup P_2\cup P_0(I)\cup\{\ps\}$ and $\omega=|A_0\cap P_0|\le\omega_0+1$. Then $|A_0|=n-|P_0|+\omega$. Put
+For $K\le 1.4n$, take the $0.63y$ rows of largest degree, or all rows if there are fewer. These rows contain at least $0.63K$ edges. Take $A_0$ to be their set of neighbours, truncated to size $0.499n$ if necessary. Then $e(I,A_0)\ge |A_0|$ and
 \[
- q_0=\big(i+t-|P_0|+\omega\big)_+\le t+1+\big(i-|P_0|+\omega_0\big)_+ .
-\]
-In particular $q_0\le t+1+c\le y$. We shall take $A=A_0\setminus\Delta$ for a set $\Delta\subseteq(P_1\cup P_2)\setminus\{\ps\}$ with $q_0\le|\Delta|\le y$. Then $\ps\in A$, and $|A|=|A_0|-|\Delta|\le n-i-t$, so (G1) holds, because $i\le c$. Moreover $|A|+3i\le n+2c-t\le r-1$, and $|A|\ge X+V-y\ge y+m$. So \Cref{lem:ineq} can be applied; we have $P_0\cap A=P_0\cap A_0$, and $i_0=0$ because $I\subseteq J$ is disjoint from $R_2$.
-
-If $q\in I$ and $(q,p)\in\Km$, then $p\in P_0(I)\subseteq A$ or $p\in P_1\cup P_2$. Hence $\kappa\ge T-\theta(\Delta)$, where $\theta(\Delta)$ is the number of pairs $(q,p)\in\Km$ with $q\in I$ and $p\in\Delta$. Let $\Theta=P_1\setminus\{\ps\}$ if $X\ge10^{4}y$, and $\Theta=P_2\setminus\{\ps\}$ otherwise; in both cases $|\Theta|\ge10^{4}y-1$. If $\Delta$ consists of the elements $p$ of $\Theta$ with the fewest pairs $(q,p)\in\Km$, $q\in I$, up to a given size at most $y$, then $\theta(\Delta)\le T\,y/(10^{4}y-1)$, and therefore
-\begin{equation}\label{eq:kappa}
- 4\kappa\ge4T-0.001\,T=3.999\,T .
-\end{equation}
-
-Suppose first that $X\ge10^{4}y$. We choose $\Delta\subseteq P_1\setminus\{\ps\}$ in this way with $|\Delta|=\max(h,q_0)$, and let $\varphi$ be an injective map from $R_2$ into $\Delta$. Then $d=h$, $e=|\Delta|-h\le q_0$ and $f=0$. By \eqref{eq:kappa} and \Cref{lem:rows}, the left-hand side of \eqref{eq:ineq} is at least
-\[
- m-2+h-q_0+3.999\,T-3i-\omega_0-1\ge m-t-4+h+\Phi(I)\ge h+E .
+ 4e(I,A_0)-|A_0|\ge 3\min\{0.63K,0.499n\}\ge K+3y .
 \]
 
-Suppose now that $X<10^{4}y$, so that $V\ge10^{4}y$. We choose $\Delta\subseteq P_2\setminus\{\ps\}$ as above with $|\Delta|=q_0$, and let $\varphi$ be the empty map. Then $d=e=0$ and $f=q_0$. By \eqref{eq:kappa} and \Cref{lem:rows}, the left-hand side of \eqref{eq:ineq} is at least
+For $K>1.4n$, choose the columns first. Take the $0.499n$ columns of largest degree as $A_0$, and write $T=e(J,A_0)$. Choosing up to $0.63y$ rows with the most neighbours in $A_0$ gives $e(I,A_0)\ge 0.63T$. If every selected column has degree at least two, then $|A_0|\le T/2$ and $T\ge 0.499K$ by averaging. Hence
 \[
- m-2+2V-4q_0+3.999\,T-3i-\omega_0-1\ge m-3+2V-4q_0+E\ge h+E,
+ 4e(I,A_0)-|A_0|\ge 2.02T\ge 2.02\cdot0.499K>K+3y .
 \]
-because $3.999\,T-3i-\omega_0\ge\Phi(I)$ and $2V-4q_0\ge2\cdot10^{4}y-4y\ge h$.
+Otherwise each omitted column has degree at most one, so $T\ge K-0.501n$. In this case $2.52T-0.499n\ge 2.52(K-0.501n)-0.499n>K+3y$.
 \end{proof}
 
-\subsection{Few pebbles on $P$}
+\section{The counterexample to Graham's conjecture}\label{sec:counterexample}
 
-\begin{lemma}\label{lem:fewP}
-If $X<10^{4}y$, $V<10^{4}y$ and $Z_0\ge5y$, then the conclusion of \Cref{prop:reduced} holds.
+Keep $n=10^9y$ and $y=10^{20}$ as in \Cref{sec:rectangles}, and take
+\[
+ |P|=n,\qquad |R|=y,\qquad |Z|=n-40,\qquad r=n+y-20.
+\]
+In particular $|P|+2|R|+|Z|=2r$. Fix $\ps\in P$. We want the sets $A\cup I$ to have pairwise unions of size less than $r$. We allow a set with nearly all the columns of $P$ to use at most $0.36y$ rows of $R$. A set with fewer than half the columns may use more rows, since the union of two such column sets still misses part of $P$.
+
+More precisely, put $c_1=0.36y$ and $c_2=0.64y-21$. We call $(A,I)$ \emph{admissible} if $\ps\in A\subseteq P$, $I\subseteq R$ and, writing $a=|A|$ and $i=|I|$, at least one of the following holds.
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=3em]
+ \item $i\le c_1$ and $a+i\le n-10$.
+ \item $2a\le n-21$ and at least one of $i\le c_2$ and $a+i\le y-10$ holds.
+\end{enumerate}
+Let $\F$ consist of all triples $(A,I,B)$ with $(A,I)$ admissible and $B\subseteq Z$ satisfying
+\begin{equation}\label{eq:budget}
+ a+3i+2|B|\le r-1 .
+\end{equation}
+Every admissible pair has $a+3i\le r-1$, by $n-10+2c_1\le r-1$ in (I) and $n/2+3y\le r-1$ in (II).
+
+\begin{lemma}\label{lem:unions}
+The family $\F$ satisfies the covering assumptions of \Cref{sec:graph} and the two inequalities of \Cref{prop:product}.
 \end{lemma}
 
 \begin{proof}
-We apply \Cref{lem:ineq} with sets $A\supseteq P_2\cup\{\ps\}$ such that $|A|\le\lfloor(n-m-1)/2\rfloor$. Then $f=0$ and $|A|+3|I|\le n/2+3y\le r-1$, and (G2) holds if $|I|\le c'$ or $|A|+|I|\le b+t$.
-
-\emph{Case 1: $K\ge0.1\,n$.} Let $I\subseteq R$ be a set of size $0.639\,y$ and $\Pi\subseteq P$ a set of size at most $0.499\,n$, to be chosen below. Let $A=P_1\cup P_2\cup\{\ps\}\cup\Pi$, and let $\varphi$ be the empty map. Then $|A|\le2\cdot10^{4}y+1+0.499\,n\le\lfloor(n-m-1)/2\rfloor$ and $|I|\le c'$. We have $d=e=f=0$, $\omega\le|\Pi|+1$ and $\kappa\ge\kappa(I,\Pi)$, where $\kappa(I,\Pi)$ is the number of pairs $(q,p)\in\Km$ with $q\in J\cap I$ and $p\in\Pi$. Since $3i=1.917\,y$, $h\le y$ and $E\le K$, the inequality \eqref{eq:ineq} holds if
-\begin{equation}\label{eq:case1}
- 4\,\kappa(I,\Pi)-|\Pi|\ge K+3y .
-\end{equation}
-For $q\in R$ let $\tilde k_q=k_q$ if $q\in J$ and $\tilde k_q=0$ otherwise, and for $p\in P$ let $\gamma_p$ be the number of $q\in J$ with $(q,p)\in\Km$. Then $\sum_{q\in R}\tilde k_q=\sum_{p\in P}\gamma_p=K$.
-
-If $0.1\,n\le K\le1.45\,n$, let $I$ consist of $0.639\,y$ elements of $R$ with the largest values of $\tilde k_q$, so that $\sum_{q\in I}\tilde k_q\ge0.639K$. Let $\Pi_0$ be the set of all $p$ with $(q,p)\in\Km$ for some $q\in J\cap I$. If $|\Pi_0|\le0.499\,n$ let $\Pi=\Pi_0$, and otherwise let $\Pi$ be a subset of $\Pi_0$ of size $0.499\,n$. Then $\kappa(I,\Pi)\ge|\Pi|$ and $\kappa(I,\Pi)\ge\min(0.639K,0.499\,n)$, so
-\[
- 4\,\kappa(I,\Pi)-|\Pi|\ge3\,\kappa(I,\Pi)\ge\min(1.917K,1.497\,n)\ge K+3y .
-\]
-
-If $K>1.45\,n$, let $\Pi$ consist of $0.499\,n$ elements of $P$ with the largest values of $\gamma_p$, and let $I$ consist of $0.639\,y$ elements $q$ of $R$ for which the number of pairs $(q,p)\in\Km$ with $q\in J$ and $p\in\Pi$ is largest. Then $\kappa(I,\Pi)\ge0.639\sum_{p\in\Pi}\gamma_p$. If $K\le1.9\,n$, then $\sum_{p\in\Pi}\gamma_p\ge0.949\,n$: this is clear if $\gamma_p\ge2$ for all $p\in\Pi$, and otherwise $\gamma_p\le1$ for all $p\notin\Pi$, so that $\sum_{p\in\Pi}\gamma_p\ge K-0.501\,n$. Hence
-\[
- 4\,\kappa(I,\Pi)-|\Pi|\ge(4\cdot0.639\cdot0.949-0.499)\,n>1.92\,n\ge K+3y .
-\]
-If $K>1.9\,n$, then $\sum_{p\in\Pi}\gamma_p\ge0.499K$, and
-\[
- 4\,\kappa(I,\Pi)-|\Pi|\ge4\cdot0.639\cdot0.499\,K-0.499\,n>K+0.275\,K-0.499\,n\ge K+3y .
-\]
-In all cases \eqref{eq:case1} holds.
-
-\emph{Case 2: $K<0.1\,n$.} For $I'\subseteq J$ let $\Pi(I')$ be the set of all $p\in P$ with $(q,p)\in\Km$ for some $q\in I'$; then $|\Pi(I')|\le T(I')$. We take
-\[
- A=(P_1\setminus\Delta)\cup P_2\cup\{\ps\}\cup\Pi(I'),\qquad I=I'\cup I'',
-\]
-where $I'\subseteq J$, $I''\subseteq R_2$, $\Delta\subseteq P_1\setminus(\Pi(I')\cup\{\ps\})$, and $\varphi$ is a bijection from a set $R_2^{\varphi}\subseteq R_2\setminus I''$ onto $\Delta$. Then $|A|\le X+V+1+K\le\lfloor(n-m-1)/2\rfloor$. We have $d=|\Delta|$, $e=f=0$, $i_0=|I''|$, $i=|I'|+i_0$, $\omega\le|\Pi(I')|+1\le T(I')+1$, and $\kappa=T(I')$ because $\Pi(I')\subseteq A$. So the left-hand side of \eqref{eq:ineq} is at least $m-3+2V+d+i_0+3\,(T(I')-|I'|)$, and \eqref{eq:ineq} holds if
-\begin{equation}\label{eq:case2}
- m-3+2V+d+i_0+3\,\big(T(I')-|I'|\big)\ge h+E .
-\end{equation}
-
-Suppose that $l\ge c'$. Let $I'$ consist of $c'$ elements of $J$ with the largest values of $k_q$, and let $I''=\Delta=\emptyset$. Then $|I|=c'$ and $T(I')-|I'|\ge(c'/l)E$, so
-\[
- 3\,\big(T(I')-|I'|\big)-E\ge(3c'-l)\,E/l\ge3c'-l\ge y-l\ge h ,
-\]
-where we used $E\ge l$ and $3c'\ge y\ge l+h$. Thus \eqref{eq:case2} holds.
-
-Suppose that $l<c'$, and let $I'=J$. Then $T(I')-|I'|=E$, and \eqref{eq:case2} becomes
-\begin{equation}\label{eq:case2b}
- m-3+2V+d+i_0+2E\ge h .
-\end{equation}
-Let first $\Delta=\emptyset$ and let $I''$ be a subset of $R_2$ of size $i_0=\min(h,c'-l)$. Then $|I|\le c'$, and we are done if \eqref{eq:case2b} holds. Suppose that it does not hold. Then $i_0=c'-l<h$, and $h-i_0\le y-l-(c'-l)=c+m+1$. Since \eqref{eq:case2b} fails with $d=0$, this gives $2V+2E<c+4$, and hence
-\begin{equation}\label{eq:small}
- V+E<0.19\,y .
-\end{equation}
-We now choose $\Delta$, $\varphi$ and $I''$ differently. Let $\Delta_0=P_1\setminus(\Pi(J)\cup\{\ps\})$, let $d=\min(h,|\Delta_0|)$, let $\Delta$ be a subset of $\Delta_0$ of size $d$, and let $\varphi$ be a bijection from a set $R_2^{\varphi}\subseteq R_2$ of size $d$ onto $\Delta$. If $d=h$, let $I''=\emptyset$; then $|I|=l<c'$, and \eqref{eq:case2b} holds. Let $d<h$. Then $\Delta=\Delta_0$, so $A\subseteq\Pi(J)\cup P_2\cup\{\ps\}$ and $|A|\le K+V+1$. By \eqref{eq:small} and $K+l\le3E$,
-\[
- |A|+l\le3E+V+1<b+t .
-\]
-Let $I''$ be a subset of $R_2\setminus R_2^{\varphi}$ of size $i_0=\min(h-d,\ b+t-|A|-l)$. Then $|A|+|I|\le b+t$, so (G2) holds. If $i_0=h-d$, then \eqref{eq:case2b} holds. Otherwise $i_0=b+t-|A|-l\ge b+t-K-V-1-l$, and the left-hand side of \eqref{eq:case2b} is at least
-\[
- m-3+2V+d+2E+b+t-K-V-1-l=y+t-4+V+d+E-2l\ge y-l\ge h ,
-\]
-where we used $b=y-m$, $K=E+l$ and $E\ge l$.
+The triples $(\{\ps,p\},\{q\},\{z\})$ belong to $\F$ for every $p\in P$, $q\in R$ and $z\in Z$. This gives the coverings. Inequality~\eqref{eq:one} is~\eqref{eq:budget}. For~\eqref{eq:two}, two pairs of type~\textup{(I)} give at most $n+2c_1\le r-1$, and two of type~\textup{(II)} give at most $n-21+y=r-1$. If the pairs have different types, let the second be of type~\textup{(II)}. If its row set has size at most $c_2$, the bound is $n+c_1+c_2=r-1$. Otherwise the two sums $a+i$ are at most $n-10$ and $y-10$, respectively. Since both column sets contain $\ps$, the left side of~\eqref{eq:two} is at most $(n-10)+(y-10)-1=r-1$.
 \end{proof}
 
-\begin{proof}[Proof of \Cref{prop:reduced}]
-One of \Cref{lem:firstcase,lem:manyP,lem:fewP} applies to every configuration $C''$.
+It remains to prove that some member of the family gives the savings in \Cref{prop:factor}. Fix $X,V,Y,S,F,\Gamma$ as in that proposition. If $|X|,|V|<10^4 y$ and $|Y|<2y$, take $B=Y$ and
+\[
+ A=X\cup V\cup\{\ps\}\cup A_0 ,
+\]
+where $A_0$ and $I$ are independent uniform subsets of $P$ and $R$ of sizes $0.499n$ and $0.63y$, respectively. We have $a\le 0.499n+2\cdot10^4y+1$, so \textup{(II)} and~\eqref{eq:budget} hold. In~\eqref{eq:weight} every member of $S$ contributes $2\cdot0.63$ in expectation, every member of $F$ contributes $4\cdot0.63$, and each pair of $\Gamma$ contributes at least $4\cdot0.63\cdot0.499>1$. Thus $\EE w_g\ge m_0$ and some triple suffices.
+
+For the other choices we use a bipartite graph as in \Cref{sec:rectangles}. Let $J$ be the set of rows containing at least two pairs of $\Gamma$, and take $E=\Gamma\cap(J\times P)$. Write
+\[
+  l=|J|,\qquad K=|E|,\qquad \sigma=K-l,\qquad U=P\setminus(X\cup V).
+\]
+Thus $\sigma\ge l$, $K\le 2\sigma$ and $|F|\le y-l$. The rows outside $J\cup F$ contribute at most one each to $|S|+|\Gamma|$. It follows that
+\begin{equation}\label{eq:demand}
+ m_0\le |X|+|V|+|Y|+y+|F|+\sigma .
+\end{equation}
+
+For an admissible pair with $I\subseteq J\cup F$ denote by
+\[
+ \Delta(A,I)=\bigl|\,|X\setminus A|-|F\setminus I|\,\bigr|
+\]
+the number of elements left unmatched in \Cref{ex:pair}. In the following formulas we write $e(I,A)$ for $e(I\cap J,A)$ when $I$ also contains rows of $F$.
+
+\begin{lemma}\label{lem:criterion}
+Suppose that $|Y|\ge 2y$ or $a\ge 2y$. An admissible pair $(A,I)$ with $I\subseteq J\cup F$ extends to a triple $g\in\F$ with $w_g\ge m_0$ if
+\begin{equation}\label{eq:criterion}
+ 4e(I,A)-3|I\cap J|+2|V|+18
+ \ \ge\ \sigma+|A\cap U|+3|V\setminus A|+\Delta(A,I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $B\subseteq Y$ as large as~\eqref{eq:budget} permits. Then
+\[
+ 2|B|-|Y|\ge y+18-a-3i.
+\]
+Indeed, if $B=Y$ this follows from the hypothesis. Otherwise $2|B|\ge r-2-a-3i$ and $|Y|\le n-40$. Substitute this estimate and~\eqref{eq:demand} in $w_g-m_0$. Using $a=|A\cap X|+|A\cap V|+|A\cap U|$, the terms involving $X$ and $F$ reduce to
+\[
+ -|X\setminus A|-|F\setminus I|+2\min\{|X\setminus A|,|F\setminus I|\}
+ =-\Delta(A,I).
+\]
+The terms involving $V$ give $2|V|-3|V\setminus A|$. Thus $w_g-m_0$ is at least the left side of~\eqref{eq:criterion} minus its right side.
 \end{proof}
 
-This completes the proofs of \Cref{prop:roots} and of \Cref{thm:piH}, and hence of \Cref{thm:main}.
+\begin{lemma}\label{lem:wide}
+If $\max\{|X|,|V|\}\ge 10^4y$, a pair of type~\textup{(I)} satisfies the hypotheses of \Cref{lem:criterion}.
+\end{lemma}
 
-\subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+\begin{proof}
+Apply \Cref{lem:rows} to $U$ and write $i=|I|$, $T=T(I)$ and $w=|N(I)\cap U|$. Begin with
+\[
+ A_1=X\cup V\cup N(I)\cup\{\ps\}.
+\]
+At most $w+1$ of its columns belong to $U$. To obtain $a+i\le n-10$ we must delete at least
+\[
+ d=(|A_1|+i+10-n)_+\le (i+w-|U|)_++11
+\]
+columns. In particular $d\le i+10\le y$ since $|A_1|\le n$.
+
+If $|X|\ge 10^4y$, delete $\max\{d,|F|\}$ columns of $X\setminus\{\ps\}$. Then $\Delta(A,I)\le d$ and $V\subseteq A$. Otherwise delete $d$ columns of $V\setminus\{\ps\}$. Now $\Delta(A,I)=|F|$, but $3d+|F|\le 2|V|$. In both cases
+\[
+ 3|V\setminus A|+\Delta(A,I)\le 2|V|+d .
+\]
+Choose the columns to delete with the fewest neighbours in $I$. At most $y$ are deleted from at least $10^4y-1$ candidates, so
+\[
+ 4e(I,A)\ge 4T\left(1-\frac{y}{10^4y-1}\right)\ge 3.99T .
+\]
+We still have $a\ge 10^4y-y>2y$. The difference between the two sides of~\eqref{eq:criterion} is at least
+\[
+  3.99T-3i+18-\sigma-(w+1)-d
+  \ \ge\ 3.99T-3i-w-(i+w-|U|)_+-\sigma+6 ,
+\]
+which is positive by \Cref{lem:rows}.
+\end{proof}
+
+
+\begin{lemma}\label{lem:narrow}
+If $|X|,|V|<10^4y$ and $|Y|\ge 2y$, a pair of type~\textup{(II)} satisfies the hypotheses of \Cref{lem:criterion}.
+\end{lemma}
+
+\begin{proof}
+Here we can always include $V$ and $\ps$. We may add all of $X$ and up to $0.499n$ other columns and still have $2a\le n-21$.
+
+If $K\ge 0.1n$, take $I,A_0$ from \Cref{lem:half} and put $A=X\cup V\cup\{\ps\}\cup A_0$. We have $i\le 0.63y\le c_2$, $|A\cap U|\le |A_0|+1$ and $\Delta(A,I)=|F|$. Since $3i+|F|<3y$, the bound $4e(I,A)-|A_0|\ge K+3y$ gives~\eqref{eq:criterion}.
+
+Suppose now that $K<0.1n$. For any choice of rows $I_0\subseteq J$ we can include all their neighbours. Choose $A$ between $V\cup N(I_0)\cup\{\ps\}$ and $V\cup N(I_0)\cup\{\ps\}\cup X$, and let $I=I_0\cup I_F$ with $I_F\subseteq F$. Then $e(I,A)=T(I_0)$ and $|A\cap U|\le T(I_0)+1$. Thus it suffices to arrange
+\begin{equation}\label{eq:imbalance}
+ \Delta(A,I)\le 3\bigl(T(I_0)-|I_0|\bigr)-\sigma+2|V|+17 .
+\end{equation}
+
+If $l\ge c_2$, take the $c_2$ rows of $J$ of highest degree for $I_0$, let $I_F=\varnothing$ and include all of $X$. Averaging the degrees minus one gives
+\[
+ 3\bigl(T(I_0)-c_2\bigr)-\sigma
+ \ge (3c_2-l)\frac{\sigma}{l}\ge y-l\ge |F|=\Delta(A,I).
+\]
+This proves~\eqref{eq:imbalance}.
+
+If $l<c_2$, take $I_0=J$. Start with $A=V\cup N(J)\cup\{\ps\}$ and $I=J$. If $|X\setminus A|\ge |F|$, add just enough columns of $X$ to make the two sizes equal. This gives $\Delta(A,I)=0$. Otherwise leave $A$ unchanged and add rows of $F$ until the two sizes match or the maximum permitted row count $\max\{c_2,y-10-a\}$ is reached. Since $a\le |V|+K+1$ and $|F|\le y-l$, we obtain
+\[
+ \Delta(A,I)\le \bigl(|F|+l-(y-10-a)\bigr)_+
+ \le 10+a\le 11+|V|+2\sigma .
+\]
+This suffices for~\eqref{eq:imbalance}, whose right side is now $2\sigma+2|V|+17$.
+\end{proof}
+
+\mainTheorem*
+\begin{proof}
+Take $H=H(\F)$ for the family just constructed, with $L=100n$ and $D=10L$. The graph is connected of diameter $D$ by \Cref{lem:unions} and the description in \Cref{sec:graph}. Since $|\F|\le 2^{3n}$,
+\[
+ N\le 2+3n+L(2n+ny)+D\,2^{3n}<2^{4n},
+ \qquad 3N^2<2^{L-1}.
+\]
+By \Cref{lem:unions} and \Cref{prop:product} we have $\pi(K_2\cart H)>2^{D+1}$. For the factor, the averaging argument following \Cref{lem:unions} gives $w_g\ge m_0$ for some $g$ when $|X|,|V|<10^4y$ and $|Y|<2y$. In every other case this follows from \Cref{lem:criterion,lem:wide,lem:narrow}. Hence \Cref{prop:factor} gives $\pi(H)=2^D$. Since $\pi(K_2)=2$, the result follows.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
 \bibliographystyle{alpha}
 \bibliography{graham_pebbling_counterexample}
 \endgroup
-
 \end{document}

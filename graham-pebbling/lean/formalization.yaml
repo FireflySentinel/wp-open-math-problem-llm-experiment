@@ -31,8 +31,8 @@ classification:
 sources:
   - title: "A counterexample to Graham's pebbling conjecture"
     authors:
-      - "Alex Gu"
-    id: "doi:10.5281/zenodo.25141604"
+      - "Qiyuan (Alex) Gu"
+    id: "doi:10.5281/zenodo.25141603"
     type: "paper"
     location: "Zenodo (2026)"
     relationship: "formalizes"
