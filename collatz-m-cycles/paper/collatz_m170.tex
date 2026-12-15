@@ -72,19 +72,19 @@ Every positive integer eventually reaches $1$ under iteration of $T$.
 
 Part of \Cref{conj:collatz} is the statement that the only cycle of $T$ on the positive integers is $(1,2)$, which corresponds to the cycle $1\to4\to2\to1$ of the unaccelerated map. We consider this part of the conjecture in terms of the number of local minima of a cycle.
 
-In a cycle of $T$, call an element a \emph{valley} if it is odd and its predecessor in the cycle is even. Valleys are exactly the local minima of the cycle: an odd $x$ satisfies $T(x)>x$, and an even predecessor $y$ of $x$ satisfies $x=y/2<y$, while an odd predecessor would satisfy $x=(3y+1)/2>y$. Following Simons and de Weger~\cite{SdW05}, a cycle with $m$ valleys in its minimal period is called an \emph{$m$-cycle}; equivalently, $m$ is the number of maximal blocks of consecutive odd steps in the parity sequence of the cycle. Simons and de Weger proved that $(1,2)$ is the only $m$-cycle with $m\le68$, and Hercher~\cite{Her23} extended this to $m\le91$. We prove the following.
+An element $x$ of a cycle of $T$ is a local minimum of the cycle if and only if $x$ is odd and its predecessor in the cycle is even. Indeed, an odd $x$ satisfies $T(x)>x$, an even $x$ satisfies $T(x)<x$, an even predecessor $y$ of $x$ satisfies $x=y/2<y$, and an odd predecessor would satisfy $x=(3y+1)/2>y$. Following Simons and de Weger~\cite{SdW05}, a cycle with $m$ local minima in its minimal period is called an \emph{$m$-cycle}; equivalently, $m$ is the number of maximal blocks of consecutive odd steps in the parity sequence of the cycle. Simons and de Weger proved that $(1,2)$ is the only $m$-cycle with $m\le68$, and Hercher~\cite{Her23} extended this to $m\le91$. We prove the following.
 
 \begin{restatable}{theorem}{mainThm}\label{thm:main}
 Every cycle of $T$ on the positive integers other than $(1,2)$ has at least $170$ local minima in its minimal period. Equivalently, there are no Collatz $m$-cycles with $m\le169$ other than $(1,2)$.
 \end{restatable}
 
-We now describe the proof. Write the valleys of a hypothetical cycle as $x_0,\dots,x_{m-1}$, let $k_i$ and $\ell_i$ be the numbers of odd and even steps from $x_i$ to $x_{i+1}$, and let $K=\sum_ik_i$ and $N=\sum_i(k_i+\ell_i)$. The classical identity $\prod_i(1+1/x_i)/(1+1/Y_i)=2^N/3^K$, where $Y_i$ is the peak between $x_i$ and $x_{i+1}$, shows that $\Lambda=N\ln2-K\ln3$ is positive and smaller than $\sum_i1/x_i$. Together with the verification of convergence below $2^{71}$~\cite{Bar25} and lower bounds for linear forms in two logarithms~\cite{BBM12}, this gives $4\cdot10^{18}<K<10^{40}$ and a valley below $2^{144}$.
+We now describe the proof. Write the local minima of a hypothetical cycle as $x_0,\dots,x_{m-1}$, let $k_i$ and $\ell_i$ be the numbers of odd and even steps from $x_i$ to $x_{i+1}$, and let $K=\sum_ik_i$ and $N=\sum_i(k_i+\ell_i)$. The classical identity $\prod_i(1+1/x_i)/(1+1/Y_i)=2^N/3^K$, where $Y_i$ is the peak between $x_i$ and $x_{i+1}$, shows that $\Lambda=N\ln2-K\ln3$ is positive and smaller than $\sum_i1/x_i$. Together with the verification of convergence below $2^{71}$~\cite{Bar25} and lower bounds for linear forms in two logarithms~\cite{BBM12}, this gives $4\cdot10^{18}<K<10^{40}$ and a local minimum below $2^{144}$.
 
-The main part of the proof bounds how fast the valleys can grow along an arc of the cycle. With $h_i=\log_2(x_i+1)$ one has $h_{i+1}<h_i\log_23$, so a priori $\ln h_i$ can increase by $\ln\log_23\approx0.46$ per segment. Each peak $Y_i$ gives a rational number $w_i=(Y_i+1)/(2^{\ell_i}-1)$ that is $3$-adically close to $0$, since the numerator is divisible by $3^{k_i}$, and $2$-adically close to $-1$, since the numerator of $w_i+1$ is divisible by $2^{\ell_i+k_{i+1}}$. We take two or three peaks at very different heights and construct an integer polynomial vanishing to high weighted order at $(0,\dots,0)$ and at $(-1,\dots,-1)$. A nonvanishing argument based on resultants and a generalized Wronskian then shows that the ascents next to these peaks cannot all be long. Combining four such peaks and integrating over the logarithmic height shows that above $9283000$ bits, $\ln h_i$ increases on average by at most about $0.32$ per segment.
+The main part of the proof bounds how fast the local minima can grow along an arc of the cycle. With $h_i=\log_2(x_i+1)$ one has $h_{i+1}<h_i\log_23$, so a priori $\ln h_i$ can increase by $\ln\log_23\approx0.46$ per segment. Each peak $Y_i$ gives a rational number $w_i=(Y_i+1)/(2^{\ell_i}-1)$ that is $3$-adically close to $0$, since the numerator is divisible by $3^{k_i}$, and $2$-adically close to $-1$, since the numerator of $w_i+1$ is divisible by $2^{\ell_i+k_{i+1}}$. We take two or three peaks at very different heights and construct an integer polynomial vanishing to high weighted order at $(0,\dots,0)$ and at $(-1,\dots,-1)$. A nonvanishing argument based on resultants and a generalized Wronskian then shows that the ascents next to these peaks cannot all be long. Combining four such peaks and integrating over the logarithmic height shows that above $9283000$ bits, $\ln h_i$ increases on average by at most about $0.32$ per segment.
 
-Below $9283000$ bits we use published verified bounds for the total length of a few consecutive ascents of integers below $2^B$. Together these results bound the number of odd steps on any arc in terms of its number of segments. Combined with the continued fraction expansion of $\log_23$, this shows that a cycle with $m\le169$ must have $167\le m\le169$ and $(N,K)=a(p,q)$ with $a\in\{1,2\}$, where $p/q$ is a fixed convergent of $\log_23$, and that its valleys below $2^{86}$ are clustered. Finally, an existing integer computation for $m=137$~\cite{Rei26} applies to these parameters without change, which completes the proof.
+Below $9283000$ bits we use published verified bounds for the total length of a few consecutive ascents of integers below $2^B$. Together these results bound the number of odd steps on any arc in terms of its number of segments. Combined with the continued fraction expansion of $\log_23$, this shows that a cycle with $m\le169$ must have $167\le m\le169$ and $(N,K)=a(p,q)$ with $a\in\{1,2\}$, where $p/q$ is a fixed convergent of $\log_23$, and that its local minima below $2^{86}$ are clustered. Finally, an existing integer computation for $m=137$~\cite{Rei26} applies to these parameters without change, which completes the proof.
 
-The proof uses the following published integer computations: the verification of convergence below $2^{71}$~\cite{Bar25}, the bounds for short arcs of Reichelt~\cite{Rei26}, Daley~\cite{Dal26} and Marshall~\cite{Mar26} listed in \Cref{tab:short}, and six branch computations of~\cite{Rei26}. It does not use the exclusion of $m$-cycles for smaller $m$.
+The proof uses the following published integer computations: the verification of convergence below $2^{71}$~\cite{Bar25}, the bounds for short arcs of Reichelt~\cite{Rei26}, Daley~\cite{Dal26} and Marshall~\cite{Mar26} listed in \Cref{tab:short}, and six branch computations of~\cite{Rei26}.
 
 The paper is organized as follows. In \Cref{sec:prelim} we introduce the notation, state the results from the literature which we use, and derive the basic bounds for the parameters of a cycle. In \Cref{sec:outline} we state the four main steps of the proof, \Cref{prop:integration,prop:arc,prop:two,prop:final}, and deduce \Cref{thm:main} from them. \Cref{sec:peaks,sec:poly,sec:four} contain the auxiliary polynomial argument, which is combined in \Cref{sec:integration} into the proof of \Cref{prop:integration}. \Cref{prop:arc,prop:two,prop:final} are proved in \Cref{sec:short,sec:two,sec:final}, respectively.
 
@@ -92,7 +92,7 @@ The paper is organized as follows. In \Cref{sec:prelim} we introduce the notatio
 
 \subsection{Segments of a cycle}\label{sec:segments}
 
-Throughout the paper we fix a cycle of $T$ on the positive integers other than $(1,2)$ with $m\le169$ valleys in its minimal period, and we derive a contradiction. Indices are taken modulo $m$. The valley $x_i$ is followed by $k_i\ge1$ odd steps, which reach the peak $Y_i$, and then by $\ell_i\ge1$ even steps, which reach $x_{i+1}$. We call these steps the \emph{segment} from $x_i$ to $x_{i+1}$; its odd steps form an \emph{ascent} and its even steps a \emph{descent}. A sequence of consecutive segments is an \emph{arc}. Since $x+1\mapsto\frac32(x+1)$ under an odd step, we may write
+Throughout the paper we fix a cycle of $T$ on the positive integers other than $(1,2)$ with $m\le169$ local minima in its minimal period, and we derive a contradiction. Indices are taken modulo $m$. The local minimum $x_i$ is followed by $k_i\ge1$ odd steps, which reach the peak $Y_i$, and then by $\ell_i\ge1$ even steps, which reach $x_{i+1}$. We call these steps the \emph{segment} from $x_i$ to $x_{i+1}$; its odd steps form an \emph{ascent} and its even steps a \emph{descent}. A sequence of consecutive segments is an \emph{arc}. Since $x+1\mapsto\frac32(x+1)$ under an odd step, we may write
 \begin{equation}\label{eq:valley-peak}
 x_i+1=2^{k_i}a_i,\qquad U_i:=Y_i+1=3^{k_i}a_i,\qquad Y_i=2^{\ell_i}x_{i+1},\qquad b_i:=2^{\ell_i}-1,
 \end{equation}
@@ -160,7 +160,7 @@ We apply \Cref{lem:bbm-arch} to $\alpha_1=2$, $b_1=N$, $\alpha_2=3$, $b_2=K$, so
 \[
 \ln\Lambda\ge-25.2\ln3\,\max\{10,\ln(3K)+0.38\}^2.
 \]
-Since $\Lambda<169/\min_ix_i$ by~\eqref{eq:basic}, the smallest height satisfies $h_{\min}<11+41\max\{10,\ln K+2\}^2$. Starting from the smallest valley and using $k_i\le h_i$ and $h_{i+1}<\delta h_i$, we get $K\le\sum_ih_i<h_{\min}\delta^{169}/\alpha$. At $K=10^{40}$ the resulting upper bound is less than $4\cdot10^{39}$, and its ratio to $K$ decreases for larger $K$; hence $K<10^{40}$.
+Since $\Lambda<169/\min_ix_i$ by~\eqref{eq:basic}, the smallest height satisfies $h_{\min}<11+41\max\{10,\ln K+2\}^2$. Starting from the smallest local minimum and using $k_i\le h_i$ and $h_{i+1}<\delta h_i$, we get $K\le\sum_ih_i<h_{\min}\delta^{169}/\alpha$. At $K=10^{40}$ the resulting upper bound is less than $4\cdot10^{39}$, and its ratio to $K$ decreases for larger $K$; hence $K<10^{40}$.
 
 Let $\epsilon=N-\delta K=\Lambda/\ln2$. Then $0<\epsilon<169/(2^{71}\ln2)<1.033\cdot10^{-19}$, and for all integers $p',q'$,
 \[
@@ -181,7 +181,7 @@ is less than $10^9$. This proves~\eqref{eq:params}.
 \end{proof}
 
 \begin{remark}\label{rem:numerics}
-All decimal inequalities in this paper can be rechecked with rational bounds as follows. For logarithms use $\ln x=2\sum_{i\ge0}t^{2i+1}/(2i+1)$ with $t=(x-1)/(x+1)$, after extracting an integer power of $2$ so that $1\le x\le2$, keeping $220$ terms; the remainder is at most $2t^{441}/(441(1-t^2))$. For exponentials with $|x|\le40$ use the Taylor series up to degree $500$, with absolute error at most $3^{40}40^{501}/501!$. Square roots can be bounded above and below to $100$ decimal places. The tables only involve substitution at given points.
+The decimal inequalities in this paper are verified with rational bounds as follows. For logarithms use $\ln x=2\sum_{i\ge0}t^{2i+1}/(2i+1)$ with $t=(x-1)/(x+1)$, after extracting an integer power of $2$ so that $1\le x\le2$, keeping $220$ terms; the remainder is at most $2t^{441}/(441(1-t^2))$. For exponentials with $|x|\le40$ use the Taylor series up to degree $500$, with absolute error at most $3^{40}40^{501}/501!$. Square roots can be bounded above and below to $100$ decimal places. The tables only involve substitution at given points.
 \end{remark}
 
 \section{Structure of the proof}\label{sec:outline}
@@ -201,10 +201,10 @@ F(j)=\begin{cases}
 1.385\beta j+0.19, & 87\le j.
 \end{cases}
 \end{equation}
-The first step bounds the number of odd steps on an arc which starts at a valley of height at most $H_*$.
+The first step bounds the number of odd steps on an arc which starts at a local minimum of height at most $H_*$.
 
 \begin{proposition}\label{prop:integration}
-For every valley with $h_0\le H_*$ and every $n\ge0$, the next $n$ segments satisfy
+For every local minimum with $h_0\le H_*$ and every $n\ge0$, the next $n$ segments satisfy
 \[
 \sum_{j=0}^{n-1}k_j\le\U(n).
 \]
@@ -217,7 +217,7 @@ This is the main part of the paper; it is proved in \Cref{sec:peaks,sec:poly,sec
 Combining \Cref{prop:integration} with published bounds for short arcs, we obtain the following in \Cref{sec:short}.
 
 \begin{proposition}\label{prop:arc}
-Let $B\in\{86,144,247\}$. An arc of $s\ge1$ segments from a valley $x<2^B$ to a valley $x'<2^{247}$ contains at most
+Let $B\in\{86,144,247\}$. An arc of $s\ge1$ segments from a local minimum $x<2^B$ to a local minimum $x'<2^{247}$ contains at most
 \begin{equation}\label{eq:arc}
 1.02\cdot10^9+\U\bigl((s-\ell^*(B)-1)_+\bigr)
 \end{equation}
@@ -228,14 +228,14 @@ Let
 \[
 q=205632218873398596256,\qquad p=325919355854421968365,\qquad \lambda_0=p\ln2-q\ln3,
 \]
-so that $8.9007\cdot10^{-23}<\lambda_0<8.9008\cdot10^{-23}$. A valley $x_i$ is \emph{small} if $x_i<2^{86}$. In \Cref{sec:two} we deduce from \Cref{prop:arc} and the continued fraction expansion of $\log_23$ that only two pairs of step counts remain, and that the small valleys are clustered.
+so that $8.9007\cdot10^{-23}<\lambda_0<8.9008\cdot10^{-23}$. A local minimum $x_i$ is \emph{small} if $x_i<2^{86}$. In \Cref{sec:two} we deduce from \Cref{prop:arc} and the continued fraction expansion of $\log_23$ that only two pairs of step counts remain, and that the small local minima are clustered.
 
 \begin{proposition}\label{prop:two}
 We have
 \begin{equation}\label{eq:two-pairs}
 167\le m\le169,\qquad (N,K)=a(p,q),\qquad \Lambda=a\lambda_0,\qquad a\in\{1,2\}.
 \end{equation}
-Moreover, some valley is small, and for every small valley $x_0$, numbering the following valleys $x_1,x_2,\dots$ along the cycle,
+Moreover, some local minimum is small, and for every small local minimum $x_0$, numbering the following local minima $x_1,x_2,\dots$ along the cycle,
 \begin{equation}\label{eq:positions}
 \begin{array}{ll}
 x_t<2^{86}\ \Longrightarrow\ \min(t,m-t)\le3-a,\\
@@ -252,7 +252,7 @@ The conditions~\eqref{eq:two-pairs} and~\eqref{eq:positions} cannot both hold.
 \end{proposition}
 
 \begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{prop:two,prop:final}]
-Suppose that $T$ has a cycle on the positive integers other than $(1,2)$ with $m\le169$ valleys in its minimal period. By \Cref{prop:two} it satisfies~\eqref{eq:two-pairs} and~\eqref{eq:positions}, which contradicts \Cref{prop:final}. Since the valleys of a cycle are exactly its local minima, this proves \Cref{thm:main}.
+Suppose that $T$ has a cycle on the positive integers other than $(1,2)$ with $m\le169$ local minima in its minimal period. By \Cref{prop:two} it satisfies~\eqref{eq:two-pairs} and~\eqref{eq:positions}, which contradicts \Cref{prop:final}. This proves \Cref{thm:main}.
 \end{proof}
 
 \section{Peaks and upcrossings}\label{sec:peaks}
@@ -349,7 +349,7 @@ For a multi-index $\nu$ let $P_\nu$ denote the partial derivative divided by the
 \[
 I_D(P)=\min\Bigl\{\sum_iE_iT_i\nu_i/D:\ P_\nu(w)\ne0\Bigr\},\qquad w=(w_1,\dots,w_n).
 \]
-Let $D_i=\lfloor D/T_i\rfloor$, and let $\nu$ attain the minimum. Then $P_\nu(w)\prod_ib_i^{D_i-\nu_i}$ is a nonzero integer. Expanding at the origin, every term is divisible by $\prod_i3^{k_i(j_i-\nu_i)}$ with $\sum_ia_i^*T_ij_i\ge sD$, because $3^{k_i}\mid U_i$; by~\eqref{eq:weights} the factor $3$ contributes at least $sD-\sum_ia_i^*T_i\nu_i$ to the binary logarithm of its absolute value. Expanding at the other center and using $U_i+b_i$ in place of $U_i$, the factor $2$ contributes at least $tD-\sum_ic_i^*T_i\nu_i$. Here divisibility is applied directly to the individual terms after clearing denominators, so $3\mid b_i$ is allowed. The two lower bounds can be added.
+Let $D_i=\lfloor D/T_i\rfloor$, and let $\nu$ attain the minimum. Then $P_\nu(w)\prod_ib_i^{D_i-\nu_i}$ is a nonzero integer. Expanding at the origin, every term is divisible by $\prod_i3^{k_i(j_i-\nu_i)}$ with $\sum_ia_i^*T_ij_i\ge sD$, because $3^{k_i}\mid U_i$; by~\eqref{eq:weights} the factor $3$ contributes at least $sD-\sum_ia_i^*T_i\nu_i$ to the binary logarithm of its absolute value. Expanding at the other center and using $U_i+b_i$ in place of $U_i$, the factor $2$ contributes at least $tD-\sum_ic_i^*T_i\nu_i$. Here divisibility is applied to the individual terms after clearing denominators. The two lower bounds can be added.
 
 On the other hand, differentiating a monomial costs at most $D/T_1$ bits. After clearing denominators, the size of a term is controlled by
 \[
@@ -484,7 +484,7 @@ where $x$ and $y$ maximize $f_A(x)e^{-\kappa x}$ and $f_B(y)e^{-\kappa y}$ respe
 \[
 2\kappa\bar\theta x^2-2(\bar\theta-\kappa\theta)x+\theta=0
 \]
-(only $1/2$ if there is no real root). These numerical upper bounds are used only at the listed points; convexity is always applied to the original function~\eqref{eq:H}.
+(only $1/2$ if there is no real root). These formulas give the upper bounds for $\HH$ at the points listed in \Cref{tab:angles}; the convexity arguments below use the function~\eqref{eq:H} itself.
 
 \subsection{Comparison of angles}
 
@@ -554,7 +554,7 @@ Triples of three values of the same sign also have $\Psi>0.90$. This contradicts
 
 \section{Integration over the height and the proof of \Cref{prop:integration}}\label{sec:integration}
 
-In this section we prove \Cref{prop:integration}. Start at any valley with $h_0\le H_*$ and renumber the following valleys accordingly. Let $y_j=z_j-\ln H_*-\beta$, so that $y_0\le0$.
+In this section we prove \Cref{prop:integration}. Start at any local minimum with $h_0\le H_*$ and renumber the following local minima accordingly. Let $y_j=z_j-\ln H_*-\beta$, so that $y_0\le0$.
 
 \begin{lemma}\label{lem:intervals}
 Suppose that $\Delta=y_j>0$. Then
@@ -575,7 +575,7 @@ For $0<t\le\Delta$, take the first segment $i<j$ that upcrosses the level $\ln H
 \begin{equation}\label{eq:integral}
 \int_0^\Delta v(t)\,dt\le\sum_{i<j:\ z_{i+1}>z_i}v_i(z_{i+1}-z_i)\le\beta j.
 \end{equation}
-The trajectory may fall back arbitrarily in between. The upcrossing of level $\ln H_*+\beta+t$ has $T_i\ge H_*e^t$, and for two upcrossed levels at distance $s>2\beta$ the ratio of the corresponding heights is at most $e^{2\beta-s}$.
+The upcrossing of level $\ln H_*+\beta+t$ has $T_i\ge H_*e^t$, and for two upcrossed levels at distance $s>2\beta$ the ratio of the corresponding heights is at most $e^{2\beta-s}$.
 
 If $\Delta\ge28$, apply~\eqref{eq:four} for $0<t\le\Delta/4$ to the four levels $t$, $t+\Delta/4$, $t+\Delta/2$, $t+3\Delta/4$, and integrate. For $t<2$ use $R=1.413$, for $2\le t<3.5$ use $R=1.392$, and afterwards $R=1.385$. If $\Delta\ge26$, proceed in the same way with $R=1.422$ for $t<2$ and $R=1.405$ afterwards. This gives~\eqref{eq:int-four}; the two constants there are upper bounds for $8(1-1.385/1.413)+6(1-1.385/1.392)$ and $8(1-1.405/1.422)$.
 
@@ -607,7 +607,7 @@ $\U(n)<$ & $1.82\cdot10^{15}$ & $1.77\cdot10^{18}$ & $1.60\cdot10^{19}$ & $7.03\
 In this section we prove \Cref{prop:arc}. It combines \Cref{prop:integration} with the following bounds, which are taken from published integer computations.
 
 \begin{lemma}[Reichelt~\cite{Rei26}, Daley~\cite{Dal26}, Marshall~\cite{Mar26}]\label{lem:short}
-Let $(r,B,W)$ be a row of \Cref{tab:short}. If a valley of the cycle satisfies $x_i<2^B$, then the $r$ segments starting at $x_i$ satisfy $\sum_{t=i}^{i+r-1}k_t\le W$.
+Let $(r,B,W)$ be a row of \Cref{tab:short}. If a local minimum of the cycle satisfies $x_i<2^B$, then the $r$ segments starting at $x_i$ satisfy $\sum_{t=i}^{i+r-1}k_t\le W$.
 \end{lemma}
 
 \begin{table}[ht]
@@ -643,11 +643,11 @@ The published integer computations used for \Cref{tab:short}, and what they say,
 \end{proof}
 
 \begin{lemma}\label{lem:chain}
-Let $B\in\{86,144,247\}$, and let $x_i<2^B$ be a valley. Then the $\ell^*(B)$ segments starting at $x_i$ contain fewer than $2\cdot10^7$ odd steps in total, and they end at a valley with $h<H_*$.
+Let $B\in\{86,144,247\}$, and let $x_i<2^B$ be a local minimum. Then the $\ell^*(B)$ segments starting at $x_i$ contain fewer than $2\cdot10^7$ odd steps in total, and they end at a local minimum with $h<H_*$.
 \end{lemma}
 
 \begin{proof}
-If a valley satisfies $x<2^B$, then $h\le B$. Starting from one of the first three rows, add $\alpha W-r+r2^{-70}$ to the upper bound for $h$ given by~\eqref{eq:basic} for each row in turn, without rounding $h$ up to the next value of $B$ along the way. Of the three starting points the tightest is $247$: after each row the margin to the value of $B$ in the next row exceeds $0.59$ bits, and the final values are all less than $9282203$. The corresponding total numbers of segments are the values $\ell^*(86)=73$, $\ell^*(144)=67$ and $\ell^*(247)=62$ of \Cref{sec:outline}. In all three cases the total number of odd steps is less than $2\cdot10^7$.
+If a local minimum satisfies $x<2^B$, then $h\le B$. Starting from one of the first three rows, add $\alpha W-r+r2^{-70}$ to the upper bound for $h$ given by~\eqref{eq:basic} for each row in turn, without rounding $h$ up to the next value of $B$ along the way. Of the three starting points the tightest is $247$: after each row the margin to the value of $B$ in the next row exceeds $0.59$ bits, and the final values are all less than $9282203$. The corresponding total numbers of segments are the values $\ell^*(86)=73$, $\ell^*(144)=67$ and $\ell^*(247)=62$ of \Cref{sec:outline}. In all three cases the total number of odd steps is less than $2\cdot10^7$.
 \end{proof}
 
 A shorter arc can be extended along the cycle to the corresponding number of segments before \Cref{lem:chain} is applied. The following lemma is used in \Cref{sec:final}.
@@ -664,7 +664,7 @@ For $r=2,\dots,6$ use the computation in Section~1 of \path{cycle_next/cycle136_
 \end{proof}
 
 \begin{proof}[Proof of \Cref{prop:arc}]
-The last segment is controlled by~\eqref{eq:params}, the first $\ell^*(B)$ segments by \Cref{lem:chain}, which end at a valley with $h<H_*$, and the segments in between by \Cref{prop:integration}. If $s\le\ell^*(B)$, \Cref{lem:chain} applies directly.
+The last segment is controlled by~\eqref{eq:params}, the first $\ell^*(B)$ segments by \Cref{lem:chain}, which end at a local minimum with $h<H_*$, and the segments in between by \Cref{prop:integration}. If $s\le\ell^*(B)$, \Cref{lem:chain} applies directly.
 \end{proof}
 
 \section{Reduction to two pairs of step counts}\label{sec:two}
@@ -676,19 +676,19 @@ We have $m>67$ and $K<3.17\cdot10^{21}$. The integer
 \begin{equation}\label{eq:J}
 J=qN-pK\qquad\text{satisfies}\qquad J\ln2=q\Lambda-K\lambda_0
 \end{equation}
-and $J\ge0$. Moreover $\Lambda\ge\lambda_0$, and some valley is small.
+and $J\ge0$. Moreover $\Lambda\ge\lambda_0$, and some local minimum is small.
 \end{lemma}
 
 \begin{proof}
-Apply \Cref{prop:arc} with both endpoints at the smallest valley, which is below $2^{144}$ by~\eqref{eq:params}. Since $K>4\cdot10^{18}$, we get $m>67$, and $K\le1.02\cdot10^9+\U(101)<3.17\cdot10^{21}$. The identity~\eqref{eq:J} follows from the definitions of $\Lambda$ and $\lambda_0$, and $J\ge0$ because $K\lambda_0<\ln2$. If $J=0$, then $(N,K)$ is a positive integer multiple of $(p,q)$ (the modular inverse in the proof of \Cref{lem:J} shows $\gcd(p,q)=1$), and $\Lambda\ge\lambda_0$. If $J\ge1$, then $\Lambda\ge\ln2/q>\lambda_0$. Hence some valley satisfies $x_i<2^{86}$, for otherwise~\eqref{eq:basic} would give $\Lambda<169/2^{86}<\lambda_0$.
+Apply \Cref{prop:arc} with both endpoints at the smallest local minimum, which is below $2^{144}$ by~\eqref{eq:params}. Since $K>4\cdot10^{18}$, we get $m>67$, and $K\le1.02\cdot10^9+\U(101)<3.17\cdot10^{21}$. The identity~\eqref{eq:J} follows from the definitions of $\Lambda$ and $\lambda_0$, and $J\ge0$ because $K\lambda_0<\ln2$. If $J=0$, then $(N,K)$ is a positive integer multiple of $(p,q)$ (the modular inverse in the proof of \Cref{lem:J} shows $\gcd(p,q)=1$), and $\Lambda\ge\lambda_0$. If $J\ge1$, then $\Lambda\ge\ln2/q>\lambda_0$. Hence some local minimum satisfies $x_i<2^{86}$, for otherwise~\eqref{eq:basic} would give $\Lambda<169/2^{86}<\lambda_0$.
 \end{proof}
 
 \begin{lemma}\label{lem:cluster}
-Any two small valleys are at cyclic distance at most $22$, and all small valleys lie in one arc of at most $22$ segments. In particular the number $s_0$ of small valleys satisfies $s_0\le23$.
+Any two small local minima are at cyclic distance at most $22$, and all small local minima lie in one arc of at most $22$ segments. In particular the number $s_0$ of small local minima satisfies $s_0\le23$.
 \end{lemma}
 
 \begin{proof}
-Any two small valleys are at cyclic distance at most $22$. Otherwise the two arcs between them have lengths at most $84$ and $146$, and \Cref{prop:arc} gives $K\le2.04\cdot10^9+\U(22)+\U(72)<4\cdot10^{18}$, contrary to~\eqref{eq:params}. If a set of points has pairwise cyclic distances at most $D_c$ and $m>3D_c$, then all of them lie in one arc of length at most $D_c$. Indeed, placing one of them at $0$, all lie in $[-D_c,D_c]$, and the other arc between the two extreme points has length at least $m-2D_c>D_c$. Since $m>67$ by \Cref{lem:small}, this applies with $D_c=22$. Hence the number $s_0$ of small valleys satisfies $s_0\le23$.
+Any two small local minima are at cyclic distance at most $22$. Otherwise the two arcs between them have lengths at most $84$ and $146$, and \Cref{prop:arc} gives $K\le2.04\cdot10^9+\U(22)+\U(72)<4\cdot10^{18}$, contrary to~\eqref{eq:params}. If a set of points has pairwise cyclic distances at most $D_c$ and $m>3D_c$, then all of them lie in one arc of length at most $D_c$. Indeed, placing one of them at $0$, all lie in $[-D_c,D_c]$, and the other arc between the two extreme points has length at least $m-2D_c>D_c$. Since $m>67$ by \Cref{lem:small}, this applies with $D_c=22$. Hence the number $s_0$ of small local minima satisfies $s_0\le23$.
 \end{proof}
 
 \begin{lemma}\label{lem:J}
@@ -700,28 +700,28 @@ By~\eqref{eq:basic} and~\eqref{eq:J},
 \[
 7.95J<s_0+169/2^{15}\quad(J\ge1),\qquad\text{since}\quad 2^{71}\ln2/q>7.95.
 \]
-Thus if $J\ne0$, then $J\in\{1,2\}$ and there are at least eight small valleys. The two extreme small valleys of the arc of \Cref{lem:cluster} which contains all of them are at distance at least $7$ and at most $22$, so \Cref{prop:arc} gives $K\le2.04\cdot10^9+\U(22)+\U(88)<7.04\cdot10^{19}$. But
+Thus if $J\ne0$, then $J\in\{1,2\}$ and there are at least eight small local minima. The two extreme small local minima of the arc of \Cref{lem:cluster} which contains all of them are at distance at least $7$ and at most $22$, so \Cref{prop:arc} gives $K\le2.04\cdot10^9+\U(22)+\U(88)<7.04\cdot10^{19}$. But
 \[
 -p\cdot77692117359936589403\equiv1\pmod q,\qquad\text{so}\qquad K\equiv77692117359936589403\,J\pmod q,
 \]
-and both possible residues exceed this bound. Hence $J=0$. Going once around the cycle from a small valley, \Cref{prop:arc} gives $K\le1.02\cdot10^9+\U(95)<3q$. If $m\le166$, one may use $\U(92)$ instead and obtain $K<q$. Therefore~\eqref{eq:two-pairs} holds.
+and both possible residues exceed this bound. Hence $J=0$. Going once around the cycle from a small local minimum, \Cref{prop:arc} gives $K\le1.02\cdot10^9+\U(95)<3q$. If $m\le166$, one may use $\U(92)$ instead and obtain $K<q$. Therefore~\eqref{eq:two-pairs} holds.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{prop:two}]
-By \Cref{lem:small,lem:J}, it remains to prove~\eqref{eq:positions}. Let $x_0$ be any small valley. If another valley satisfies $x_t<2^B$ with $B\in\{86,144,247\}$, then applying \Cref{prop:arc} to the two arcs gives
+By \Cref{lem:small,lem:J}, it remains to prove~\eqref{eq:positions}. Let $x_0$ be any small local minimum. If another local minimum satisfies $x_t<2^B$ with $B\in\{86,144,247\}$, then applying \Cref{prop:arc} to the two arcs gives
 \begin{equation}\label{eq:two-arcs}
 K\le2.04\cdot10^9+\U\bigl((t-74)_+\bigr)+\U\bigl((m-t-\ell^*(B)-1)_+\bigr).
 \end{equation}
-At least one of the two arguments is at most $22$, since one of the arcs has length at most $84$. If both arguments are at most $92$, the right-hand side is less than $q$; if both are at most $93$, it is less than $2q$. Substituting the three values of $B$, we obtain~\eqref{eq:positions} for every small valley $x_0$. For example, for $B=144$ both arguments are at most $92$ when $a=1$ and $9\le t\le m-3$, and at most $93$ when $a=2$ and $8\le t\le m-2$. In the last line both arguments are at most $81$.
+At least one of the two arguments is at most $22$, since one of the arcs has length at most $84$. If both arguments are at most $92$, the right-hand side is less than $q$; if both are at most $93$, it is less than $2q$. Substituting the three values of $B$, we obtain~\eqref{eq:positions} for every small local minimum $x_0$. For example, for $B=144$ both arguments are at most $92$ when $a=1$ and $9\le t\le m-3$, and at most $93$ when $a=2$ and $8\le t\le m-2$. In the last line both arguments are at most $81$.
 \end{proof}
 
 \section{The final computation}\label{sec:final}
 
 In this section we prove \Cref{prop:final}. Suppose that~\eqref{eq:two-pairs} and~\eqref{eq:positions} hold. We use only Sections~3--4 of the file \path{cycle_global/cycle137_proof.txt} of~\cite{Rei26} and the first six rows of the \texttt{branches} part of its integer results \path{cycle_global/verified_137.json}. We explain which quantities these computations constrain, and why all the periods $m$ allowed by~\eqref{eq:two-pairs} fall within their scope.
 
-\subsection{Lower bounds for the valleys}\label{sec:rows}
+\subsection{Lower bounds for the local minima}\label{sec:rows}
 
-By~\eqref{eq:positions} and the argument in the proof of \Cref{lem:cluster}, all small valleys lie in an arc of length $\varrho\le3-a$ from the first small valley to the last one. Rotate the indices so that the last small valley is $y=x_0$ and the first is $x_{m-\varrho}$ (which is $y$ if $\varrho=0$). If $a=1$ and $\varrho=1$, we further distinguish whether $x_{m-2}<2^{92}$; in this case certainly $x_{m-2}\ge2^{86}$. Merge the last $e$ segments leading into $y$, and let $n=m-1-e$. \Cref{tab:rows} lists lower bounds for $x_1,\dots,x_n$ by exponents: an exponent $b$ means $x_i\ge2^b$. Let $d_m=m-137$.
+By~\eqref{eq:positions} and the argument in the proof of \Cref{lem:cluster}, all small local minima lie in an arc of length $\varrho\le3-a$ from the first small local minimum to the last one. Rotate the indices so that the last small local minimum is $y=x_0$ and the first is $x_{m-\varrho}$ (which is $y$ if $\varrho=0$). If $a=1$ and $\varrho=1$, we further distinguish whether $x_{m-2}<2^{92}$; in this case certainly $x_{m-2}\ge2^{86}$. Merge the last $e$ segments leading into $y$, and let $n=m-1-e$. \Cref{tab:rows} lists lower bounds for $x_1,\dots,x_n$ by exponents: an exponent $b$ means $x_i\ge2^b$. Let $d_m=m-137$.
 
 \begin{table}[ht]
 \centering
@@ -741,7 +741,7 @@ Row of~\cite{Rei26} & $a,\varrho$ & Condition & $e$ & Initial exponents & Number
 \caption{Lower bounds for $x_1,\dots,x_n$: the initial exponents, followed by a run of exponents $144$ of the given length, followed by the final exponents.}\label{tab:rows}
 \end{table}
 
-Indeed, taking the union of~\eqref{eq:positions} applied at the first and at the last small valley, the run of exponents $144$ extends from position $10-a-\varrho$ to position $m-4+a$. The six positions before it are given by Lemma~\ref{lem:back}, and the other unmerged valleys are not small. For $\varrho=2$ the middle valley may or may not be small. Moreover, by~\eqref{eq:positions}, in each row at least $118$ entries of the run, at positions $25$ to $m-25$, can be raised from $144$ to $247$.
+Indeed, taking the union of~\eqref{eq:positions} applied at the first and at the last small local minimum, the run of exponents $144$ extends from position $10-a-\varrho$ to position $m-4+a$. The six positions before it are given by Lemma~\ref{lem:back}, and the other unmerged local minima are not small. For $\varrho=2$ the middle local minimum may or may not be small. Moreover, by~\eqref{eq:positions}, in each row at least $118$ entries of the run, at positions $25$ to $m-25$, can be raised from $144$ to $247$.
 
 \subsection{The bounds used by the computation}
 
@@ -759,7 +759,7 @@ Each bracket is nonnegative and at most $1/x_i$. Hence the computation uses the 
 \begin{equation}\label{eq:prune}
 y\ge\frac{\mathcal D+u+\gamma}{\lambda_++\tau}-(\mathcal D+u),\qquad y\le\gamma+\frac{\Xi+\gamma}{\lambda_--R_{j+1}},
 \end{equation}
-where $\Xi=\mathcal D+u$ during an ascent, and the upper bound is used only when the denominator is positive. Here we use $x/(1+x)\le\ln(1+x)\le x$. If the last step was even, the lower bound remains valid, because $\mathcal D+u$ can only increase until the next valley and the lower bound increases with it. In the upper bound one may then take $\Xi=\mathcal D$, because at the end of the descent $u\,x_{j+1}=y+\mathcal D$, and the remaining complete segments from $x_{j+1}$ on contribute at most $R_{j+1}$. The indices $j$ used here lie far before the merged segments.
+where $\Xi=\mathcal D+u$ during an ascent, and the upper bound is used only when the denominator is positive. Here we use $x/(1+x)\le\ln(1+x)\le x$. If the last step was even, the lower bound remains valid, because $\mathcal D+u$ can only increase until the next local minimum and the lower bound increases with it. In the upper bound one may then take $\Xi=\mathcal D$, because at the end of the descent $u\,x_{j+1}=y+\mathcal D$, and the remaining complete segments from $x_{j+1}$ on contribute at most $R_{j+1}$. The indices $j$ used here lie far before the merged segments.
 
 \subsection{Validity of the computational inputs}
 
@@ -767,16 +767,16 @@ The parameter file \path{cycle_global/prepare137.py} of~\cite{Rei26} uses direct
 \[
 d_m2^{-144}-118\bigl(2^{-144}-2^{-247}\bigr)<0,
 \]
-because $d_m\le32$. Hence the original bounds~\eqref{eq:prune} remain valid. The lower bounds for the first $12$ valleys, which are checked directly, are also unchanged.
+because $d_m\le32$. Hence the original bounds~\eqref{eq:prune} remain valid. The lower bounds for the first $12$ local minima, which are checked directly, are also unchanged.
 
-Next consider the parameters of the merged segments. For $e=0$ there are only $2^{71}\le y<2^{86}$ and the initial bounds~\eqref{eq:prune}. For $e=1$, both $w$ and $y$ are small valleys, $k\le86$, $\ell\le70$, $\gamma=(3^k-2^k)/2^{k+\ell}$ and $y\equiv-2^{-\ell}\pmod{3^k}$; these are exactly the single-segment conditions of the parameter file. For $e=2$, the two-segment parameters in \path{cycle_global/two_step.py} of~\cite{Rei26} are of the following two kinds.
+Next consider the parameters of the merged segments. For $e=0$ there are only $2^{71}\le y<2^{86}$ and the initial bounds~\eqref{eq:prune}. For $e=1$, both $w$ and $y$ are small local minima, $k\le86$, $\ell\le70$, $\gamma=(3^k-2^k)/2^{k+\ell}$ and $y\equiv-2^{-\ell}\pmod{3^k}$; these are exactly the single-segment conditions of the parameter file. For $e=2$, the two-segment parameters in \path{cycle_global/two_step.py} of~\cite{Rei26} are of the following two kinds.
 \begin{itemize}[leftmargin=*]
-\item In the fourth row of \Cref{tab:rows}, the first and last valleys are small and the middle valley satisfies $z\ge2^{71}$. Then $k_1\le86$, $\ell_1\le70$ and $k_2\le137$, because $2^{\ell_1}z+1\le3^{86}<2^{137}$.
+\item In the fourth row of \Cref{tab:rows}, the first and last local minima are small and the middle local minimum satisfies $z\ge2^{71}$. Then $k_1\le86$, $\ell_1\le70$ and $k_2\le137$, because $2^{\ell_1}z+1\le3^{86}<2^{137}$.
 \item In the third row, $2^{86}\le w<2^{92}$ and $z,y$ are small. Then $k_1\le92$, $\ell_1\le77$ and $k_2\le86$, using $3^{92}<2^{149}$.
 \end{itemize}
 In both cases $0<\ln(y/(3^k2^{-t}w))<1/w+1/z\le2^{-70}$. Hence $3^k2^{-t}$ lies between $2^{-16}$ and $2^{15}$ in the fourth row, and between $2^{-22}$ and $2^{15}$ in the third row. If $\mathfrak b$ is the number of binary digits of $3^k$, the ranges $\max(k+2,\mathfrak b-16)\le t\le\mathfrak b+16$, respectively $\mathfrak b+22$, used in the original table cover these values. The initial ranges use in addition only the intervals for $w$ and $y$, the congruence above, and~\eqref{eq:prune}. Thus increasing $m$ produces no new parameters for the merged segments.
 
-Finally, the interval pruning in the prefix check \path{collatz_research_135/cluster_check.cpp} of~\cite{Rei26} uses exactly~\eqref{eq:prune}, the starting residue classes, and the lower bounds for the first few valleys in the table. Its fixed-point ranges remain valid. Specifically, for $e=0$ the initial upper bound is $y<2^{74}$, and in the other rows $y<2^{86}$. Starting from $x_j$, the odd steps of a segment increase $\mathcal D$ by at most $(y+\mathcal D)/x_j$ in total, with $\mathcal D$ taken at the start of the segment. In the first segment the increase is less than $1$. In the rows with merged segments, before the first position of an exponent $144$ there are at most two further valleys with exponent only $86$ and at most five with exponent at least $89$; by induction
+Finally, the interval pruning in the prefix check \path{collatz_research_135/cluster_check.cpp} of~\cite{Rei26} uses exactly~\eqref{eq:prune}, the starting residue classes, and the lower bounds for the first few local minima in the table. Its fixed-point ranges remain valid. Specifically, for $e=0$ the initial upper bound is $y<2^{74}$, and in the other rows $y<2^{86}$. Starting from $x_j$, the odd steps of a segment increase $\mathcal D$ by at most $(y+\mathcal D)/x_j$ in total, with $\mathcal D$ taken at the start of the segment. In the first segment the increase is less than $1$. In the rows with merged segments, before the first position of an exponent $144$ there are at most two further local minima with exponent only $86$ and at most five with exponent at least $89$; by induction
 \[
 \mathcal D\le1+2(2^{86}+8)2^{-86}+5(2^{86}+8)2^{-89}<4.
 \]
@@ -787,7 +787,7 @@ By the discussion in this section, the hypothetical cycle must pass the original
 \end{proof}
 
 \subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
