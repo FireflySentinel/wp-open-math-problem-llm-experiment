@@ -84,17 +84,15 @@ Let $P$ be a finite poset that is not a chain. Then $P$ has two incomparable ele
 In particular, $\delta(P)>6141/20000=0.30705$.
 \end{restatable}
 
-We now describe the proof. It uses several local inequalities for linear extensions from the recent work of Bai and Chan~\cite{BC26}: the uniform insertion of a single element, tail bounds for the difference of the ranks of two incomparable elements, a weighted count of the maximal elements of an ideal, an insertion inequality after an ideal, an insertion inequality for elements with nested predecessor sets, and a monotonicity property of first-place probabilities under deletion of ideals. Put $q=6141/20000$ and suppose that $P$ is not a chain and $\delta(P)\le q$. We may assume that $P$ has at least two minimal elements. Under the assumption $\delta(P)\le q$, ordering the elements by their expected ranks $h_x=\E f(x)$ gives a linear extension of $P$, and we identify the elements with their labels $1,\dots,n$ in this order.
+We now describe the proof. Put $q=6141/20000$, and suppose that $P$ is not a chain and $\delta(P)\le q$. Then the order of the elements by their expected ranks $h_x=\E f(x)$ is a linear extension of $P$, and we identify the elements with their positions $1,\dots,n$ in this order. The main tools are local inequalities for linear extensions due to Bai and Chan~\cite{BC26}: the uniform insertion of a single element, tail bounds for the difference of the ranks of two incomparable elements, a weighted count of the maximal elements of an ideal, insertion inequalities after an ideal and for elements with nested predecessor sets, and the monotonicity of first-place probabilities under deletion of ideals.
 
-The first part of the proof shows that the expected ranks are close to the labels. We bound the difference of two expected ranks from below in terms of the expected waiting time of either element after its last predecessor, the probability that it occupies its first legal position, and the ratio $\ell$ between the probability of the less likely order of the pair and the probability that the two elements are adjacent. Combining these bounds with a weighted count of maximal elements of an initial ideal, stopped at the first successor of the counted element, we prove $|h_i-i|<0.782$ for every label $i$ (\Cref{prop:displacement}). In the count we keep the nonnegative slack at every cut, and the amount lost by stopping is bounded below through the probabilities that it is at least one and at least two. The same count, applied to a designated label $m$ with $m-h_m\ge0.555$, under conditions on the contribution of $m$ and on its left neighbour, leads to a contradiction (\Cref{prop:local}).
+The first part of the proof shows that the expected ranks are close to the labels: $|h_i-i|<0.782$ for every label $i$ (\Cref{prop:displacement}). We bound the gap between the expected ranks of two elements from below in terms of the expected waiting time of either element after its last predecessor, the probability that it occupies its first legal position, and the ratio $\ell$ between the probability of the less likely order of the pair and the probability that the two elements are adjacent. These bounds are inserted into the weighted count of the maximal elements of the ideal $\{1,\dots,m\}$, in which the contribution of each maximal element is stopped at its first successor. The same count also excludes a single label $m$ with $m-h_m\ge0.555$, under additional conditions on the gap $h_m-h_{m-1}$, on the contribution of $m$ to the count, and on the position of $m$ relative to the first successor of $m-1$ (\Cref{prop:local}).
 
-The second part of the proof analyses the beginning of a random linear extension. If there were a minimal element other than $1$ and $2$, insertion inequalities for nested predecessor sets would push some $h_i$ above $i+0.782$. Hence $1$ and $2$ are the only minimal elements. Let $T$ be the set of elements whose only predecessor is $1$. For $i\in T$ the initial segments $12i$, $21i$ and $1i2$ leave the same remaining poset, so they have the same probability. Using this and first-place probabilities in the remaining posets we show $|T|\ge2$, exclude $|T|=2$, and exclude the case in which the three smallest labels of $T$ are $3,4,5$. To exclude $|T|=2$, we exchange adjacent entries inside a common remainder and bound two conditional ranks of the label $4$ from below, which gives $h_4>4.555$; then we bound the contribution of the label $4$ in the dual poset through designated initial segments, together with the slack of the weighted count at some of them, and apply \Cref{prop:local} there. If the third smallest label $l$ of $T$ is at least $6$, the element $l-1$ need not lie above $1$. Comparing $P$ with the poset obtained by deleting the single relation $1\prec l$, we prove an insertion inequality that allows $l-1$ to precede $1$, and again some $h_i$ exceeds $i+0.782$.
+The second part of the proof analyses the beginning of a random linear extension. Insertion inequalities for elements with nested predecessor sets show that $1$ and $2$ are the only minimal elements. Let $T$ be the set of elements whose only predecessor is $1$. For $i\in T$ the initial segments $12i$, $21i$ and $1i2$ leave the same remaining poset, so they have the same probability; together with first-place probabilities in the remaining posets this gives $|T|\ge2$. If $|T|=2$, we exchange adjacent entries of initial segments, which does not change the remaining poset, and bound two conditional ranks of the label $4$ from below, which gives $h_4>4.555$; then we bound the contribution of $4$ to the weighted count in the dual poset and obtain a contradiction to \Cref{prop:local}. If $|T|\ge3$, let $j<k<l$ be the three smallest labels in $T$. For $l=5$, insertion inequalities after the ideal $\{1\}$ show that $h_6$ exceeds $6.782$. For $l\ge6$, the element $l-1$ need not lie above $1$. Comparing $P$ with the poset obtained by deleting the single relation $1\prec l$, we prove an insertion inequality that allows $l-1$ to precede $1$, and again some $h_i$ exceeds $i+0.782$. Both cases contradict \Cref{prop:displacement}.
 
-The paper is organized as follows. \Cref{sec:prelim} contains the notation, the results of Bai and Chan~\cite{BC26} which we use, and the order of the elements by expected rank. In \Cref{sec:outline} we state the main steps of the proof as propositions and deduce \Cref{thm:main} from them. \Cref{sec:gaps} contains the lower bounds for the gaps between expected ranks, and \Cref{sec:displacement} the bounds for the displacement of expected ranks. The minimal elements are determined in \Cref{sec:minimal}. In \Cref{sec:suffix} we compare initial segments with a common remainder and show $|T|\ge2$; the case $|T|=2$ is excluded in \Cref{sec:T2}, and the case $|T|\ge3$ in \Cref{sec:T3,sec:late}.
+The paper is organized as follows. \Cref{sec:prelim} contains the notation, the results of Bai and Chan~\cite{BC26} which we use, and the order of the elements by expected rank. In \Cref{sec:outline} we state the main steps of the proof as propositions and deduce \Cref{thm:main} from them. \Cref{sec:gaps} contains lower bounds for the gaps between expected ranks, and \Cref{sec:displacement} proves \Cref{prop:displacement,prop:local}. The minimal elements are determined in \Cref{sec:minimal}. In \Cref{sec:suffix} we compare initial segments with the same set of elements and show $|T|\ge2$. The case $|T|=2$ is excluded in \Cref{sec:T2}, the case $|T|\ge3$ and $l=5$ in \Cref{sec:T3}, and the case $|T|\ge3$ and $l\ge6$ in \Cref{sec:late}.
 
 \section{Preliminaries}\label{sec:prelim}
-
-All terminating decimals denote exact rational numbers. Numerical inequalities between explicit quantities are verified by direct evaluation. Whenever a function of one variable is bounded on an interval by its values at the endpoints, we state the convexity, concavity or monotonicity that justifies this.
 
 \subsection{Notation}\label{sec:notation}
 Let $P=(X,\prec)$ be a finite poset with $n$ elements. For $x\in X$ let $D_x=\{z:z\prec x\}$ and $U_x=\{z:x\prec z\}$, and put
@@ -111,7 +109,7 @@ A set $J\subseteq X$ is an \emph{ideal} if it is closed downwards. An element $i
 \[
 \pi_i(J)=\frac{e(P\setminus(J\cup\{i\}))}{e(P\setminus J)}
 \]
-is the probability that $i$ is the first element of a uniform linear extension of $P\setminus J$. Equivalently, given that the first $|J|$ entries of $f$ form any fixed listing of $J$, the conditional probability that the next entry is $i$ equals $\pi_i(J)$, since the remaining entries form a uniform linear extension of $P\setminus J$. For distinct $i_1,\dots,i_s$ we write $\Pr(i_1i_2\cdots i_s)$ for the probability that $f^{-1}(k)=i_k$ for $k=1,\dots,s$.
+is the probability that $i$ is the first element of a uniform linear extension of $P\setminus J$. Equivalently, given that the first $|J|$ entries of $f$ form any fixed listing of $J$, the conditional probability that the next entry is $i$ equals $\pi_i(J)$, since the remaining entries form a uniform linear extension of $P\setminus J$. For distinct $i_1,\dots,i_s$ we write $\Pr(i_1i_2\cdots i_s)$ for the probability that $f^{-1}(k)=i_k$ for $k=1,\dots,s$. Terminating decimals such as $0.8112$ denote exact rational numbers.
 
 \subsection{Inequalities for linear extensions}\label{sec:BC}
 
@@ -211,7 +209,7 @@ From now on, under \eqref{eq:H}, we identify each element with its label. We add
 \[
 h_0=0,\quad h_{n+1}=n+1,\quad w_0=w_{n+1}=1 .
 \]
-For labels $0\le a<b\le n+1$ we say that the pair $(a,b)$ is of \emph{comparable type} if $a\prec b$, or $a=0$, or $b=n+1$. For such pairs
+For labels $0\le a<b\le n+1$ we call the pair $(a,b)$ \emph{comparable} if $a\prec b$, or $a=0$, or $b=n+1$, that is, if $a$ and $b$ are comparable in the poset obtained from $P$ by adjoining $0$ as a least element and $n+1$ as a greatest element. For comparable pairs
 \begin{equation}\label{eq:comparabletype}
 h_b-h_a\ge\max\{w_a,w_b\}\ge1,\qquad h_b-h_a\ge\frac{1+\mu_x}{2}\ \ \text{for } x\in\{a,b\}\cap X .
 \end{equation}
@@ -275,7 +273,7 @@ such $x,y$ are necessarily incomparable.
 
 \Cref{prop:displacement} is proved in \Cref{sec:displacement}, \Cref{prop:twominimal} in \Cref{sec:minimal}, \Cref{prop:T2} in \Cref{sec:T2}, \Cref{prop:l5} in \Cref{sec:T3}, and \Cref{prop:late} in \Cref{sec:late}. All of them use \Cref{prop:displacement}.
 
-\section{Gaps between heights}\label{sec:gaps}
+\section{Lower bounds for the gaps between heights}\label{sec:gaps}
 
 In this section we assume \eqref{eq:H} and use the notation of \Cref{sec:order}. We bound the gap $h_b-h_a$ between the heights of two labels $a<b$ from below.
 
@@ -287,7 +285,7 @@ d\ge0.8112,\qquad d\ge0.4328+0.1653\,w,\qquad\text{and}\qquad d\ge0.48+0.1807\,\
 \end{proposition}
 
 \begin{proof}
-For pairs of comparable type, \eqref{eq:comparabletype} gives $d\ge w\ge1$, and $w-(0.4328+0.1653w)=0.8347w-0.4328>0$. Assume from now on that $a\parallel b$, and use the notation of \eqref{eq:tails}.
+For comparable pairs, \eqref{eq:comparabletype} gives $d\ge w\ge1$, and $w-(0.4328+0.1653w)=0.8347w-0.4328>0$. Assume from now on that $a\parallel b$, and use the notation of \eqref{eq:tails}.
 
 We first derive two families of lower bounds for $d$. For every integer $j\ge1$ we have $d=j+\E(\Delta-j)_+-\E(j-\Delta)_+\ge j-\E(j-\Delta)_+$, hence by \eqref{eq:tails}
 \begin{equation}\label{eq:Lj}
@@ -400,7 +398,7 @@ d\ge\begin{cases}0.11858\,\mu+0.40 & \text{if }\mu\ge4,\\ 0.11858\,\mu+0.44 & \t
 \end{proposition}
 
 \begin{proof}
-For pairs of comparable type, \eqref{eq:comparabletype} gives $d\ge(1+\mu)/2$, which exceeds $0.11858\mu+0.454$. Assume that $a\parallel b$. By \Cref{lem:insertion}(c), $\pr{\Delta=k}\le1/\mu$ for every $k\neq0$. Let $j\ge0$ be an integer. For $i\ge0$ we have $\pr{\Delta>j+i}\ge1-U_j-i/\mu$ by \eqref{eq:tails}. Since $\E(\Delta-j)_+=\sum_{i\ge0}\pr{\Delta>j+i}$, summing the positive parts gives
+For comparable pairs, \eqref{eq:comparabletype} gives $d\ge(1+\mu)/2$, which exceeds $0.11858\mu+0.454$. Assume that $a\parallel b$. By \Cref{lem:insertion}(c), $\pr{\Delta=k}\le1/\mu$ for every $k\neq0$. Let $j\ge0$ be an integer. For $i\ge0$ we have $\pr{\Delta>j+i}\ge1-U_j-i/\mu$ by \eqref{eq:tails}. Since $\E(\Delta-j)_+=\sum_{i\ge0}\pr{\Delta>j+i}$, summing the positive parts gives
 \begin{equation}\label{eq:mu2}
 d\ge j-\ell U_j+\varphi(U_j),\qquad \varphi(u):=\frac\mu2(1-u)_+^2+\frac12(1-u)_+ ,
 \end{equation}
@@ -459,7 +457,7 @@ The lower bounds for $v$ are justified as follows. If $1.65\le\ell\le3$, then $U
 
 \section{The displacement of heights}\label{sec:displacement}
 
-In this section we assume \eqref{eq:H}. We prove \Cref{prop:displacement}, together with a bound for the displacement at a designated label, \Cref{prop:local}, which is used in \Cref{sec:T2}.
+In this section we assume \eqref{eq:H}. We prove \Cref{prop:displacement}, together with a bound for the displacement at a single label, \Cref{prop:local}, which is used in \Cref{sec:T2}.
 
 \subsection{The weighted count at a label}\label{sec:count}
 
@@ -536,29 +534,31 @@ Moreover $\pr{\Delta>k}\le\E(\Delta-k)_+=d-k+\E(k-\Delta)_+\le d-k+q\ell R^k$, $
 where the last equality uses $qR+(k-1)qR/\ell=q+kq/\ell+(k-1)q/\ell^2$. As $B$ is a nonnegative integer, $\E B\ge\pr{B\ge1}+\nu\,\pr{B\ge2}$ for $\nu\in[0,1]$, which gives \eqref{eq:Ck}.
 \end{proof}
 
-Each $C_k+\nu H_k$ with $k\ge1$ and $\nu\ge0$ is convex in $\ell>0$, since $\ell R^k=\sum_{i=0}^k\binom ki\ell^{1-i}$. Hence its maximum on an interval is attained at an endpoint, and direct evaluation gives the following upper bounds.
+Each $C_k+\nu H_k$ with $k\ge1$ and $\nu\ge0$ is convex in $\ell>0$, since $\ell R^k=\sum_{i=0}^k\binom ki\ell^{1-i}$. Hence its maximum on an interval is attained at an endpoint. Evaluating at the endpoints, we obtain the maxima in the last column of the following table, and hence the upper bounds in the fourth column.
 \begin{equation}\label{eq:Cktable}
-\begin{array}{cccc}
+\begin{array}{ccccc}
 \hline
-\ell\in & k & \multicolumn{2}{c}{\text{upper bounds}}\\
+\ell\in & k & \nu & \text{upper bound for } C_k+\nu H_k & \text{maximum of } C_k+\nu H_k\\
 \hline
-{[1,1.6]} & 2 & C_k\le-0.5152 & \\
-{[1.6,2.1]} & 3 & C_k\le-0.5152 & \\
-{[2.1,2.47]} & 3 & C_k+0.34H_k\le-0.7911 & C_k+H_k\le-1.5735\\
-{[2.47,3.35]} & 4 & C_k+0.34H_k\le-0.7911 & C_k+H_k\le-1.5735\\
-{[3.35,4.15]} & 5 & C_k+0.34H_k\le-0.7911 & C_k+H_k\le-1.5735\\
-{[4.15,4.9]} & 6 & C_k+0.34H_k\le-0.7911 & \\
-{[4.9,5.45]} & 7 & C_k+0.34H_k\le-0.7911 & \\
-{[4.9,5.75]} & 7 & C_k+0.5H_k\le-0.9208 & \\
-{[5.75,6.6]} & 8 & C_k+0.5H_k\le-0.9208 & \\
-{[6.6,7.36]} & 9 & C_k+0.5H_k\le-0.9208 & \\
-{[7.36,8.1]} & 10 & C_k+0.5H_k\le-0.9208 & \\
-{[8.1,9]} & 11 & C_k+0.5H_k\le-0.9208 & \\
-{[9,9.6]} & 12 & C_k+0.5H_k\le-0.9208 & \\
+{[1,1.6]} & 2 & 0 & -0.5152 & -0.5205\ldots\\
+{[1.6,2.1]} & 3 & 0 & -0.5152 & -0.5178\ldots\\
+{[2.1,2.47]} & 3 & 0.34 & -0.7911 & -0.8383\ldots\\
+{[2.1,2.47]} & 3 & 1 & -1.5735 & -1.5753\ldots\\
+{[2.47,3.35]} & 4 & 0.34 & -0.7911 & -0.8220\ldots\\
+{[2.47,3.35]} & 4 & 1 & -1.5735 & -1.5736\ldots\\
+{[3.35,4.15]} & 5 & 0.34 & -0.7911 & -0.8090\ldots\\
+{[3.35,4.15]} & 5 & 1 & -1.5735 & -1.7366\ldots\\
+{[4.15,4.9]} & 6 & 0.34 & -0.7911 & -0.7945\ldots\\
+{[4.9,5.45]} & 7 & 0.34 & -0.7911 & -0.7923\ldots\\
+{[4.9,5.75]} & 7 & 0.5 & -0.9208 & -1.0491\ldots\\
+{[5.75,6.6]} & 8 & 0.5 & -0.9208 & -1.0326\ldots\\
+{[6.6,7.36]} & 9 & 0.5 & -0.9208 & -1.0243\ldots\\
+{[7.36,8.1]} & 10 & 0.5 & -0.9208 & -1.0093\ldots\\
+{[8.1,9]} & 11 & 0.5 & -0.9208 & -0.9787\ldots\\
+{[9,9.6]} & 12 & 0.5 & -0.9208 & -0.9641\ldots\\
 \hline
 \end{array}
 \end{equation}
-The actual maxima, in the order of the table, are $-0.5205\ldots$, $-0.5178\ldots$, $-0.8383\ldots$ and $-1.5753\ldots$, $-0.8220\ldots$ and $-1.5736\ldots$, $-0.8090\ldots$ and $-1.7366\ldots$, $-0.7945\ldots$, $-0.7923\ldots$, $-1.0491\ldots$, $-1.0326\ldots$, $-1.0243\ldots$, $-1.0093\ldots$, $-0.9787\ldots$, $-0.9641\ldots$.
 
 For $1\le i\le m$ write
 \[
@@ -574,10 +574,10 @@ q\ell-\E B\le0.296+g_j\,e_j,\qquad\text{and}\qquad q\ell-\E B\le\begin{cases}d-0
 \end{lemma}
 
 \begin{proof}
-Here $d=0.8112+e_j$. For $j=1$, $d=t_1\le1+\varepsilon\le1.227$ by \eqref{eq:tj}. For $j\ge2$ we have $e_j\le E_j-E_{j-1}\le E_j-x$, so $e_j\le0.1888j$ in the global case and $e_j\le0.1888j+0.227-0.155=0.1888j+0.072$ in the local case. Hence $d\le2.205$ for $j\le7$ and $d\le1.4496$ for $j\le3$. By \Cref{prop:gaps}, $\ell\le(d-0.48)/0.1807$, so $\ell<9.55$, and $\ell<5.37$ if $j\le3$. In the first two rows of \eqref{eq:Cktable}, \eqref{eq:Ck} with $\nu=0$ gives $q\ell-\E B\le d-0.5152=0.296+e_j$. In the next five rows, \eqref{eq:Ck} with $\nu=0.34$ gives $q\ell-\E B\le1.34\,d-0.7911=0.295908+1.34\,e_j$. In the last six rows, \eqref{eq:Ck} with $\nu=\frac12$ gives $q\ell-\E B\le1.5\,d-0.9208=0.296+1.5\,e_j$. For $j\le3$ the first seven rows cover $[1,5.45]$, and for $4\le j\le7$ the first six and the last six rows cover $[1,9.6]$; this proves the first bound. The second bound follows from the first two rows with $\nu=0$ and from the third to fifth rows with $\nu=1$.
+Here $d=0.8112+e_j$. For $j=1$, $d=t_1\le1+\varepsilon\le1.227$ by \eqref{eq:tj}. For $j\ge2$ we have $e_j\le E_j-E_{j-1}\le E_j-x$, so $e_j\le0.1888j$ in the global case and $e_j\le0.1888j+0.227-0.155=0.1888j+0.072$ in the local case. Hence $d\le2.205$ for $j\le7$ and $d\le1.4496$ for $j\le3$. By \Cref{prop:gaps}, $\ell\le(d-0.48)/0.1807$, so $\ell<9.55$, and $\ell<5.37$ if $j\le3$. By \eqref{eq:Ck} and the rows of \eqref{eq:Cktable} with $\nu=0$, which cover $[1,2.1]$, we have $q\ell-\E B\le d-0.5152=0.296+e_j$ for $\ell\le2.1$. The rows with $\nu=0.34$ cover $[2.1,5.45]$ and give $q\ell-\E B\le1.34\,d-0.7911=0.295908+1.34\,e_j$ there, and the rows with $\nu=\frac12$ cover $[4.9,9.6]$ and give $q\ell-\E B\le1.5\,d-0.9208=0.296+1.5\,e_j$ there. Since $e_j\ge0$, this proves the first bound for $j\le3$, where $\ell<5.37$, and for $4\le j\le7$, where $\ell<9.55$. The second bound follows from the rows with $\nu=0$ and with $\nu=1$.
 \end{proof}
 
-\subsection{The first two terms}\label{sec:first}
+\subsection{The terms $F_0$ and $F_1$}\label{sec:first}
 
 Put
 \[
@@ -690,7 +690,7 @@ F_1-q\le A'+\frac{(c-A')(x-K')}{0.8112+2x-K'}\le J(x),
 because $(J(x)-A')(0.8112+2x-K')-(c-A')(x-K')$ is, in each of the three rows, a quadratic in $x$ with positive leading coefficient and negative discriminant.
 \end{proof}
 
-\subsection{The terms with $j\ge2$}\label{sec:jge2}
+\subsection{The terms $F_j$ with $j\ge2$}\label{sec:jge2}
 
 Put $\bar\tau=0.296-\tau$, so $\bar\tau=0$ in the global case and $\bar\tau=0.296$ in the local case. Let $2\le j<m$ with $\lambda_j>0$, let $a=m-j$, and put
 \begin{equation}\label{eq:Rj}
@@ -835,7 +835,7 @@ in the local case.
 In the global case every bound is less than $0.782$, which proves \Cref{prop:displacement}. In the local case every bound is less than $0.555$, contradicting $\widehat\Delta_m\ge0.555$; this proves \Cref{prop:local}.
 \end{proof}
 
-\section{Only two minimal elements}\label{sec:minimal}
+\section{The minimal elements}\label{sec:minimal}
 
 In this section we prove \Cref{prop:twominimal}. The main tool is the following consequence of the insertion inequality \cite[Lemma~12.4]{BC26} for elements with nested predecessor sets.
 
@@ -906,7 +906,7 @@ h_{m+1}\ge1.6587H+0.800475+0.2535=1.6587H+1.053975 .
 For $m=4$ the right side exceeds $5.899>5.782$; for $m=5$ it exceeds $7.06>6.782$; and for $m\ge5$ the lower bound $1.6587\bigl(2+0.8112(m-3)\bigr)+1.053975$ increases by more than $1.34$ when $m$ increases by one. Hence $h_{m+1}>(m+1)+0.782$, contradicting \Cref{prop:displacement}, or $h_{n+1}=n+1$ if $m=n$.
 \end{proof}
 
-\section{Initial segments with a common remainder}\label{sec:suffix}
+\section{Initial segments with the same set of elements}\label{sec:suffix}
 
 By \Cref{prop:twominimal}, every linear extension starts with $1$ or $2$, and $2\lt1$ holds exactly when the extension starts with $2$. Put
 \[
@@ -953,7 +953,7 @@ p_i\le\E\bigl[(1+|K\setminus\{1\}|)\bigr]\,\pi_i(\{1\})=h_1\frac{a_i}s\le\frac{a
 Thus $a_i\ge s^2p_i$ and $c_i\ge ra_i/s\ge rs\,p_i$.
 \end{proof}
 
-\section{Exactly two elements in $T$}\label{sec:T2}
+\section{The case $|T|=2$}\label{sec:T2}
 
 \emph{Throughout this section we assume that $T=\{j,k\}$ with $j<k$, and derive a contradiction.} This will prove \Cref{prop:T2}. Put
 \[
@@ -1441,7 +1441,7 @@ using $s\ge c$, $\beta>0.18189$, $F\ge\alpha\beta>0.34\beta$ and $C<0.44311\cdot
 since $C>0.4245\cdot0.210$. Thus \eqref{eq:9a} and \eqref{eq:9b} hold in the dual poset for $m=n-3$, contradicting \Cref{prop:local}.
 \end{proof}
 
-\section{At least three elements in $T$}\label{sec:T3}
+\section{The case $|T|\ge3$ and $l=5$}\label{sec:T3}
 
 In this section and in \Cref{sec:late} we assume that $|T|\ge3$; recall that $j<k<l$ are the three smallest labels in $T$. We write
 \[
@@ -1503,7 +1503,7 @@ Indeed, by \eqref{eq:T3a} and $2s\ge2c=1.3859$, $1/a\ge\bigl(1+r+(1+1.3859r)b\bi
 The function $\Lambda$ is affine in $r$ with slope $1.1981837/q=3.9022\ldots$. If $r\le0.265$, we use the first lower bound for $h_6$; after inserting the claim, it is affine in $r$ with slope $-3+0.14581\cdot3.9022\ldots<0$, respectively $-3+(0.14581+0.26439/0.676)\cdot3.9022\ldots<0$, so it is at least its value at $r=0.265$. If $r\ge0.265$, we use the second lower bound, which is increasing in $r$ in both cases, so again it is at least its value at $r=0.265$. The four values at $r=0.265$ are $6.7844\ldots$, $6.7959\ldots$, $6.7926\ldots$ and $6.8041\ldots$. Hence $h_6>6.784>6+0.782$, contradicting \Cref{prop:displacement}, or $h_6=6$ if $n=5$.
 \end{proof}
 
-\section{The third element of $T$ comes late}\label{sec:late}
+\section{The case $|T|\ge3$ and $l\ge6$}\label{sec:late}
 
 \emph{Throughout this section we assume that $|T|\ge3$ and $l\ge6$, and derive a contradiction.} This will prove \Cref{prop:late}. Let
 \[
@@ -1645,6 +1645,9 @@ h_{l+1}\ge h_x+0.654+\min\Bigl\{0.630H,\ 1.5\omega+(0.630-1.37\omega)(H+\omega)\
 \]
 This is increasing in $h_x$ and in $H$, so we may replace $h_x$ by $X$ and $H$ by $X-1.30705-1.444\,\omega$. For $l=6$, $l=7$ and $l=8$, the first entry of the minimum then becomes affine in $\omega$ and the second a concave quadratic in $\omega$, so the resulting lower bound is a concave function of $\omega\in[0,0.0943]$. Its values at $\omega=0$ and $\omega=0.0943$ are $7.908\ldots$ and $7.840\ldots$ for $l=6$, $8.859\ldots$ and $8.792\ldots$ for $l=7$, and $9.958\ldots$ and $9.870\ldots$ for $l=8$. When $l\ge8$ increases by one, $X$ and the lower bound for $H$ increase by $0.8112$, so the lower bound for $h_{l+1}$ increases by at least $0.8112(1+0.630-1.37\cdot0.0943)>1.21$. Hence $h_{l+1}>l+1.782$ in all cases, contradicting \Cref{prop:displacement}, or $h_{n+1}=n+1$ if $l=n$.
 \end{proof}
+
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
