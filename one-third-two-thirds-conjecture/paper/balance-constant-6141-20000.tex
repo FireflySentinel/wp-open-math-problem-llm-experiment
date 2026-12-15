@@ -1,1658 +1,1241 @@
 \documentclass[11pt]{article}
-
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
-\usepackage{cite}
-\usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage{enumitem}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,cite}
+\usepackage[hidelinks,hypertexnames=false,pdfauthor={Qiyuan(Alex) Gu},
+ pdftitle={The balance constant of finite posets exceeds 6141/20000}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
 \usepackage{thm-restate}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\theoremstyle{plain}
-
 \Crefname{theorem}{Theorem}{Theorems}
 \Crefname{lemma}{Lemma}{Lemmas}
 \Crefname{proposition}{Proposition}{Propositions}
 \Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{conjecture}{Conjecture}{Conjectures}
-\Crefname{definition}{Definition}{Definitions}
-\Crefname{remark}{Remark}{Remarks}
 \Crefname{section}{Section}{Sections}
-\Crefname{subsection}{Section}{Sections}
-
 \numberwithin{equation}{section}
-
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\1}{\mathbf{1}}
-\newcommand{\pr}[1]{\Pr[#1]}
-\newcommand{\lt}{\lhd}
-\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pr}[1]{\PP(#1)}
+\newcommand{\lt}{\mathrel{\triangleleft}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Min}{\operatorname{Min}}
 \newcommand{\Var}{\operatorname{Var}}
-
+\newcommand{\calS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\om}{\omega}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\de}{\delta}
+\newcommand{\ga}{\gamma}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
 \title{The balance constant of finite posets exceeds $6141/20000$}
-\author{Alex Gu\thanks{%
-University of Chicago,
-Chicago, IL, USA.
-Email: \texttt{phoenix1203@uchicago.edu}.}
-}
+\author{Qiyuan(Alex) Gu\thanks{University of Chicago, Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Kislitsyn in 1968 and Fredman in 1976 independently conjectured that every finite poset which is not a chain has two elements $x,y$ such that a uniformly random linear extension places $x$ before $y$ with probability between $1/3$ and $2/3$. Brightwell, Felsner and Trotter proved that one can always find two elements for which this probability lies in $[(5-\sqrt5)/10,(5+\sqrt5)/10]$, a bound that is attained by an infinite poset, and Aires, Chan, Pak and Panova recently improved it for finite posets by an unspecified $\varepsilon>0$. We prove that every finite poset which is not a chain has two incomparable elements $x,y$ such that this probability lies strictly between $6141/20000$ and $13859/20000$. Thus the balance constant of every such poset exceeds $0.30705$, while the previous explicit bound was $(5-\sqrt5)/10\approx0.2764$. The proof bounds the gaps between expected ranks, shows that the expected rank of every element differs from its position in the expected-rank order by less than $0.782$, and then analyses the first few elements of a random linear extension, using that different initial segments can leave the same remaining poset.
+Kislitsyn and Fredman independently conjectured that every finite poset other than a chain has a pair of elements occurring in each of the two possible orders in at least a third of its linear extensions. We prove that every such poset has a pair for which both proportions exceed $6141/20000=0.30705$. The proof compares two estimates for the expected rank of an element in a random linear extension. One comes from counting initial segments that leave the same remaining poset. The other compares the probabilities of choosing the element next after different initial segments. After removing any forced initial entries, we obtain contradictory bounds for the fourth smallest expected rank in a putative counterexample.
 \end{abstract}
 
 \section{Introduction}
 
-In sorting under partial information, an unknown linear order of a finite set is to be determined by comparisons of pairs of elements, where it is known in advance that the order extends a given partial order. A comparison of two elements $x$ and $y$ splits the set of linear extensions of the partial order into those in which $x$ precedes $y$ and those in which $y$ precedes $x$. In connection with this problem, Kislitsyn~\cite{Kis68} and Fredman~\cite{Fre76} independently conjectured that, unless the partial order is a linear order, some comparison splits this set in a ratio between $1:2$ and $2:1$; see also Linial~\cite{Lin84}.
+Suppose that the outcomes of some comparisons in a sorting problem are known, and that all orders consistent with these comparisons are equally likely. How much can one learn from one more comparison? If just three orders remain possible, the best one can hope for is to separate one of them from the other two. Kislitsyn~\cite{Kis68} and Fredman~\cite{Fre76} independently conjectured that as long as there is an undetermined comparison, one can always do at least this well. See also Linial~\cite{Lin84} for the related problem of merging two ordered lists.
 
-Let $P=(X,\prec)$ be a finite poset with $n=|X|$ elements. A \emph{linear extension} of $P$ is a bijection $f\colon X\to\{1,\dots,n\}$ such that $x\prec y$ implies $f(x)<f(y)$. We write $e(P)$ for the number of linear extensions of $P$. Throughout, $f$ denotes a uniformly random linear extension of $P$; probabilities and expectations refer to this choice unless a different poset is indicated by a subscript. The \emph{balance constant} of $P$ is
+Let $P=(X,\prec)$ be a finite poset. A \emph{linear extension} of $P$ is a bijection $f\colon X\to\{1,\ldots,|X|\}$ such that $x\prec y$ implies $f(x)<f(y)$. We choose $f$ uniformly from the $e(P)$ linear extensions of $P$ and write $x\lt y$ for the event $f(x)<f(y)$. The \emph{balance constant} of $P$ is
 \[
-\delta(P)=\max_{x\neq y}\ \min\bigl\{\pr{f(x)<f(y)},\ \pr{f(y)<f(x)}\bigr\}.
+ \delta(P)=\max_{x\ne y}\min\{\pr{x\lt y},\pr{y\lt x}\}.
 \]
-In this language, the conjecture of Kislitsyn and Fredman is the following.
+The question above has the following well-known formulation.
 
-\begin{conjecture}[$\frac13$--$\frac23$ Conjecture; Kislitsyn~\cite{Kis68}, Fredman~\cite{Fre76}]\label{conj:main}
-If $P$ is a finite poset that is not a chain, then $\delta(P)\ge\frac13$.
+\begin{conjecture}[$\frac13$--$\frac23$ conjecture~\cite{Kis68,Fre76}]\label{conj:third}
+Every finite poset $P$ that is not a chain satisfies $\delta(P)\ge 1/3$.
 \end{conjecture}
 
-The value $\frac13$ cannot be increased, as the poset formed by a two-element chain and an isolated element shows. Kahn and Saks~\cite{KS84} proved that $\delta(P)\ge\frac{3}{11}$, and Brightwell, Felsner and Trotter~\cite{BFT95} improved this to
+A two-element chain together with an isolated element has precisely three linear extensions and balance constant $1/3$. Kahn and Saks~\cite{KS84} proved the uniform bound $3/11$. Brightwell, Felsner and Trotter~\cite{BFT95} raised it to
 \[
-\delta(P)\ \ge\ \frac{5-\sqrt5}{10}\approx 0.2764 .
+ \frac{5-\sqrt5}{10}=0.27639\ldots\, .
 \]
-Their argument also applies to certain infinite posets, and for one of them this value is attained~\cite[\S7]{BFT95}. Recently Aires, Chan, Pak and Panova~\cite[Theorem~1.2]{ACPP26} proved that there is an absolute constant $\varepsilon>0$ such that $\delta(P)\ge\frac{5-\sqrt5}{10}+\varepsilon$ for every finite poset $P$ that is not a chain. We prove:
+There is an infinite example attaining this value~\cite[\S7]{BFT95}. Aires, Chan, Pak and Panova~\cite[Theorem~1.2]{ACPP26} showed that for finite posets the bound can be increased by an absolute $\eps>0$. We obtain the following explicit bound.
 
-\begin{restatable}{theorem}{mainThm}\label{thm:main}
-Let $P$ be a finite poset that is not a chain. Then $P$ has two incomparable elements $x,y$ such that
+\begin{restatable}{theorem}{mainTheorem}\label{thm:main}
+Every finite poset $P$ other than a chain has incomparable $x,y$ such that
 \[
-\frac{6141}{20000}<\pr{f(x)<f(y)}<\frac{13859}{20000}.
+ \frac{6141}{20000}<\pr{x\lt y}<\frac{13859}{20000}.
 \]
-In particular, $\delta(P)>6141/20000=0.30705$.
+In particular, $\delta(P)>0.30705$.
 \end{restatable}
 
-We now describe the proof. Put $q=6141/20000$, and suppose that $P$ is not a chain and $\delta(P)\le q$. Then the order of the elements by their expected ranks $h_x=\E f(x)$ is a linear extension of $P$, and we identify the elements with their positions $1,\dots,n$ in this order. The main tools are local inequalities for linear extensions due to Bai and Chan~\cite{BC26}: the uniform insertion of a single element, tail bounds for the difference of the ranks of two incomparable elements, a weighted count of the maximal elements of an ideal, insertion inequalities after an ideal and for elements with nested predecessor sets, and the monotonicity of first-place probabilities under deletion of ideals.
+To explain the proof, label the elements in increasing order of their expected ranks $h_i=\E f(i)$. If the balance constant is small, each pair occurs more often in this order than in the reverse order. This restricts the possible beginnings of a linear extension. For example, if $1$ and $2$ are the only minimal elements, then $2$ precedes $1$ precisely when $2$ comes first. The initial segments $12$ and $21$ are equally likely. Consequently the probability of starting with $1$ and continuing with an element other than $2$ is at least $1-2\delta(P)$. Each possible second element in such a list precedes $2$ with probability at most $\delta(P)$. If $\delta(P)<1/3$, there must be at least two of them.
 
-The first part of the proof shows that the expected ranks are close to the labels: $|h_i-i|<0.782$ for every label $i$ (\Cref{prop:displacement}). We bound the gap between the expected ranks of two elements from below in terms of the expected waiting time of either element after its last predecessor, the probability that it occupies its first legal position, and the ratio $\ell$ between the probability of the less likely order of the pair and the probability that the two elements are adjacent. These bounds are inserted into the weighted count of the maximal elements of the ideal $\{1,\dots,m\}$, in which the contribution of each maximal element is stopped at its first successor. The same count also excludes a single label $m$ with $m-h_m\ge0.555$, under additional conditions on the gap $h_m-h_{m-1}$, on the contribution of $m$ to the count, and on the position of $m$ relative to the first successor of $m-1$ (\Cref{prop:local}).
-
-The second part of the proof analyses the beginning of a random linear extension. Insertion inequalities for elements with nested predecessor sets show that $1$ and $2$ are the only minimal elements. Let $T$ be the set of elements whose only predecessor is $1$. For $i\in T$ the initial segments $12i$, $21i$ and $1i2$ leave the same remaining poset, so they have the same probability; together with first-place probabilities in the remaining posets this gives $|T|\ge2$. If $|T|=2$, we exchange adjacent entries of initial segments, which does not change the remaining poset, and bound two conditional ranks of the label $4$ from below, which gives $h_4>4.555$; then we bound the contribution of $4$ to the weighted count in the dual poset and obtain a contradiction to \Cref{prop:local}. If $|T|\ge3$, let $j<k<l$ be the three smallest labels in $T$. For $l=5$, insertion inequalities after the ideal $\{1\}$ show that $h_6$ exceeds $6.782$. For $l\ge6$, the element $l-1$ need not lie above $1$. Comparing $P$ with the poset obtained by deleting the single relation $1\prec l$, we prove an insertion inequality that allows $l-1$ to precede $1$, and again some $h_i$ exceeds $i+0.782$. Both cases contradict \Cref{prop:displacement}.
-
-The paper is organized as follows. \Cref{sec:prelim} contains the notation, the results of Bai and Chan~\cite{BC26} which we use, and the order of the elements by expected rank. In \Cref{sec:outline} we state the main steps of the proof as propositions and deduce \Cref{thm:main} from them. \Cref{sec:gaps} contains lower bounds for the gaps between expected ranks, and \Cref{sec:displacement} proves \Cref{prop:displacement,prop:local}. The minimal elements are determined in \Cref{sec:minimal}. In \Cref{sec:suffix} we compare initial segments with the same set of elements and show $|T|\ge2$. The case $|T|=2$ is excluded in \Cref{sec:T2}, the case $|T|\ge3$ and $l=5$ in \Cref{sec:T3}, and the case $|T|\ge3$ and $l\ge6$ in \Cref{sec:late}.
-
-\section{Preliminaries}\label{sec:prelim}
-
-\subsection{Notation}\label{sec:notation}
-Let $P=(X,\prec)$ be a finite poset with $n$ elements. For $x\in X$ let $D_x=\{z:z\prec x\}$ and $U_x=\{z:x\prec z\}$, and put
+In a counterexample to \Cref{thm:main}, remove the longest initial segment common to all extensions and label the remaining elements anew. We will show that
 \[
-T_x=\max_{z\in D_x}f(z),\qquad S_x=\min_{z\in U_x}f(z),
+ \Min P=\{1,2\},\qquad \Min(P\setminus\{1\})=\{2,3,4\}.
 \]
-with $T_x=0$ if $D_x=\emptyset$ and $S_x=n+1$ if $U_x=\emptyset$. We write
+The three prefixes $123$, $213$ and $132$ now leave exactly the same choices for the rest of the extension. In particular the distribution of the position of $4$ in the remaining list is the same in all three. Comparing this distribution with the ones after $12$ and $13$ forces $h_4>4.555$.
+
+Why should a delay of this size be impossible? For each initial segment one can compare the probability of choosing $4$ next with the corresponding probability after $123$. We do this simultaneously for all elements available after $123$. Summing over the successive initial segments gives a weighted sum of expected ranks. The few short lists used to bound $h_4$ from below also give a strict improvement in the opposite direction in this sum. Keeping track of this improvement is essential, since the general estimate we obtain for an arbitrary label is only $h_i<i+0.782$.
+
+\section{Linear extensions and expected ranks}\label{sec:pre}
+
+Write $n=|X|$ and denote the strict predecessors and successors of $x$ by $D_x$ and $U_x$. For an ideal $J$ of $P$ put
 \[
-h_x=\E f(x),\qquad p_x=\pr{f(x)=T_x+1},\qquad \mu_x=1/p_x,\qquad w_x=\E\bigl[f(x)-T_x\bigr],
+ \pi_x(J)=\PP_{P\setminus J}(f(x)=1)
+          =\frac{e(P\setminus(J\cup\{x\}))}{e(P\setminus J)}
+ \qquad (x\notin J,\ D_x\subseteq J).
 \]
-and call $h_x$ the \emph{height} of $x$ and $w_x$ its \emph{waiting time}. If $x$ is minimal, then $p_x=\pr{f(x)=1}$ and $w_x=h_x$. We write $x\lt y$ for the event $f(x)<f(y)$, and $x\parallel y$ if $x$ and $y$ are incomparable. We use $u_+=\max\{u,0\}$.
-
-A set $J\subseteq X$ is an \emph{ideal} if it is closed downwards. An element $i$ is \emph{available after} an ideal $J$ if $i\notin J$ and $D_i\subseteq J$. In this case
-\[
-\pi_i(J)=\frac{e(P\setminus(J\cup\{i\}))}{e(P\setminus J)}
-\]
-is the probability that $i$ is the first element of a uniform linear extension of $P\setminus J$. Equivalently, given that the first $|J|$ entries of $f$ form any fixed listing of $J$, the conditional probability that the next entry is $i$ equals $\pi_i(J)$, since the remaining entries form a uniform linear extension of $P\setminus J$. For distinct $i_1,\dots,i_s$ we write $\Pr(i_1i_2\cdots i_s)$ for the probability that $f^{-1}(k)=i_k$ for $k=1,\dots,s$. Terminating decimals such as $0.8112$ denote exact rational numbers.
-
-\subsection{Inequalities for linear extensions}\label{sec:BC}
-
-We use the following results of Bai and Chan~\cite{BC26}.
-
-\begin{lemma}[Uniform insertion {\cite[Lemmas~5.2 and~6.3]{BC26}}]\label{lem:insertion}
-Let $x\in X$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item In every linear extension $g$ of $P\setminus\{x\}$ the legal positions for inserting $x$ form a nonempty set of consecutive slots, and insertion gives a bijection between pairs $(g,\text{legal slot})$ and linear extensions of $P$. Consequently $p_x=e(P\setminus\{x\})/e(P)$, and for every event $A$,
-\begin{equation}\label{eq:slotcount}
-\pr{A}=\frac1{\mu_x}\,\E_{P\setminus\{x\}}\bigl[\#\{\text{legal slots of } g \text{ whose insertion lies in } A\}\bigr],
+We say that $x$ is \emph{available} after $J$ in this case and set $\pi_x(J)=0$ otherwise. We write $\PP(i_1\cdots i_k)$ for the probability that the extension begins with $i_1,\ldots,i_k$ in that order. Any two legal listings of $J$ as a prefix have probability $e(P\setminus J)/e(P)$ each. Given either listing, the remainder is uniform on the linear extensions of $P\setminus J$. In particular $\pi_x(J)$ is the conditional probability of choosing $x$ next. We will use the inequalities of Bai and Chan~\cite[Lemma~15.2]{BC26}
+\begin{equation}\label{eq:mon}
+ \pi_x(J)\le\pi_x(K)\le(1+|K\setminus J|)\pi_x(J)
 \end{equation}
-where $g$ is a uniform linear extension of $P\setminus\{x\}$.
-\item Let $J_x$ be the number of legal slots in the list obtained by erasing $x$ from $f$. Then
+whenever $J\subseteq K$ are ideals and $x$ is available after both.
+
+Let $T_x$ be the last rank of a predecessor and $S_x$ the first rank of a successor, with values $0$ and $n+1$ if the corresponding sets are empty. We use the notation
 \[
-\frac{1+\mu_x}{2}\le w_x=\E\bigl[S_x-f(x)\bigr]=\frac{1+\E J_x}{2}\le\mu_x .
+ p_x=\pr{f(x)=T_x+1},\qquad \mu_x=1/p_x,\qquad w_x=\E(f(x)-T_x).
 \]
-\item For $y\neq x$ and every integer $k\neq0$, $\pr{f(y)-f(x)=k}\le\min\{p_x,p_y\}$.
-\end{enumerate}
-\end{lemma}
-
-Formula~\eqref{eq:slotcount} holds because each linear extension of $P$ arises from exactly one pair $(g,\text{slot})$, so $\pr{A}=e(P)^{-1}\sum_g\#\{\cdots\}=p_x\,\E_{P\setminus\{x\}}[\#\{\cdots\}]$. The rest of \Cref{lem:insertion} is (5.2)--(5.4) of \cite[Lemma~5.2]{BC26} together with \cite[Lemma~6.3]{BC26}.
-
-\begin{lemma}[Two tails {\cite[Lemma~6.5 and the proof of Lemma~6.6]{BC26}}]\label{lem:tails}
-Let $x\parallel y$, put $\Delta=f(y)-f(x)$, $p=\pr{\Delta<0}$ and $b_i=\pr{\Delta=i}$. Then $b_1=b_{-1}>0$. Put $\ell=p/b_1$ and $R=1+1/\ell$. Then $\ell\ge1$, and for every integer $i\ge0$
-\[
-b_{i+1}\le\frac{pR^i}{\ell},\qquad \pr{\Delta\le i}\le pR^i,\qquad \E(i-\Delta)_+\le p\ell R^i .
-\]
-Moreover $b_2\le(1-p)/2$, and if $p<1/e$ then $\E\Delta>0$.
-\end{lemma}
-
-\begin{lemma}[Counting maximal elements {\cite[Lemma~8.2 and its proof]{BC26}}]\label{lem:count}
-Let $I$ be a nonempty ideal of $P$ with $|I|=m$, let $A=\Max I$ be its set of maximal elements, and let $U=X\setminus I$. For $a\in A$ let $\lambda_a=e(I\setminus\{a\})/e(I)$ be the probability that $a$ is last in a uniform linear extension of $I$, so that $\sum_{a\in A}\lambda_a=1$. For an ideal $J$ let $\rho_J(a)$ be the probability that a uniform linear extension of $J$ ends with $a$ \textup{(}zero if $a\notin J$\textup{)}, and $\rho_J(U)=\sum_{a\in U}\rho_J(a)$. Then for every ideal $J$
-\begin{equation}\label{eq:slack}
-s_J:=\rho_J(U)-\sum_{a\in A\cap J}\bigl(\lambda_a-\rho_J(a)\bigr)_+\ \ge\ 0 .
+On deleting $x$ from a linear extension, the possible positions for reinserting it form an interval. Each extension of $P-x$ admits exactly one insertion immediately after the last predecessor. Thus $p_x=e(P-x)/e(P)$, and for any event $A$,
+\begin{equation}\label{eq:slots}
+ \PP(A)=p_x\,\E_{P-x}\#\{\text{positions for inserting $x$ that give $A$}\}.
 \end{equation}
-For $1\le k\le n$ let $J_k=f^{-1}(\{1,\dots,k\})$, put $\Gamma_a=\sum_{k=1}^n\E\min\{\lambda_a,\rho_{J_k}(a)\}$ and $\mathcal S=\sum_{k=1}^n\E s_{J_k}$. Then
-\[
-m+1-\sum_{a\in A}\lambda_ah_a=\sum_{a\in A}\Gamma_a-\mathcal S,\qquad \Gamma_a\le\min\{1,\lambda_aw_a\}.
-\]
-\end{lemma}
-
-\begin{proof}
-Inequality \eqref{eq:slack} is obtained in the proof of \cite[Lemma~8.2]{BC26} by applying \cite[(8.1)]{BC26} to the set of $a\in A$ with positive summand. For the identity, write $(\lambda_a-\rho)_+=\lambda_a-\min\{\lambda_a,\rho\}$ for $a\in A\cap J_k$, and note that $\min\{\lambda_a,\rho_{J_k}(a)\}=0$ if $a\notin J_k$. Conditionally on $J_k$, the first $k$ entries of $f$ form a uniform linear extension of $J_k$, so $\E\rho_{J_k}(a)=\pr{f(a)=k}$; hence $\sum_k\E\rho_{J_k}(U)=|U|=n-m$. Moreover $\sum_k\pr{a\in J_k}=\sum_k\pr{f(a)\le k}=n+1-h_a$. Therefore $\mathcal S=n-m-\sum_a\lambda_a(n+1-h_a)+\sum_a\Gamma_a$, which is the identity since $\sum_a\lambda_a=1$. Finally $\sum_k\E\rho_{J_k}(a)=1$, and $\min\{\lambda_a,\rho_{J_k}(a)\}$ vanishes unless $a\in\Max J_k$, that is, $f(a)\le k<S_a$; the expected number of such $k$ is $\E[S_a-f(a)]=w_a$ by \Cref{lem:insertion}(b).
-\end{proof}
-
-\begin{lemma}[Insertion after an ideal {\cite[Lemma~12.2]{BC26}}]\label{lem:afterideal}
-Let $D$ be an ideal and let $u,v\notin D$ be distinct. Put $T_D=\max_{i\in D}f(i)$, with $T_\emptyset=0$, and condition on the event $T_D<\min\{f(u),f(v)\}$, assumed to have positive probability. Let $N=f(u)-T_D$, $L=f(v)-T_D$ and $b_0=\pr{L=1}$, all with respect to the conditional distribution. Then
-\[
-\pr{L<N}\ge b_0\,\E\min\{N,L\},\qquad \pr{L<N}\ge\E\bigl[1-(1+b_0)^{-N}\bigr].
-\]
-\end{lemma}
-
-\begin{lemma}[Deleting an ideal {\cite[Lemma~15.2]{BC26}}]\label{lem:delete}
-If $J\subseteq K$ are ideals and $i$ is available after both, then
-\[
-\pi_i(J)\le\pi_i(K)\le\bigl(1+|K\setminus J|\bigr)\pi_i(J).
-\]
-\end{lemma}
-
-We also use two simple properties of minimal elements.
-
-\begin{lemma}\label{lem:minimal}
-Let $x$ be a minimal element of $P$.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item $\pr{f(x)=k}$ is nonincreasing in $k$.
-\item For every ideal $J$ with $x\notin J$ we have $\pi_x(J)\ge p_x$. Consequently, for every $k\ge1$ and every initial segment $f^{-1}(1),\dots,f^{-1}(k-1)$ not containing $x$, the conditional probability that $f(x)=k$ is at least $p_x$. In particular $h_x\le\mu_x$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) If $f(x)=k+1$, then the element in position $k$ is not below $x$, so exchanging it with $x$ gives a linear extension with $f(x)=k$. This map is injective.
-(b) Since $x$ is minimal, it is available after $\emptyset$ and after $J$, and $\pi_x(\emptyset)=p_x$. Apply \Cref{lem:delete}. The last assertion follows because $\pr{f(x)>k}\le(1-p_x)^k$.
-\end{proof}
-
-\subsection{The height order}\label{sec:order}
-
-Throughout the rest of the paper,
-\[
-q=\frac{6141}{20000}=0.30705,\qquad c=1-q=\frac{13859}{20000}=0.69295,
-\]
-and we consider the hypothesis
-\begin{equation}\tag{H}\label{eq:H}
-\delta(P)\le q,\quad\text{that is,}\quad \min\bigl\{\pr{x\lt y},\pr{y\lt x}\bigr\}\le q\ \text{ for all distinct } x,y\in X .
+In particular each atom of $f(y)-f(x)$ has probability at most $\min(p_x,p_y)$. On the other hand, if we start with $f$ and erase $x$, then, given the resulting list, $x$ is uniform among its $J_x$ possible positions. We have
+\begin{equation}\label{eq:wait}
+ \frac{1+\mu_x}2\le w_x=\E(S_x-f(x))=\frac{1+\E J_x}2\le\mu_x
 \end{equation}
-Note that $q<\frac13+\frac1{1\,500\,000}$, so \eqref{eq:H} implies the hypothesis $\delta(P)\le\frac13+\frac1{1\,500\,000}$ under which \cite[Lemma~12.4]{BC26} is stated.
+by~\cite[Lemmas~5.2 and~6.3]{BC26}. For minimal $x$, $w_x=h_x$ and $p_x=\pi_x(\emptyset)$. In this case the probabilities $\pr{f(x)=i}$ decrease weakly with $i$, by moving $x$ one place to the left. Also $\pr{f(x)>i}\le(1-p_x)^i$ by~\eqref{eq:mon}.
 
-\begin{lemma}[Height order]\label{lem:order}
-Assume \eqref{eq:H}. Then the heights are pairwise distinct, and labelling the elements $1,\dots,n$ in order of increasing height gives a linear extension of $P$. For labels $i<j$ we have $\pr{j\lt i}\le q$ and $\pr{i\lt j}\ge c$.
-\end{lemma}
-
-\begin{proof}
-If $x\prec y$ then $h_x<h_y$. If $x\parallel y$, name them so that $\pr{y\lt x}\le q$; since $q<1/e$, \Cref{lem:tails} gives $h_y-h_x=\E[f(y)-f(x)]>0$. Hence the heights are distinct and the less likely order of an incomparable pair is the one in which the element of larger height comes first. Comparable pairs are ordered as in $P$.
-\end{proof}
-
-From now on, under \eqref{eq:H}, we identify each element with its label. We add two artificial elements $0$ and $n+1$ with
+For the rest of the paper put
 \[
-h_0=0,\quad h_{n+1}=n+1,\quad w_0=w_{n+1}=1 .
+ q=6141/20000=0.30705,\qquad c=1-q=0.69295 .
 \]
-For labels $0\le a<b\le n+1$ we call the pair $(a,b)$ \emph{comparable} if $a\prec b$, or $a=0$, or $b=n+1$, that is, if $a$ and $b$ are comparable in the poset obtained from $P$ by adjoining $0$ as a least element and $n+1$ as a greatest element. For comparable pairs
-\begin{equation}\label{eq:comparabletype}
-h_b-h_a\ge\max\{w_a,w_b\}\ge1,\qquad h_b-h_a\ge\frac{1+\mu_x}{2}\ \ \text{for } x\in\{a,b\}\cap X .
-\end{equation}
-Indeed, if $a\prec b$ then $S_a\le f(b)$ and $f(a)\le T_b$, so $h_b-h_a\ge\E[S_a-f(a)]=w_a$ and $h_b-h_a\ge\E[f(b)-T_b]=w_b$; if $a=0$ then $h_b\ge\E[f(b)-T_b]=w_b$; if $b=n+1$ then $n+1-h_a\ge\E[S_a-f(a)]=w_a$. Now apply \Cref{lem:insertion}(b). In particular $h_1-h_0=w_1$ and $h_{n+1}-h_n=w_n$, since $1$ is minimal and $n$ is maximal.
-
-If $a,b\in X$ and $a\parallel b$ with $a<b$, we always apply \Cref{lem:tails} with $(x,y)=(a,b)$. Thus
+Terminating decimals denote exact rational numbers. Suppose $\delta(P)\le q$. For incomparable $x,y$, choose their order so that $p=\pr{y\lt x}\le q$. Write
 \[
-\Delta=f(b)-f(a),\quad p=\pr{b\lt a}\le q,\quad b_i=\pr{\Delta=i},
+ \Delta=f(y)-f(x),\quad b_i=\pr{\Delta=i},\quad
+ \ell=\frac p{b_1},\qquad R=1+\frac1\ell.
 \]
-\[
-\ell=p/b_1,\quad R=1+1/\ell,\quad d=h_b-h_a=\E\Delta .
-\]
-Write $\ell=\ell(a,b)$ when the pair has to be specified, and put $U_i=qR^i$. Since the bounds of \Cref{lem:tails} increase with $p$, for every integer $i\ge0$
+Interchanging adjacent entries gives $b_1=b_{-1}>0$, so $\ell\ge1$. By the inequalities of Bai and Chan~\cite[Lemma~6.5 and proof of Lemma~6.6]{BC26}, $b_2\le(1-p)/2$ and for integers $i\ge0$,
 \begin{equation}\label{eq:tails}
-b_{i+1}\le\frac{U_i}{\ell},\qquad\pr{\Delta\le i}\le U_i,\qquad\E(i-\Delta)_+\le\ell U_i .
+ b_{i+1}\le pR^i/\ell,\qquad \pr{\Delta\le i}\le pR^i,\qquad
+ \E(i-\Delta)_+\le p\ell R^i ,
 \end{equation}
-
-\section{Structure of the proof}\label{sec:outline}
-
-We prove \Cref{thm:main} by contradiction, assuming \eqref{eq:H}. The first part of the proof, in \Cref{sec:gaps,sec:displacement}, uses only \eqref{eq:H}. Since reversing the order of $P$ preserves \eqref{eq:H}, it applies to the dual poset as well. Its main result is the following.
-
-\begin{proposition}\label{prop:displacement}
-Assume \eqref{eq:H}. Then $|h_i-i|<0.782$ for every label $1\le i\le n$.
-\end{proposition}
-
-Now suppose that $P$ is not a chain and satisfies \eqref{eq:H}. If $P$ has a unique minimal element $z$, then $z$ is below every other element, so it occupies the first position in every linear extension. Deleting $z$ does not change the distribution of the order of the remaining elements, so $P\setminus\{z\}$ again satisfies \eqref{eq:H}, and it is not a chain. Repeating this, we may assume that $P$ has at least two minimal elements.
-
-\emph{In \Cref{sec:minimal,sec:suffix,sec:T2,sec:T3,sec:late}, $P$ is a finite poset that is not a chain, satisfies \eqref{eq:H} and has at least two minimal elements, and we use the labelling of \Cref{lem:order}.} In particular, the element $1$ is minimal. The second part of the proof consists of the following four propositions.
-
-\begin{proposition}\label{prop:twominimal}
-The minimal elements of $P$ are exactly $1$ and $2$.
-\end{proposition}
-
-Let
+where $u_+=\max(u,0)$. Moreover $\E\Delta>0$ since $p<1/e$. Thus all expected ranks are distinct and their increasing order is a linear extension. From now on the labels $1,\ldots,n$ refer to this order, with $h_i=\E f(i)$, so
 \[
-T=\{i\in X:D_i=\{1\}\}
+ i<j\quad\Longrightarrow\quad\pr{j\lt i}\le q .
 \]
-be the set of elements whose only predecessor is $1$. By \Cref{prop:twominimal}, all elements of $T$ have labels at least $3$, and by \Cref{lem:T} below, $|T|\ge2$.
+We set $h_{n+1}=n+1$, regarding $n+1$ as a greatest element with $w_{n+1}=1$. For $x\prec y$ we have $h_y-h_x\ge\max(w_x,w_y)$ by~\eqref{eq:wait}.
 
-\begin{proposition}\label{prop:T2}
-$|T|\neq2$.
-\end{proposition}
+Here are the two estimates on expected ranks that we need. We give the proofs in \Cref{sec:gaps,sec:upper}, respectively. In particular, the second estimate will be proved together with a refinement for individual labels.
 
-If $|T|\ge3$, we denote by $j<k<l$ the three smallest labels in $T$.
-
-\begin{proposition}\label{prop:l5}
-If $|T|\ge3$, then $l\neq5$.
-\end{proposition}
-
-\begin{proposition}\label{prop:late}
-If $|T|\ge3$, then $l\le5$.
-\end{proposition}
-
-\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{prop:twominimal,prop:T2,prop:l5,prop:late}]
-Let $P$ be a finite poset that is not a chain, and suppose that $\delta(P)\le q$, that is, \eqref{eq:H} holds. After deleting unique minimal elements as above, $P$ has at least two minimal elements, and by \Cref{prop:twominimal} they are exactly $1$ and $2$. By \Cref{lem:T}, the set $T$ has at least two elements, and by \Cref{prop:T2} it has at least three. Its three smallest labels $j<k<l$ satisfy $l\ge5$, since all elements of $T$ have labels at least $3$. The case $l=5$ is excluded by \Cref{prop:l5} and the case $l\ge6$ by \Cref{prop:late}. This contradiction shows $\delta(P)>q$. Hence there are distinct $x,y$ with $\min\{\pr{x\lt y},\pr{y\lt x}\}>q$, that is,
+\begin{lemma}\label{lem:gap}
+Suppose $\delta(P)\le q$ and $1\le x<y\le n+1$. Put $d=h_y-h_x$. Then
 \[
-\frac{6141}{20000}<\pr{f(x)<f(y)}<\frac{13859}{20000};
+ d\ge0.8112,\qquad d\ge0.4328+0.1653\max(w_x,w_y).
 \]
-such $x,y$ are necessarily incomparable.
+For either $i\in\{x,y\}\cap X$ we have $d\ge0.11858\mu_i+b$ whenever $(\mu_i,b)$ satisfies one of
+\[
+ \mu_i\ge4,\ b=0.40,\qquad \mu_i\ge5,\ b=0.44,\qquad
+ \mu_i\ge6,\ b=0.454 .
+\]
+\end{lemma}
+
+\begin{proposition}\label{prop:upper}
+If $\delta(P)\le q$, then $h_i<i+0.782$ for every $i$.
+\end{proposition}
+
+We recall one further comparison~\cite[Lemma~12.2]{BC26}. Given an ideal $D$ and distinct $x,y\notin D$, condition on both coming after the last member of $D$. Write $N,L$ for their respective distances from that member and $b=\pr{L=1}$, all in the conditional distribution. Then
+\begin{equation}\label{eq:after}
+ \pr{L<N}\ge b\,\E\min(N,L),\qquad
+ \pr{L<N}\ge \E[1-(1+b)^{-N}].
+\end{equation}
+For $D=\emptyset$ the distances are measured from rank zero.
+
+\section{The minimal elements and their covers}\label{sec:covers}
+
+Assume throughout this section that $\delta(P)\le q$ and $P$ has at least two minimal elements. We determine the first two sets of choices in a linear extension. For this we compare the ranks on either side of an element $y$ with few predecessors.
+
+Suppose $x<y$ and $D_y\subseteq D_x$. Write $H=h_x-\E T_y$, $\kappa=|\{v\in D_x:D_y\subseteq D_v\}|$ and $b_{xy}=\pr{f(y)=f(x)+1}$. In this case $x,y$ are incomparable. The insertion inequalities of Bai and Chan~\cite[Lemma~12.4 and its proof]{BC26}, with their parameters $t=q$, $s=c$, give
+\begin{align}
+ H+0.153\kappa &\le q\mu_y+q^2/b_{xy}\le q\mu_y/c,\label{eq:nest}\\
+ h_y-h_x &\ge 0.14581/b_{xy}+0.346475+0.153\kappa,\label{eq:nest2}\\
+ c/\mu_y&\le b_{xy}\le\min\{1/\mu_y,\pr{y\lt x}/(1+\kappa)\}.\label{eq:nest3}
+\end{align}
+Indeed $q<0.333334$, $q/2>0.153$ and $c^2/2-q^2>0.14581$. If $\mu_y\ge6$, adding the bound for $h_{y+1}-h_y$ in \Cref{lem:gap} yields
+\begin{equation}\label{eq:twogaps}
+ h_{y+1}\ge h_x+0.800475+0.6587H+0.2535\kappa .
+\end{equation}
+To see this, $1/b_{xy}\ge\mu_y$ and $0.26439>0.6587(q+q^2)$ imply
+\[
+ 0.14581/b_{xy}+0.11858\mu_y\ge0.6587(q\mu_y+q^2/b_{xy}).
+\]
+Now use~\eqref{eq:nest}.
+
+\begin{lemma}\label{lem:min}
+The minimal elements of $P$ are $1$ and $2$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $y$ is the first minimal label greater than $2$. Apply~\eqref{eq:nest}--\eqref{eq:nest3} with $x=y-1$, so $H=h_x$ and $\kappa=|D_x|$. We show that $h_{y+1}>y+1.782$, contrary to \Cref{prop:upper} or to $h_{n+1}=n+1$.
+
+First suppose $y\ge4$. Then $\kappa\ge1$. If $2$ is minimal, $p_2\le q$ and summing the first four tails of $f(2)$ gives $h_2\ge4-6p_2\ge2.1577$. Otherwise $1\prec2$, so $h_2\ge2+p_y$. For $y=4$, $\mu_y\le2h_y-1<8.564$ by~\eqref{eq:wait} and \Cref{prop:upper}. Hence
+\[
+ H\ge h_2+0.8112(y-3)\ge
+ \begin{cases}2.9212&y=4,\\ 2+0.8112(y-3)&y\ge5.\end{cases}
+\]
+By~\eqref{eq:nest}, $\mu_y\ge c(H+0.153)/q>6$. Thus~\eqref{eq:twogaps} gives $h_{y+1}\ge1.6587H+1.053975>y+1.782$, as required.
+
+It remains to consider $y=3$. If $1\prec2$, put $p=\pr{3\lt2}$. Then $h_2\ge2+p$ and $b_{23}\le p/2$. By~\eqref{eq:nest2},
+\[
+ h_3\ge2+p+0.29162/p+0.499475>3.756,
+\]
+where the minimum on $(0,q]$ occurs at $q$. Also $c\le\pr{2\lt3}\le\pr{f(3)>2}\le(1-p_3)^2$, so $\mu_3>5.9$. By \Cref{lem:gap}, $h_4>3.756+0.44+0.11858\cdot5.9>4.782$.
+
+Finally suppose $1,2,3$ are minimal and put $z=p_3$. Counting the prefixes $2$ and $32$ gives $q\ge p_2(1+z)$ by~\eqref{eq:mon}. Thus
+\[
+ h_2\ge4-6p_2\ge H_0(z):=4-6q/(1+z).
+\]
+If $z\le0.16$, then $h_4\ge H_0(z)+0.800475+0.26439/z$ by~\eqref{eq:nest2}, \eqref{eq:nest3} and \Cref{lem:gap}. This lower bound decreases up to $0.16$, where it exceeds $4.85$. For $0.16\le z\le1/6$, \eqref{eq:twogaps} gives $h_4\ge1.6587H_0(0.16)+0.800475>4.80$. For larger $z$, use~\eqref{eq:nest} to eliminate $b_{23}$ in~\eqref{eq:nest2}. Since $0.14581/q^2>1.546$,
+\[
+ h_3\ge S(z):=2.546H_0(z)+0.346475-1.546q/z .
+\]
+On $[1/6,1/5]$, $h_4\ge S(z)+0.44+0.11858/z$, an increasing bound exceeding $4.81$ at $1/6$. For $z\ge1/5$, $h_3\ge S(1/5)>3.99$, so $h_4>4.782$ by \Cref{lem:gap}.
 \end{proof}
 
-\Cref{prop:displacement} is proved in \Cref{sec:displacement}, \Cref{prop:twominimal} in \Cref{sec:minimal}, \Cref{prop:T2} in \Cref{sec:T2}, \Cref{prop:l5} in \Cref{sec:T3}, and \Cref{prop:late} in \Cref{sec:late}. All of them use \Cref{prop:displacement}.
+Let $T=\{i:D_i=\{1\}\}$. By \Cref{lem:min} the choices after $1$ are precisely $2$ and the elements of $T$. Put
+\[
+ t=p_2=\pr{2\lt1}\le q,\qquad s=1-t,\qquad r=\PP(12)=\PP(21),\qquad \om=t-r .
+\]
+By~\eqref{eq:mon}, $st\le r\le t$, so $0\le\om\le t^2<0.0943$. Also $t>1/4.564$ since $\mu_2\le2h_2-1<4.564$, whence $r>0.143$. We will use
+\begin{align}
+ 1+t\le h_1&\le1+t+\om/s\le1.30705+1.444\om,\qquad h_1\le1/s,\label{eq:h1}\\
+ h_2&\ge4-3t-3r\ge2.1577+3(q-r).\label{eq:h2}
+\end{align}
+Indeed $\pr{f(1)>2}=\om$ and each additional step before $1$ has conditional probability at most $t$. For $2$ the masses at ranks $1,2,3$ are $t,r$ and at most $r$, respectively.
 
-\section{Lower bounds for the gaps between heights}\label{sec:gaps}
-
-In this section we assume \eqref{eq:H} and use the notation of \Cref{sec:order}. We bound the gap $h_b-h_a$ between the heights of two labels $a<b$ from below.
-
-\begin{proposition}\label{prop:gaps}
-Let $0\le a<b\le n+1$, $d=h_b-h_a$ and $w=\max\{w_a,w_b\}$. Then
-\begin{equation}\label{eq:gaps}
-d\ge0.8112,\qquad d\ge0.4328+0.1653\,w,\qquad\text{and}\qquad d\ge0.48+0.1807\,\ell(a,b)\ \text{ if } a,b\in X,\ a\parallel b .
+For $i\in T$, let $a_i=\PP(1i)$ and $c_i=\PP(12i)=\PP(21i)=\PP(1i2)$. Then
+\begin{equation}\label{eq:choices}
+ \sum_{i\in T}a_i=s-r\ge1-2q,\qquad a_i\le\pr{i\lt2}\le q,\qquad c_i\ge rs\,p_i .
 \end{equation}
+For the last bound, let $J$ consist of the entries up to and including $1$. By~\eqref{eq:mon},
+\[
+ p_i=\E\pi_i(J)\le h_1\pi_i(\{1\})\le\pi_i(\{1,2\})/s=c_i/(rs).
+\]
+In particular $|T|\ge2$. To obtain the opposite inequality we first consider how far apart three members of $T$ have to be.
+
+\begin{lemma}\label{lem:three}
+If $j<k<l$ belong to $T$, put $a=p_k$, $b=p_l$. Then
+\[
+ \frac1a\ge W_b(r):=\frac{1+r+(1+1.3859r)b}{q},\qquad
+ b\ge0.143\ \Longrightarrow\ b<0.676a.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply~\eqref{eq:after} after $D=\{1\}$ to $j,k$. Their smaller distance from $1$ equals one with probability $p_j+p_k$ and is at least three on $12l$ and $1l2$. As $p_j+p_k+p_l+r\le1$, we obtain
+\[
+ q\ge a(2-p_j-p_k+2c_l)\ge a[1+r+(1+2rs)b]
+\]
+by~\eqref{eq:choices}. Now $2s\ge1.3859$. Applying the other inequality in~\eqref{eq:after} to $k,l$ and using the atom bound $a$ for $f(k)-f(1)$ gives
+\[
+ q\ge\sum_{i\ge0}\frac{b(1-ia)_+}{(1+b)^{i+1}}
+ \ge1-\frac ab\bigl[1-(1+b)^{-1/a}\bigr].
+\]
+Indeed summing by parts gives equality with $(1+b)^{-1/a}$ replaced by the linear interpolation of $(1+b)^{-x}$ between the integers on either side of $1/a$, and this function is convex. Thus for $u=b/a$,
+\[
+ c\le\frac{1-(1+b)^{-u/b}}u=\int_0^{\log(1+b)/b}e^{-uv}\,dv.
+\]
+The integral decreases in both variables and at $(b,u)=(0.143,0.676)$ is less than $0.69288<c$.
+\end{proof}
+
+For an element $y$ of $T$ the preceding label $x=y-1$ need not be above $1$. We next give the counterpart of~\eqref{eq:twogaps} that takes this possibility into account.
+
+\begin{lemma}\label{lem:cross}
+Let $y\in T$, $y\ge4$, $x=y-1$, $H=h_x-h_1$ and $\ga=\pr{x\lt1}$. Then $\ga\le\om$. If $H\ge3.648+0.556\om$, then
+\[
+ h_{y+1}\ge h_x+0.654+1.5\ga+(0.630-1.37\ga)(H+\ga).
+\]
+\end{lemma}
+
+\begin{proof}
+The event $x\lt1$ requires $2\lt x\lt1$ by \Cref{lem:min}, so has probability at most $\om$. Erase $y$ and put
+\[
+ P'=P-y,\quad \sigma=\PP_{P'}(x\lt1),\quad
+ \mu=\mu_y,\quad v=\mu/(1-\sigma),\quad z=1/b_{xy}.
+\]
+Since $x,y$ are incomparable, $b_{xy}>0$. An insertion immediately after $x$ requires $1\lt x$, so $z\ge v$ by~\eqref{eq:slots}.
+
+We compare the two distances from $1$ conditional on $1\lt x$. In $P'$ every list with $1\lt x$ admits insertion of $y$ immediately after $1$. Thus the conditional first-position probability in~\eqref{eq:after} is $1/[v(1-\ga)]$, and the conditional probability of $y\lt x$ is $p/(1-\ga)$, where $p=\pr{y\lt x}$. The conditional mean of the smaller distance is therefore at most $pv$. On $x\lt1$ the smaller signed distance is at most $-1$. Adding $\E(f(x)-f(y))_+\le p^2z$ from~\eqref{eq:tails} gives
+\begin{equation}\label{eq:hv}
+ H+\ga\le q(1-\ga)v+q^2z .
+\end{equation}
+For $i\ge1$ we have $\pr{1\lt x,\ f(y)-f(x)=i}\le1/z$, since one can insert $y$ immediately after $x$ whenever one can insert it later. A mass $u$ on the positive integers with atoms at most $1/z$ has first moment at least
+$\sum_{i\ge0}(u-i/z)_+\ge zu^2/2+u/2$ by the trapezoid rule. Here $u\ge c-\ga$, and on $x\lt1$ the difference is at least two. Subtracting $p^2z$ for the negative part yields
+\begin{equation}\label{eq:hz}
+ h_y-h_x\ge(0.14581-0.694\ga+\ga^2/2)z+0.346475+1.5\ga .
+\end{equation}
+
+To apply \Cref{lem:gap} on the other side of $y$ we need a lower bound on $\mu$. First, $(q(1-\ga)+q^2)(1+0.76\ga)<0.4014$, so~\eqref{eq:hv} gives $z\ge(3.648+4.328\ga)/0.4014$. Using $\ga^2/2\ge0.08\ga-0.0032$ in~\eqref{eq:hz} gives
+\[
+ \mu\ge w_y\ge3.994475+2.056\ga+
+ (0.14261-0.614\ga)(3.648+4.328\ga)/0.4014>5.
+\]
+The quadratic is concave and exceeds $5.04$ at both ends of $[0,0.0943]$.
+
+Let $s'=\PP_{P'}(f(1)=1)$. Removing just the relation $1\prec y$ gives a poset $P_0$, since $D_y=\{1\}$. Its additional extensions are obtained by inserting $y$ anywhere before $1$ in a list for $P'$, since every successor of $y$ is above $1$. Hence
+\[
+ e(P_0)=e(P)+e(P')\E_{P'} f(1)\le e(P)(1+1/(\mu s')).
+\]
+Exactly $s e(P)$ of these extensions begin with $1$. Applying~\eqref{eq:mon} in $P_0$ before and after deleting $y$ gives $s'\ge s e(P)/e(P_0)\ge s/(1+1/(\mu s'))$. Thus $s'\ge s-1/\mu$. In $P'$ as well, $x\lt1$ requires that $1$ occupy at least the third position. Consequently $\sigma\le(1-s')^2\le(q+1/\mu)^2$, and
+\[
+ 0.9057v-\mu=\frac{(\sigma-0.0943)\mu}{1-\sigma}
+ \le\frac{2q+1/\mu}{1-(q+1/\mu)^2}<1.1 .
+\]
+It follows from \Cref{lem:gap} that $h_{y+1}-h_y\ge0.1073v+0.308$. Put $C=0.630-1.37\ga$. For $0\le\ga\le0.0943$,
+\[
+ 0.14581-0.694\ga\ge Cq^2,\qquad
+ 0.25311-0.694\ga\ge C(q^2+q(1-\ga)),
+\]
+as is seen at the endpoints by concavity of the differences. Adding the last rank bound to~\eqref{eq:hz} and collecting coefficients of $z-v$ and $v$ now gives
+$h_{y+1}-h_x\ge0.654+1.5\ga+C(q^2z+q(1-\ga)v)$. Apply~\eqref{eq:hv}.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+If $\delta(P)\le q$ and $P$ has at least two minimal elements, then $\Min P=\{1,2\}$ and exactly two elements have predecessor set $\{1\}$.
 \end{proposition}
 
 \begin{proof}
-For comparable pairs, \eqref{eq:comparabletype} gives $d\ge w\ge1$, and $w-(0.4328+0.1653w)=0.8347w-0.4328>0$. Assume from now on that $a\parallel b$, and use the notation of \eqref{eq:tails}.
+By \Cref{lem:min} and~\eqref{eq:choices} it remains to exclude three labels $j<k<l$ in $T$. We use the notation of \Cref{lem:three} and show that $h_{l+1}>l+1.782$.
 
-We first derive two families of lower bounds for $d$. For every integer $j\ge1$ we have $d=j+\E(\Delta-j)_+-\E(j-\Delta)_+\ge j-\E(j-\Delta)_+$, hence by \eqref{eq:tails}
-\begin{equation}\label{eq:Lj}
-d\ge L_j(\ell):=j-q\ell R^j\qquad(j\ge1).
-\end{equation}
-Moreover $\E\Delta_+\ge\pr{\Delta\ge1}+\pr{\Delta\ge2}+\pr{\Delta\ge3}=3(1-p)-2b_1-b_2\ge2.5(1-p)-2b_1$ by \Cref{lem:tails}. Subtracting $\E(-\Delta)_+\le p\ell$ and using $b_1=p/\ell$ gives $d\ge2.5-p(2.5+\ell+2/\ell)$, hence
-\begin{equation}\label{eq:L0}
-d\ge L_0(\ell):=2.5-q\Bigl(\ell+2.5+\frac2\ell\Bigr).
-\end{equation}
+Suppose first $l=5$, so $j=3$ and $k=4$. We have $b<1/6$, since for $b\ge0.143$ we have $b<0.676q/(1+0.143+0.143)$. There are two useful lower bounds for $h_4$. We can add the gaps from $2$ to $4$, using~\eqref{eq:h2} and~\eqref{eq:nest2}, or use $h_4=h_1+w_4\ge1.5+t+0.5/a$. Applying~\eqref{eq:nest2} to $4,5$ and \Cref{lem:gap} to $5,6$ gives
+\[
+ h_6\ge\frac{0.26439}b+
+ \max\left\{4.11585+3(q-r)+\frac{0.14581}a,\quad
+               2.300475+r+\frac{0.5}a\right\}.
+\]
+For $K=0.14581$ or $0.5$, put $W=W_{0.143}(r)$. Then
+\[
+ \frac Ka+\frac{0.26439}b\ge
+ \begin{cases}
+ KW+0.26439/0.143 & b<0.143,\\
+ (K+0.26439/0.676)W & b\ge0.143 .
+ \end{cases}
+\]
+Indeed $K W_b(r)+0.26439/b$ is decreasing for $b\le0.143$, and the second line follows from \Cref{lem:three}. After substitution, in either range of $b$ the first bound on $h_6$ decreases in $r$ and the second increases. Use the first for $r\le0.265$ and the second for $r\ge0.265$. At $0.265$ the four bounds exceed $6.784$.
 
-We now prove the first and the third inequality of \eqref{eq:gaps}. The function $L_0$ is concave on $(0,\infty)$ and $L_0(1)=L_0(2)=2.5-5.5q=0.811225$. Hence $d\ge0.8112$ when $1\le\ell\le2$.
-
-Each $L_j$ with $j\ge1$ is concave in $\ell$, because $\ell R^j=\sum_{k=0}^{j}\binom jk\ell^{1-k}$ is convex. Further $L_{j+1}-L_j=1-qR^j$ is increasing in $\ell$ and vanishes at
+Suppose next $l\ge6$. Write $x=l-1$ and $H=h_x-h_1$. By~\eqref{eq:wait}, $1/b\le2(h_l-h_1)-1<2l-1.436$. For $l=6,7$ this gives $b>b_0$, where $b_0=0.094,0.079$, respectively. Hence $\mu_k\ge W_{b_0}(r)>4$. The following bounds result from adding the gaps between $2$ and $x$ to~\eqref{eq:h2}. The middle column gives the sum of the gaps used, with $W=W_{b_0}(r)$ when applicable.
 \[
-\ell_j=\bigl(q^{-1/j}-1\bigr)^{-1},\qquad\text{where }\ \ell_1=q/c<1<\ell_2<\ell_3<\cdots\to\infty .
-\]
-Therefore $\max_{j\ge1}L_j=L_2$ on $[1,\ell_2]$ and $\max_{j\ge1}L_j=L_{j+1}$ on $[\ell_j,\ell_{j+1}]$ for $j\ge2$. Each of these arcs is concave, so to prove
-\begin{equation}\label{eq:linearenv}
-\max_{j\ge1}L_j(\ell)\ge0.48+0.1807\,\ell\qquad(\ell\ge1)
-\end{equation}
-it suffices to check the points $\ell=1$ and $\ell=\ell_j$, $j\ge2$. At $\ell=1$ we have $L_2(1)=2-4q=0.7718>0.6607$. At $\ell=\ell_j$ we have $qR^j=1$, so $L_j(\ell_j)=j-\ell_j$, and we need $j-1.1807\,\ell_j\ge0.48$. Regard $j\ge2$ as a real variable, let $\Lambda=\log(1/q)$ and $v=\Lambda/j$. Then $\ell_j=1/(e^v-1)$ and
-\[
-\frac{d\ell_j}{dj}=\frac1\Lambda\left(\frac{v}{2\sinh(v/2)}\right)^2<\frac1\Lambda<\frac1{1.1807},
-\]
-since $\Lambda=1.18074\ldots>1.1807$. Thus $j-1.1807\,\ell_j$ is increasing, and at $j=2$ it equals $2-1.1807\,\ell_2>2-1.1807\cdot1.243>0.532$, because $\ell_2=(q^{-1/2}-1)^{-1}=1.24276\ldots$. This proves \eqref{eq:linearenv} and, by \eqref{eq:Lj}, the third inequality of \eqref{eq:gaps}. For $\ell\ge2$ it gives $d\ge0.8414$, which completes the proof of the first inequality.
-
-It remains to prove the second inequality of \eqref{eq:gaps}. Let $e\in\{a,b\}$ satisfy $w_e=w$, and put
-\[
-\eta=0.1653,\qquad\theta=1-\eta=0.8347,\qquad \Phi(u)=\theta u_++\eta(-u)_+=\theta u+(-u)_+ .
-\]
-Erase $e$ from $f$. Given the erased list, $e$ is uniformly distributed over $J_e$ consecutive legal slots (\Cref{lem:insertion}). As $e$ runs through consecutive slots, $\Delta$ runs through consecutive integers, skipping $0$, since the other element of the pair has a fixed position in the erased list. Hence $V:=\Delta-\1\{\Delta>0\}$ is uniformly distributed on a set of $J_e$ consecutive integers. Let $N$ be uniform on $[-\frac12,\frac12]$ and independent of everything else. Given the erased list, $V+N$ is uniform on an interval of length $J_e$. For a random variable $Y$ uniform on an interval of length $J$ and any $s\in\mathbb R$, one has $\E\Phi(Y-s)\ge\theta\eta J/2$; the minimum is attained when $s$ is the $\theta$-quantile of $Y$. Averaging and using $\E J_e=2w-1$ (\Cref{lem:insertion}(b)) we obtain
-\begin{equation}\label{eq:smoothed}
-\E\Phi(V+N-s)\ge\theta\eta\Bigl(w-\frac12\Bigr)\qquad\text{for every } s\in\mathbb R .
-\end{equation}
-
-Now let $j\ge2$ be an integer, $0\le v\le1$, and $\chi=j+\frac12-v$. Since $\chi>1$, we have $\Phi(\Delta-\chi)=\Phi(V-(\chi-1))+\eta\1\{\Delta<0\}$. For real $y$, a direct computation gives $\E\Phi(y+N)-\Phi(y)=\frac12(\frac12-|y|)^2$ if $|y|\le\frac12$ and $0$ otherwise. The only integer value of $V$ with $|V-(\chi-1)|<\frac12$ is $V=j-1$, that is, $\Delta=j$, and then $V-(\chi-1)=v-\frac12$. Hence
-\[
-\E\Phi(V-(\chi-1))=\E\Phi(V+N-(\chi-1))-\frac{b_j}2\Bigl(\frac12-\Bigl|v-\frac12\Bigr|\Bigr)^2 .
-\]
-Since $\E\Phi(\Delta-\chi)=\theta(d-\chi)+\E(\chi-\Delta)_+$, \eqref{eq:smoothed} with $s=\chi-1$ yields
-\begin{equation}\label{eq:smoothed2}
-\theta(d-\chi)\ge\theta\eta\Bigl(w-\frac12\Bigr)+\eta p-\Bigl[\E(\chi-\Delta)_++\frac{b_j}2\Bigl(\frac12-\Bigl|v-\frac12\Bigr|\Bigr)^2\Bigr].
-\end{equation}
-We claim that the bracket is at most $pG$, where
-\[
-G=R^j\Bigl(\ell+\frac12-v+\frac{v^2}{2(\ell+1)}\Bigr).
-\]
-The function $\chi\mapsto\E(\chi-\Delta)_+$ is linear between consecutive integers, and $b_j\le pR^{j-1}/\ell=pR^j/(\ell+1)$ by \Cref{lem:tails}. If $v\le\frac12$, then $\chi\in[j,j+\frac12]$ and \Cref{lem:tails} gives
-\[
-\E(\chi-\Delta)_+=\Bigl(\tfrac12+v\Bigr)\E(j-\Delta)_++\Bigl(\tfrac12-v\Bigr)\E(j+1-\Delta)_+\le p\ell R^j\Bigl(\tfrac12+v+\bigl(\tfrac12-v\bigr)R\Bigr)=pR^j\Bigl(\ell+\tfrac12-v\Bigr),
-\]
-while the second term of the bracket is at most $pR^jv^2/(2(\ell+1))$. If $v\ge\frac12$, then $\chi\in[j-\frac12,j]$, the same interpolation gives $\E(\chi-\Delta)_+\le pR^{j-1}(\ell+\frac32-v)$, the second term is at most $pR^j(1-v)^2/(2(\ell+1))$, and
-\[
-R^{j-1}\Bigl(\ell+\frac32-v\Bigr)+R^j\frac{(1-v)^2}{2(\ell+1)}=G,
-\]
-because after division by $R^{j-1}$ and use of $R/(\ell+1)=1/\ell$ both sides equal $\ell+\frac32-v+\frac{(1-v)^2}{2\ell}$. This proves the claim. Inserting it into \eqref{eq:smoothed2} and dividing by $\theta$, we obtain
-\begin{equation}\label{eq:dw}
-d-\eta w\ \ge\ \chi-\frac\eta2-\frac{p\,(G-\eta)}{\theta} .
-\end{equation}
-It remains to choose $j$ and $v$ so that the right side of \eqref{eq:dw} exceeds $0.4328$; note that $G\ge\ell\ge1>\eta$ and $p\le q$.
-
-Suppose first that $1\le\ell\le1.48$. Take $j=2$ and $v=0.05$, so $\chi=2.45$. Since $\chi\mapsto\E(\chi-\Delta)_+$ is linear on $[2,3]$ with slope $\pr{\Delta\le2}=\pr{\Delta\le1}+b_2$, \Cref{lem:tails} gives
-\[
-\E(2.45-\Delta)_+=\E(2-\Delta)_++0.45\,\pr{\Delta\le2}\le p\Bigl(\ell+2+\frac1\ell\Bigr)+0.45\,pR+0.45\,b_2 ,
-\]
-and the second term of the bracket in \eqref{eq:smoothed2} is $b_2\cdot0.05^2/2$. Hence the bracket is at most $p(\ell+2+\frac1\ell+0.45R)+\frac{0.95^2}2b_2$, and by $b_2\le(1-p)/2$ (\Cref{lem:tails}),
-\[
-d-0.1653\,w\ \ge\ 2.36735-\frac{p\bigl(\ell+2+\frac1\ell+0.45R-0.1653\bigr)+(1-p)\frac{0.95^2}4}{0.8347},
-\]
-where $2.36735=\chi-\eta/2$. The numerator is increasing in $p$, because $\ell+2+\frac1\ell+0.45R-0.1653>\frac{0.95^2}4$, so we may replace $p$ by $q$. The resulting function of $\ell$ is concave, since $\ell+\frac{1.45}{\ell}$ is convex, and its values at $\ell=1$ and $\ell=1.48$ are $0.43834\ldots$ and $0.43477\ldots$. Hence $d-0.1653w>0.4328$.
-
-Suppose now that $\ell\ge1.48$. Put
-\[
-r=\log R,\qquad j=\lceil1/r\rceil,\qquad z=j-\frac1r\in[0,1),\qquad v=(\ell+1)\bigl(1-R^{-z}\bigr).
-\]
-Since $1/R^{z}\in(1/R,1]$ and $1-1/R=1/(\ell+1)$, we have $0\le v<1$. Moreover $r=2\,\mathrm{artanh}\,\frac1{2\ell+1}$ is decreasing in $\ell$; with $x_0=\frac1{2\cdot1.48+1}=\frac{25}{99}$ we get, for $\ell\ge1.48$,
-\[
-r\le2\Bigl(x_0+\frac{x_0^3}3+\frac{x_0^5}5+\frac{x_0^7}7+\frac{x_0^9}{9(1-x_0^2)}\Bigr)<0.51623 ,
-\]
-so $1/r>1.937$ and $j\ge2$. Since $qe<0.30705\cdot2.71829<0.8347=\theta$, \eqref{eq:dw} gives
-\[
-d-\eta w\ge\chi-\frac\eta2+\frac{q\eta}\theta-\frac q\theta G\ge\chi-\eta\Bigl(\frac12-\frac q\theta\Bigr)-\frac Ge .
-\]
-As $R^{1/r}=e$, we have $R^j/e=R^z=(1-v/(\ell+1))^{-1}$, hence
-\[
-\frac Ge=\frac{\ell+\frac12-v+\frac{v^2}{2(\ell+1)}}{1-\frac{v}{\ell+1}}=\ell+\frac12-\frac{v(1-v)}{2(\ell+1-v)} ,
-\]
-as one checks by multiplying both sides by $2(\ell+1-v)$. With $\chi=j+\frac12-v=\frac1r+z+\frac12-v$ we obtain
-\[
-d-\eta w\ge\frac1r-\ell-\eta\Bigl(\frac12-\frac q\theta\Bigr)+z-\Bigl(v-\frac{v(1-v)}{2(\ell+1-v)}\Bigr).
-\]
-Inserting $\ell+1-v=(\ell+1)R^{-z}$ and $1-v=(\ell+1)R^{-z}-\ell$, the last bracket equals $\frac12+\frac12\bigl(\ell R^z-(\ell+1)R^{-z}\bigr)$, and since $\ell=1/(e^r-1)$ and $\ell+1=e^r/(e^r-1)$, we have $\ell R^z-(\ell+1)R^{-z}=\sinh(r(z-\frac12))/\sinh(r/2)$. Therefore
-\begin{equation}\label{eq:sinh}
-d-\eta w\ge\frac1r-\ell-\eta\Bigl(\frac12-\frac q\theta\Bigr)+z-\frac12-\frac{\sinh(r(z-\frac12))}{2\sinh(r/2)} .
-\end{equation}
-The function $\frac1r-\ell$ is increasing in $\ell$, because $\frac{d}{d\ell}\frac1r=\frac1{r^2\ell(\ell+1)}>1$, which follows from $r<2\sinh(r/2)=1/\sqrt{\ell(\ell+1)}$. By the bound for $r$ at $\ell=1.48$, $\frac1r-\ell>0.4571$ for $\ell\ge1.48$. Next, $\eta(\frac12-\frac q\theta)=0.02184\ldots<0.022$. Finally put $\beta_0=r/2<0.25812$ and $t=|2z-1|\le1$. The last three terms of \eqref{eq:sinh} equal $\pm\frac12\bigl(t-\frac{\sinh(\beta_0t)}{\sinh\beta_0}\bigr)$, and from the power series of $\sinh$,
-\[
-0\le\frac12\Bigl(t-\frac{\sinh(\beta_0t)}{\sinh\beta_0}\Bigr)=\frac1{2\sinh\beta_0}\sum_{k\ge1}\frac{\beta_0^{2k+1}\,t\,(1-t^{2k})}{(2k+1)!}\le\frac{t(1-t^2)}2\sum_{k\ge1}\frac{k\,\beta_0^{2k}}{(2k+1)!}<0.0022 ,
-\]
-where we used $\sinh\beta_0\ge\beta_0$, $1-t^{2k}\le k(1-t^2)$ and $t(1-t^2)\le2/(3\sqrt3)<0.385$, and the last sum is less than $(\beta_0^2/6)/(1-0.007)<0.01119$, because the ratio of consecutive terms is $\beta_0^2/(2k(2k+3))\le\beta_0^2/10<0.007$. Hence $d-0.1653w>0.4571-0.022-0.0022>0.4328$.
-
-In all cases $d-0.1653\,w>0.4328$.
-\end{proof}
-
-\begin{proposition}\label{prop:mugaps}
-Let $0\le a<b\le n+1$ and $d=h_b-h_a$, and let $\mu\in\{\mu_x:x\in\{a,b\}\cap X\}$. Then
-\begin{equation}\label{eq:mugaps}
-d\ge\begin{cases}0.11858\,\mu+0.40 & \text{if }\mu\ge4,\\ 0.11858\,\mu+0.44 & \text{if }\mu\ge5,\\ 0.11858\,\mu+0.454 & \text{if }\mu\ge6 .\end{cases}
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-For comparable pairs, \eqref{eq:comparabletype} gives $d\ge(1+\mu)/2$, which exceeds $0.11858\mu+0.454$. Assume that $a\parallel b$. By \Cref{lem:insertion}(c), $\pr{\Delta=k}\le1/\mu$ for every $k\neq0$. Let $j\ge0$ be an integer. For $i\ge0$ we have $\pr{\Delta>j+i}\ge1-U_j-i/\mu$ by \eqref{eq:tails}. Since $\E(\Delta-j)_+=\sum_{i\ge0}\pr{\Delta>j+i}$, summing the positive parts gives
-\begin{equation}\label{eq:mu2}
-d\ge j-\ell U_j+\varphi(U_j),\qquad \varphi(u):=\frac\mu2(1-u)_+^2+\frac12(1-u)_+ ,
-\end{equation}
-where we used $d=j+\E(\Delta-j)_+-\E(j-\Delta)_+$, $\E(j-\Delta)_+\le\ell U_j$, and the trapezoid bound $\sum_{i\ge0}(y-i/\mu)_+\ge\int_0^\infty(y-u/\mu)_+\,du+\frac y2=\frac{\mu y^2}2+\frac y2$ for $y\ge0$, valid because the summand is convex and nonincreasing in $i$. Taking $j=0$ in \eqref{eq:mu2} gives
-\begin{equation}\label{eq:mu3}
-d\ge\frac{c^2}2\mu+\frac c2-q\ell\ge0.24008\,\mu+0.346475-q\ell ,
-\end{equation}
-where $c^2/2=0.240089\ldots$ and $c/2=0.346475$. This proves the three inequalities of \eqref{eq:mugaps} for $\ell\le1.4$, $\ell\le1.65$ and $\ell\le2$, respectively: the right side of \eqref{eq:mu3} minus $0.11858\mu$ is increasing in $\mu$ and decreasing in $\ell$, and its values at $(\mu,\ell)=(4,1.4)$, $(5,1.65)$, $(6,2)$ are $0.40260\ldots$, $0.44734\ldots$ and $0.46137\ldots$.
-
-Now let $\ell\ge1.4$ and $\vartheta=0.513$. Since $U_0=q<\vartheta$ and $U_i\to\infty$, there is $i_0\ge0$ with $v:=U_{i_0}\le\vartheta<U_{i_0+1}=vR$. Let $J$ be the random index taking the values $i_0+1$ and $i_0$ with probabilities $\sigma$ and $1-\sigma$, chosen so that $\E U_J=\vartheta$, that is, $\vartheta=v(1+\sigma/\ell)$. Then $V:=\Var(U_J)=\sigma(1-\sigma)v^2/\ell^2\le v^2/(4\ell^2)$, and
-\[
-\log\vartheta-\E\log U_J=\log\Bigl(1+\frac\sigma\ell\Bigr)-\sigma\log R=\sigma(1-\sigma)\int_0^{1/\ell}\frac{y\,dy}{(1+y)(1+\sigma y)}\le\frac{V}{2v^2}\Bigl(1-\frac2{3(\ell+1)}\Bigr),
-\]
-where the identity follows by differentiating in the upper limit, and the inequality uses $1/(1+\sigma y)\le1$ and $(1+y)^{-1}\le1-y/R$ for $0\le y\le1/\ell$ (the left side is convex and the two sides agree at both endpoints). Since $vR\le\vartheta R\le\vartheta(1+1/1.4)<1$, the function $\varphi$ is a quadratic polynomial with leading coefficient $\mu/2$ at both values of $U_J$, so averaging \eqref{eq:mu2} over $J$ gives
-\[
-d\ge\E J-\ell\vartheta+\varphi(\vartheta)+\frac{\mu V}2 .
-\]
-We use the elementary bounds
-\begin{equation}\label{eq:elem}
-\log(\vartheta/q)>0.513,\qquad \ell+\frac12-\frac1{12\ell}\le\frac1{\log R}\le\ell+\frac12 .
-\end{equation}
-The first holds since $\log(\vartheta/q)=\log(10260/6141)=0.51326\ldots$. For the second put $z=1/(2\ell+1)$; then $\log R=\log\frac{1+z}{1-z}=2\sum_{k\ge0}\frac{z^{2k+1}}{2k+1}$ lies between $2z$ and $2z\bigl(1+\frac{z^2}{3(1-z^2)}\bigr)$, and $\frac{z^2}{1-z^2}=\frac1{4\ell(\ell+1)}$. Hence $1/\log R\le\frac1{2z}=\ell+\frac12$ and, using $\frac1{1+\beta}\ge1-\beta$,
-\[
-\frac1{\log R}\ge\Bigl(\ell+\frac12\Bigr)\Bigl(1-\frac1{12\ell(\ell+1)}\Bigr)\ge\ell+\frac12-\frac1{12\ell}.
-\]
-Since $\E J=(\E\log U_J-\log q)/\log R$, $\frac12(1-\vartheta)^2=0.1185845>0.11858$ and $\frac12(1-\vartheta)=0.2435$, we obtain
-\[
-d\ge0.11858\mu+0.5-\frac{0.513}{12\ell}-\frac{V}{2v^2}\Bigl[\Bigl(\ell+\frac12\Bigr)\Bigl(1-\frac2{3(\ell+1)}\Bigr)-\mu v^2\Bigr].
-\]
-Let $\zeta>0$ satisfy
-\[
-8\zeta\le\mu v^2+\frac{2(\ell+\frac12)}{3(\ell+1)}-\frac12\qquad\text{and}\qquad8\zeta\le\ell .
-\]
-Then the bracket is at most $\ell-8\zeta$, so by $V\le v^2/(4\ell^2)$ the last term is at least $-(\ell-8\zeta)/(8\ell^2)$, whatever the sign of the bracket. Since $0.513/12+1/8=0.16775$,
-\[
-d\ge0.11858\mu+0.5-\Bigl[\frac{0.16775}\ell-\frac{\zeta}{\ell^2}\Bigr].
-\]
-We use the following rows; the first column is the lower bound for $\mu$ in the respective inequality of \eqref{eq:mugaps}, and the rows of each inequality cover the range of $\ell$ not handled by \eqref{eq:mu3}:
-\[
-\begin{array}{ccccc}
-\hline
-\mu\ge & \ell\in & \text{lower bound for } v & \zeta & \text{bound for the bracket}\\
-\hline
-4 & {[1.4,\infty)} & q & 0.05 & 0.10\\
-5 & {[1.65,2.5]} & 0.428 & 0.1175 & 0.06\\
-5 & {[2.5,\infty)} & 0.364 & 0.08 & 0.06\\
-6 & {[2,2.25]} & 0.442 & 0.152 & 0.046\\
-6 & {[2.25,2.5]} & 0.429 & 0.1455 & 0.046\\
-6 & {[2.5,3]} & 0.408 & 0.133 & 0.046\\
-6 & {[3,\infty)} & 0.383 & 0.11 & 0.046\\
-\hline
+\begin{array}{lll}
+\toprule
+ & h_x-h_2\ \text{at least} & h_x\ \text{at least}\\
+\midrule
+ l=6,\ k=5 & 2(0.8112)+0.40+0.11858W &4.736+2.54\om\\
+ l=6,\ k=4 & 0.8112+0.746475+0.26439W &4.956+2\om\\
+ l=7 & 3(0.8112)+0.40+0.11858W &5.539+2.54\om\\
+ l\ge8 & 0.8112(l-3)&6.2137+3\om+0.8112(l-8)\\
+\bottomrule
 \end{array}
 \]
-The lower bounds for $v$ are justified as follows. If $1.65\le\ell\le3$, then $U_1=qR\le q(1+1/1.65)<0.4932<\vartheta$ and $U_2=qR^2\ge q(4/3)^2>0.5458>\vartheta$, so $v=U_1=qR\ge q(1+1/\ell_r)$, where $\ell_r$ is the right end of the row. In general $v\ge U_0=q$ and $v>\vartheta/R$, and $\vartheta/R\ge\vartheta/1.4>0.364$ for $\ell\ge2.5$, $\vartheta/R\ge0.75\vartheta>0.383$ for $\ell\ge3$. In each row both conditions on $\zeta$ hold at the left end of the interval, with $\mu$ and $v$ replaced by their lower bounds, and both right sides increase with $\ell$, $\mu$ and $v$. Since $0.16775\,\ell>2\zeta$ in each row, the bracket $0.16775/\ell-\zeta/\ell^2$ is decreasing in $\ell$ there, and its values at the left ends are $0.0943\ldots$, $0.0585\ldots$, $0.0543$, $0.0458\ldots$, $0.0458\ldots$, $0.0458\ldots$ and $0.0436\ldots$, below the listed bounds. As $0.5-0.10=0.40$, $0.5-0.06=0.44$ and $0.5-0.046=0.454$, this proves \eqref{eq:mugaps}.
+Indeed we use \Cref{lem:gap} at $(k-1,k)$ in rows one and three. In row two we have $j=3$ and use~\eqref{eq:nest2} at $(3,4)$ and \Cref{lem:gap} at $(4,5)$. In each row expand in $q-r\ge\om$ to get the last column.
+
+In the first row $H\ge3.428$ by~\eqref{eq:h1}, and $D_x=D_l$. Hence $\mu_l\ge cH/q>6$ by~\eqref{eq:nest}, and~\eqref{eq:twogaps} gives $h_7>7.794$. In every other row let $X$ denote the last entry. Then $H\ge H'=X-1.30705-1.444\om\ge3.648+0.556\om$. By \Cref{lem:cross} and concavity in $\ga\in[0,\om]$,
+\[
+ h_{l+1}\ge X+0.654+
+ \min\{0.630H',\,1.5\om+(0.630-1.37\om)(H'+\om)\}.
+\]
+Both entries give concave bounds in $\om$. Evaluating at $0$ and $0.0943$ gives lower bounds $7.84,8.79,9.87$ for $l=6,7,8$, respectively. Each further increment of $l$ increases the bound by at least $0.8112(1+0.630-1.37\cdot0.0943)>1.21$. This contradicts \Cref{prop:upper}, also when $l=n$ since $h_{n+1}=n+1$.
 \end{proof}
 
-\section{The displacement of heights}\label{sec:displacement}
+\section{The first four elements}\label{sec:four}
 
-In this section we assume \eqref{eq:H}. We prove \Cref{prop:displacement}, together with a bound for the displacement at a single label, \Cref{prop:local}, which is used in \Cref{sec:T2}.
-
-\subsection{The weighted count at a label}\label{sec:count}
-
-Let $M=\max_{1\le i\le n}|h_i-i|$. Fix a label $m\in\{1,\dots,n\}$ and put
+Retain the assumptions of \Cref{prop:two} and write $T=\{j,k\}$ with $j<k$. Define the \emph{weight} of a legal prefix $w$ to be $[w]=\PP(w)/s$. In the table, the entry in row $i$ and column $l$ for $i\ne l$ is $[1il]$.
 \[
-\Delta_m=m-h_m,\qquad t_j=h_m-h_{m-j}\quad(0\le j\le m)
+ \begin{array}{c|ccc|c}
+ &2&j&k&[1i]\\
+ \hline
+ 2& &C'&C&\rho\\
+ j&C'&&F&\al\\
+ k&C&F&&\be
+ \end{array}
+ \qquad
+ \begin{aligned}
+ \rho&=[12]=r/s,&\quad h&=C/\rho,\\
+ \al&=[1j],&\de&=C'/\rho,\\
+ \be&=[1k],&Q&=q/c=6141/13859 .
+ \end{aligned}
 \]
-(recall $h_0=0$). The set $I=\{1,\dots,m\}$ is an ideal by \Cref{lem:order}. For $0\le j<m$ let $a=m-j$ and $u_j=w_a$. If $a\in\Max I$, let $\lambda_j=\lambda_a$ and $\Gamma_j=\Gamma_a$ be as in \Cref{lem:count}; otherwise let $\lambda_j=\Gamma_j=0$. Let $\mathcal S\ge0$ be as in \Cref{lem:count} for this ideal $I$. Then $\sum_j\lambda_j=1$, and since $h_{m-j}=h_m-t_j$, \Cref{lem:count} gives, for every $\tau\ge0$,
-\begin{equation}\label{eq:weighted}
-\Delta_m+1=\tau+\sum_{j=0}^{m-1}F_j-\mathcal S,\qquad F_j:=\Gamma_j-\lambda_j(t_j+\tau),\qquad \Gamma_j\le\min\{1,\lambda_ju_j\}.
+The table is symmetric because $1il$ and $1li$ leave the same poset. The last column sums to $1$ and each of its entries is at most $Q$. A row may have further choices not displayed. In particular, by~\eqref{eq:mon},
+\begin{equation}\label{eq:base}
+ h\ge\be,\quad \de\ge\al,\quad F\ge\al\be,\quad C'+F\le\al,\quad C+C'\le\rho .
 \end{equation}
-Note that $m$ is maximal in $I$, so $\lambda_0>0$.
+We will prove that $j=3,k=4$ and estimate $h_4$ from below. The distinction between $h$, the chance of choosing $k$ after $12$, and $g$, the chance of choosing it after $12j$, will also be important in the proof of \Cref{thm:main}.
+
+\begin{lemma}\label{lem:labels}
+We have $j=3$, $k=4$, and
+\[
+ 0.34<\al<0.375,\quad
+ 0.18189<1-Q-\al\le\be<0.261,\quad \rho>0.364,\quad h<0.36 .
+\]
+\end{lemma}
+
+\begin{proof}
+We can count lists in which $k$ precedes $j$ using $1k$, $12k$, $21k$, and also $12wk$, $21wk$ for $w\notin\{j,k\}$. After $12w$ or $21w$ the probability of choosing $k$ is at least $h$. Thus
+\begin{equation}\label{eq:order}
+ Q\ge\be+2C+2h(\rho-C-C')=\be+2C(2-h-\de).
+\end{equation}
+In particular $Q\ge\be(1+2\rho)$. Replacing the last $h$ on the left of the equality by $\be$ and using $C'\le\al(1-\be)$ and $C\ge\rho\be$ gives
+\[
+ Q\ge\be(1+2\rho)+2\be(1-\be)(\rho-\al).
+\]
+If $\al\le0.34$, then $\be\ge0.2168$ and $\rho\ge0.66-\be$. Hence $\be(2.32-2\be)\le Q$, so $\be<0.25$. The last display now gives $Q\ge2.96\be-4.64\be^2+2\be^3$, an increasing polynomial on $[0.2168,0.25]$ with minimum greater than $0.444$, a contradiction. Conversely, $1j$ and $1kj$ both imply $j\lt2$, so
+\[
+ Q\ge\al+F\ge\al(1+\be)\ge\al(2-Q-\al).
+\]
+The last expression increases up to $\al=Q$ and exceeds $Q$ at $0.375$.
+
+Thus $\be\ge1-Q-\al>0.18189$ and $\rho>0.625-\be$. From $Q>\be(2.25-2\be)$ we get $\be<0.261$, so $\rho>0.364$ and $h\le(Q-\be)/(2\rho)<0.36$. If $k\ge5$, choose $x\in\{3,4\}\setminus\{j\}$. Each of $1k,12k,21k,1jk,12jk,21jk,1j2k$ forces $k\lt x$. The last three have equal weight at least $C'\be$. It follows that
+\[
+ Q\ge\be+2C+F+3C'\be\ge\be[1.34+3.02(0.625-\be)]>0.487,
+\]
+which proves the assertion.
+\end{proof}
+
+Write $a=\pi_3(\{1,2,4\})$ and $g=\pi_4(\{1,2,3\})$. The equality $[1234]=[1243]$ gives $C'g=Ca$, so $g=ha/\de\ge h$. Let $u$ be the probability that the entry following $124$ is a successor of $4$. The other choices after $12$ remain available after $124$ and have total probability at least $1-h$. Thus $u\le h$. We will use the quantities
+\begin{equation}\label{eq:params}
+ m=Q-\al,\qquad L=1-Q-\rho=\be-m,\qquad d=2-h-\frac{Q-\be}{2C}.
+\end{equation}
+Here $d\le\de\le a$ by~\eqref{eq:order} and~\eqref{eq:mon}. If $124w$ has $w\ne3$ and $w$ is not a successor of $4$, interchanging $4,w$ gives $12w4$, and similarly for $214w$. Counting these lists in addition to $14,124,214$ gives
+\begin{equation}\label{eq:swap}
+ Q\ge\be+2C(2-a-u),\qquad u\ge h+d-a .
+\end{equation}
+
+\subsection{Extensions beginning with \texorpdfstring{$14$}{14}}
+
+After $14$, wait for the first of $2,3$ to occur. Let $U_i,J_i$ be the total weights when it is $2,3$, respectively, and there are $i$ entries between it and $4$. Thus $U_0=C$, $J_0=F$. Since $13$ and the lists counted by the $J_i$ have $3\lt2$,
+\[
+ \sum_i J_i\le m,\qquad \sum_i U_i\ge L .
+\]
+Two comparisons of these sequences will allow us to control the positions of $4$ even in lists which do not begin with $14$.
+
+\begin{lemma}\label{lem:exchange}
+For $i\ge0$ we have $J_i\ge J_{i+1}+aU_i$ and $U_{i+1}\le hU_i$. In particular,
+\begin{align}
+ &F\ge aL,\qquad J_1\ge a(L-C),\qquad (1-h)(L-C)\le U_1\le Cu,\label{eq:seq1}\\
+ &m\ge a(2L-C),\qquad m\ge a(3L-2C-Cu),\label{eq:seq2}\\
+ &F\le\min\{\al-\rho\de,m-a(L-C)\},\qquad
+ \al\ge\rho\de+aL\ge(1-Q)\de .\label{eq:seq3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Move the $3$ of a prefix counted by $J_{i+1}$ one place to the left. This gives a prefix counted by $J_i$ in which the entry following $3$ is not $2$. For a prefix counted by $U_i$, the next entry is $3$ with probability at least $a$ by~\eqref{eq:mon}. Interchanging this $3$ with $2$ gives the complementary type of prefix in $J_i$. The two maps preserve weight and are injective, proving the first inequality.
+
+Moving $2$ to the position immediately after $4$ shows that $U_i/C$ is the probability, following $142$, of a string of length $i$ avoiding $3$ that could have been chosen without $2$. Every choice other than $4$ available after $12$ is either $3$ or requires $2$. All these choices remain available throughout the string, with total probability at least $1-h$. This proves the second inequality. Let $V$ be the choices after $14$ other than $2,3$. Each is a successor of $4$. In particular $U_1/C$ is the probability of choosing from $V$ after $124$, and $J_1/F$ the corresponding probability after $134$.
+
+Summing the geometric bound gives $L-C\le U_1/(1-h)$. Iteration gives $J_i\ge a\sum_{t\ge i}U_t$. Using the first one, two and three of these inequalities in turn gives~\eqref{eq:seq1} and~\eqref{eq:seq2}. Finally use $F+C'\le\al$ and $F+J_1\le m$.
+\end{proof}
+
+Since $(1-h)(L-C)\le hC$ and $C=\rho h$, we obtain
+\begin{equation}\label{eq:hpre}
+ h\ge\frac L{1-Q}\ge\frac{1577}{7718}>0.204,\qquad
+ a\ge\de\ge d\ge2-h-\frac{Q-0.18189}{2Qh}>0.35 .
+\end{equation}
+Indeed $(Q-\be)/\rho=1-(1-Q-\al)/\rho$ increases with $\rho$ for fixed $\al$. The last lower bound for $d$ increases on $[0.204,0.36]$.
+
+\subsection{\texorpdfstring{The position of $4$ after $12$ and $13$}{The position of 4 after 12 and 13}}
+
+Let $N$ denote the position of $4$ in the list remaining after a prefix of length two. In estimating its expectation after $12,21,13$ we can treat $123,213,132$ together. Write
+\[
+ G_j(x)=\sum_{i=0}^{j-1}(j-i)(1-x)^i,\quad G=G_6,\quad
+ R(h,x)=7-hG(x),\quad K_1(x)=0.19+6.78x .
+\]
+
+\begin{lemma}\label{lem:rank}
+With $J_*=(h_4-2)/s$ we have
+\[
+ J_*\ge2\rho R(h,u)+4\al-3F-15(F-aL)-CaK_1(u),
+ \qquad h>0.210 .
+\]
+\end{lemma}
+
+\begin{proof}
+Move $4$ to the front of the remaining list. To recover a list in which $N=i$, the next $i-1$ entries must avoid successors of $4$. After $124$ the successors already available have total probability $u$, which can only increase while they are avoided. Thus
+\[
+ \PP(N=i\mid12)\le h(1-u)^{i-1}.
+\]
+After $13$ the weight at $i=1$ is $F$. For $i\ge2$ consider the first entry following $134$ in the modified list. It can be $2$ with weight $Ca$, and then the available successors have total probability at least $u$ since the set of entries is that of $1243$. It cannot belong to $V$, whose weight is $J_1$. In all other cases, of total weight at most $F-J_1-Ca$, the elements of $V$ continue to have total probability at least $v=J_1/F$. Therefore
+\[
+ \al\PP(N=i\mid13)\le Ca(1-u)^{i-2}+(F-J_1-Ca)(1-v)^{i-2}.
+\]
+Using $N\ge7-(7-N)_+$ on the three prefixes and $f(4)\ge2$ elsewhere gives
+\begin{equation}\label{eq:seven}
+ J_*\ge 2\rho R(h,u)+7\al-6F-(F-J_1-Ca)G_5(v)-CaG_5(u).
+\end{equation}
+
+We can improve this bound by treating $123,213,132$ separately. Each has weight $C'$ and for each of them the bound used for rank $i\ge2$ is $Ca(1-u)^{i-2}$. Indeed the moved $4$ is followed by $3$ in the first two lists and by $2$ in the third. In the first two lists the rest of the bound is $C(1-u-a)(1-u)^{i-2}$. Use the truncation $N\ge6-(6-N)_+$ on just these three parts. This adds
+\[
+ 3\left(Ca\sum_{i=0}^4(1-u)^i-C'\right)
+\]
+to the right of~\eqref{eq:seven}. Now $G_5(u)-3\sum_{i=0}^4(1-u)^i=10u-15u^2+9u^3-2u^4\le K_1(u)$ by the tangent at $0.12$ of this concave polynomial on $[0,1]$. Use $C'\le\al-F$, $G_5(v)\le15$ and $J_1+Ca\ge aL$ to get the stated bound.
+
+For small $h$ we use~\eqref{eq:seven} itself. If $h\le0.210$, then~\eqref{eq:hpre} gives $\rho>0.439$, so $C<0.09306$, $L>0.11378$ and $u\ge(1-h)(L-C)/C>0.173$. Hence $G(u)<15.89$, $G_5(u)<11.96$. The following bounds follow from~\eqref{eq:seq1}--\eqref{eq:hpre}.
+\[
+\begin{array}{lccccc}
+\toprule
+ &\al>& a>& F<& v>&G_5(v)<\\
+\midrule
+ m\le0.095&0.348&0.35&0.0878&0.08&13.5\\
+ m>0.095&0.34&0.499&0.092&0.11&12.98\\
+\bottomrule
+\end{array}
+\]
+In fact $F\le m-0.02072a$, $v\ge0.02072a/F$. In the second row $m<0.10311$ and the argument of~\eqref{eq:hpre} gives $a\ge2-h-(3Q-1-m)/(2Qh)>0.499+5(m-0.095)$. With $V_0$ the last entry of either row,~\eqref{eq:seven} gives
+\[
+ J_*\ge 0.878(7-0.210\cdot15.89)+7\al-(6+V_0)F
+             +a(0.11378V_0-0.09306\cdot11.96).
+\]
+Multiplication by $c\le s$ gives $h_4-2>2.83$ and $h_4-2>2.79$, respectively, contrary to \Cref{prop:upper}.
+\end{proof}
+
+\subsection{A lower bound for the fourth expected rank}
+
+We collect the consequences of the preceding counts. Besides the lower bound for $h_4$, we need upper bounds on two of the probabilities in the table. Both come from the same two extremal values of $a$ in the calculation below.
+
+\begin{proposition}\label{prop:four}
+Put $\xi=Q-\rho$. Then
+\[
+ h_4>4.555+3\xi,\qquad h\le g<0.281,\qquad
+ F\le0.142-0.23h,\qquad \rho>0.4245,\qquad h_1<1.326 .
+\]
+\end{proposition}
+
+\begin{proof}
+We first determine how the lower bound in \Cref{lem:rank} changes with $\xi$. Keep $\al,h,a$ fixed and let $z$ vary from $0$ to $\xi$, writing
+\[
+ \rho=Q-z,\quad \be=1-\al-\rho,\quad C=\rho h,\quad
+ L=1-Q-\rho,\quad Z=2C(2-h)-(Q-L).
+\]
+Thus $2Cd=m+Z$ by~\eqref{eq:params}. The original values occur at $z=\xi$. Both $2L-C$ and $d$ increase with $z$, since $C d'=(1-Q-\al)/(2\rho)>0$. Consequently throughout the interval
+\[
+ m\ge a(2L-C)\ge d(2L-C),\qquad Q-m\ge(1-Q)d ,
+\]
+by~\eqref{eq:seq2} and~\eqref{eq:seq3}. Here $2L-C>0$, since $h<0.36$. Eliminating $m$ gives $Z\le(3C-2L)d$ and $d\le(Q+Z)/(1-Q+2C)$. Thus whenever $3C>2L$,
+\begin{equation}\label{eq:domain}
+ (1-Q+2L-C)Z\le Q(3C-2L).
+\end{equation}
+At $z=0$ we have $3C>2L$ since $h>0.210$. The difference of the two sides of~\eqref{eq:domain} is concave in $h$ on $[0.287,0.36]$ and positive at both ends. Thus $h<0.287$. If the original $\rho$ were at most $0.4245$, we could set $\rho=0.4245$, when again $3C>2L$ and the same difference is concave and positive at both ends of $[0.210,0.287]$. Hence $\rho>0.4245$, and~\eqref{eq:h1} with $\om\le q-c\rho$ gives $h_1<1.326$.
+
+To bound $u$ from below and $F$ from above, set
+\[
+ U=\max\left\{h+d-a,\frac{3L-2C-m/a}{C},\frac{(1-h)(L-C)}C\right\},\qquad
+ W=\min\{\al-\rho d,m-a(L-C)\}.
+\]
+At $z=\xi$ we have $u\ge U$ and $F\le W$ by~\eqref{eq:swap} and \Cref{lem:exchange}. Since $(\rho d)'=1/(2h)-(2-h)>0.029$, the inequality $\al\ge\rho d+aL$ continues to hold down to $z=0$. We also have $W'\le-0.029$ wherever defined. The third term in $U$ gives $U\ge-0.11$ since $L>0.89C$. Differentiating the active term of the maximum gives
+\[
+ CU'\ge\min\left\{\frac{1-Q-\al}{2\rho},\ 3+2h-0.11h,\ 1-h^2-0.11h\right\}>0.205 .
+\]
+In particular $U\le h$. For $x\le h$ we have $-G'(x)\ge-G'(0.287)>19.4$. Thus the expression in \Cref{lem:rank} increases with $u$, and at $z=\xi$ we have
+\[
+ J_*\ge B(z):=2\rho R(h,U)+4\al-18W+15aL-CaK_1(U).
+\]
+Now $R(h,U)\le R(h,h)=\sum_{i=0}^6(1-h)^i<3.85$, $K_1(U)>-0.56$ and $a>0.38$ by~\eqref{eq:hpre} and $h>0.210$. Therefore, on each interval of differentiability,
+\[
+ B'\ge -7.70+(2\cdot19.4-6.78)0.205+18\cdot0.029+15\cdot0.38-0.287\cdot0.56>4.5.
+\]
+By continuity, $J_*\ge B(0)+4.5\xi$. It remains to prove $B(0)>2.555(1+Q)$.
+
+We henceforth take $z=0$, so $C=Qh$ and $L=1-2Q$. The bounds on $m$ and $\al=Q-m$ derived above give
+\begin{equation}\label{eq:M}
+ a(2L-C)\le m\le M(a):=\frac{2hQ-Z-2haL}{1+2h},\qquad
+ a\le A:=\frac{2hQ-Z}{(1+2h)(2L-C)+2hL}.
+\end{equation}
+As a function of $d$, $W$ is the minimum of two affine functions of opposite slopes. Their common value at the intersection bounds $W$ from above. It is
+\[
+ F_e(a)=Q+Z-(2C+Q)d_e(a),\qquad
+ d_e(a)=\frac{Q+2Z+a(L-C)}{4C+Q}.
+\]
+Let $a_0=(Q+2Z)/(5C+Q-L)$, so $d_e(a_0)=a_0$. Since $Z>0$ for $h>0.210$, we have $a_0>0$. Inequality~\eqref{eq:domain} at $z=0$ says precisely $(3C-2L)a_0\ge Z$. Substituting this in~\eqref{eq:M} gives
+\[
+ a_0(2L-C)\le2Ca_0-Z\le M(a_0),\qquad a_0\le A .
+\]
+Also $F_e(a_0)=(3C-L)a_0-Z$ and $F_e(A)=LA$, the latter since at $m=M(A)=A(2L-C)$ both entries of the minimum defining $W$ equal $LA$.
+
+For $\bar a=\max(a,a_0)$ we have
+\begin{equation}\label{eq:ends}
+ m\le M(\bar a),\qquad W\le F_e(\bar a),\qquad W-aL\le F_e(\bar a)-\bar aL.
+\end{equation}
+Only $a<a_0$ needs explanation. Then $d\le a$ gives $m\le2Ca-Z$, $W\le(3C-L)a-Z$ and $W-aL\le(3C-2L)a-Z$. All three bounds increase with $a$, so we may evaluate them at $a_0$.
+
+We now estimate $U$. Put $T_0=2Ch+Z$ and $k_0=3L-4C$. In $U\ge h+(m+Z)/(2C)-a$ substitute the bounds $m\ge a(2L-C)$ and $m\ge a(3L-2C-CU)$, respectively. This gives
+\[
+ U\ge P_1(a):=\frac{T_0+(2L-3C)a}{2C},\qquad
+ U\ge P_2(a):=\frac{T_0+k_0a}{(2+a)C}.
+\]
+Both functions decrease, since $3C>2L$ and $T_0-2k_0=12C-Q-5L>0$. Also $P_2$ is convex. We use a decreasing affine minorant, the tangent to $P_2$ at $A$ on the first interval and $P_1$ on the second,
+\[
+ P(a)=
+ \begin{cases}
+ P_2(A)+(T_0-2k_0)(A-a)/(C(2+A)^2)&0.210<h\le0.231,\\
+ P_1(a)&0.231<h<0.287.
+ \end{cases}
+\]
+Thus $U\ge P(\bar a)$. One more consequence of $U\ge h+d-a$ is
+\[
+ W-aL\le m-a(2L-C)\le2C(U-P_1(a))\le2C(U-P_1(\bar a)).
+\]
+
+In $B(0)$ write $-18W+15aL=-3W-6(W-aL)-9(W-aL)$. Apply~\eqref{eq:ends} to the first two terms and the last displayed bound to the third. The terms involving $U$ become $-2CG(U)-CaK_1(U)-18CU$, increasing for $U\le h$ since $38.8-6.78-18>0$. We may therefore use $P(\bar a)$ instead of $U$. On $[a_0,A]$ we have $0<P(a)\le T_0/(2C)<1$ (positivity is checked below). In particular $K_1(P(\bar a))>0$, so we may replace $a$ by $\bar a$ in its coefficient. For $0\le x\le1$,
+\[
+ G(x)\le K(x):=21.086425-36.004612x+35x^2,
+\]
+by the tangent at $0.13$ to the concave remainder $x^3(-21+7x-x^2)$ in $G(x)=21-35x+35x^2+x^3(-21+7x-x^2)$. We have proved $B(0)\ge\mathcal B(\bar a)$, where
+\[
+ \begin{aligned}
+ \mathcal B(a)={}&18Q-4M(a)-9F_e(a)+6aL+18CP_1(a)\\
+                 &-2CK(P(a))-CaK_1(P(a))-18CP(a).
+ \end{aligned}
+\]
+This is a concave quadratic in $a$. Indeed put $\nu=-P'(a)$. On the first interval $C<0.1024$, $T_0-2k_0>0.10$ and $A<0.85$ by~\eqref{eq:M}, so $\nu>0.10/(0.1024\cdot2.85^2)>0.10$. On the second $\nu=1.5-L/C>0.10$. Thus the leading coefficient $C\nu(6.78-70\nu)$ is negative.
+
+It remains to evaluate the bounds at $a_0,A$. These endpoints also suffice for the original $F$, since $F\le W(0)\le F_e(\bar a)$ and $F_e$ is affine, with nonpositive slope for $h\le0.256$. For $g$ use the original $\de\ge d(0)=(m+Z)/(2C)$ and~\eqref{eq:M} to get
+\[
+ g\le \frac{2Cha}{Z+a(2L-C)}\le\frac{2ChA}{Z+A(2L-C)} .
+\]
+To evaluate the endpoints, clear denominators as follows. Write $A=A_n/A_d$ as in~\eqref{eq:M}, $a_0=S_n/S_d$ with $S_n=Q+2Z$ and $S_d=5C+Q-L$. For $a=a_0,A$ let $w=S_d,A_d$, respectively. Clear the denominators of $P(a)$ and $\mathcal B(a)-2.555(1+Q)$ by taking
+\[
+ \begin{aligned}
+ Y&=\begin{cases}
+ C(2A_d+A_n)^2w &\text{on the first interval},\\
+ 2Cw &\text{on the second interval},
+ \end{cases}\\
+ X&=YP(a),\qquad D=(1+2h)wY^2\bigl(\mathcal B(a)-2.555(1+Q)\bigr).
+ \end{aligned}
+\]
+Here $F_e(a)$ is evaluated using the two endpoint formulas above. All denominators cleared are positive. For a polynomial $J=\sum_i p_i h^i$ of degree at most $n$ the coefficients of $(1+x)^nJ((l+rx)/(1+x))$ are
+\begin{equation}\label{eq:poly}
+ [x^k]\left((1+x)^nJ\left(\frac{l+rx}{1+x}\right)\right)=\sum_i p_i\sum_{j=0}^i\binom ij l^{i-j}r^j\binom{n-i}{k-j}.
+\end{equation}
+The table gives lower bounds for $10^{12}$ times each coefficient in~\eqref{eq:poly} for $J=X,D$.
+\[
+ \begin{array}{ccrrrr}
+ \toprule
+ {[l,r]}&a&n\ (X)&\text{bound for }X&n\ (D)&\text{bound for }D\\
+ \midrule
+ {[0.210,0.231]}&a_0&8&3352306508&19&38268069\\
+ {[0.210,0.231]}&A&8&728287942&20&172639\\
+ {[0.231,0.287]}&a_0&3&26940186660&9&5298499395\\
+ {[0.231,0.287]}&A&4&5213627044&12&1358567\\
+ \bottomrule
+ \end{array}
+\]
+For $\phi(h)=0.142-0.23h$, the corresponding bounds for
+\[
+ 0.281[ZA_d+(2L-C)A_n]-2ChA_n,\quad
+ (\phi(h)+Z)S_d-(3C-L)S_n,\quad \phi(h)A_d-LA_n
+\]
+are $22000000,420000000,135000000$, with $n=4,3,3$ and $[l,r]=[0.210,0.287]$ for the first two, $[0.256,0.287]$ for the last. Positivity of the coefficients gives positivity throughout each interval, including its right endpoint by the leading coefficient. This proves the bounds for $g,F$ and both endpoint inequalities for $\mathcal B$. Finally
+\[
+ h_4=2+sJ_*>2+c\bigl(2.555(1+Q)+4.5\xi\bigr)\ge4.555+3\xi .
+ \qedhere
+\]
+\end{proof}
+
+\section{Differences of expected ranks}\label{sec:gaps}
+
+We return to an arbitrary finite poset with $\delta(P)\le q$. In this section we prove \Cref{lem:gap}. The three bounds reflect different restrictions on the distribution of a rank difference. The first uses the probabilities of the two adjacent orders, the second the length of the interval of possible insertions, and the third the largest mass at any given rank difference.
+
+Comparable pairs satisfy all the bounds by~\eqref{eq:wait}. For an incomparable pair $x<y$ we use $\Delta,b_i,p,\ell,R$ as in \Cref{sec:pre}, and put $d=\E\Delta$. For integers $j\ge1$, \eqref{eq:tails} gives
+\begin{equation}\label{eq:lj}
+ d\ge j-\E(j-\Delta)_+\ge L_j(\ell):=j-q\ell R^j .
+\end{equation}
+We will also use the following consequence in \Cref{sec:upper}.
+
+\begin{lemma}\label{lem:ell}
+We have $d\ge\max\{0.8112,0.48+0.1807\ell\}$.
+\end{lemma}
+
+\begin{proof}
+The functions $L_j$ are concave in $\ell$ by expansion of $\ell R^j$, and $L_{j+1}-L_j=1-qR^j$. Thus on $[1,\infty)$ their upper envelope consists of arcs of $L_2,L_3,\ldots$ with endpoints at $1$ and
+$\ell_j=(q^{-1/j}-1)^{-1}$, $j\ge2$. At $1$ we have $L_2(1)=0.7718$. At $\ell_j$, $L_j(\ell_j)=j-\ell_j$. For real $j\ge2$, put $\Lambda=\log(1/q)>1.1807$ and $v=\Lambda/j$. Then
+\[
+ \frac{d\ell_j}{dj}=\frac1\Lambda\left(\frac{v}{2\sinh(v/2)}\right)^2<\frac1{1.1807}.
+\]
+Consequently $j-1.1807\ell_j\ge2-1.1807\ell_2>0.53$, proving the linear bound. It gives $d\ge0.8112$ for $\ell\ge2$. For $1\le\ell\le2$, use the first three tails of $\Delta_+$ and $b_2\le(1-p)/2$ to get
+\[
+ d\ge3(1-p)-2b_1-b_2-p\ell\ge2.5-q(2.5+2/\ell+\ell)\ge0.811225 .
+ \qedhere
+\]
+\end{proof}
+
+\subsection{The interval of possible insertions}
+
+Put $w=\max(w_x,w_y)$, $\eta=0.1653$ and $\theta=1-\eta$. We prove
+\begin{equation}\label{eq:w}
+ d-\eta w\ge0.4328 .
+\end{equation}
+Erase the element attaining $w$ from a random extension. Conditional on the resulting list, $\Delta$ runs uniformly over consecutive integers with zero omitted if the interval crosses zero. Thus
+\[
+ Y=\Delta-\ind_{\{\Delta>0\}}+N,\qquad N\text{ independent and uniform on }[-1/2,1/2],
+\]
+is conditionally uniform on an interval of length $J$, the number of possible insertions. For $\Phi(t)=\theta t+(-t)_+$, the mean of $\Phi(Y-s)$ on such an interval is minimized at its $\theta$-quantile, with value $\theta\eta J/2$. By~\eqref{eq:wait}, $\E\Phi(Y-s)\ge\theta\eta(w-1/2)$.
+
+Choose an integer $j\ge2$ and $0\le v\le1$. Take $\chi=j+1/2-v$ and $s=\chi-1$. For $\Delta<0$ both arguments $Y-s$ and $\Delta+N-\chi$ are negative, differing by one, and otherwise they coincide. Hence
+\begin{equation}\label{eq:smooth}
+ \theta(d-\chi)\ge\theta\eta(w-1/2)+\eta p-\E(\chi-\Delta-N)_+ .
+\end{equation}
+Integrating over $N$ leaves just one partially covered atom, at $j$. More precisely,
+\begin{align*}
+ \E(\chi-\Delta-N)_+
+ &=\E(j-1-\Delta)_++(3/2-v)\pr{\Delta\le j-1}+\tfrac12(1-v)^2 b_j\\
+ &\le p R^j\left(\ell+\tfrac12-v+\frac{v^2}{2(\ell+1)}\right)=:pG
+\end{align*}
+by~\eqref{eq:tails}. For $1\le\ell\le1.48$ use $j=2$, $v=0.05$ and instead keep $b_2\le(1-p)/2$ in the first line. This gives
+\[
+ d-\eta w\ge2.36735-
+ \frac{q(\ell+1+1.45R-\eta)+(1-q)0.95^2/4}{\theta},
+\]
+since the numerator increases with $p$ before replacing $p$ by $q$. The bound is concave in $\ell$ and exceeds $0.434$ at both endpoints.
+
+For $\ell\ge1.48$ let $r=\log R$, $j=\lceil1/r\rceil$, $z=j-1/r$ and $v=(\ell+1)(1-R^{-z})$. Then $j\ge2$ and $0\le v<1$. Since $G>\eta$ and $qe<\theta$, \eqref{eq:smooth} gives
+\[
+ d-\eta w\ge\chi-\eta(1/2-q/\theta)-G/e .
+\]
+Now $R^j/e=R^z=(1-v/(\ell+1))^{-1}$, so
+\[
+ G/e=\ell+\tfrac12-\frac{v(1-v)}{2(\ell+1-v)} .
+\]
+Substituting $\ell=1/(e^r-1)$ yields
+\[
+ d-\eta w\ge\frac1r-\ell-\eta(1/2-q/\theta)
+       +z-\frac12-\frac{\sinh(r(z-1/2))}{2\sinh(r/2)} .
+\]
+The difference $1/r-\ell$ increases with $\ell$, since $r<2\sinh(r/2)=1/\sqrt{\ell(\ell+1)}$. At $\ell=1.48$ we have $r=2\operatorname{artanh}(25/99)<0.51623$, so $1/r-\ell>0.4571$. The term $\eta(1/2-q/\theta)$ is less than $0.022$. Finally put $b=r/2<0.25812$ and $t=|2z-1|$. The absolute value of the last three terms is
+\[
+ \frac12\left(t-\frac{\sinh(bt)}{\sinh b}\right)
+ \le\frac{t(1-t^2)}2\sum_{k\ge1}\frac{k b^{2k}}{(2k+1)!}<0.0022,
+\]
+since $1-t^{2k}\le k(1-t^2)$, $t(1-t^2)<0.385$ and the ratios in the sum are at most $b^2/10<0.007$. This proves~\eqref{eq:w}.
+
+\subsection{The mass at a single difference}
+
+Fix $\mu=\mu_x$ or $\mu_y$ and put $U_j=qR^j$. The atom bound $1/\mu$ gives $\pr{\Delta>j+i}\ge1-U_j-i/\mu$ for $i,j\ge0$. Summing positive parts as in the proof of \Cref{lem:cross}, and using~\eqref{eq:tails} for the other tail, gives
+\begin{equation}\label{eq:mass}
+ d\ge j-\ell U_j+\varphi(U_j),\qquad
+ \varphi(u)=\tfrac{\mu}2(1-u)_+^2+\tfrac12(1-u)_+ .
+\end{equation}
+At $j=0$ this is $d\ge0.24008\mu+0.346475-q\ell$. Subtracting $0.11858\mu$ gives more than $0.40,0.44,0.454$ at $(\mu,\ell)=(4,1.4),(5,1.65),(6,2)$, respectively, and the same holds for larger $\mu$ and smaller $\ell$.
+
+For the remaining ranges we interpolate between successive $U_j$ at $\vartheta=0.513$. Choose $i$ with $v=U_i\le\vartheta<U_{i+1}$. Let $J=i+1$ with probability $\sigma$ and $J=i$ otherwise, with $\E U_J=\vartheta=v(1+\sigma/\ell)$. Put $V=\Var(U_J)=\sigma(1-\sigma)v^2/\ell^2$. Since $vR\le\vartheta(1+1/1.4)<1$, averaging~\eqref{eq:mass} gives
+\[
+ d\ge \E J-\ell\vartheta+\varphi(\vartheta)+\mu V/2 .
+\]
+To estimate $\E J=(\E\log U_J-\log q)/\log R$, observe that
+\begin{align*}
+ \log\vartheta-\E\log U_J
+ &=\log(1+\sigma/\ell)-\sigma\log R\\
+ &=\sigma(1-\sigma)\int_0^{1/\ell}\frac{y\,dy}{(1+y)(1+\sigma y)}
+ \le\frac{V}{2v^2}\left(1-\frac{2}{3(\ell+1)}\right).
+\end{align*}
+Here $1/(1+y)\le1-y/R$ on the interval of integration. We also have
+\[
+ \log(\vartheta/q)>0.513,\qquad
+ \ell+\tfrac12-\frac1{12\ell}\le\frac1{\log R}\le\ell+\tfrac12 .
+\]
+Indeed for $z=1/(2\ell+1)$ the series for $\log R=2\operatorname{artanh}z$ lies between $2z$ and $2z(1+z^2/(3(1-z^2)))$. Since $(1-\vartheta)^2/2>0.11858$, these estimates give
+\[
+ d-0.11858\mu\ge0.5-\frac{0.513}{12\ell}
+ -\frac{V}{2v^2}\left[\left(\ell+\frac12\right)\left(1-\frac2{3(\ell+1)}\right)-\mu v^2\right].
+\]
+If $8\zeta\le\min\{\ell,\mu v^2+2(\ell+1/2)/(3(\ell+1))-1/2\}$, the bracket is at most $\ell-8\zeta$. Using $V\le v^2/(4\ell^2)$ gives
+\[
+ d-0.11858\mu\ge0.5-\frac{0.16775}\ell+\frac\zeta{\ell^2}.
+\]
+The following choices complete the proof of \Cref{lem:gap}.
+\[
+\begin{array}{ccccc}
+\toprule
+ \mu\ge&\ell&v\ge&\zeta&0.16775/\ell-\zeta/\ell^2\ \text{at most}\\
+\midrule
+4 &[1.4,\infty)&q&0.05&0.10\\
+5 &[1.65,2.5]&0.428&0.1175&0.06\\
+5 &[2.5,\infty)&0.364&0.08&0.06\\
+6 &[2,2.25]&0.442&0.152&0.046\\
+6 &[2.25,2.5]&0.429&0.1455&0.046\\
+6 &[2.5,3]&0.408&0.133&0.046\\
+6 &[3,\infty)&0.383&0.11&0.046\\
+\bottomrule
+\end{array}
+\]
+For $1.65\le\ell\le3$ we have $U_1<\vartheta<U_2$, so $v=qR$. Elsewhere use $v\ge q$ and $v>\vartheta/R$. The condition on $\zeta$ follows at the left endpoint with the indicated lower bounds. The expression in the last column decreases on each interval since $0.16775\ell>2\zeta$.
+
+\section{First-place probabilities and upper bounds for expected ranks}\label{sec:upper}
+
+Fix a label $m$ and let $I=\{1,\ldots,m-1\}$. Consider the distribution of the first element in the remaining poset after $I$,
+\[
+ \la_j=\pi_{m+j}(I),\qquad 0\le j\le n-m .
+\]
+For a random extension $f$ let $J_k$ be the set of its first $k$ elements, with $J_0=\emptyset$. Compare the above distribution with the distribution after $J_k$ by putting
+\begin{align}
+ \Gamma_j&=\sum_{k=0}^{n-1}\E\min\{\la_j,\pi_{m+j}(J_k)\},\label{eq:gamma}\\
+ s(J)&=\sum_{i\in I}\pi_i(J)-
+ \sum_{\substack{j\ge0\\m+j\notin J}}(\la_j-\pi_{m+j}(J))_+,\qquad
+ \calS=\sum_{k=0}^{n-1}\E s(J_k).\label{eq:slack}
+\end{align}
+Here and below sums over $j$ are restricted to existing labels. The following form of the counting argument of Bai and Chan~\cite[Lemma~8.2]{BC26} will let us use the contributions of individual prefixes.
+
+\begin{lemma}\label{lem:count}
+For every ideal $J$, $s(J)\ge0$. Moreover
+\[
+ \sum_{j\ge0}\la_j h_{m+j}=m-1+\sum_{j\ge0}\Gamma_j-\calS,\qquad
+ \Gamma_j\le\min\{1,\la_j w_{m+j}\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $i\notin I\cup J$, $\pi_i(I\cup J)$ dominates both $\pi_i(I)$ and $\pi_i(J)$ by~\eqref{eq:mon}, with the same conclusion if either probability is zero. The sum of the increases from $\pi_i(J)$ to $\pi_i(I\cup J)$ over these $i$ is at most $\sum_{i\in I}\pi_i(J)$. This proves the first assertion.
+
+For each $i$, $\sum_k\E\pi_i(J_k)=1$ since $i$ is chosen exactly once, whereas $\sum_k\pr{i\notin J_k}=h_i$. Expanding the positive part in~\eqref{eq:slack} as the first argument minus the minimum now gives the identity and $\Gamma_j\le1$. The number of prefixes after which $i$ is available is $f(i)-T_i$, giving the other bound.
+\end{proof}
+
+Retaining the terms involving $m$ in the identity gives the following refinement of \Cref{prop:upper}. It is useful when short prefixes account for a substantial part of the probability that $m$ comes early.
 
 \begin{proposition}\label{prop:local}
-Assume that $M<0.782$, and let $\xi\ge0$. Then there is no label $m$ such that, with $x=h_m-h_{m-1}-0.8112$,
-\begin{equation}\label{eq:9a}
-\Delta_m\ge0.555+3\xi,\qquad x\ge0.155,\qquad \Gamma_0-\mathcal S\le0.281\,(2+\Delta_m)+0.022+2\xi ,
-\end{equation}
-and such that, if $m>1$ and $\lambda_1>0$, the random variable $B=(f(m)-S_{m-1})_+$ satisfies
-\begin{equation}\label{eq:9b}
-\E B\ge0.206,\qquad \pr{B>1}\ge0.037 .
-\end{equation}
+Suppose $\delta(P)\le q$, $h_m-m\ge0.555$ and $h_{m+1}-h_m\ge0.9662$. If $m<n$ and $m+1$ is available after $I$, suppose also that
+\[
+ B=(T_{m+1}-f(m))_+ \quad\text{satisfies}\quad
+ \E B\ge0.206,\qquad\pr{B>1}\ge0.037 .
+\]
+Then $h_m-m<\Gamma_0-\calS-0.185$.
 \end{proposition}
 
-Reversing the order of $P$ preserves \eqref{eq:H}, sends the label $i$ to $n+1-i$ and the height $h_i$ to $n+1-h_i$, and hence changes the sign of $i-h_i$; the value of $M$ is unchanged. Since every result used below holds for all finite posets satisfying \eqref{eq:H}, \Cref{prop:local} also applies to the dual poset.
-
-We treat two cases simultaneously. In the \emph{global case} we pass to the dual poset if necessary and choose $m$ with $\Delta_m=M$, and we put $\varepsilon=0$ and $\tau=0.296$. In the \emph{local case} we assume $M<0.782$ and that $m$ satisfies \eqref{eq:9a} and \eqref{eq:9b}, and we put $\varepsilon=0.227$ and $\tau=0$; then $F_0=\Gamma_0$. In both cases
-\begin{equation}\label{eq:tj}
-0.8112\,j\le t_j\le j+\varepsilon\qquad(0\le j\le m),
+We prove \Cref{prop:upper,prop:local} together. Write $D=h_m-m$, $t_j=h_{m+j}-h_m$ (including $t_{n+1-m}$), and $u_j=w_{m+j}$. For any $\tau\ge0$, \Cref{lem:count} gives
+\begin{equation}\label{eq:sum}
+ D=\tau-1-\calS+\sum_{j\ge0} F_j,\qquad
+ F_j=\Gamma_j-\la_j(t_j+\tau).
 \end{equation}
-since $t_j=j+(m-j-h_{m-j})-\Delta_m\le j+M-\Delta_m$ and $M-\Delta_m<0.782-0.555=0.227$ in the local case; the lower bound follows from \Cref{prop:gaps}, applied to $j$ consecutive gaps.
-
-\subsection{Stopping at the first successor}\label{sec:stop}
-
-\begin{lemma}[Stopping at the first successor]\label{lem:stop}
-Let $1\le j<m$ with $\lambda_j>0$, and put $a=m-j$, $b=a+1$. Then $a\parallel b$. Let $d=t_j-t_{j-1}=h_b-h_a$, $\ell=\ell(a,b)$ and $B=(f(b)-S_a)_+$. Then
-\begin{equation}\label{eq:stop}
-\Gamma_j-\lambda_jd\le p+\lambda_j\bigl(q\ell-\E B\bigr),\qquad p:=\pr{b\lt a}\le q,
-\end{equation}
-and for every integer $k\ge1$ and every $\nu\in[0,1]$,
-\begin{equation}\label{eq:Ck}
-q\ell-\E B\le(1+\nu)\,d+C_k(\ell)+\nu H_k(\ell),
-\end{equation}
-where
+For \Cref{prop:upper} take $m$ maximizing $h_m-m$, so $t_j\le j$. This includes the endpoint $m+j=n+1$ since $\sum_i(h_i-i)=0$. Once this proposition is proved, under the hypotheses of \Cref{prop:local} we have $t_j\le j+0.227$. We call these two choices of $m$ the maximum and the specified label, respectively. We use the following parameters, with $\bar\tau=0.296-\tau$.
 \[
-C_k(\ell):=q\ell-1+q+\frac{kq}\ell-k+q\ell R^k,\qquad H_k(\ell):=C_k(\ell)-q\ell+\frac{(k-1)q}{\ell^2}.
+\begin{array}{lccccc}
+\toprule
+ &\eps&\tau&\bar\tau&\Theta& x=h_{m+1}-h_m-0.8112\\
+\midrule
+\text{maximum}&0&0.296&0&0&[0,0.1888]\\
+\text{specified label}&0.227&0&0.296&0.574&[0.155,0.4158]\\
+\bottomrule
+\end{array}
 \]
+More precisely, let
+\[
+ e_j=t_j-t_{j-1}-0.8112,\qquad E_j=e_1+\cdots+e_j,\qquad
+ x=e_1,\quad y=e_2,\quad z=e_3 .
+\]
+By \Cref{lem:gap}, $e_j\ge0$ and $E_j\le0.1888j+\eps$. Set missing $e_j,F_j$ equal to zero. Separate the first two terms in~\eqref{eq:sum} by putting
+\begin{equation}\label{eq:front}
+ A=
+ \begin{cases}
+ \tau-1-\calS+F_0+F_1 &\text{at the maximum},\\
+ F_1-0.26 &\text{at the specified label}.
+ \end{cases}
+\end{equation}
+It suffices to show
+\begin{equation}\label{eq:target}
+ A+\sum_{j\ge2}(F_j)_+<
+ \begin{cases}
+ 0.782 &\text{at the maximum},\\
+ 0.555 &\text{at the specified label}.
+ \end{cases}
+\end{equation}
+Indeed in the second line $\tau=0$ and $-1+0.26+0.555=-0.185$. Thus in this case we keep the full value of $\Gamma_0-\calS$ for use in \Cref{sec:proof}.
+
+\subsection{Two adjacent labels}
+
+For $j\ge1$ with $\la_j>0$ let $b=m+j$, $a=b-1$. Then $a,b$ are incomparable since $b$ is available after $I$. For this pair write
+\[
+ \Delta=f(b)-f(a),\quad d=\E\Delta=0.8112+e_j,\quad
+ p=\pr{b\lt a},\quad \ell=p/\pr{\Delta=1},\quad B=(T_b-f(a))_+ .
+\]
+The following two estimates differ only in the treatment of the prefix ending in $a$.
+
+\begin{lemma}\label{lem:stop}
+For $\la=\la_j$ we have
+\begin{align}
+ \Gamma_j-\la d&\le p+\la(q\ell-\E B),\label{eq:stop}\\
+ \Gamma_j-\la d&\le q+q/\ell+\la(q\ell-c-\pr{B>1}).\label{eq:stop2}
+\end{align}
 \end{lemma}
 
 \begin{proof}
-Since $a$ is maximal in $I$ and $b\in I$, we have $a\not\prec b$, and $b\not\prec a$ by \Cref{lem:order}. Write $\lambda=\lambda_j$ and $\rho_k=\rho_{J_k}(a)$. Condition on $J_k$ and on the ordered suffix $f^{-1}(k+1),\dots,f^{-1}(n)$. The first $k$ entries then form a uniform linear extension of $J_k$, so $\rho_k$ is the conditional probability of $f(a)=k$, while the event $\{f(b)\le k\}$ is determined. Hence
-\[
-\sum_{k=1}^n\E\bigl[\1\{f(b)\le k\}\min\{\lambda,\rho_k\}\bigr]\le\sum_{k=1}^n\pr{f(b)\le k,\ f(a)=k}=\pr{b\lt a}=p .
-\]
-On the event $\{f(b)>k\}$ we use $\min\{\lambda,\rho_k\}\le\lambda\1\{a\in\Max J_k\}$, and $a\in\Max J_k$ holds exactly when $f(a)\le k<S_a$. Therefore
-\[
-\sum_{k=1}^n\E\bigl[\1\{f(b)>k\}\min\{\lambda,\rho_k\}\bigr]\le\lambda\,\E\#\bigl\{k:f(a)\le k<\min\{S_a,f(b)\}\bigr\}=\lambda\,\E\bigl[\Delta_+-B\bigr],
-\]
-because the number of such $k$ equals $f(b)-f(a)-(f(b)-S_a)_+$ if $\Delta>0$, and equals $0=B$ if $\Delta<0$. Since $\E\Delta_+=d+\E(-\Delta)_+\le d+q\ell$ by \eqref{eq:tails}, this proves \eqref{eq:stop}. This is the case $i=0$ of \cite[(9.1)]{BC26}.
+In~\eqref{eq:gamma}, until $a$ has appeared use $\pi_b(J_k)$ in place of the minimum. This contributes at most $p$, since it counts the occasion on which $b$ is chosen before $a$. Once $a$ has appeared, count only prefixes after which $b$ is available and use the bound $\la$. Their number is $\Delta_+-B$. Since $\E\Delta_+\le d+q\ell$ by~\eqref{eq:tails}, this proves~\eqref{eq:stop}.
 
-For \eqref{eq:Ck}, erase $a$ from $f$. In the erased list the first successor of $a$ and the element $b$ have fixed positions, and the legal slots for $a$ form an interval that ends immediately before the first successor of $a$ (or at the end of the list if $a$ has no successor). Every legal insertion of $a$ shifts the first successor and $b$ by the same amount, so $B$ is determined by the erased list. If $b$ comes after the first successor of $a$, then every legal slot lies before $b$, and the slot immediately before the first successor gives $\Delta=B+1$. If $b$ comes before the first successor, then $B=0$, and the legal slots before $b$, if any, form an interval ending immediately before $b$. In both cases the positive values taken by $\Delta$ are $B+1,B+2,\dots,B+r$ for some $r\ge0$, each in exactly one slot. Consequently, for every erased list, the number of legal slots with $0<\Delta\le k$ and $B=0$ is at most $k$ times the number of slots with $\Delta=1$, and the number of legal slots with $2\le\Delta\le k$ and $B\le1$ is at most $k-1$ times the number of slots with $\Delta=2$. By \eqref{eq:slotcount} and \eqref{eq:tails},
-\[
-\pr{0<\Delta\le k,\ B=0}\le k\,b_1\le\frac{kq}\ell,\qquad \pr{2\le\Delta\le k,\ B\le1}\le(k-1)\,b_2\le(k-1)\frac{qR}\ell .
-\]
-Moreover $\pr{\Delta>k}\le\E(\Delta-k)_+=d-k+\E(k-\Delta)_+\le d-k+q\ell R^k$, $\pr{\Delta\ge1}\ge1-q$ and $\pr{\Delta\ge2}\ge1-U_1=1-qR$. Since $B\ge1$ implies $\Delta>0$ and $B\ge2$ implies $\Delta\ge2$,
-\[
-\begin{aligned}
-\pr{B\ge1}&\ge\pr{\Delta\ge1}-\pr{0<\Delta\le k,\ B=0}-\pr{\Delta>k}\\
-&\ge1-q-\frac{kq}\ell-d+k-q\ell R^k=q\ell-d-C_k(\ell),\\
-\pr{B\ge2}&\ge\pr{\Delta\ge2}-\pr{2\le\Delta\le k,\ B\le1}-\pr{\Delta>k}\\
-&\ge1-qR-(k-1)\frac{qR}\ell-d+k-q\ell R^k=-d-H_k(\ell),
-\end{aligned}
-\]
-where the last equality uses $qR+(k-1)qR/\ell=q+kq/\ell+(k-1)q/\ell^2$. As $B$ is a nonnegative integer, $\E B\ge\pr{B\ge1}+\nu\,\pr{B\ge2}$ for $\nu\in[0,1]$, which gives \eqref{eq:Ck}.
+If we use $\pi_b(J_k)$ also immediately after $a$ is chosen, the extra probability counted is $\pr{\Delta=1}=p/\ell$. The number of remaining prefixes at which $b$ is available is $(\Delta-1)_+-(B-1)_+$. Now $\E(\Delta-1)_+\le d-1+q(\ell+1)$ and $\E(B-1)_+\ge\pr{B>1}$, giving~\eqref{eq:stop2}.
 \end{proof}
 
-Each $C_k+\nu H_k$ with $k\ge1$ and $\nu\ge0$ is convex in $\ell>0$, since $\ell R^k=\sum_{i=0}^k\binom ki\ell^{1-i}$. Hence its maximum on an interval is attained at an endpoint. Evaluating at the endpoints, we obtain the maxima in the last column of the following table, and hence the upper bounds in the fourth column.
-\begin{equation}\label{eq:Cktable}
-\begin{array}{ccccc}
-\hline
-\ell\in & k & \nu & \text{upper bound for } C_k+\nu H_k & \text{maximum of } C_k+\nu H_k\\
-\hline
-{[1,1.6]} & 2 & 0 & -0.5152 & -0.5205\ldots\\
-{[1.6,2.1]} & 3 & 0 & -0.5152 & -0.5178\ldots\\
-{[2.1,2.47]} & 3 & 0.34 & -0.7911 & -0.8383\ldots\\
-{[2.1,2.47]} & 3 & 1 & -1.5735 & -1.5753\ldots\\
-{[2.47,3.35]} & 4 & 0.34 & -0.7911 & -0.8220\ldots\\
-{[2.47,3.35]} & 4 & 1 & -1.5735 & -1.5736\ldots\\
-{[3.35,4.15]} & 5 & 0.34 & -0.7911 & -0.8090\ldots\\
-{[3.35,4.15]} & 5 & 1 & -1.5735 & -1.7366\ldots\\
-{[4.15,4.9]} & 6 & 0.34 & -0.7911 & -0.7945\ldots\\
-{[4.9,5.45]} & 7 & 0.34 & -0.7911 & -0.7923\ldots\\
-{[4.9,5.75]} & 7 & 0.5 & -0.9208 & -1.0491\ldots\\
-{[5.75,6.6]} & 8 & 0.5 & -0.9208 & -1.0326\ldots\\
-{[6.6,7.36]} & 9 & 0.5 & -0.9208 & -1.0243\ldots\\
-{[7.36,8.1]} & 10 & 0.5 & -0.9208 & -1.0093\ldots\\
-{[8.1,9]} & 11 & 0.5 & -0.9208 & -0.9787\ldots\\
-{[9,9.6]} & 12 & 0.5 & -0.9208 & -0.9641\ldots\\
-\hline
+For an integer $k\ge1$ put
+\[
+ C_k=q\ell-1+q+kq/\ell-k+q\ell R^k,\qquad
+ H_k=C_k-q\ell+(k-1)q/\ell^2,\qquad R=1+1/\ell .
+\]
+We claim
+\begin{equation}\label{eq:B}
+ \pr{B\ge1}\ge q\ell-d-C_k,\qquad \pr{B\ge2}\ge-d-H_k .
+\end{equation}
+Indeed, erase $b$. In every resulting list $B$ is fixed, since if the last predecessor is after $a$, insertion must follow both, and otherwise $B=0$. The positive differences attainable by inserting $b$ are consecutive, starting at $B+1$ if nonempty. Thus
+\[
+ \pr{0<\Delta\le k,\, B=0}\le k b_1,\qquad
+ \pr{2\le\Delta\le k,\, B\le1}\le(k-1)b_2 .
+\]
+Subtract these bounds and $\pr{\Delta>k}\le\E(\Delta-k)_+\le d-k+q\ell R^k$ from $\pr{\Delta\ge1}\ge c$ and $\pr{\Delta\ge2}\ge1-qR$, respectively. Inequality~\eqref{eq:tails} gives~\eqref{eq:B}.
+
+In particular, for $0\le\nu\le1$,
+\begin{equation}\label{eq:C}
+ q\ell-\E B\le(1+\nu)d+C_k+\nu H_k.
+\end{equation}
+Each entry of the following table bounds $C_k+\nu H_k$ from above throughout its interval. Both $C_k$ and $H_k$ are convex functions of $\ell$ by the binomial expansion of $\ell R^k$, so the entries follow by substitution at the endpoints.
+\begin{equation}\label{eq:ctable}
+\begin{array}{cccccc}
+\toprule
+ \ell & k &\nu=0&\nu=0.34&\nu=0.5&\nu=1\\
+\midrule
+ {[1,1.6]}&2&-0.5152&&&\\
+ {[1.6,2.1]}&3&-0.5152&&&\\
+ {[1.92,2.1]}&3&-0.535&&&\\
+ {[1.93,2.1]}&3&&&&-1.526\\
+ {[2.1,2.47]}&3&&-0.7911&&-1.5735\\
+ {[2.47,3.35]}&4&&-0.7911&&-1.5735\\
+ {[3.35,4.15]}&5&&-0.7911&&-1.5735\\
+ {[4.15,4.9]}&6&&-0.7911&&\\
+ {[4.9,5.45]}&7&&-0.7911&&\\
+ {[4.9,5.75]}&7&&&-0.9208&\\
+ {[5.75,6.6]}&8&&&-0.9208&\\
+ {[6.6,7.36]}&9&&&-0.9208&\\
+ {[7.36,8.1]}&10&&&-0.9208&\\
+ {[8.1,9]}&11&&&-0.9208&\\
+ {[9,9.6]}&12&&&-0.9208&\\
+\bottomrule
 \end{array}
 \end{equation}
+For $j\ge2$ we have $e_j\le0.1888j+\eps-x\le0.1888j+0.072$. Thus for $j\le7$, $d\le2.205$, and for $j\le3$, $d\le1.4496$. By \Cref{lem:ell} the corresponding bounds on $\ell$ are $9.55$ and $5.37$. Hence~\eqref{eq:C} and~\eqref{eq:ctable} imply
+\begin{equation}\label{eq:linear}
+ q\ell-\E B\le0.296+g_j e_j,\qquad
+ g_j=\begin{cases}1.34&1\le j\le3,\\1.5&4\le j\le7.\end{cases}
+\end{equation}
+For example, $1.34\cdot0.8112-0.7911<0.296$. When $j=1$ we have the stronger restriction $d\le1.227$, hence $\ell<4.15$.
 
-For $1\le i\le m$ write
-\[
-t_i-t_{i-1}=0.8112+e_i,\qquad E_i=\sum_{r=1}^ie_r .
-\]
-By \Cref{prop:gaps} and \eqref{eq:tj}, $e_i\ge0$ and $E_i=t_i-0.8112\,i\le0.1888\,i+\varepsilon$. We write $x=e_1$, $y=e_2$, $z=e_3$, and we treat undefined $e_i$ and $F_i$ as zero. Note that $x\le0.1888+\varepsilon$, and $x\ge0.155$ in the local case by \eqref{eq:9a}. Put $g_j=1.34$ for $j\le3$ and $g_j=1.5$ for $4\le j\le7$.
+\subsection{The first two terms}
 
-\begin{lemma}\label{lem:Cbar}
-Let $1\le j\le\min\{7,m-1\}$ with $\lambda_j>0$. In the notation of \Cref{lem:stop},
+\begin{lemma}\label{lem:front}
+The quantity $A$ in~\eqref{eq:front} satisfies
 \[
-q\ell-\E B\le0.296+g_j\,e_j,\qquad\text{and}\qquad q\ell-\E B\le\begin{cases}d-0.5152&\text{if }\ell\le2.1,\\ 2d-1.5735&\text{if }2.1\le\ell\le4.15.\end{cases}
+ A\le
+ \begin{cases}
+ 0.450+0.630x &\text{at the maximum},\\
+ 0.0971+0.46x &\text{at the specified label}.
+ \end{cases}
 \]
 \end{lemma}
 
 \begin{proof}
-Here $d=0.8112+e_j$. For $j=1$, $d=t_1\le1+\varepsilon\le1.227$ by \eqref{eq:tj}. For $j\ge2$ we have $e_j\le E_j-E_{j-1}\le E_j-x$, so $e_j\le0.1888j$ in the global case and $e_j\le0.1888j+0.227-0.155=0.1888j+0.072$ in the local case. Hence $d\le2.205$ for $j\le7$ and $d\le1.4496$ for $j\le3$. By \Cref{prop:gaps}, $\ell\le(d-0.48)/0.1807$, so $\ell<9.55$, and $\ell<5.37$ if $j\le3$. By \eqref{eq:Ck} and the rows of \eqref{eq:Cktable} with $\nu=0$, which cover $[1,2.1]$, we have $q\ell-\E B\le d-0.5152=0.296+e_j$ for $\ell\le2.1$. The rows with $\nu=0.34$ cover $[2.1,5.45]$ and give $q\ell-\E B\le1.34\,d-0.7911=0.295908+1.34\,e_j$ there, and the rows with $\nu=\frac12$ cover $[4.9,9.6]$ and give $q\ell-\E B\le1.5\,d-0.9208=0.296+1.5\,e_j$ there. Since $e_j\ge0$, this proves the first bound for $j\le3$, where $\ell<5.37$, and for $4\le j\le7$, where $\ell<9.55$. The second bound follows from the rows with $\nu=0$ and with $\nu=1$.
-\end{proof}
-
-\subsection{The terms $F_0$ and $F_1$}\label{sec:first}
-
-Put
-\[
-B_*=\tau+F_0-1+F_1-\mathcal S,
-\]
-where $F_1=0$ if $m=1$. In the global case put $\widehat B=B_*$ and $\widehat\Delta_m=\Delta_m$. In the local case put $\widehat B=B_*-0.281(\Delta_m-0.555)-2\xi$ and $\widehat\Delta_m=\Delta_m-0.281(\Delta_m-0.555)-2\xi$. By \eqref{eq:weighted},
-\begin{equation}\label{eq:Dhat}
-\widehat\Delta_m=\widehat B+\sum_{j\ge2}F_j .
-\end{equation}
-In the local case $\widehat\Delta_m\ge0.555$, because $\Delta_m\ge0.555+3\xi$ and $0.719\cdot3>2$.
-
-If $m>1$ and $\lambda_1>0$, we use \Cref{lem:stop} with $j=1$, that is, for the pair $a=m-1$, $b=m$; we write $\lambda=\lambda_1$, and $p$, $\Delta=f(b)-f(a)$, $\ell=\ell(a,b)$ and $B=(f(b)-S_a)_+$ are as there. Then $d=d_1:=t_1=0.8112+x$. Since $d_1\le1+\varepsilon\le1.227$, \Cref{prop:gaps} gives $\ell<4.15$.
-
-\begin{lemma}\label{lem:F1}
-Let $m>1$ and $\lambda_1>0$, and use the notation just introduced. Then
-\begin{equation}\label{eq:9c}
-F_1-q\le\frac q\ell+\lambda\bigl(q\ell-c-\tau-\pr{B>1}\bigr),
-\end{equation}
-and $-\pr{B>1}\le d+H_k(\ell)$ for every integer $k\ge1$.
-\end{lemma}
-
-\begin{proof}
-We split the sum defining $\Gamma_1$ as in the proof of \Cref{lem:stop}, but treat the term $k=f(b)-1$ separately. The terms with $f(b)\le k$ contribute at most $p$. Conditioning on $J_k$ and on the ordered suffix, which determines whether $f(b)=k+1$, the terms with $k=f(b)-1$ contribute at most $\sum_k\pr{f(b)=k+1,\ f(a)=k}=b_1=p/\ell\le q/\ell$. For $k<f(b)-1$ we use $\min\{\lambda,\rho_{J_k}(a)\}\le\lambda\1\{f(a)\le k<S_a\}$; the number of such $k$ is $(\Delta-1)_+-(B-1)_+$. Since $\E(\Delta-1)_+=d-1+\E(1-\Delta)_+\le d-1+q(\ell+1)$ by \eqref{eq:tails} and $\E(B-1)_+\ge\pr{B>1}$, we get $\Gamma_1\le q+q/\ell+\lambda(d-1+q\ell+q-\pr{B>1})$, which gives \eqref{eq:9c} after subtracting $\lambda(d+\tau)$. The second assertion was shown in the proof of \Cref{lem:stop}, where we obtained $\pr{B\ge2}\ge-d-H_k(\ell)$.
-\end{proof}
-
-The function $q\ell+H_k(\ell)=C_k(\ell)+(k-1)q/\ell^2$ is convex in $\ell$, and $q/\ell$ is decreasing. Evaluation at the endpoints of the intervals therefore gives the following bounds:
-\begin{equation}\label{eq:9ctable}
+We use \Cref{lem:stop} for $j=1$, with $\la=\la_1$, $d=0.8112+x$, whenever $\la_1>0$. In addition to~\eqref{eq:ctable}, for use in~\eqref{eq:stop2} we record the following bounds. They follow by convexity of $q\ell+H_k$ and monotonicity of $q/\ell$.
+\begin{equation}\label{eq:adj}
 \begin{array}{cccc}
-\hline
-\ell\in & k & \text{bound for } q\ell+H_k & \text{bound } A' \text{ for } q/\ell\\
-\hline
-{[1.93,2.1]} & 3 & -0.384 & 0.160\\
-{[2.1,2.47]} & 3 & -0.358 & 0.1463\\
-{[2.47,3.35]} & 4 & -0.291 & 0.1244\\
-{[3.35,4.15]} & 5 & -0.227 & 0.0917\\
-\hline
+\toprule
+ \ell&k&q\ell+H_k\le&q/\ell\le A'\\
+\midrule
+ {[1.93,2.1]}&3&-0.384&0.160\\
+ {[2.1,2.47]}&3&-0.358&0.1463\\
+ {[2.47,3.35]}&4&-0.291&0.1244\\
+ {[3.35,4.15]}&5&-0.227&0.0917\\
+\bottomrule
 \end{array}
 \end{equation}
 
-\begin{lemma}\label{lem:Bstar}
-In the global case $\widehat B\le0.450+0.630x$. In the local case $\widehat B\le0.0971+0.46x$.
-\end{lemma}
-
-\begin{proof}
-We first consider the global case. Here $x\le0.1888$, and we use $\mathcal S\ge0$. \Cref{prop:gaps} applied to the pair $(m-1,m)$ gives $t_1\ge0.4328+0.1653\max\{u_0,u_1\}$, so $u_0,u_1\le(0.3784+x)/0.1653$. Since $u_0\ge1>\tau$, \eqref{eq:weighted} gives $F_0\le\min\{1,\lambda_0u_0\}-\lambda_0\tau\le1-\tau/u_0$, hence
+\emph{The maximum.}
+By~\eqref{eq:w}, $u_0\le(0.3784+x)/0.1653$. Since $\Gamma_0\le\min(1,\la_0u_0)$,
 \[
-\tau+F_0-1\le\tau\Bigl(1-\frac1{u_0}\Bigr)\le W(x):=0.296\Bigl(1-\frac{0.1653}{0.3784+x}\Bigr).
+ \tau-1+F_0\le\tau(1-1/u_0)
+ \le W(x):=0.296\left(1-\frac{0.1653}{0.3784+x}\right).
 \]
-If $m=1$ or $\lambda_1=0$, then $B_*\le W(x)\le0.296$. Otherwise $d_1\le1$, so $\ell\le0.52/0.1807<2.88$, and from $\Gamma_1\le\lambda u_1$,
+This suffices if $F_1\le0$. Otherwise $\la>0$, $d\le1$ and $\ell<2.88$ by \Cref{lem:ell}. Applying the same waiting time bound to $u_1$ gives $F_1\le\la(1.182+5.05x)$.
+
+For $\ell\le2.1$,~\eqref{eq:stop} and~\eqref{eq:ctable} give $F_1\le p+\la x$. We can also bound $\Gamma_0$ by comparing with the time at which $m+1$ appears. Until then the terms bounded by $\pi_m(J_k)$ sum in expectation to at most $1-p$. Thereafter at most $(-\Delta)_+$ prefixes contribute, so $\Gamma_0\le1-p+\la_0p\ell$. If $p\ell\le\tau$, it follows that $A\le\tau+x\le0.450+0.630x$. If $p\ell>\tau$, intersecting this bound with $\Gamma_0\le1$ at $\la_0=1/\ell$ gives $F_0\le1-\tau/\ell$.
+
+For $\ell\le1.93$, intersect $F_1\le q+\la x$ with $F_1\le1-\la(1.1072+x)$ to obtain
 \[
-F_1\le\lambda(u_1-d_1-\tau)\le\lambda(1.182+5.05x),
+ A\le0.296(1-1/1.93)+q+\frac{cx}{1.1072+2x}<0.450+0.630x .
 \]
-since $(0.3784+x)/0.1653-0.8112-x\le1.478+5.05x$.
-
-Suppose first $\ell\le2.1$. By \eqref{eq:stop} and \Cref{lem:Cbar}, $F_1\le p+\lambda(d_1-0.5152-\tau)=p+\lambda x$. Now we split $\Gamma_0$ in the opposite way: for $k\ge f(a)$ we use $\min\{\lambda_0,\rho_{J_k}(b)\}\le\rho_{J_k}(b)$, and conditioning on $J_k$ and on the ordered suffix as in the proof of \Cref{lem:stop}, these terms sum to at most $\pr{a\lt b}=1-p$; for $k<f(a)$ the term vanishes unless $b\in\Max J_k$, which requires $f(b)\le k<f(a)$, and the number of such $k$ is $(-\Delta)_+$. By \eqref{eq:tails}, $\E(-\Delta)_+\le p\ell$, so
+For $1.93\le\ell\le2.1$,~\eqref{eq:ctable} with $k=3$ gives
 \[
-\Gamma_0\le1-p+\lambda_0p\ell .
+ F_1-q\le\la\min\{x-0.019,2x-0.199\}.
 \]
-If $p\ell\le\tau$, then $F_0\le1-p$, and $B_*\le\tau-p+F_1\le0.296+x\le0.450+0.630x$. If $p\ell>\tau$, we combine this with $\Gamma_0\le1$: the two linear functions $1-\lambda_0\tau$ and $1-p+\lambda_0(p\ell-\tau)$ of $\lambda_0$ meet at $\lambda_0=1/\ell$, so $F_0\le1-\tau/\ell$.
+If $x\le0.03$, then $F_1\le\min\{1.34\la,q-0.139\la\}$, so $A\le0.296(1-1/2.1)+1.34q/1.479<0.434$. Otherwise~\eqref{eq:stop2}, \eqref{eq:B} and~\eqref{eq:adj} give $F_1-q\le0.160+\la(x-0.5615)$. This decreasing line meets $\la(x-0.019)$ at $\la<0.295$. Thus $A\le0.296(1-1/2.1)+q+0.295(x-0.019)<0.4565+0.295x\le0.450+0.630x$.
 
-If $\ell\le1.93$, then also $F_1\le1-\lambda(d_1+\tau)=1-\lambda(1.1072+x)$, and the minimum of the two bounds for $F_1$ over $\lambda\ge0$ gives $F_1\le q+cx/(1.1072+2x)\le q+0.626x$. Hence $B_*\le0.296(1-1/1.93)+q+0.626x<0.4497+0.626x$.
-
-If $1.93\le\ell\le2.1$, then $C_3\le-0.535$ and $C_3+H_3\le-1.526$ on $[1.93,2.1]$ by convexity, and \eqref{eq:stop} and \eqref{eq:Ck} with $\nu=0$ and $\nu=1$ give $F_1-q\le\min\{\lambda(x-0.019),\ \lambda(2x-0.199)\}$. If $x\le0.03$, then $F_1\le q-0.139\lambda$ and $F_1\le\lambda(1.182+5.05\cdot0.03)\le1.34\lambda$, so $F_1\le1.34q/1.479$ and $B_*\le0.296(1-1/2.1)+1.34q/1.479<0.434$. If $x\ge0.03$, then \eqref{eq:9c} and the first row of \eqref{eq:9ctable} give $F_1-q\le0.160+\lambda(x-0.5615)$; this line is decreasing in $\lambda$, the line $\lambda(x-0.019)$ is increasing, and they meet at $\lambda=0.160/0.5425<0.295$, so $F_1-q\le0.295(x-0.019)$. Hence $B_*\le0.296(1-1/2.1)+q+0.295(x-0.019)<0.4565+0.295x\le0.450+0.630x$.
-
-Suppose next $\ell>2.1$, so $2.1<\ell<3.35$. By \eqref{eq:stop} and \Cref{lem:Cbar}, $F_1-q\le\lambda(2d_1-1.5735-\tau)\le\lambda(2x-0.247)$, and by \eqref{eq:9c} and the second and third rows of \eqref{eq:9ctable}, $F_1-q\le0.1463+\lambda(x-0.4685)$, since $-0.291-c-0.296+0.8112<-0.4685$.
-
-If $0\le x\le0.075$, then $F_1\le1.57\lambda$ and $F_1\le q-\lambda(0.247-2x)$, so
+For $2.1<\ell<2.88$ use~\eqref{eq:ctable} with $\nu=1$ and~\eqref{eq:adj} to get
 \[
-B_*\le W(x)+\frac{1.57q}{1.817-2x}\le0.433+0.661x\le0.450+0.630x ;
+ F_1-q\le\min\{\la(2x-0.247),\,0.1463+\la(x-0.4685)\}.
 \]
-here $W$ is concave and lies below its tangent $0.16670+0.34172x$ at $0$, and the second term is convex and lies below its chord $0.26532+0.31831x$ on $[0,0.075]$.
-
-If $0.075\le x\le0.1235$, then $2x-0.247\le0$, so $F_1\le q$ and $B_*\le W(x)+q$. At $x=0.075$ this is $0.49513\ldots<0.49725=0.450+0.630\cdot0.075$, and $W'(x)\le W'(0.075)<0.24<0.630$.
-
-If $0.1235\le x\le0.1888$, the two lines meet at $\lambda=0.1463/(x+0.2215)$, so
+Combining with $F_1\le\la(1.182+5.05x)$ for small $x$ gives
 \[
-B_*\le V(x):=W(x)+q+0.1463\,\frac{2x-0.247}{x+0.2215}.
+ A\le W(x)+
+ \begin{cases}
+ 1.57q/(1.817-2x)&0\le x\le0.075,\\
+ q&0.075\le x\le0.1235,\\
+ q+0.1463(2x-0.247)/(x+0.2215)&0.1235\le x\le0.1888 .
+ \end{cases}
 \]
-The function $V$ is concave, $V'(0.1888)>0.75$ and $V(0.1888)<0.5634<0.450+0.630\cdot0.1888$, so $V(x)-0.450-0.630x$ is increasing and negative on the interval.
+In the first interval the tangent to $W$ at $0$ and the chord of the fraction give a sum at most $0.433+0.661x$. In the second, $W(0.075)+q<0.496$ and $W'(0.075)<0.24$. In the third the bound is concave, with derivative greater than $0.75$ and value less than $0.5634$ at the right endpoint. All three bounds are at most $0.450+0.630x$.
 
-Now consider the local case. Here $\tau=0$, $F_0=\Gamma_0$, $0.155\le x\le0.4158$, and by \eqref{eq:9a}
+\emph{The specified label.}
+It suffices to show $F_1-q\le J(x):=0.050+0.46x$ for $0.155\le x\le0.4158$. Suppose $F_1>q$, so the hypotheses on $B$ apply. For $\ell\le1.92$, \Cref{lem:stop} gives
 \[
-\widehat B=\Gamma_0-\mathcal S-1+F_1-0.281(\Delta_m-0.555)-2\xi\le0.281\cdot2.555+0.022-1+F_1 .
+ F_1-q\le\min\{\la(q\ell-0.206),\,q/\ell+\la(q\ell-0.72995)\}
+ \le\frac{q(q-0.206/\ell)}{0.52395}<0.118 .
 \]
-Hence it suffices to show $F_1-q\le J(x):=0.050+0.46x$, since $0.281\cdot2.555+0.022-1+q+0.050=0.097005$. This is clear if $m=1$, $\lambda_1=0$ or $F_1\le q$. Otherwise \eqref{eq:9b} holds.
+For $1.92\le\ell\le2.1$, use $\E B\ge\pr{B\ge1}+0.037$ in~\eqref{eq:B} with $C_3\le-0.535$. Then $F_1-q\le\la(0.24+x)$. Intersecting with the second line of the preceding minimum gives
+\[
+ F_1-q\le\frac{q(0.24+x)}{\ell(0.96995+x-q\ell)} .
+\]
+The denominator is concave in $\ell$. At either endpoint the fraction is concave in $x$ with value below $0.121$ and derivative below $0.2$ at $0.155$, so is bounded by $J(x)$.
 
-If $1\le\ell\le1.92$, then \eqref{eq:stop} with $\E B\ge0.206$ and \eqref{eq:9c} with $\pr{B>1}\ge0.037$ give
+Finally for $\ell\ge2.1$,~\eqref{eq:ctable}, \eqref{eq:adj} and $\Gamma_1\le1$ give
 \[
-\begin{aligned}
-F_1-q&\le\min\bigl\{\lambda(q\ell-0.206),\ q/\ell+\lambda(q\ell-0.72995)\bigr\}\\
-&\le\frac{q(q-0.206/\ell)}{0.52395}\le\frac{q(q-0.206/1.92)}{0.52395}<0.118<J(0.155),
-\end{aligned}
+ F_1-q\le\min\{\la(2x+0.049),\, A'+\la(x-K'),\, c-\la(0.8112+x)\},
 \]
-since the first line increases and the second decreases in $\lambda$.
-
-If $1.92\le\ell\le2.1$, then $C_3\le-0.535$ on $[1.92,2.1]$. In the proof of \Cref{lem:stop}, $\E B\ge\pr{B\ge1}+\pr{B\ge2}\ge q\ell-d_1-C_3+0.037$, so \eqref{eq:stop} gives $F_1-q\le\lambda(d_1-0.572)\le\lambda(0.24+x)$. Intersecting with the line from \eqref{eq:9c},
+where $K'=0.2397,0.1727,0.1087$ in the last three rows of~\eqref{eq:adj}, respectively. If $x<K'$, the first two terms give the bound $A'(2x+0.049)/(x+0.049+K')$. In the two possible rows this function is concave in $x$, with value below $0.1186$ and derivative below $0.40$ at $0.155$. For $x\ge K'$ the last two terms give
 \[
-F_1-q\le\frac{q(0.24+x)}{\ell\,(0.96995+x-q\ell)} .
+ F_1-q\le A'+\frac{(c-A')(x-K')}{0.8112+2x-K'}\le J(x).
 \]
-The denominator is concave in $\ell$, so the right side is at most the larger of its values at $\ell=1.92$ and $\ell=2.1$. Each of these is an increasing concave function of $x\ge0.155$ whose value at $0.155$ is less than $0.121$ and whose derivative there is less than $0.2$; hence it is at most $0.121+0.2(x-0.155)\le J(x)$.
-
-If $2.1\le\ell\le4.15$, then by \Cref{lem:Cbar}, by \eqref{eq:9c} with $-\pr{B>1}\le d_1+H_k$, and by $\Gamma_1\le1$,
-\[
-F_1-q\le\min\bigl\{\lambda(2x+0.049),\ A'+\lambda(x-K'),\ c-\lambda(0.8112+x)\bigr\},
-\]
-where $A'$ is taken from \eqref{eq:9ctable} and $K'=0.2397,\,0.1727,\,0.1087$ on the three rows $[2.1,2.47]$, $[2.47,3.35]$, $[3.35,4.15]$. If $x<K'$, which can only happen in the first two rows, the first two lines give $F_1-q\le A'(2x+0.049)/(x+0.049+K')$; this is increasing and concave in $x$, smaller than $0.1186$ at $x=0.155$, with derivative less than $0.40$ there, so it is at most $J(x)$. If $x\ge K'$, the last two lines give
-\[
-F_1-q\le A'+\frac{(c-A')(x-K')}{0.8112+2x-K'}\le J(x),
-\]
-because $(J(x)-A')(0.8112+2x-K')-(c-A')(x-K')$ is, in each of the three rows, a quadratic in $x$ with positive leading coefficient and negative discriminant.
+Indeed the quadratic $(J(x)-A')(0.8112+2x-K')-(c-A')(x-K')$ has positive leading coefficient and negative discriminant in each row.
 \end{proof}
 
-\subsection{The terms $F_j$ with $j\ge2$}\label{sec:jge2}
+\subsection{The remaining terms}
 
-Put $\bar\tau=0.296-\tau$, so $\bar\tau=0$ in the global case and $\bar\tau=0.296$ in the local case. Let $2\le j<m$ with $\lambda_j>0$, let $a=m-j$, and put
-\begin{equation}\label{eq:Rj}
-R_j:=t_{j-1}+\tau=0.8112(j-1)+E_{j-1}+0.296-\bar\tau .
+For $j\ge2$ with $\la_j>0$ put $R_j=t_{j-1}+\tau$. If $U\ge u_j-d$ and $C\ge q\ell-\E B$, then \Cref{lem:count,lem:stop} give
+\begin{equation}\label{eq:lines}
+ F_j\le\min\{\la_j(U-R_j),\,q-\la_j(R_j-C)\}.
 \end{equation}
-\Cref{prop:gaps} applied to the pairs $(a-1,a)$ and $(a,a+1)$ shows that $0.1653u_j\le0.3784+\min\{e_j,e_{j+1}\}$. Since $d=t_j-t_{j-1}=0.8112+e_j$, we obtain
-\[
-u_j-d\le1.478+5.05\min\{e_j,e_{j+1}\}\le1.478+0.477(j+1)+\Theta-2.525E_{j-1},
-\]
-where $\Theta=0$ in the global case and $\Theta=0.574$ in the local case; the second step uses $\min\{e_j,e_{j+1}\}\le\frac12(E_{j+1}-E_{j-1})$, $E_{j+1}\le0.1888(j+1)+\varepsilon$ and $2.525\varepsilon<0.574$.
-
-\begin{lemma}\label{lem:FUC}
-Let $2\le j<m$ with $\lambda_j>0$, and let $\ell$ and $B$ be as in \Cref{lem:stop}. Let $U$ be an upper bound for $u_j-d$, and let $C<R_j$ be an upper bound for $q\ell-\E B$. If $U>R_j$, then
-\begin{equation}\label{eq:FUC}
-F_j\le q\,\frac{U-R_j}{U-C},
+In particular, if $F_j>0$ and $C<R_j$, then $U>R_j$ and
+\begin{equation}\label{eq:fraction}
+ F_j\le q\frac{U-R_j}{U-C}.
 \end{equation}
-and if $U\le R_j$, then $F_j\le0$.
-\end{lemma}
-
-\begin{proof}
-Since $t_j+\tau=R_j+d$, the bound $\Gamma_j\le\lambda_ju_j$ gives $F_j\le\lambda_j(U-R_j)$. By \eqref{eq:stop}, $F_j\le q-\lambda_j(R_j-C)$. If $U>R_j$, maximizing the smaller of these two linear functions of $\lambda_j\ge0$ gives \eqref{eq:FUC}, and if $U\le R_j$, then $F_j\le0$.
-\end{proof}
-
-The right side of \eqref{eq:FUC} is increasing in $U$ and in $C$, so any upper bounds may be used. Put $A_j=2.4702-0.3342j$. With the second bound for $u_j-d$ we have $U-R_j=A_j+\Theta+\bar\tau-3.525E_{j-1}$, so $F_j>0$ requires
-\begin{equation}\label{eq:Fpos}
-A_j+\Theta+\bar\tau-3.525E_{j-1}>0 .
-\end{equation}
-In the global case $\Theta+\bar\tau=0$, and in the local case $\Theta+\bar\tau=0.870$ and $E_{j-1}\ge x\ge0.155$. Hence $F_j\le0$ for $j\ge8$ in the global case and for $j\ge9$ in the local case. In particular \Cref{lem:Cbar} applies whenever $F_j>0$ and $j\le7$.
-
-\begin{lemma}\label{lem:firstchoice}
-If $F_2>0$, then $F_2\le0.272-0.457x$ in the global case and $F_2\le0.385-0.450x$ in the local case. If $4\le j\le7$ and $F_j>0$, then
-\begin{equation}\label{eq:Fj47}
-F_j\le0.15\,\bigl(A_j+\Theta+\bar\tau-3.525E_{j-1}\bigr).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-We apply \Cref{lem:FUC}. Take $U=1.478+0.477(j+1)+\Theta-2.525E_{j-1}$ and $C=0.296+g_j(0.1888j+\varepsilon-E_{j-1})$, which is admissible by \Cref{lem:Cbar} because $e_j\le0.1888j+\varepsilon-E_{j-1}$. We have $C<R_j$, because $\varepsilon-E_{j-1}\le0.072$, $E_{j-1}-\bar\tau\ge-0.141$, $1.34(0.3776+0.072)<0.8112-0.141$, and $1.5(0.1888j+0.072)<0.8112(j-1)-0.141$ for $j\ge3$. For $j=2$ this gives, when $F_2>0$,
-\[
-F_2\le q\,\frac{1.8018+\Theta+\bar\tau-3.525x}{2.107016+\Theta-1.34\varepsilon-1.185x}\le\begin{cases}0.272-0.457x&\text{(global)},\\0.385-0.450x&\text{(local)};\end{cases}
-\]
-the middle expression is concave in $x$, and we use its tangents at $x=0.1888$ and $x=0.4158$, which are $0.27175\ldots-0.45814\ldots x$ and $0.38401\ldots-0.45083\ldots x$. For $4\le j\le7$ we have $U-C=1.659+0.1938j+\Theta-1.5\varepsilon-1.025E_{j-1}$. If $F_j>0$, then \eqref{eq:Fpos} gives $E_{j-1}<A_4/3.525<0.322$ in the global case and $E_{j-1}<(A_4+0.870)/3.525<0.569$ in the local case, so $U-C>2.08$ in both cases, and
-\[
-F_j\le\frac{q}{2.08}\,(U-R_j)\le0.15\,\bigl(A_j+\Theta+\bar\tau-3.525E_{j-1}\bigr).
-\]
-\end{proof}
-
-\begin{lemma}\label{lem:secondchoice}
-We have
-\begin{equation}\label{eq:F23}
-(F_2)_++(F_3)_+\le\begin{cases}0.124+0.510y+0.507z&\text{(global)},\\0.162+0.519y+0.516z&\text{(local)}.\end{cases}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-We apply \Cref{lem:FUC} again. Take $U=1.478+5.05e_j$ and $C=0.296+g_je_j$; again $C<R_j$. For $j=2,3$, when the respective $F_j$ is positive,
-\[
-F_2\le q\,\frac{0.3708+5.05y-x+\bar\tau}{1.182+3.71y},\qquad F_3\le q\,\frac{-0.4404+5.05z-x-y+\bar\tau}{1.182+3.71z}.
-\]
-In the global case we bound the terms other than $5.05y$, $5.05z$ in the two numerators by $0.3708$ and $-0.4404$, and in the local case by $0.5118$ and $-0.2994$, using $x\ge0.155$. For $a'<5.05\cdot1.182/3.71$ the function $w\mapsto q(a'+5.05w)/(1.182+3.71w)$ is concave on $[0,\infty)$. Its tangents at $w=0.13$ and $w=0.26$ (global) have intercepts $0.1233\ldots$ and $-0.0069\ldots$ and slopes $0.5091\ldots$ and $0.5066\ldots$, and its tangents at $w=0.10$ and $w=0.235$ (local) have intercepts $0.1492\ldots$ and $0.0115\ldots$ and slopes $0.5181\ldots$ and $0.5153\ldots$. Replacing the negative intercept by zero, we get \eqref{eq:F23}.
-\end{proof}
-
-Put $E=x+y$ and $w=0.3776+\varepsilon/2$.
-
-\begin{lemma}\label{lem:F3joint}
-If $F_3>0$, then
-\begin{equation}\label{eq:F3joint}
-F_3\le q\,\frac{r+\bar\tau-3.525E}{t-1.855E},\qquad r=-0.4404+5.05w,\quad t=1.182+3.71w .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Put $v=\min\{e_3,e_4\}$. Then $e_3+e_4=E_4-E\le2w-E$, so $v\le w-E/2$ and $e_3\le2w-E-v$. In \eqref{eq:FUC} we may therefore take
-\[
-U=1.478+5.05v,\qquad C=0.296+1.34(2w-E-v),\qquad R_3=1.9184-\bar\tau+E ;
-\]
-here $R_3>C$, since in the local case $R_3\ge1.777$ and $C\le0.296+1.34\cdot0.828$, and in the global case $R_3\ge1.9184$ and $C\le0.296+1.34\cdot0.7552$. The derivative of $(U-R_3)/(U-C)$ with respect to $v$ has the sign of $5.05(R_3-C)-1.34(U-R_3)$, which does not depend on $v$ and is positive at $v=0$, so the bound is largest at $v=w-E/2$. This gives \eqref{eq:F3joint}.
-\end{proof}
-
-\begin{lemma}\label{lem:merge}
-If $F_2>0$ and $F_3>0$, then $\widehat B+F_2+F_3<0.782$ in the global case and $\widehat B+F_2+F_3<0.555$ in the local case.
-\end{lemma}
-
-\begin{proof}
-Put $Y_2=1.182+3.71y$ and $Y_3=t-1.855E$. Then $Y_2+2Y_3=1.182+2t-3.71x$ does not depend on $y$. Separating the constant terms in the bound for $F_2$ obtained in the proof of \Cref{lem:secondchoice} and in \eqref{eq:F3joint},
-\[
-F_2+F_3\le q\,\frac{5.05+7.05}{3.71}-\frac{k_2+q(x-\bar\tau)}{Y_2}-\frac{k_3-q\bar\tau}{Y_3},
-\]
-where
-\[
-k_2=q\Bigl(\frac{5.05\cdot1.182}{3.71}-0.3708\Bigr)>0.38016,\qquad k_3=q\Bigl(\frac{7.05\,t}{3.71}-r\Bigr),
-\]
-and by the Cauchy--Schwarz inequality $\frac{X_1^2}{Y_2}+\frac{X_2^2}{2Y_3}\ge\frac{(X_1+X_2)^2}{Y_2+2Y_3}$,
-\[
-F_2+F_3\le1.00143-\frac{k_2+2k_3+q(x-3\bar\tau)+2\sqrt{2(k_2+q(x-\bar\tau))(k_3-q\bar\tau)}}{1.182+2t-3.71x}.
-\]
-In the following table, $k_3^-$ is a lower bound for $k_3$, $S$ is a lower bound for the square root (which is a concave function of $x$, so it suffices to compare at the two ends of the range of $x$), and $H$ is an upper bound for $\widehat B+1.00143$ minus the target value $0.782$ (global) or $0.555$ (local), taken from \Cref{lem:Bstar}:
-\[
-\begin{array}{ccccccc}
-\hline
-\text{case} & x\in & r & t & k_3^- & S & H\\
-\hline
-\text{global} & {[0,0.1888]} & 1.46648 & 2.582896 & 1.05677 & 0.8963+0.349x & 0.66943+0.630x\\
-\text{local} & {[0.155,0.4158]} & 2.039655 & 3.003981 & 1.12648 & 0.779+0.360x & 0.54353+0.46x\\
-\hline
-\end{array}
-\]
-In both rows
-\[
-0.38016+2k_3^-+q(x-3\bar\tau)+2S-H\,(1.182+2t-3.71x)>0 ,
-\]
-since the left side is a quadratic in $x$ with positive leading coefficient and negative discriminant (less than $-0.08$ and $-0.002$, respectively). Hence $\widehat B+F_2+F_3<0.782$ in the global case and $\widehat B+F_2+F_3<0.555$ in the local case.
-\end{proof}
-
-\subsection{Proof of \Cref{prop:displacement,prop:local}}\label{sec:proofdisp}
-
-\begin{proof}[Proof of \Cref{prop:displacement,prop:local}]
-By \eqref{eq:Dhat}, $\widehat\Delta_m\le\widehat B+\sum_{j\ge2}(F_j)_+$. We distinguish cases according to the largest $j\ge2$ with $F_j>0$; as shown after \Cref{lem:FUC}, $j\le7$ in the global case and $j\le8$ in the local case. In the global case $x\le0.1888$, and in the local case $0.155\le x\le0.4158$.
-
-If $F_j\le0$ for all $j\ge3$, then \Cref{lem:Bstar,lem:firstchoice} give $\widehat\Delta_m\le0.722+0.173x<0.755$ in the global case and $\widehat\Delta_m\le0.4821+0.010x<0.487$ in the local case.
-
-If the largest is $3$ and $F_2>0$, \Cref{lem:merge} gives the claim. If the largest is $3$ and $F_2\le0$, we use \eqref{eq:F3joint}, whose right side is decreasing in $E\ge0$; at $E=0$ it is less than $0.175$ in the global case and less than $0.239$ in the local case. Hence $\widehat\Delta_m<0.450+0.630\cdot0.1888+0.175<0.744$ in the global case and $\widehat\Delta_m<0.0971+0.46\cdot0.4158+0.239<0.528$ in the local case.
-
-Let the largest be $j\ge4$. For $4\le i<j$ with $F_i>0$, \Cref{lem:FUC} with the choice $U=1.478+5.05e_i$ and $C=0.296+g_ie_i$ from the proof of \Cref{lem:secondchoice} (here $g_i=1.5$), together with $i\le7$ and $E_{i-1}-\bar\tau\ge-0.141$, gives
-\[
-F_i\le q\,\frac{5.05e_i-1.1106}{1.182+3.55e_i}\le0.31\,e_i ,
-\]
-where $1.1106=3\cdot0.8112-1.182-0.141$; after clearing the denominator, the last inequality is a quadratic inequality in $e_i$ with negative discriminant. If $4\le j\le7$, then adding these bounds to \eqref{eq:Fj47} for $F_j$, and using $A_j\le A_4=1.1334$ and $0.15\cdot3.525>0.31$, we get
-\begin{equation}\label{eq:Fstack}
-\sum_{i\ge4}(F_i)_+\le0.15\,\bigl(1.1334+\Theta+\bar\tau-3.525E_3\bigr).
-\end{equation}
-If $j=8$, we are in the local case. Put $Z_8=A_8+\Theta+\bar\tau-3.525E_7$; by \eqref{eq:Fpos}, $0<Z_8\le-0.2034+0.870-3.525\cdot0.155<0.121$. By \eqref{eq:weighted} and the second bound for $u_8-d$, $F_8\le\lambda_8Z_8\le Z_8<0.15(Z_8+4\cdot0.3342)=0.15(A_4+\Theta+\bar\tau-3.525E_7)$, so \eqref{eq:Fstack} holds also for $j=8$. Adding \eqref{eq:Fstack} to \eqref{eq:F23}, the coefficients of $y$ and $z$ become negative, and \Cref{lem:Bstar} gives
-\[
-\widehat\Delta_m\le0.450+0.630x+0.124+0.15(1.1334-3.525x)\le0.7441+0.1013x<0.764
-\]
-in the global case and
-\[
-\widehat\Delta_m\le0.0971+0.46x+0.162+0.15(2.0034-3.525x)\le0.5597-0.0687x<0.549
-\]
-in the local case.
-
-In the global case every bound is less than $0.782$, which proves \Cref{prop:displacement}. In the local case every bound is less than $0.555$, contradicting $\widehat\Delta_m\ge0.555$; this proves \Cref{prop:local}.
-\end{proof}
-
-\section{The minimal elements}\label{sec:minimal}
-
-In this section we prove \Cref{prop:twominimal}. The main tool is the following consequence of the insertion inequality \cite[Lemma~12.4]{BC26} for elements with nested predecessor sets.
-
-\begin{lemma}\label{lem:nested}
-Let $x<y$ be labels with $D_y\subseteq D_x$. Put $\kappa=\#\{v\in D_x:D_y\subseteq D_v\}$, $p=\pr{y\lt x}$, $b_{xy}=\pr{f(y)=f(x)+1}$, $H=h_x-\E T_y$ and $\mu=\mu_y$. Then $x\parallel y$ and
+The point of using $u_j$ here is that it is bounded by \emph{both} adjacent gaps. By~\eqref{eq:w},
 \begin{align}
-H+0.153\,\kappa&\le q\mu+\frac{q^2}{b_{xy}}\le\frac{q\mu}c,\label{eq:n1}\\
-h_y-h_x&\ge\frac{0.14581}{b_{xy}}+0.346475+0.153\,\kappa,\label{eq:n2}\\
-b_{xy}&\le\min\Bigl\{\frac1\mu,\ \frac{p}{1+\kappa}\Bigr\}.\label{eq:n3}
+ u_j-d&\le1.478+5.05\min(e_j,e_{j+1})\notag\\
+      &\le1.478+0.477(j+1)+\Theta-2.525E_{j-1}=:U_j^* .\label{eq:both}
 \end{align}
-If moreover $x=y-1$ and $\mu\ge6$, then
-\begin{equation}\label{eq:n4}
-h_{y+1}\ge h_x+0.800475+0.6587\,H+0.2535\,\kappa .
+Indeed $0.1653u_j\le0.3784+\min(e_j,e_{j+1})$, and $e_j+e_{j+1}\le0.1888(j+1)+\eps-E_{j-1}$. Thus with $A_j=2.4702-0.3342j$,
+\begin{equation}\label{eq:positive}
+ F_j>0\quad\Longrightarrow\quad
+ Z_j:=U_j^*-R_j=A_j+\Theta+\bar\tau-3.525E_{j-1}>0 .
 \end{equation}
+It follows that the last positive term has index at most $7$ at the maximum and at most $8$ at the specified label, since in the latter case $E_{j-1}\ge0.155$.
+
+For $2\le j\le7$ we may use in~\eqref{eq:fraction} either of
+\[
+ C=0.296+g_je_j,\qquad C=C_j^*:=0.296+g_j(0.1888j+\eps-E_{j-1})
+\]
+by~\eqref{eq:linear}. Both are less than $R_j$ since $\eps-E_{j-1}\le0.072$, $E_{j-1}-\bar\tau\ge-0.141$ and $g_j(0.1888j+0.072)<0.8112(j-1)-0.141$.
+
+\begin{lemma}\label{lem:far}
+If some $F_j>0$ with $j\ge4$, then~\eqref{eq:target} holds.
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:H} and \Cref{lem:order}, $p\le q\le0.334$, so we may apply \cite[Lemma~12.4]{BC26} with $t=q$ and $s=c$. It gives $x\parallel y$,
+Let $j$ be the largest such index. If $j\le7$, use $U_j^*,C_j^*$ in~\eqref{eq:fraction}. We have
 \[
-H\le q\mu+\frac{q^2}{b_{xy}}-\frac{q\kappa}2,\qquad h_y-h_x\ge\frac{c^2/2-q^2}{b_{xy}}+\frac c2+\frac{q\kappa}2,
+ U_j^*-C_j^*=1.659+0.1938j+\Theta-1.5\eps-1.025E_{j-1}>2.08,
 \]
-and its proof gives $(1-p)p_y\le b_{xy}\le p_y$ and $p/b_{xy}\ge\kappa+1$. Since $q/2=0.153525$, $c^2/2-q^2=0.145810\ldots$ and $c/2=0.346475$, this yields \eqref{eq:n2}, \eqref{eq:n3} and the first inequality of \eqref{eq:n1}. The second inequality of \eqref{eq:n1} follows from $b_{xy}\ge(1-p)p_y\ge c/\mu$, since $q\mu+q^2\mu/c=q\mu/c$.
+since~\eqref{eq:positive} bounds $E_{j-1}$ by $0.322$ and $0.569$ in the two cases. Thus $F_j\le0.15Z_j$. If $j=8$, the specified label applies and $Z_8\le-0.2034+0.870-3.525\cdot0.155<0.121$. Hence $F_8\le Z_8<0.15(Z_8+4\cdot0.3342)$ by~\eqref{eq:lines}.
 
-For \eqref{eq:n4}, \Cref{prop:mugaps} applied to the pair $(y,y+1)$ gives $h_{y+1}-h_y\ge0.11858\mu+0.454$. Since $1/b_{xy}\ge\mu$ and $0.14581-0.6587q^2>0$,
+For $4\le i<j$ with $F_i>0$ use $U=1.478+5.05e_i$ and $C=0.296+1.5e_i$ instead. Then
 \[
-\frac{0.14581}{b_{xy}}+0.11858\mu-0.6587\Bigl(q\mu+\frac{q^2}{b_{xy}}\Bigr)\ge\bigl(0.14581+0.11858-0.6587q^2-0.6587q\bigr)\mu\ge0 ,
+ F_i\le q\,\frac{5.05e_i-1.1106}{1.182+3.55e_i}\le0.31e_i ,
 \]
-the coefficient being $0.0000341\ldots$. Adding \eqref{eq:n2} and using \eqref{eq:n1}, $h_{y+1}-h_x\ge0.6587(H+0.153\kappa)+0.800475+0.153\kappa$, and $0.6587\cdot0.153+0.153>0.2535$.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:twominimal}]
-Suppose that some label $y\ge3$ is minimal. We consider three cases.
-
-\emph{Case 1: $3$ is minimal and $1\prec2$.} Then $D_2=\{1\}$, since $2$ is not minimal and its predecessors have smaller labels. Apply \Cref{lem:nested} to $x=2$, $y=3$: here $D_3=\emptyset$, $\kappa=1$, $T_3=0$ and $H=h_2$. Since $f(2)\ge2$ always and $f(2)\ge3$ on $\{3\lt2\}$, we have $h_2\ge2+p$ with $p=\pr{3\lt2}$, and $b_{23}\le p/2$ by \eqref{eq:n3}. Hence by \eqref{eq:n2}
-\[
-h_3\ge2+p+\frac{0.29162}p+0.499475\ge2+q+\frac{0.29162}q+0.499475>3.756,
-\]
-since $p\mapsto p+0.29162/p$ is decreasing on $(0,q]$. On the event $\{2\lt3\}$, which has probability at least $c$, the element $3$ occupies neither of the first two positions, because $1\prec2$. The first position is not $3$ with probability $1-p_3$; given that the first element is $v\neq3$, the second is $3$ with probability $\pi_3(\{v\})\ge p_3$ by \Cref{lem:minimal}(b). Hence $c\le(1-p_3)^2$, so $p_3\le1-\sqrt c<0.1676$ and $\mu_3>5.9$. By \Cref{prop:mugaps}, $h_4\ge h_3+0.11858\cdot5.9+0.44>4.89$. This contradicts \Cref{prop:displacement}, or $h_4=4$ if $n=3$.
-
-\emph{Case 2: $1,2,3$ are all minimal.} Let $a=p_2$ and $z=p_3$. The event $\{2\lt1\}$ contains the disjoint events that the extension starts with $2$, or with $3$ followed by $2$. The second has probability $z\,\pi_2(\{3\})\ge za$ by \Cref{lem:minimal}(b). Hence $a(1+z)\le\pr{2\lt1}\le q$. By \Cref{lem:minimal}(a), $\pr{f(2)=k}\le a$ for every $k$, so
-\[
-h_2=\sum_{k\ge1}\pr{f(2)\ge k}\ge1+(1-a)+(1-2a)+(1-3a)=4-6a\ge H_0(z):=4-\frac{6q}{1+z}.
-\]
-Apply \Cref{lem:nested} to $x=2$, $y=3$: here $D_2=D_3=\emptyset$, $\kappa=0$, $H=h_2$, $\mu=\mu_3=1/z$, and $b:=b_{23}\le z$. By \eqref{eq:n2}, $h_3\ge H_0(z)+0.346475+0.14581/z$. By \eqref{eq:n1}, $q^2/b\ge H-q\mu\ge H_0(z)-q/z$; since $0.14581/q^2=1.5465\ldots>1.546$, \eqref{eq:n2} also gives $h_3\ge H_0(z)+0.346475+1.546\bigl(H_0(z)-q/z\bigr)$ (trivially if the bracket is negative). Thus
-\[
-h_3\ge H_0(z)+0.346475+\frac{0.14581}z,\qquad h_3\ge S(z):=H_0(z)+0.346475+1.546\Bigl(H_0(z)-\frac qz\Bigr).
-\]
-Put $z_0=1/6.065$. The function $S$ is increasing in $z$.
-
-If $z\le z_0$, the derivative of the first bound is $6q/(1+z)^2-0.14581/z^2<1.8423-0.14581\cdot6.065^2<0$, so $h_3\ge3.649$, the value at $z_0$ being $3.6492\ldots$. Since $\mu_3=1/z\ge6.065$, \Cref{prop:mugaps} gives $h_4\ge3.649+0.454+0.11858\cdot6.065>4.822$.
-
-If $z_0\le z\le\frac16$, then $\mu_3\ge6$ and \Cref{prop:mugaps} gives $h_4\ge S(z)+0.454+0.11858/z=2.546H_0(z)-(1.546q-0.11858)/z+0.800475$, which is increasing in $z$ and equals $4.7980\ldots$ at $z_0$.
-
-If $\frac16\le z\le0.1715$, then $h_3\ge S(\frac16)=3.6618\ldots$ and $\mu_3\ge1/0.1715>5$, so $h_4\ge3.6618+0.44+0.11858/0.1715>4.793$.
-
-If $z\ge0.1715$, then $h_3\ge S(0.1715)=3.7587\ldots$. Since $3$ is minimal, $w_3=h_3$, and \Cref{prop:gaps} gives $h_4\ge h_3+0.4328+0.1653h_3>4.812$.
-
-In all four cases $h_4>4.782$, contradicting \Cref{prop:displacement}, or $h_4=4$ if $n=3$.
-
-\emph{Case 3: $3$ is not minimal.} Let $m\ge4$ be the smallest label of a minimal element after $2$, and let $y=m$, $x=m-1$. Then $D_y=\emptyset\subseteq D_x$, $H=h_x$, and $\kappa=|D_x|\ge1$ since $x\in\{3,\dots,m-1\}$ is not minimal. If $2$ is minimal, then $p_2\le\pr{2\lt1}\le q$, and \Cref{lem:minimal}(a) gives $h_2\ge4-6q=2.1577$ as in Case~2. Otherwise $1\prec2$, and $h_2\ge2+p_m$, because $f(2)\ge3$ whenever $m$ comes first. If $m=4$, then $w_4=h_4<4.782$ by \Cref{prop:displacement}, so \Cref{lem:insertion}(b) gives $\mu_4\le2w_4-1<8.564$, hence $p_4>0.1167$ and $h_2>2.11$. In all cases $h_2\ge2$, and $h_2>2.11$ if $m=4$. By \Cref{prop:gaps}, $H=h_{m-1}\ge h_2+0.8112(m-3)$, so
-\[
-H\ge2.9212\ \text{ if } m=4,\qquad H\ge2+0.8112(m-3)\ \text{ if } m\ge5 .
-\]
-By \eqref{eq:n1}, $\mu_m\ge c(H+0.153)/q>6.9$. Therefore \eqref{eq:n4} applies and gives
-\[
-h_{m+1}\ge1.6587H+0.800475+0.2535=1.6587H+1.053975 .
-\]
-For $m=4$ the right side exceeds $5.899>5.782$; for $m=5$ it exceeds $7.06>6.782$; and for $m\ge5$ the lower bound $1.6587\bigl(2+0.8112(m-3)\bigr)+1.053975$ increases by more than $1.34$ when $m$ increases by one. Hence $h_{m+1}>(m+1)+0.782$, contradicting \Cref{prop:displacement}, or $h_{n+1}=n+1$ if $m=n$.
-\end{proof}
-
-\section{Initial segments with the same set of elements}\label{sec:suffix}
-
-By \Cref{prop:twominimal}, every linear extension starts with $1$ or $2$, and $2\lt1$ holds exactly when the extension starts with $2$. Put
-\[
-t=p_2=\pr{2\lt1}\le q,\qquad s=1-t,\qquad r=\Pr(12)=\Pr(21),\qquad \omega=t-r .
-\]
-The equality $\Pr(12)=\Pr(21)$ holds because both prefixes leave the same remaining poset $P\setminus\{1,2\}$.
-
-\begin{lemma}\label{lem:start}
-We have $st\le r\le t$ and $0\le\omega\le t^2<0.0943$. Moreover
-\begin{align}
-h_1&\le1+t+\frac\omega s\le1.30705+1.444\,\omega,\qquad h_1\le\frac1s,\label{eq:h1}\\
-h_2&\ge4-3t-3r\ge2.1577+3(q-r).\label{eq:h2}
-\end{align}
-\end{lemma}
-
-\begin{proof}
-We have $r=\Pr(21)\le\Pr[f(2)=1]=t$, and $r=\Pr(12)=s\,\pi_2(\{1\})\ge st$ by \Cref{lem:minimal}(b). Hence $\omega=t-r\le t^2\le q^2<0.0943$. The probability that $1$ is not among the first two entries is $\pr{f(1)\ge3}=t-r=\omega$, and by \Cref{lem:minimal}(b) $\pr{f(1)>k\mid f(1)>k-1}\le1-s=t$ for all $k\ge1$. Hence $h_1=\sum_{k\ge1}\pr{f(1)\ge k}\le1+t+\omega(1+t+t^2+\cdots)=1+t+\omega/s$, and also $h_1\le\sum_{k\ge1}t^{k-1}=1/s$. Since $t\le q$ and $s\ge c$, we get $1+t+\omega/s\le1.30705+1.444\,\omega$. For \eqref{eq:h2}, $\pr{f(2)=1}=t$, $\pr{f(2)=2}=\Pr(12)=r$, and $\pr{f(2)=3}\le r$ by \Cref{lem:minimal}(a). Hence $h_2\ge1+(1-t)+(1-t-r)+(1-t-2r)=4-3t-3r\ge4-6q+3(q-r)$.
-\end{proof}
-
-Recall that $T=\{i\in X:D_i=\{1\}\}$ is the set of elements whose only predecessor is $1$. For $i\in T$ put
-\[
-a_i=\Pr(1i),\qquad c_i=\Pr(12i)=\Pr(21i)=\Pr(1i2).
-\]
-The three prefixes $12i$, $21i$ and $1i2$ are legal, and each of them leaves the same remaining poset $P\setminus\{1,2,i\}$; hence they have the same probability.
-
-\begin{lemma}\label{lem:T}
-We have
-\begin{equation}\label{eq:sumai}
-\sum_{i\in T}a_i=s-r\ge1-2q,\qquad a_i\le q\quad(i\in T),
+where the last inequality follows by clearing the denominator and taking the discriminant. Since $0.15\cdot3.525>0.31$, we get in either case
+\begin{equation}\label{eq:far}
+ \sum_{i\ge4}(F_i)_+\le0.15(1.1334+\Theta+\bar\tau-3.525E_3).
 \end{equation}
-so $|T|\ge2$. Moreover, for $i\in T$,
-\begin{equation}\label{eq:aici}
-a_i\ge s^2p_i,\qquad c_i\ge rs\,p_i .
+For $i=2,3$ the same choice of $U$ with $C=0.296+1.34e_i$ gives, whenever the respective terms are positive,
+\begin{equation}\label{eq:23}
+ F_2\le q\frac{0.3708+5.05y-x+\bar\tau}{1.182+3.71y},\qquad
+ F_3\le q\frac{-0.4404+5.05z-x-y+\bar\tau}{1.182+3.71z}.
 \end{equation}
-\end{lemma}
-
-\begin{proof}
-The minimal elements of $P\setminus\{1\}$ are $2$ and the elements of $T$, so $s=\Pr(12)+\sum_{i\in T}\Pr(1i)$, and $s-r\ge1-2t\ge1-2q$. For $i\in T$ we have $i\ge3>2$, so $a_i\le\pr{i\lt2}\le q$. Since $(1-2q)/q>1$, $|T|\ge2$.
-
-Let $i\in T$. By \Cref{lem:delete}, $c_i/r=\pi_i(\{1,2\})\ge\pi_i(\{1\})=a_i/s$. Let $K=\{v:f(v)\le f(1)\}$ be the random ideal formed by the entries up to and including $1$. Since $D_i=\{1\}$, we have $T_i=f(1)$, the element $i$ is available after $K$, and $p_i=\E\,\pi_i(K)$. By \Cref{lem:delete} and \eqref{eq:h1},
+Replace $\bar\tau-x$ by $0$ at the maximum and by $0.141$ at the specified label, and drop $-y$ in the second numerator. The fractions are concave in $y,z$, respectively. Taking their tangents at $y=0.13,z=0.26$ in the first case and $y=0.10,z=0.235$ in the second, and raising any negative intercept to zero, gives
 \[
-p_i\le\E\bigl[(1+|K\setminus\{1\}|)\bigr]\,\pi_i(\{1\})=h_1\frac{a_i}s\le\frac{a_i}{s^2}.
+ (F_2)_++(F_3)_+\le
+ \begin{cases}
+ 0.124+0.510y+0.507z &\text{at the maximum},\\
+ 0.162+0.519y+0.516z &\text{at the specified label}.
+ \end{cases}
 \]
-Thus $a_i\ge s^2p_i$ and $c_i\ge ra_i/s\ge rs\,p_i$.
+On adding~\eqref{eq:far}, both coefficients of $y,z$ are negative. By \Cref{lem:front}, the left side of~\eqref{eq:target} is at most $0.7441+0.1013x<0.764$ in the first case and $0.5597-0.0687x<0.549$ in the second.
 \end{proof}
 
-\section{The case $|T|=2$}\label{sec:T2}
-
-\emph{Throughout this section we assume that $T=\{j,k\}$ with $j<k$, and derive a contradiction.} This will prove \Cref{prop:T2}. Put
+\begin{proof}[Proof of \Cref{prop:upper,prop:local}]
+By \Cref{lem:far} we may assume that only $F_2,F_3$ can be positive among the remaining terms. Using $U_2^*,C_2^*$ when $F_2>0$ gives
 \[
-\alpha=\frac{a_j}s,\qquad\beta=\frac{a_k}s,\qquad\rho=\frac rs,\qquad Q=\frac qc=\frac{6141}{13859} .
+ F_2\le q\frac{1.8018+\Theta+\bar\tau-3.525x}{2.107016+\Theta-1.34\eps-1.185x}
+ \le\begin{cases}
+ 0.272-0.457x &\text{at the maximum},\\
+ 0.385-0.450x &\text{at the specified label}.
+ \end{cases}
 \]
-By \eqref{eq:sumai}, $\alpha+\beta+\rho=1$, and each of $\alpha,\beta,\rho$ is at most $q/s\le q/c=Q$. In this section the \emph{mass} of a prefix is its probability divided by $s$. Put
+The last bounds are obtained by taking the tangent of the concave fraction at the right endpoint of the corresponding range of $x$. Thus if $F_3\le0$, \Cref{lem:front} gives bounds $0.722+0.173x<0.755$ and $0.4821+0.010x<0.487$ in~\eqref{eq:target}.
+
+Suppose $F_3>0$. Put $E=x+y$, $w=0.3776+\eps/2$ and $v=\min(e_3,e_4)$. Since $e_3+e_4\le2w-E$, we may take
 \[
-C=\frac{c_k}s,\qquad C'=\frac{c_j}s,\qquad F=\frac{\Pr(1jk)}s=\frac{\Pr(1kj)}s,
+ U=1.478+5.05v,\quad C=0.296+1.34(2w-E-v),\quad R_3=1.9184-\bar\tau+E .
 \]
+Here $R_3>C$ even at $v=0$, since $E\ge0$ at the maximum and $E\ge0.155$ at the specified label. As $v$ increases, the derivative of $(U-R_3)/(U-C)$ has the sign of $5.05(R_3-C)-1.34(U-R_3)$, independent of $v$ and positive at $v=0$. Taking $v=w-E/2$ in the bound gives
 \[
-h=\frac C\rho=\pi_k(\{1,2\}),\qquad \delta=\frac{C'}\rho=\pi_j(\{1,2\});
+ F_3\le q\,\frac{r+\bar\tau-3.525E}{t-1.855E},\qquad
+ r=-0.4404+5.05w,\quad t=1.182+3.71w .
 \]
-the prefixes $1jk$ and $1kj$ leave the same remaining poset, so they have the same probability.
+This decreases in $E$ and at zero is less than $0.175$ and $0.239$, respectively. If $F_2\le0$, adding the bounds in \Cref{lem:front} proves~\eqref{eq:target}.
 
-\subsection{Masses of initial segments}\label{sec:masses}
-
-\begin{lemma}\label{lem:T2basic}
-We have $h\ge\beta$, $C\ge\rho\beta$, $F\ge\alpha\beta$, $C'+F\le\alpha$, $C'\le\alpha(1-\beta)$, $\delta\le\alpha(1-\beta)/\rho$ and $C+C'\le\rho$.
-\end{lemma}
-
-\begin{proof}
-By \Cref{lem:delete}, $h=\pi_k(\{1,2\})\ge\pi_k(\{1\})=\beta$, that is, $C\ge\rho\beta$, and similarly $F=\alpha\,\pi_k(\{1,j\})\ge\alpha\beta$. The prefixes $1j2$ and $1jk$ are disjoint and extend $1j$, so $C'+F\le\alpha$; hence $C'\le\alpha(1-\beta)$ and $\delta\le\alpha(1-\beta)/\rho$. Also $C+C'\le\rho$.
-\end{proof}
-
-\begin{lemma}\label{lem:T2order}
-We have
-\begin{equation}\label{eq:T2a}
-Q\ge\beta+2C+2h(\rho-C-C')=\beta+2C(2-h-\delta),\qquad\text{that is,}\qquad \delta\ge2-h-\frac{Q-\beta}{2C}.
-\end{equation}
-and consequently
-\begin{gather}
-Q\ge\beta+2C\ge\beta(1+2\rho),\label{eq:T2i}\\
-\begin{aligned}
-Q&\ge\beta+2C+2\beta(\rho-C-C')\ge\beta+2(1-\beta)C+2\beta(\rho-\alpha+\alpha\beta)\\
-&\ge\beta+2\beta\rho+2\beta(1-\beta)(\rho-\alpha),
-\end{aligned}\label{eq:T2ii}
-\end{gather}
-\end{lemma}
-
-\begin{proof}
-The following disjoint events imply $k\lt j$: the prefix $1k$, of mass $\beta$; the prefixes $12k$ and $21k$, of mass $C$ each; and the prefixes $12wk$ and $21wk$ with $w\notin\{j,k\}$. Given a prefix $12w$ with $w\notin\{j,k\}$, the next element is $k$ with probability $\pi_k(\{1,2,w\})\ge\pi_k(\{1,2\})=h$ by \Cref{lem:delete}, and the same holds for $21w$, which leaves the same remaining poset. The prefixes $12w$ with $w\notin\{j,k\}$ have total mass $\rho-C-C'$. Since $\pr{k\lt j}\le q$ and $q/s\le Q$, this gives the inequality in \eqref{eq:T2a}; the equality there follows from $C=\rho h$ and $C'=\rho\delta$, and it is equivalent to the bound for $\delta$. Since $h\ge\beta$ and $\rho-C-C'\ge0$, \eqref{eq:T2a} gives \eqref{eq:T2i} and \eqref{eq:T2ii}, where in \eqref{eq:T2ii} we used $C'\le\alpha(1-\beta)$ and then $C\ge\rho\beta$.
-\end{proof}
-
-\begin{lemma}\label{lem:T2alpha}
-We have $0.34<\alpha<0.375$.
-\end{lemma}
-
-\begin{proof}
-Suppose first that $\alpha\le0.34$. Then $\beta=1-\alpha-\rho\ge1-\alpha-Q\ge0.2168$ and $\rho\ge0.66-\beta$. By \eqref{eq:T2i}, $Q\ge\beta(2.32-2\beta)$; the right side is increasing on $[0.2168,Q]$ and equals $0.455>Q$ at $\beta=0.25$, so $\beta<0.25$. Then $\rho-\alpha=1-2\alpha-\beta\ge0.32-\beta>0$, and \eqref{eq:T2ii} gives
+Finally suppose both terms are positive. The denominator $Y_2=1.182+3.71y$ in~\eqref{eq:23} and the new denominator $Y_3=t-1.855E$ satisfy
 \[
-Q\ge\beta(2.32-2\beta)+2\beta(1-\beta)(0.32-\beta)=2.96\beta-4.64\beta^2+2\beta^3 .
+ Y_2+2Y_3=1.182+2t-3.71x .
 \]
-On $[0.2168,0.25]$ the derivative $2.96-9.28\beta+6\beta^2$ of the right side is decreasing and positive at $\beta=0.25$, so the right side is at least its value $0.44401\ldots>Q$ at $\beta=0.2168$, a contradiction. Hence $\alpha>0.34$.
-
-The prefixes $1j$ and $1kj$ both imply $j\lt2$, and $\pr{j\lt2}\le q$. Hence, using $F\ge\alpha\beta$ and $\beta\ge1-Q-\alpha$,
+In particular $y$ disappears from this sum. Put
 \[
-Q\ge\alpha+F\ge\alpha(1+\beta)\ge\alpha(2-Q-\alpha).
+ k_2=q(5.05\cdot1.182/3.71-0.3708)>0.38016,\qquad
+ k_3=q(7.05t/3.71-r).
 \]
-The right side is increasing in $\alpha\in[0,Q]$ and equals $0.44321\ldots>Q=0.44310\ldots$ at $\alpha=0.375$, so $\alpha<0.375$.
-\end{proof}
-
-Put $b=1-Q-\alpha$.
-
-\begin{lemma}\label{lem:T2b}
-We have $0.18189<b<0.219$, $b\le\beta<0.261$, $\rho>0.364$ and $h<0.36$.
-\end{lemma}
-
-\begin{proof}
-By \Cref{lem:T2alpha}, $0.18189<b<0.219$, and $\beta\ge b$ since $\rho\le Q$. Since $\rho>1-0.375-\beta$, \eqref{eq:T2i} gives $Q>\beta(2.25-2\beta)$; the right side is increasing for $\beta\le Q$ and equals $0.451\ldots>Q$ at $\beta=0.261$, so $\beta<0.261$ and $\rho>0.364$. By \eqref{eq:T2i}, $C\le(Q-\beta)/2$, hence
+Dividing out the constant terms in the two fractions and using Cauchy--Schwarz gives
+\begin{align*}
+ F_2+F_3
+ &\le\frac{12.10q}{3.71}-\frac{k_2+q(x-\bar\tau)}{Y_2}-\frac{k_3-q\bar\tau}{Y_3}\\
+ &\le1.00143-
+ \frac{\bigl(\sqrt{k_2+q(x-\bar\tau)}+\sqrt{2(k_3-q\bar\tau)}\bigr)^2}
+ {1.182+2t-3.71x}.
+\end{align*}
+In the table $k_3^-$ bounds $k_3$ from below, $S$ bounds the product of the two radicals from below, and $H$ bounds $A+1.00143$ minus the right side of~\eqref{eq:target} from above. For $S$ it suffices by concavity to substitute the two endpoints.
 \[
-h=\frac C\rho\le\frac{Q-\beta}{2\rho}<\frac{Q-0.18189}{2\cdot0.364}<0.36 .
-\]
-\end{proof}
-
-\begin{lemma}\label{lem:T2jk}
-We have $j=3$ and $k=4$.
-\end{lemma}
-
-\begin{proof}
-Otherwise $k\ge5$, since $k>j\ge3$, and there is a label $x\in\{3,4\}\setminus\{j\}$; then $x<k$ and $x\notin\{1,2,j,k\}$. The prefixes $1k$, $12k$, $21k$, $1jk$, $12jk$, $21jk$ and $1j2k$ are pairwise disjoint, and each of them implies $k\lt x$. The prefixes $12j$, $21j$ and $1j2$ leave the same remaining poset and have mass $C'$ each, and after each of them $k$ comes next with probability $\pi_k(\{1,2,j\})\ge\pi_k(\{1\})=\beta$. Moreover $C'\ge\rho\alpha$, because $\delta=\pi_j(\{1,2\})\ge\pi_j(\{1\})=\alpha$. Since $\pr{k\lt x}\le q$, and using $\rho>0.625-\beta$ and $\alpha>0.34$,
-\[
-Q\ge\beta+2C+F+3C'\beta\ge\beta(1+2\rho+\alpha+3\rho\alpha)\ge\beta\bigl[1.34+3.02(0.625-\beta)\bigr].
-\]
-The right side is increasing in $\beta\in[0.18189,0.261]$ and equals $0.4871\ldots>Q$ at $\beta=0.18189$, a contradiction.
-\end{proof}
-
-\subsection{Exchanging adjacent entries}\label{sec:exchange}
-
-Put
-\[
-d=2-h-\frac{Q-\beta}{2C},
-\]
-so that $\delta\ge d$ by \eqref{eq:T2a}. After the prefix $12k$, let $a$ be the first-place probability of $j$, and let $u$ be the sum of the first-place probabilities of the strict successors of $k$ that are available.
-
-\begin{lemma}\label{lem:T2au}
-We have $a\ge\delta\ge d$ and $u\le h$, and
-\begin{equation}\label{eq:T2au}
-Q\ge\beta+2C(2-a-u),\qquad\text{that is,}\qquad u\ge h+d-a .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-By \Cref{lem:delete}, $a=\pi_j(\{1,2,k\})\ge\pi_j(\{1,2\})=\delta\ge d$. Moreover $u\le h$: the elements other than $k$ that are available after $\{1,2\}$ remain available after $\{1,2,k\}$, their total first-place probability is at least $1-h$ by \Cref{lem:delete}, and none of them is a successor of $k$. The remaining first-place probability $1-a-u$ after $12k$ belongs to elements $w\ne j$ that are not successors of $k$; such $w$ are available after $\{1,2\}$, and exchanging $12kw$ into $12wk$ (and $21kw$ into $21wk$) gives prefixes with the same probability that imply $k\lt j$. Adding these to the prefixes $1k$, $12k$, $21k$ gives \eqref{eq:T2au}.
-\end{proof}
-
-For $i\ge0$ let $U_i$ and $J_i$ be the masses of the prefixes that start with $1k$, continue with $i$ elements none of which is $j$ or $2$, and are followed immediately by $2$, respectively by $j$. Then $U_0=C$ and $J_0=F$, and $\sum_i(U_i+J_i)=\beta$, since $j$ and $2$ occur in every linear extension. Put
-\[
-m=Q-\alpha,\qquad L=1-\rho-Q=\beta-m .
-\]
-
-\begin{lemma}\label{lem:T2exchange}
-We have $\sum_iJ_i\le m$ and $\sum_iU_i\ge L$. Moreover
-\begin{equation}\label{eq:T2c}
-J_i\ge J_{i+1}+a\,U_i\qquad(i\ge0),\qquad\text{hence}\qquad J_i\ge a\sum_{t\ge i}U_t .
-\end{equation}
-and
-\begin{equation}\label{eq:T2d}
-\begin{gathered}
-F\ge aL,\qquad J_1\ge a(L-C),\qquad m\ge a(2L-C),\qquad m\ge a(3L-2C-U_1),\\
-F\le\min\{\alpha-\rho\delta,\ m-a(L-C)\},\qquad \alpha\ge\rho\delta+aL\ge(1-Q)\delta .
-\end{gathered}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-The prefix $1j$ and all prefixes counted in the $J_i$ imply $j\lt2$, and $\pr{j\lt2}\le q$; hence $\sum_iJ_i\le m$ and $\sum_iU_i\ge L$. We prove the first inequality of \eqref{eq:T2c}; the second follows by iterating it.
-Let $\sigma$ be a prefix counted in $J_{i+1}$; it ends with $wj$, where $w\notin\{2,j\}$. Since $D_j=\{1\}$, exchanging the last two entries gives a prefix ending with $jw$ with the same set of elements, hence the same probability; it is counted in $J_i$, and the entry after $j$ is $w\neq2$. Next let $\sigma$ be a prefix counted in $U_i$; it ends with $2$, and its set of elements contains $\{1,2,k\}$. Given $\sigma$, the next element is $j$ with probability at least $\pi_j(\{1,2,k\})=a$ by \Cref{lem:delete}, and exchanging the last two entries of $\sigma j$ gives a prefix counted in $J_i$ that is followed immediately by $2$. Both maps are injective, and their images are disjoint. This proves \eqref{eq:T2c}. Using $\sum_{t\ge0}U_t\ge L$, $\sum_{t\ge1}U_t\ge L-C$, $\sum_{t\ge2}U_t\ge L-C-U_1$, $\sum_iJ_i\le m$, $F+C'\le\alpha$ and $C'=\rho\delta$, we get \eqref{eq:T2d}.
-\end{proof}
-
-Let $V$ be the set of elements $v\notin\{2,j\}$ that are available after $\{1,k\}$. The elements available after $\{1\}$ are $2$, $j$ and $k$, so every element of $V$ has $k$ as a predecessor. Put $u_0=U_1/C$ and $v=J_1/F$.
-
-\begin{lemma}\label{lem:T2second}
-The numbers $u_0$ and $v$ are the probabilities that, after the prefix $12k$, respectively $1jk$, the next element lies in $V$. Moreover $u_0\le u\le h$, $U_1\ge(1-h)(L-C)$, $h\ge\frac{1577}{7718}>0.204$, and
-\begin{equation}\label{eq:dlow}
-a\ge\delta\ge d\ge2-h-\frac{Q-0.18189}{2Qh} ,
-\end{equation}
-In particular $a\ge d>0.35$.
-\end{lemma}
-
-\begin{proof}
-Exchanging the entry from $V$ with the following $2$, respectively $j$, shows that $u_0$ and $v$ are the probabilities that, after the prefix $12k$, respectively $1jk$, the next element lies in $V$; in particular $u_0\le u$. Moving the final $2$ of a prefix counted in $U_i$ to the position immediately after $k$ shows that $U_i/C$ is the probability that, after the prefix $12k$ (which leaves the same remaining poset as $1k2$), the next $i$ elements avoid $j$ and each of them is already available without $2$. The elements other than $k$ that are available after $\{1,2\}$ cannot occur in such a sequence, since each of them is $j$ or has $2$ as a predecessor; their total first-place probability is $1-h$ after $\{1,2\}$, and by \Cref{lem:delete} it stays at least $1-h$ after $12k$ followed by any such sequence. Hence $U_{i+1}\le hU_i$ for all $i\ge0$, so $U_1\le hC$ and $L-C\le\sum_{i\ge1}U_i\le U_1/(1-h)$. Thus
-\[
-u_0\le u\le h,\qquad U_1\ge(1-h)(L-C).
-\]
-Together with $C=\rho h$ this gives $h^2\rho\ge(1-h)(L-\rho h)$, that is, $h\ge L/(\rho+L)=L/(1-Q)\ge(1-2Q)/(1-Q)=\frac{1577}{7718}>0.204$. For fixed $\alpha$, $(Q-\beta)/\rho$ is decreasing in $\beta$ (its derivative is $-b/\rho^2$), hence at most $(Q-b)/Q<(Q-0.18189)/Q$; therefore \eqref{eq:dlow} holds. The right side of \eqref{eq:dlow} is increasing in $h\in[0.204,0.36]$ and exceeds $0.35$ at $h=0.204$, so $a\ge d>0.35$.
-\end{proof}
-
-\subsection{Two conditional ranks of the element $4$}\label{sec:ranks}
-
-Let $N$ be the rank of $k$ in the remaining poset $P\setminus\{1,2\}$, and let $N'$ be the rank of $k$ in $P\setminus\{1,j\}$. Put
-\[
-G(x)=\sum_{i=0}^5(6-i)(1-x)^i,\qquad G_5(x)=\sum_{i=0}^4(5-i)(1-x)^i,\qquad R(p,x)=7-pG(x).
-\]
-and $J_*=(h_4-2)/s$.
-
-\begin{lemma}\label{lem:T2ranks}
-For $i\ge1$ we have $\Pr[N=i\mid12]\le h(1-u)^{i-1}$, and for $i\ge2$
-\[
-\alpha\Pr[N'=i\mid1j]\le Ca(1-u)^{i-2}+(F-J_1-Ca)(1-v)^{i-2}.
-\]
-Moreover
-\begin{equation}\label{eq:T2u}
-2\rho R(h,u)+7\alpha-6F-(F-J_1-Ca)\,G_5(v)-Ca\,G_5(u)\le J_* .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-If $N=i$, move $k$ to the first position. The elements in positions $2,\dots,i$ of the new list are not successors of $k$, the new list is again a linear extension, and the original one is recovered from the new one and $i$. After $12k$ followed by elements that are not successors of $k$, the successors of $k$ that were available after $\{1,2,k\}$ are still available, and by \Cref{lem:delete} their total first-place probability is at least $u$. Hence $\Pr[N=i\mid12]\le h(1-u)^{i-1}$.
-
-We have $\alpha\Pr[N'=1\mid1j]=F$. Let $i\ge2$, and again move $k$ to the first position; the new list starts with $1jk$. We distinguish the entry that follows $1jk$ in the new list. It is $2$ with mass $Ca$, since the prefixes $1jk2$ and $12kj$ leave the same remaining poset and the latter has mass $\rho ha=Ca$. It lies in $V$ with mass $J_1$, and it is another element with mass $F-J_1-Ca\ge0$. Since $N'=i\ge2$, the entries in positions $2,\dots,i$ of the new remaining list are not successors of $k$, so the second case does not occur. In the first case the elements chosen so far are those of $12kj$, so by \Cref{lem:delete} the successors of $k$ that are available after $\{1,2,k\}$ keep total first-place probability at least $u$ as long as no successor of $k$ is chosen. In the third case the elements of $V$ remain available and keep total first-place probability at least $v$. Therefore
-\[
-\alpha\Pr[N'=i\mid1j]\le Ca(1-u)^{i-2}+(F-J_1-Ca)(1-v)^{i-2}\qquad(i\ge2).
-\]
-For a random variable $N$ with values in $\{1,2,\dots\}$ we have $\E N\ge7-\sum_{i=1}^6(7-i)\pr{N=i}$. Hence $\E[N\mid12]\ge R(h,u)$ and
-\[
-\alpha\,\E[N'\mid1j]\ge7\alpha-6F-(F-J_1-Ca)\,G_5(v)-Ca\,G_5(u),
-\]
-and the prefix $21$ leaves the same remaining poset as $12$. Since $f(4)\ge2$ always, and $f(4)-2$ equals $N$ after the prefixes $12$, $21$ and $N'$ after the prefix $1j$, we obtain \eqref{eq:T2u}.
-\end{proof}
-
-\begin{lemma}\label{lem:T2h210}
-We have $h>0.210$. Moreover, with $K_1(x)=0.19+6.78x$,
-\begin{equation}\label{eq:T2u2}
-2\rho R(h,u)+4\alpha-3F-15(F-aL)-Ca\,K_1(u)\le J_* .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Suppose $h\le0.210$. Since $h\ge L/(1-Q)$, we have $\rho\ge(1-Q)(1-h)>0.439$. Moreover $C\le0.210Q<0.09306$ and $L\ge1-2Q>0.11378$, so $L-C>0.02072$, and by \Cref{lem:T2second}
-\[
-u\ge\frac{(1-h)(L-C)}C>0.173,\qquad G(0.173)<15.89,\qquad G_5(0.173)<11.96 .
-\]
-We use \eqref{eq:T2d} in the form $F\le m-a(L-C)$ and $J_1+Ca\ge a(L-C)+aC=aL$; also $v=J_1/F\ge a(L-C)/F$.
-
-If $m\le0.095$, then $\alpha=Q-m>0.348$. Since $a>0.35$, we get $F\le m-a(L-C)<0.0878$ and $v>0.35\cdot0.02072/0.0878>0.08$, so $G_5(v)<V_0:=13.5$.
-
-If $m>0.095$, then $b=1-2Q+m$, and as in the proof of \Cref{lem:T2second}, $a\ge2-h-(3Q-1-m)/(2Qh)$. For $m=0.095$ the right side is increasing in $h$ and exceeds $0.499$ at $h=0.204$, and its derivative with respect to $m$ is $1/(2Qh)>5$; hence $a>0.499+5(m-0.095)$. Since $m<Q-0.34<0.10311$, we get $F\le m-0.02072\bigl[0.499+5(m-0.095)\bigr]<0.092$ and $v>0.499\cdot0.02072/0.092>0.11$, so $G_5(v)<V_0:=12.98$.
-
-Since $G$ and $G_5$ are decreasing on $(-\infty,1]$, \eqref{eq:T2u} and $F-J_1-Ca\le F-aL$ give
-\[
-h_4-2\ge c\bigl[2\cdot0.439(7-0.210\cdot15.89)+7\alpha-(6+V_0)F+a(0.11378V_0-0.09306\cdot11.96)\bigr],
-\]
-where the bracket is positive. The bracket is increasing in $\alpha$ and $a$ and decreasing in $F$, so we may insert $(V_0,\alpha,F,a)=(13.5,0.348,0.0878,0.35)$, respectively $(12.98,0.34,0.092,0.499)$. The resulting lower bounds for $h_4-2$ are $2.8328\ldots$ and $2.7937\ldots$, both larger than $2.782$, contradicting \Cref{prop:displacement}. Hence $h>0.210$.
-
-Next we refine \eqref{eq:T2u}. Consider the three prefixes $12j$, $21j$ and $1j2$; they have mass $C'$ each and leave the same remaining poset. On each of them the rank of $k$ in the respective remaining poset ($N$ or $N'$) is at least $2$, and the bounds used above assign to the rank $i\ge2$ on each of them the mass at most $Ca(1-u)^{i-2}$. For $1j2$ this is the first term in the bound for $N'$. For $12j$ (and likewise $21j$), after moving $k$ to the first position, the part in which $j$ follows $k$ has mass $Ca$, and then the next $i-2$ entries avoid the successors of $k$ with probability at most $(1-u)^{i-2}$; the other part, where the entry after $k$ is neither $j$ nor a successor of $k$, has mass at most $C(1-a-u)$ and contributes at most $C(1-a-u)(1-u)^{i-2}$; the two parts together give the bound $C(1-u)^{i-1}$ used for $N$. On these three prefixes only, we replace the truncation at $7$ by the truncation at $6$, that is, we use $N\ge6-\sum_{i\le5}(6-i)\1\{N=i\}$. Each of the three contributions $7C'-Ca\,G_5(u)$ then becomes $6C'-Ca\bigl(G_5(u)-S_5(u)\bigr)$, where
-\[
-S_5(x)=\sum_{i=0}^4(1-x)^i .
-\]
-Hence the left side of \eqref{eq:T2u} may be increased by $3\bigl(CaS_5(u)-C'\bigr)$. We note that on $[0,1]$
-\[
-G_5(x)-3S_5(x)=10x-15x^2+9x^3-2x^4\le K_1(x),
-\]
-because this polynomial is concave and its tangent at $0.12$ lies below $K_1$. Using this together with $C'\le\alpha-F$, $F-J_1-Ca\le F-aL$ and $G_5(v)\le G_5(0)=15$, we obtain \eqref{eq:T2u2}.
-\end{proof}
-
-\subsection{A lower bound for $h_4$}\label{sec:h4}
-
-\begin{lemma}\label{lem:T2h4}
-Put $\xi=Q-\rho$. Then $h<0.287$ and $h_4>4.555+3\xi$.
-\end{lemma}
-
-\begin{proof}
-\emph{Step 1: lowering $\beta$.} Fix $\alpha$, $h$ and $a$; then $m$ is fixed. For $b\le\beta'\le\beta$ replace $\beta$, $\rho$, $C$, $L$, $d$ by $\beta'$, $1-\alpha-\beta'$, $(1-\alpha-\beta')h$, $\alpha+\beta'-Q$ and $2-h-(Q-\beta')/(2C)$; below these quantities are regarded as functions of $\beta'$, the original values are those at $\beta'=\beta$, and $\partial$ denotes the derivative with respect to $\beta'$. This only relaxes the inequalities below; the new parameters need not be realized by a poset. As $\beta'$ increases, $L$ increases with $\partial L=1$, $C$ decreases with $\partial C=-h$, and $C\,\partial d=b/(2\rho)>0$. Since $h<0.36$ and $\rho\le Q$, we have $2L-C\ge2(1-2Q)-0.36Q>0$, and $2L-C$ is increasing. At $\beta'=\beta$, \eqref{eq:T2d} gives $m\ge a(2L-C)$ and $\alpha\ge(1-Q)\delta$. On the whole interval $2L-C$ is at most its value at $\beta'=\beta$, and $d\le\delta\le a$, where $\delta$ is the original first-place probability. Hence, for all $\beta'\in[b,\beta]$,
-\begin{equation}\label{eq:T2low}
-m\ge a(2L-C)\ge d(2L-C),\qquad \alpha\ge(1-Q)d .
-\end{equation}
-At $\beta'=b$ we have $\rho=Q$ and $L=L_0:=1-2Q=\frac{1577}{13859}$. Put
-\[
-C_0=Qh,\qquad Z=2C_0(2-h)-(Q-L_0),\qquad d_0=2-h-\frac{Q-b}{2C_0},\qquad D_*=\frac{Q+Z}{1-Q+2C_0}.
-\]
-Then $m=b-L_0=2C_0d_0-Z$ and $\alpha=Q-m$, so \eqref{eq:T2low} gives
-\[
-Z\le(3C_0-2L_0)d_0,\qquad d_0\le D_*,\qquad (Q+3L_0-C_0)Z\le Q(3C_0-2L_0),
-\]
-where the last inequality follows from the first two because $C_0\ge0.210Q>0.09>\frac23L_0$. The left side minus the right side of the last inequality is a concave function of $h$ on $[0.287,0.41]$ that is positive at both endpoints, so $h<0.287$. Consequently
-\[
-\partial(\rho d)=\frac1{2h}-(2-h)>0.029 ,
-\]
-so $\rho d+aL$ is increasing in $\beta'$. Since $\alpha\ge\rho\delta+aL\ge\rho d+aL$ at $\beta'=\beta$ by \eqref{eq:T2d}, we get $\alpha\ge\rho d+aL$ for all $\beta'\in[b,\beta]$.
-
-Now define
-\[
-U=\max\Bigl\{h+d-a,\ \frac{3L-2C-m/a}C,\ \frac{(1-h)(L-C)}C\Bigr\},\qquad
-W=\min\{\alpha-\rho d,\ m-a(L-C)\}.
-\]
-At $\beta'=\beta$, \eqref{eq:T2au}, \eqref{eq:T2d} and \Cref{lem:T2second} give $u\ge U$ (for the second term we use $U_1\le Cu$) and $F\le W$. We have $L\ge1-2Q>0.89\cdot0.287Q\ge0.89C$, so the third term gives $U\ge-0.11$. Inside each range where one of the three terms is the largest,
-\[
-C\,\partial U\ge\min\Bigl\{\frac b{2\rho},\ 3+2h-0.11h,\ 1-h^2-0.11h\Bigr\}\ge\frac{0.18189}{0.88622}>0.205 ;
-\]
-for the first term this is $C\,\partial d=b/(2\rho)$, and for the other two, whose numerators have derivatives $3+2h$ and $1-h^2$, we use that $C\,\partial U$ equals the derivative of the numerator plus $hU$. Hence $U$ is increasing, and $-0.11\le U\le h$. For $x\le h$ we have $-G'(x)\ge-G'(0.287)>19.4$, so $2\rho R(h,x)-CaK_1(x)$ is increasing in $x\le h$, its derivative being $C(-2G'(x)-6.78a)>0$. Therefore \eqref{eq:T2u2} gives, at $\beta'=\beta$,
-\[
-2\rho R(h,U)+4\alpha-3W-15(W-aL)-CaK_1(U)\le J_* .
-\]
-We now show that the left side increases with $\beta'$ at rate at least $4.5$. By \eqref{eq:dlow} and $h>0.210$ we have $a\ge0.386>0.38$, so both terms of $W$ have derivative at most $-0.029$, namely $-\partial(\rho d)$ and $-a(1+h)$. Further $R(h,U)\le R(h,h)=\sum_{i=0}^6(1-h)^i\le\sum_{i=0}^60.79^i<3.85$ and $K_1(U)\ge0.19-6.78\cdot0.11>-0.56$. Using $\partial(\rho R(h,U))=-R(h,U)+(-G'(U))\,C\,\partial U$ and $\partial(CaK_1(U))=-haK_1(U)+6.78a\,C\,\partial U$, the derivative of the left side is at least
-\[
--2\cdot3.85+(2\cdot19.4-6.78)\cdot0.205+18\cdot0.029+15\cdot0.38-0.287\cdot0.56>4.5
-\]
-inside each range, and by continuity across the points where the maximum or the minimum changes. Put $\xi=\beta-b=Q-\rho$, where $\rho$ is the original value. Hence, at $\beta'=b$,
-\begin{equation}\label{eq:T2e}
-2QR(h,U)+4\alpha-3W-15(W-aL)-CaK_1(U)\le J_*-4.5\,\xi .
-\end{equation}
-
-\emph{Step 2: the two ends of the range of $a$.} From now on we work at $\beta'=b$ and write $C=C_0$, $L=L_0$ and $d=d_0$; the value $a$ is kept. From $2Cd=m+Z$ and $Q-m\ge Qd+aL$ we get
-\[
-a(2L-C)\le m\le M(a):=\frac{2hQ-Z-2haL}{1+2h},\qquad a\le A:=\frac{2hQ-Z}{(1+2h)(2L-C)+2hL}.
-\]
-In $W$ the two terms are $Q+Z-(2C+Q)d$ and $2Cd-Z-a(L-C)$; the first decreases and the second increases in $d$, so
-\[
-W\le F_e(a):=Q+Z-(2C+Q)\,d_e(a),\qquad d_e(a)=\frac{Q+2Z+a(L-C)}{4C+Q},
-\]
-where $d_e(a)$ is the value of $d$ at which the two terms are equal. Let
-\[
-a_0=\frac{Q+2Z}{5C+Q-L},
-\]
-so that $d_e(a_0)=a_0$. Since $h>0.210$, we have $Z>0$. The inequality $(Q+3L-C)Z\le Q(3C-2L)$ of Step~1 is equivalent to $(3C-2L)a_0\ge Z$, so
-\[
-a_0(2L-C)\le2Ca_0-Z\le M(a_0);
-\]
-the second inequality follows by substituting $m=2Ca_0-Z$ and $d=a_0$ into $Q-m\ge Qd+a_0L$, which reduces to the same condition. Hence $0<a_0\le A$. At the two ends,
-\[
-F_e(a_0)=(3C-L)a_0-Z\ge La_0,\qquad F_e(A)=LA ;
-\]
-the last equality holds because $M(A)=A(2L-C)$, and for $d=(M(A)+Z)/(2C)$ both terms of $W$ equal $LA$. Since $F_e$ is affine, $F_e(a)\ge La>0$ on $[a_0,A]$.
-
-Put $T_0=2Ch+Z$ and $k_0=3L-4C$. Inserting $m\ge a(2L-C)$, respectively $m\ge a(3L-2C-CU)$ (which follows from the definition of $U$), into $U\ge h+d-a$ with $d=(m+Z)/(2C)$ gives
-\[
-U\ge P_1(a):=\frac{T_0+(2L-3C)a}{2C},\qquad U\ge P_2(a):=\frac{T_0+k_0a}{(2+a)C}.
-\]
-Both are decreasing in $a$, because $3C>2L$ and $T_0-2k_0=12C-Q-5L>0$, and $P_2$ is convex. Therefore the following affine function satisfies $U\ge P(a)$:
-\[
-P(a)=\begin{cases}
-P_2(A)+\dfrac{(T_0-2k_0)(A-a)}{C(2+A)^2}, & 0.210<h\le0.231,\\[2mm]
-P_1(a), & 0.231<h<0.287 ;
-\end{cases}
-\]
-the first line is the tangent of $P_2$ at $A$. For $a\ge0$ we have $P(a)\le T_0/(2C)<1$.
-
-Let $\bar a=\max\{a,a_0\}$. Then
-\[
-m\le M(\bar a),\qquad W\le F_e(\bar a),\qquad W-aL\le F_e(\bar a)-\bar aL,\qquad U\ge P(\bar a).
-\]
-For $a\ge a_0$ this was shown above. If $a<a_0$, then $d\le a$ gives $m\le2Ca-Z\le M(a_0)$, $W\le(3C-L)a-Z$ and $W-aL\le(3C-2L)a-Z$, and the last two right sides are increasing in $a$ and equal $F_e(a_0)$ and $F_e(a_0)-a_0L$ at $a_0$; finally $U\ge P(a)\ge P(a_0)$. Moreover $U\ge h+d-a$ gives $m\le2C(U-h+a)-Z$, hence
-\[
-W-aL\le m-a(2L-C)\le2C\bigl(U-P_1(a)\bigr)\le2C\bigl(U-P_1(\bar a)\bigr).
-\]
-In \eqref{eq:T2e} we write $15(W-aL)=6(W-aL)+9(W-aL)$, and bound the part with coefficient $6$ by $F_e(\bar a)-\bar aL$ and the part with coefficient $9$ by the last display. Using also $\alpha=Q-m\ge Q-M(\bar a)$ and $W\le F_e(\bar a)$, the terms containing $U$ are $-2CG(U)-CaK_1(U)-18CU$. This is increasing in $U\le h$, because $-2G'(U)-6.78a-18\ge38.8-6.78-18>0$, so we may replace $U$ by $P(\bar a)$. The end-point table below shows in particular that $P>0$ at both ends of $[a_0,A]$, hence on this interval, so $K_1(P(\bar a))>0$ and we may replace $-Ca$ by $-C\bar a$ in front of it. On $[0,1]$,
-\[
-G(x)=21-35x+35x^2+x^3(-21+7x-x^2),
-\]
-and the last term is concave; its tangent at $0.13$ gives
-\[
-G(x)\le K(x,1),\qquad K(X,Y)=21.086425\,Y^2-36.004612\,XY+35X^2\qquad(0\le x\le1).
-\]
-Altogether, the left side of \eqref{eq:T2e} is at least $\mathcal B(\bar a)$, where
-\[
-\begin{aligned}
-\mathcal B(a)={}&18Q-4M(a)-18F_e(a)+15aL+9\bigl[F_e(a)-aL+2CP_1(a)\bigr]\\
-&-2C\,K(P(a),1)-Ca\,K_1(P(a))-18C\,P(a).
-\end{aligned}
-\]
-Write $\nu=-P'(a)$. On the first interval $C<0.1024$, $T_0-2k_0>0.10$ and $A<0.85$, because the numerator $Q-L-2C(1-h)$ of $A$ is less than $0.185$ and its denominator exceeds $1.42(2L-0.1024)+0.42L>0.225$; hence $\nu>0.10/(0.1024\cdot2.85^2)>0.10$. On the second interval $\nu=1.5-L/C>0.10$. Thus $\mathcal B$ is a quadratic function of $a$ with leading coefficient $C\nu(6.78-70\nu)<0$, hence concave, and it suffices to prove
-\begin{equation}\label{eq:T2f}
-\mathcal B(a_0)>2.555(1+Q),\qquad \mathcal B(A)>2.555(1+Q).
-\end{equation}
-Indeed, then \eqref{eq:T2e} gives $J_*>2.555(1+Q)+4.5\xi$, and since $s\ge c=1/(1+Q)$,
-\[
-h_4=2+sJ_*>4.555+4.5c\,\xi\ge4.555+3\xi .
-\]
-
-\emph{Step 3: rational polynomials.} Write $A=A_n/A_d$ with $A_n=2hQ-Z$ and $A_d=(1+2h)(2L-C)+2hL$. At the two ends $a=p/w$ we use
-\[
-(p,w,F_n)=\begin{cases}(Q+2Z,\ 5C+Q-L,\ (3C-L)p-Zw) & \text{for } a=a_0,\\ (A_n,\ A_d,\ Lp) & \text{for } a=A,\end{cases}
-\]
-so that $F_e(a)=F_n/w$. Put $M_n=A_nw-2hLp$, $D_0=1+2h$ and $B_0=2A_d+A_n$, so that $M(a)=M_n/(D_0w)$. For $0.210\le h\le0.231$ put
-\[
-X=(T_0A_d+k_0A_n)B_0w+(T_0-2k_0)(A_nw-A_dp)A_d,\qquad Y=CB_0^2w,
-\]
-and for $0.231\le h\le0.287$ put $X=T_0w+(2L-3C)p$ and $Y=2Cw$. Then $P(a)=X/Y$ on the respective interval. Put $D_1=F_n-pL+T_0w+(2L-3C)p$, so that $D_1/w=F_e(a)-aL+2CP_1(a)$. Subtracting $2.555(1+Q)$ from $\mathcal B(a)$ and multiplying by the positive number $D_0wY^2$, we obtain the polynomial
-\[
-\begin{aligned}
-P_*={}&\Bigl[\bigl(18Q-2.555(1+Q)\bigr)D_0w-4M_n+(-18F_n+15Lp+9D_1)D_0\Bigr]Y^2\\
-&-CD_0\bigl[2wK(X,Y)+p\,(0.19Y+6.78X)\,Y+18wXY\bigr].
-\end{aligned}
-\]
-On each interval $[l,r]$ we substitute $h=(l+rz)/(1+z)$, which maps $z\in[0,\infty)$ onto $[l,r)$, and expand $(1+z)^nJ(h)$ for the polynomial $J$ and the integer $n$ listed below; the leading coefficient covers $h=r$. If $J=\sum_ip_ih^i$, the coefficient of $z^k$ is $\sum_ip_i\sum_{j=0}^i\binom ij l^{i-j}r^j\binom{n-i}{k-j}$. Exact expansion shows that all coefficients, multiplied by $10^{12}$, exceed the listed bounds:
-\[
-\begin{array}{ccrrrr}
-\hline
-{[l,r]} & a & n\ (X) & \text{bound for } X & n\ (P_*) & \text{bound for } P_*\\
-\hline
-{[0.210,0.231]} & a_0 & 8 & 3352306508 & 19 & 38268069\\
-{[0.210,0.231]} & A & 8 & 728287942 & 20 & 172639\\
-{[0.231,0.287]} & a_0 & 3 & 26940186660 & 9 & 5298499395\\
-{[0.231,0.287]} & A & 4 & 5213627044 & 12 & 1358567\\
-\hline
+\begin{array}{cccccc}
+\toprule
+ x&r&t&k_3^-&S&H\\
+\midrule
+ {[0,0.1888]}&1.46648&2.582896&1.05677&0.8963+0.349x&0.66943+0.630x\\
+ {[0.155,0.4158]}&2.039655&3.003981&1.12648&0.779+0.360x&0.54353+0.46x\\
+\bottomrule
 \end{array}
 \]
-Hence $X>0$ and $P_*>0$ on both intervals. Thus $0<X/Y<1$, so the quadratic upper bound for $G$ applies, and \eqref{eq:T2f} holds. Therefore $h_4>4.555+3\xi$.
+In each row
+\[
+ 0.38016+2k_3^-+q(x-3\bar\tau)+2S-H(1.182+2t-3.71x)>0,
+\]
+since the quadratic has positive leading coefficient and discriminant below $-0.08$ and $-0.002$, respectively. This proves~\eqref{eq:target} and hence both propositions.
 \end{proof}
 
-\subsection{The element $4$ in the dual poset}\label{sec:dual}
+\section{The balance constant}\label{sec:proof}
 
-\begin{lemma}\label{lem:T2dual}
-Let $g$ be the first-place probability of $4$ after the prefix $123$, and put $f(h)=0.142-0.23h$. Then $g=ha/\delta$, $h\le g<0.281$, $F\le f(h)$, $\rho>0.4245$ and $h_1<1.326$.
-\end{lemma}
+Return to the poset of \Cref{sec:four}. Recall that $[w]=\PP(w)/s$, $\rho=[12]$, $\al=[13]$, $\be=[14]$, $C=[124]$, $C'=[123]$ and $F=[134]$. We compare the probability $g$ of choosing $4$ after $123$ with the probabilities after shorter prefixes. The same lists that gave the lower bound for $h_4$ in \Cref{prop:four} will give an upper bound for $\Gamma_0-\calS$ in \Cref{prop:local}.
 
-\begin{proof}
-We use the notation of the proof of \Cref{lem:T2h4}. Since $j=3$ and $k=4$, the first-place probability of $4$ after the prefix $123$ is
+\begin{lemma}\label{lem:fourcut}
+Under the assumptions and notation of \Cref{prop:four}, take $m=4$ in~\eqref{eq:gamma} and~\eqref{eq:slack}. Then
 \[
-g=\frac{ha}{\delta},
-\]
-because the prefixes $1234$ and $1243$ have the same probability, which equals $r\delta g$ and $rha$, respectively. Here $a$, $h$ and $\delta$ are the original quantities. Since $a\ge\delta$, we have $g\ge h$. Using $\delta\ge d_0$, $2C_0d_0=m+Z$ and $m\ge a(2L_0-C_0)$, and then $Z>0$ and $a\le A$,
-\[
-g\le\frac{2C_0ha}{Z+a(2L_0-C_0)}\le\frac{2C_0hA}{Z+A(2L_0-C_0)}<0.281 .
-\]
-Moreover the original $F$ is at most the value of $W$ at $\beta'=b$. If $a<a_0$ we use $W\le(3C_0-L_0)a-Z\le F_e(a_0)$. If $a\ge a_0$ we use $W\le F_e(a)$; this is affine in $a$, and nonincreasing if $C_0\le L_0$, which holds for $h\le0.256$ because $0.256Q<L_0$. Hence
-\[
-F\le\begin{cases}F_e(a_0), & h\le0.256,\\ \max\{F_e(a_0),\,L_0A\}, & h>0.256 .\end{cases}
-\]
-Then $g<0.281$ and $F\le f(h)$. These numerical bounds are verified as in Step~3 of the proof of \Cref{lem:T2h4}: with $S_n=Q+2Z$ and $S_d=5C_0+Q-L_0$, so that $a_0=S_n/S_d$, the polynomials
-\[
-0.281\bigl[ZA_d+(2L_0-C_0)A_n\bigr]-2C_0hA_n\qquad\text{and}\qquad\bigl(f(h)+Z\bigr)S_d-(3C_0-L_0)S_n
-\]
-have, for $l=0.210$, $r=0.287$ and $n=4$, respectively $n=3$, all coefficients larger than $22000000\cdot10^{-12}$, respectively $420000000\cdot10^{-12}$, and the polynomial $f(h)A_d-L_0A_n$ has, for $l=0.256$, $r=0.287$ and $n=3$, all coefficients larger than $135000000\cdot10^{-12}$.
-
-Next, the original $\rho$ satisfies $\rho>0.4245$. Otherwise $\rho\le0.4245<Q$, and we may take $\beta'\in[b,\beta]$ with $\tilde\rho=1-\alpha-\beta'=0.4245$. Put $\tilde C=\tilde\rho h$, $\tilde L=1-Q-\tilde\rho$ and $\tilde Z=2\tilde C(2-h)-(Q-\tilde L)$, and let $\tilde d$ be the value of $d$ at $\beta'$. Then $m=2\tilde C\tilde d-\tilde Z$, and by \eqref{eq:T2low}, $m\ge\tilde d(2\tilde L-\tilde C)$ and $Q-m=\alpha\ge(1-Q)\tilde d$. Hence $\tilde Z\le(3\tilde C-2\tilde L)\tilde d$ with $3\tilde C-2\tilde L>0$, and $\tilde d\le(Q+\tilde Z)/(1-Q+2\tilde C)$, which give
-\[
-(1-Q+2\tilde L-\tilde C)\tilde Z\le Q(3\tilde C-2\tilde L).
-\]
-However, the left side minus the right side is a concave function of $h$ on $[0.210,0.287]$ that is positive at both endpoints, a contradiction.
-
-Finally, since $\omega=t-r\le q-c\rho<0.30705-0.69295\cdot0.4245$, \eqref{eq:h1} gives $h_1<1.326$.
-\end{proof}
-
-From now on all quantities are the original ones, and $\xi=Q-\rho\ge0$ as in \Cref{lem:T2h4}. Now apply \Cref{prop:local} to the dual poset, with the label $m=n-3$ there, which is the original label $4$, and with this $\xi$; write $\Delta_m$, $x$, $\lambda_0$, $\Gamma_0$ and $\mathcal S$ for the quantities of \Cref{sec:displacement} in the dual poset. Then $\Delta_m=h_4-4>0.555+3\xi$, and $M<0.782$ by \Cref{prop:displacement}. The ideal $I$ of \Cref{sec:displacement} consists of the original labels $4,\dots,n$, so $\lambda_0=\pi_4(\{1,2,3\})=g$. By \Cref{lem:insertion}(b), the waiting time of $4$ in the dual poset is $\E[S_4-f(4)]=w_4=h_4-h_1$, since $D_4=\{1\}$. By \Cref{prop:gaps} applied to the pair $(4,5)$ and by $h_1<1.326$,
-\[
-x=h_5-h_4-0.8112\ge0.4328+0.1653\,w_4-0.8112>0.155,
-\]
-because $w_4>4.555-1.326$.
-
-Put
-\[
-Z_1=2g(\rho-C-C')-Q+\beta+2C .
-\]
-
-\begin{lemma}\label{lem:T2Gamma}
-We have
-\[
-\Gamma_0\le g\bigl(2+\Delta_m-s(2\rho+\alpha)\bigr)+s(\beta+2C+F-Z_1).
+ \Gamma_0-\calS\le0.281(h_4-2)+0.022+2\xi .
 \]
 \end{lemma}
 
 \begin{proof}
-In terms of the original poset, $\Gamma_0$ is the expectation of the sum, over all nonempty final segments of $f$, of the minimum of $g$ and the first-place probability of $4$ in the poset induced on that final segment. A final segment contributes only if $1$ lies before it and $4$ lies in it; the expected number of such final segments is $w_4$. For the final segments that follow the prefixes $1$, $12$, $21$ and $13$ we use the first-place probabilities $\beta$, $h$, $h$ and $F/\alpha$ of $4$; these prefixes have probabilities $s$, $r$, $r$ and $s\alpha$. Next consider the prefixes $12w$ and $21w$ with $w\notin\{3,4\}$; their total probability is $2s(\rho-C-C')$. For the final segments that follow them we also use the first-place probability of $4$; the expected sum of these is the total probability of the prefixes $12w4$ and $21w4$ with $w\notin\{3,4\}$. These prefixes are disjoint from the prefixes $14$, $124$, $214$, and all of them imply $4\lt3$. Since $\pr{4\lt3}\le q\le sQ$, the total probability of the prefixes $12w4$ and $21w4$ is at most $s(Q-\beta-2C)$. For all other final segments we use $g$. With $Z_1$ as above, we obtain
-\[
-\Gamma_0\le g\,(w_4-s-2r-s\alpha)+s(\beta+2C+F-Z_1),
-\]
-and, since $w_4-s=h_4-h_1-s\le h_4-2=2+\Delta_m$ (as $h_1\ge1+t$) and $r=s\rho$,
-\[
-\Gamma_0\le g\bigl(2+\Delta_m-s(2\rho+\alpha)\bigr)+s(\beta+2C+F-Z_1).
-\]
-\end{proof}
-
-\begin{lemma}\label{lem:T2slack}
-We have
-\[
-\mathcal S\ge s\bigl[C+F-(1-g)\beta+2gC'-2(1-g)F+3(C+C')(g-h)\bigr].
-\]
-\end{lemma}
-
-\begin{proof}
-In the original order, the maximal elements of $I$ in the dual poset are the minimal elements of the poset induced on $\{4,\dots,n\}$; let $A$ be their set. The set $U$ of \Cref{lem:count} is $\{1,2,3\}$. For $i\in A$ the weight $\lambda_i$ of \Cref{lem:count} in the dual poset is the probability that $i$ comes first in a uniform linear extension of the poset induced on $\{4,\dots,n\}$, that is, $\lambda_i=\pi_i(\{1,2,3\})$; in particular $\lambda_4=g$. The ideals $J_k$ of the dual poset are the final segments of $f$. For a final segment $K$ with complement $J=X\setminus K$, the probability that a uniform linear extension of $K$ in the dual poset ends with $i$ is the first-place probability $\pi_i(J)$ of $i$ in $P\setminus J$ (zero if $i$ is not available after $J$). Hence, by \eqref{eq:slack}, every nonempty final segment $K$ gives
-\[
-s_K=\sum_{i\in U\setminus J}\pi_i(J)-\sum_{i\in A\setminus J}\bigl(\lambda_i-\pi_i(J)\bigr)_+\ \ge\ 0 ,
-\]
-and $\mathcal S$ is the expected sum of $s_K$ over the nonempty final segments of $f$. We use $s_K\ge0$ for all final segments except those that follow the following prefixes, all of which contain $4$; for them the second sum is at most $\sum_{i\in A\setminus\{4\}}\lambda_i=1-g$.
-
-For the prefix $14$, of probability $s\beta$, the first sum is $\pi_2(\{1,4\})+\pi_3(\{1,4\})=(C+F)/\beta$, because the prefixes $142$ and $143$ have the same probabilities as $124$ and $134$.
-
-For the prefixes $134$ and $143$, of total probability $2sF$, the first sum is $\pi_2(\{1,3,4\})=Ca/F$, because $1342$ and $1432$ leave the same remaining poset as $1243$, whose probability is $rha=sCa$.
-
-For the prefixes $124$, $142$ and $214$, of total probability $3sC$, the first sum is $\pi_3(\{1,2,4\})=a$. Every element $i\notin\{3,4\}$ that is available after $\{1,2\}$ lies in $A\setminus\{4\}$ and is available after $\{1,2,3\}$ and after $\{1,2,4\}$, so by \Cref{lem:delete} both $\lambda_i$ and $\pi_i(\{1,2,4\})$ are at least $\pi_i(\{1,2\})$. These lower bounds sum to $1-h-\delta$, so the second sum is at most $1-g-(1-h-\delta)$, and $s_K\ge a+g-h-\delta=(g-h)(1+\delta/h)$, using $a=g\delta/h$.
-
-Using $Ca=\rho ha=\rho g\delta=gC'$ and $C\delta/h=C'$, we obtain
-\[
-\mathcal S\ge s\bigl[C+F-(1-g)\beta+2gC'-2(1-g)F+3(C+C')(g-h)\bigr].
-\]
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:T2}]
-We show that \eqref{eq:9a} and \eqref{eq:9b} hold in the dual poset for the label $m=n-3$, which contradicts \Cref{prop:local}. Put $Y=2+\Delta_m$, so $Y>2.555$. Combining \Cref{lem:T2Gamma,lem:T2slack},
-\[
-\Gamma_0-\mathcal S\le gY+s\Bigl[(2-g)\beta+C+2(1-g)F-g(2\rho+\alpha+2C')-3(C+C')(g-h)-Z_1\Bigr].
-\]
-The right side is an affine function of $g$ when all other quantities are fixed, and $h\le g<0.281$. Hence it suffices to bound it for $g=h$ and for $g=0.281$; let $g$ be one of these two values. In the bracket, the coefficient of $\beta$ is $1-g>0$, and by \eqref{eq:T2a}, $\beta\le Q-4C+2h(C+C')$. After this substitution, the coefficient of $C'$ is
-\[
-\kappa_g=(5-2g)h-3g ,
-\]
-and $0<\kappa_g\le2h(1-h)<2(1-g)$ for $0.210\le h\le g\le0.281$. Using $C'\le\alpha-F$, then $F\le f(h)$ (the coefficient of $F$ being $2(1-g)-\kappa_g>0$), and $C=\rho h$, the bracket is at most
-\[
-\mathcal H(h,g,\alpha;\rho)=(2-g)Q+\bigl[-7+3g+(5-2g)h\bigr]\rho h-(4g-2h)\rho-g\alpha+\kappa_g\bigl(\alpha-f(h)\bigr)+2(1-g)f(h).
-\]
-Put $r_*=0.443<Q$ and $B_g=0.022+2.55(0.281-g)\le0.204$. We claim that for $0.210\le h\le0.287$ and $0.34\le\alpha\le0.375$,
-\[
-\frac{\mathcal H(h,g,\alpha;r_*)}{1+r_*}<B_g\qquad(g=0.281\ \text{and}\ g=h).
-\]
-For $g=0.281$ and fixed $\alpha$, $\mathcal H$ is a convex quadratic in $h$; the coefficient of $\alpha$ is negative at $h=0.210$ and positive at $h=0.287$, so we insert $\alpha=0.34$ and $\alpha=0.375$, respectively; the left side is then less than $0.018$ and $0.021$ at these endpoints, while $B_{0.281}=0.022$. For $g=h$ the coefficient $\kappa_g-g=h-2h^2$ of $\alpha$ is positive, so we take $\alpha=0.375$; the resulting cubic in $h$ has second derivative $2(8r_*-0.75+0.284+0.92)-6(2r_*+0.46)h>0$ on $[0.210,0.287]$, and the values of $\mathcal H/(1+r_*)-2.55(0.281-h)$ at the endpoints are less than $0.004$ and $0.022$. This proves the claim. For $0.210\le h\le g\le0.281$, $\mathcal H$ is decreasing in $\rho$, with
-\[
-\Bigl|\frac{\partial\mathcal H}{\partial\rho}\Bigr|=(5-3g)h-(5-2g)h^2+4g\le5\cdot0.281+4\cdot0.281<2.53 .
-\]
-Since $(r_*-\rho)_+\le Q-\rho=\xi$, we get $\mathcal H(h,g,\alpha;\rho)\le(1+r_*)B_g+2.53\xi\le(1+\rho)B_g+(2.53+0.204)\xi$. As $s(1+\rho)=s+r\le1$ and $\rho>0.4245$, we have $s<1/1.4245$, so $s\,\mathcal H\le B_g+2\xi$. For $g=0.281$ this gives the bound $0.281Y+0.022+2\xi$ for the right side above, and for $g=h$ it gives $hY+0.022+2.55(0.281-h)+2\xi\le0.281Y+0.022+2\xi$, because $Y>2.555$. By affinity in $g$,
-\[
-\Gamma_0-\mathcal S\le0.281\,(2+\Delta_m)+0.022+2\xi ,
-\]
-which is \eqref{eq:9a} in the dual poset.
-
-It remains to verify \eqref{eq:9b}. This condition is needed only if $n\ge5$ and $\lambda_1>0$ in the dual poset, that is, if the original label $5$ is minimal in $\{4,\dots,n\}$; then $D_5\subseteq\{1,2,3\}$. Since $5$ is neither minimal nor in $T=\{3,4\}$, the set $D_5$ contains $2$ or $3$. In the original ranks, the random variable $B$ of \Cref{prop:local} for the dual pair is $(T_5-f(4))_+$. If $2\in D_5$, the prefixes $14$ and $134$ give $B\ge1$, and the prefix $14$ not followed by $2$ gives $B\ge2$. Hence
-\[
-\pr{B>1}\ge s(\beta-C)>0.037,\qquad \E B\ge s(2\beta-C+F)>0.206,
-\]
-using $s\ge c$, $\beta>0.18189$, $F\ge\alpha\beta>0.34\beta$ and $C<0.44311\cdot0.287$. If $3\in D_5$, the prefixes $14$, $124$ and $214$ give $B\ge1$, and the prefix $142$ gives $B\ge2$. Hence
-\[
-\pr{B>1}\ge sC>0.037,\qquad \E B\ge s(\beta+3C)>0.206,
-\]
-since $C>0.4245\cdot0.210$. Thus \eqref{eq:9a} and \eqref{eq:9b} hold in the dual poset for $m=n-3$, contradicting \Cref{prop:local}.
-\end{proof}
-
-\section{The case $|T|\ge3$ and $l=5$}\label{sec:T3}
-
-In this section and in \Cref{sec:late} we assume that $|T|\ge3$; recall that $j<k<l$ are the three smallest labels in $T$. We write
-\[
-a=p_k,\qquad b=p_l .
-\]
-
-\begin{lemma}\label{lem:T3}
-We have
-\begin{equation}\label{eq:T3a}
-q\ge a\bigl[1+r+(1+2rs)\,b\bigr],
+Here $I=\{1,2,3\}$ and $\la_0=g$. There are on average $w_4=h_4-h_1$ prefixes after which $4$ is available. Instead of bounding every summand for these prefixes in~\eqref{eq:gamma} by $g$, use $\pi_4$ after $1,12,21,13$, whose respective next-choice probabilities are $\be,h,h,F/\al$. Also use $\pi_4$ after $12w,21w$ for $w\notin\{3,4\}$. These last prefixes have total probability $2s(\rho-C-C')$. Their extensions by $4$ have total probability at most $s(Q-\be-2C)$, since they imply $4\lt3$ and are disjoint from $14,124,214$. Thus with $Y=h_4-2$ and $Z_1=2g(\rho-C-C')-Q+\be+2C$ we have
+\begin{equation}\label{eq:fourgamma}
+ \Gamma_0\le g\bigl(Y-s(2\rho+\al)\bigr)+s(\be+2C+F-Z_1),
 \end{equation}
-\begin{equation}\label{eq:T3b}
-q\ge1-\frac ab\Bigl(1-(1+b)^{-1/a}\Bigr),
-\end{equation}
-and if $b\ge0.143$, then
-\begin{equation}\label{eq:T3c}
-b<0.676\,a .
-\end{equation}
-\end{lemma}
+using $w_4-s\le Y$ by~\eqref{eq:h1}.
 
-\begin{proof}
-Apply \Cref{lem:afterideal} with $D=\{1\}$, $u=j$, $v=k$; the conditioning is automatic since $1\prec j,k$. Then $N=f(j)-f(1)$, $L=f(k)-f(1)$, $b_0=p_k=a$ and $\pr{L<N}=\pr{k\lt j}\le q$. The minimum $\min\{N,L\}$ equals $1$ with probability $p_j+p_k$, and it is at least $3$ on the prefixes $12l$ and $1l2$, which have total probability $2c_l$. Hence $\E\min\{N,L\}\ge2-p_j-p_k+2c_l$. The events that $j$, $k$ or $l$ immediately follows $1$ are pairwise disjoint and disjoint from the prefix $12$, so $p_j+p_k+p_l\le1-r$. By \Cref{lem:afterideal} and \eqref{eq:aici},
+For $\calS$ consider instead prefixes containing $4$. In~\eqref{eq:slack} the second sum is then at most $1-g$. The first sum counts the probability that the next entry belongs to $I$. For the following prefixes we obtain the indicated bounds.
 \[
-q\ge a\,(2-p_j-p_k+2c_l)\ge a\,(1+r+p_l+2c_l)\ge a\bigl[1+r+(1+2rs)b\bigr].
+\begin{array}{lccc}
+\toprule
+ \text{prefixes}&\text{total weight}&\sum_{i\in I}\pi_i(J)&s(J)\ \text{at least}\\
+\midrule
+ 14&\be&(C+F)/\be&(C+F)/\be-1+g\\
+ 134,\ 143&2F&Ca/F&Ca/F-1+g\\
+ 124,\ 142,\ 214&3C&a&a+g-h-\de\\
+\bottomrule
+\end{array}
 \]
-
-For \eqref{eq:T3b}, apply \Cref{lem:afterideal} with $D=\{1\}$, $u=k$, $v=l$, so that $N=f(k)-f(1)$, $b_0=p_l=b$ and $\pr{L<N}=\pr{l\lt k}\le q$. By \Cref{lem:insertion}(c), every atom of $N$ is at most $a$, so $\pr{N>i}\ge(1-ia)_+$. Therefore
-\[
-q\ge\E\bigl[1-(1+b)^{-N}\bigr]=\sum_{i\ge0}\pr{N>i}\,\frac{b}{(1+b)^{i+1}}\ge\sum_{i\ge0}\frac{b\,(1-ia)_+}{(1+b)^{i+1}} .
-\]
-Let $m_0=\lfloor1/a\rfloor$, $\xi=1/a-m_0$ and $z=(1+b)^{-1}$. Summation by parts, using $bz^{i+1}=z^i-z^{i+1}$, shows that the last sum equals $1-\frac ab\bigl[1-(1-\xi)z^{m_0}-\xi z^{m_0+1}\bigr]$, and $(1-\xi)z^{m_0}+\xi z^{m_0+1}\ge z^{1/a}$ by convexity of $x\mapsto z^x$. This proves \eqref{eq:T3b}.
-
-For \eqref{eq:T3c} put $u=b/a$ and $\varphi(b,u)=\bigl(1-(1+b)^{-u/b}\bigr)/u$, so that \eqref{eq:T3b} reads $\varphi(b,u)\ge1-q=c$. Writing $(1+b)^{-u/b}=e^{-\kappa u}$ with $\kappa=\log(1+b)/b$, we see that $\varphi$ is decreasing in $u$, and, since $\kappa$ is decreasing in $b$, also decreasing in $b$. As $\varphi(0.143,0.676)=0.69287\ldots<c=0.69295$, the assumptions $b\ge0.143$ and $u\ge0.676$ are incompatible.
-\end{proof}
-
-We now prove \Cref{prop:l5}.
-
-\begin{proof}[Proof of \Cref{prop:l5}]
-Suppose $l=5$; then $j=3$ and $k=4$. Since $2$ is minimal, $w_2=h_2<2.782$ by \Cref{prop:displacement}, so \Cref{lem:insertion}(b) gives $\mu_2<4.564$, that is, $t>1/4.564$. Hence $r\ge st\ge ct>0.143$ by \Cref{lem:start}. If $b\ge0.143$, then \eqref{eq:T3a} and \eqref{eq:T3c} give $b<0.676a\le0.676q/(1+0.143+0.143)<\frac16$. Thus in all cases $1/b>6$.
-
-By \eqref{eq:h2} and \Cref{prop:gaps}, $h_3\ge h_2+0.8112\ge2.9689+3(q-r)$. Apply \eqref{eq:n2} to the pairs $(3,4)$ and $(4,5)$; in both cases $D_x=D_y=\{1\}$ and $\kappa=0$, and $b_{34}\le p_4=a$, $b_{45}\le p_5=b$ by \eqref{eq:n3}. Apply \Cref{prop:mugaps} to the pair $(5,6)$ with $\mu=\mu_5=1/b>6$. Adding,
-\[
-h_6\ge4.11585+3(q-r)+\frac{0.14581}a+\frac{0.26439}b .
-\]
-Since $4\in T$, we have $w_4=h_4-h_1\ge(1+\mu_4)/2$ by \Cref{lem:insertion}(b), and $h_1\ge1+t$, so $h_4\ge1.5+t+0.5/a$. Adding the bounds for the pairs $(4,5)$ and $(5,6)$ used above, we also get
-\[
-h_6\ge2.300475+t+\frac{0.5}a+\frac{0.26439}b\ge2.300475+r+\frac{0.5}a+\frac{0.26439}b .
-\]
-Let $K\in\{0.14581,\,0.5\}$ and $\Lambda(r)=\bigl(1+r+0.143(1+1.3859r)\bigr)/q$. We claim
-\[
-\frac Ka+\frac{0.26439}b\ \ge\
-\begin{cases}
-K\Lambda(r)+0.26439/0.143 & \text{if } b<0.143,\\
-(K+0.26439/0.676)\,\Lambda(r) & \text{if } b\ge0.143 .
-\end{cases}
-\]
-Indeed, by \eqref{eq:T3a} and $2s\ge2c=1.3859$, $1/a\ge\bigl(1+r+(1+1.3859r)b\bigr)/q$. If $b<0.143$, the resulting lower bound $K(1+r+(1+1.3859r)b)/q+0.26439/b$ is decreasing in $b\in(0,0.143]$, because its derivative is $K(1+1.3859r)/q-0.26439/b^2\le0.5(1+1.3859q)/q-0.26439/0.143^2<0$; so it is at least its value at $b=0.143$. If $b\ge0.143$, then $0.26439/b>0.26439/(0.676a)$ by \eqref{eq:T3c}, and $1/a\ge\Lambda(r)$.
-
-The function $\Lambda$ is affine in $r$ with slope $1.1981837/q=3.9022\ldots$. If $r\le0.265$, we use the first lower bound for $h_6$; after inserting the claim, it is affine in $r$ with slope $-3+0.14581\cdot3.9022\ldots<0$, respectively $-3+(0.14581+0.26439/0.676)\cdot3.9022\ldots<0$, so it is at least its value at $r=0.265$. If $r\ge0.265$, we use the second lower bound, which is increasing in $r$ in both cases, so again it is at least its value at $r=0.265$. The four values at $r=0.265$ are $6.7844\ldots$, $6.7959\ldots$, $6.7926\ldots$ and $6.8041\ldots$. Hence $h_6>6.784>6+0.782$, contradicting \Cref{prop:displacement}, or $h_6=6$ if $n=5$.
-\end{proof}
-
-\section{The case $|T|\ge3$ and $l\ge6$}\label{sec:late}
-
-\emph{Throughout this section we assume that $|T|\ge3$ and $l\ge6$, and derive a contradiction.} This will prove \Cref{prop:late}. Let
-\[
-x=l-1,\qquad y=l,\qquad H=h_x-h_1 .
-\]
-Since $D_y=\{1\}$, we have $T_y=f(1)$ and $\E T_y=h_1$. Recall $\omega=t-r\le q-r$ and $\omega<0.0943$ (\Cref{lem:start}). As in the proof of \Cref{prop:l5}, $t>1/4.564$ and $r>0.143$. Since $l\in T$, \Cref{lem:insertion}(b) and \Cref{prop:displacement} give $1/b=\mu_l\le2(h_l-h_1)-1<2l-1.436$, so
-\[
-b>b_0:=0.094\ \text{ if } l=6,\qquad b>b_0:=0.079\ \text{ if } l=7 .
-\]
-For $l\in\{6,7\}$, \eqref{eq:T3a} and $2rs\ge1.3859r$ give
-\begin{equation}\label{eq:W}
-\mu_k=\frac1a\ge W(r):=\frac{1+r+b_0(1+1.3859r)}q>4 .
+Here $[142]=C$, $[143]=F$ and $[1342]=[1432]=Ca$. In the last row the choices after $12$ other than $3,4$ remain available both after $123$ and after $124$. Their probabilities after $12$ sum to $1-h-\de$, so~\eqref{eq:mon} reduces the bound on the second sum from $1-g$ to $1-g-(1-h-\de)$. All other prefixes contribute nonnegatively. Since $Ca=gC'$ and $C\de=hC'$, we get
+\begin{equation}\label{eq:fourslack}
+ \calS\ge s\bigl[C+F-(1-g)\be+2gC'-2(1-g)F+3(C+C')(g-h)\bigr].
 \end{equation}
 
-\begin{lemma}\label{lem:l6k5}
-The case $l=6$, $k=5$ does not occur.
-\end{lemma}
-
-\begin{proof}
-Here $x=5=k\in T$, so $D_x=D_y=\{1\}$, and \Cref{lem:nested} applies with $\kappa=0$. Apply \Cref{prop:mugaps} to the pair $(4,5)$ with $\mu=\mu_5\ge W(r)>4$, \Cref{prop:gaps} to the pairs $(2,3)$ and $(3,4)$, and \eqref{eq:h2}:
+Combining~\eqref{eq:fourgamma} and~\eqref{eq:fourslack} bounds $\Gamma_0-\calS$ by
 \[
-h_5\ge2.1577+3(q-r)+2\cdot0.8112+0.40+0.11858\,W(r)\ge4.736+2.54(q-r),
+ gY+s\bigl[(2-g)\be+C+2(1-g)F-g(2\rho+\al+2C')-3(C+C')(g-h)-Z_1\bigr].
 \]
-where the last step holds because, with $b_0=0.094$ and $r=q-(q-r)$, the middle expression is affine in $q-r$, equal to $4.7366\ldots+2.5634\ldots(q-r)$. By \eqref{eq:h1} and $\omega\le q-r$, $H\ge4.736-1.30705+(2.54-1.444)(q-r)\ge3.428$. By \eqref{eq:n1}, $\mu_6\ge cH/q>7.7>6$. Hence \eqref{eq:n4} gives
+In the bracket the coefficient of $\be$ is $1-g$. Use~\eqref{eq:order} in the form $\be\le Q-4C+2h(C+C')$. The new coefficient of $C'$ is $\kappa=(5-2g)h-3g$, with $0<\kappa<2(1-g)$ for $0.210\le h\le g\le0.281$. Thus we can substitute $C'\le\al-F$ and then $F\le\phi(h)=0.142-0.23h$. The resulting bound for the bracket is
 \[
-h_7\ge h_5+0.800475+0.6587H\ge4.736+0.800475+0.6587\cdot3.428>7.794,
+ \begin{aligned}
+ \mathcal H(\rho)={}&(2-g)Q+[-7+3g+(5-2g)h]\rho h-(4g-2h)\rho\\
+                    &-g\al+\kappa(\al-\phi(h))+2(1-g)\phi(h).
+ \end{aligned}
 \]
-contradicting \Cref{prop:displacement}, or $h_7=7$ if $n=6$.
-\end{proof}
-
-\begin{lemma}\label{lem:hx}
-We have $h_x\ge X$, where
-\begin{equation}\label{eq:X}
-X=\begin{cases}
-4.956+2\,\omega & \text{if } l=6,\ k=4,\\
-5.539+2.54\,\omega & \text{if } l=7,\\
-6.2137+3\,\omega+0.8112(l-8) & \text{if } l\ge8 .
-\end{cases}
+For $r_*=0.443<Q$ we claim
+\begin{equation}\label{eq:Hend}
+ \mathcal H(r_*)/(1+r_*)\le B_g:=0.022+2.55(0.281-g).
 \end{equation}
-\end{lemma}
+Both sides are affine in $g$, so consider $g=0.281$ and $g=h$. In the first case $\mathcal H(r_*)$ is convex in $h$ for fixed $\al$. At $h=0.210,0.287$ its coefficient of $\al$ is negative and positive, respectively. Taking $\al=0.34,0.375$ at those endpoints gives upper bounds $0.018,0.021$ for the left side. In the second case the coefficient of $\al$ is $h-2h^2>0$. Substituting $\al=0.375$ gives a cubic with second derivative
+$2(8r_*-0.75+0.284+0.92)-6(2r_*+0.46)h>0$
+before division by $1+r_*$. At $h=0.210,0.287$ $\mathcal H(r_*)/(1+r_*)-2.55(0.281-h)$ is below $0.004,0.022$, respectively. This proves~\eqref{eq:Hend}.
+
+Finally $\mathcal H$ decreases with $\rho$ and
+\[
+ |\mathcal H'(\rho)|=(5-3g)h-(5-2g)h^2+4g<2.53.
+\]
+As $r_*-\rho\le\xi$, $B_g\le0.204$ and $s(1+\rho)=s+r\le1$, we obtain
+\[
+ s\mathcal H(\rho)\le s(1+\rho)B_g+s(2.53+0.204)\xi\le B_g+2\xi
+\]
+using $\rho>0.4245$. Now $Y>2.555$ and $g\le0.281$, so $gY+B_g\le0.281Y+0.022$, as desired.
+\end{proof}
+
+\mainTheorem*
 
 \begin{proof}
-If $l\ge8$, then by \eqref{eq:h2} and \Cref{prop:gaps}, $h_x\ge h_2+0.8112(l-3)\ge2.1577+3(q-r)+4.056+0.8112(l-8)$; use $q-r\ge\omega$.
+Suppose $\delta(P)\le q$. Whenever the poset has a unique minimal element it is first in every linear extension. Deleting it preserves the probabilities for all remaining pairs and leaves an incomparable pair. We may thus assume that there are at least two minimal elements. By \Cref{prop:two,lem:labels} they are $1,2$ and the elements with predecessor set $\{1\}$ are $3,4$.
 
-Let $l=6$ and $k=4$, so $j=3$ and $x=5$. Apply \eqref{eq:n2} to the pair $(3,4)$, where $\kappa=0$ and $b_{34}\le p_4=a$, and \Cref{prop:mugaps} to the pair $(4,5)$ with $\mu=\mu_4\ge W(r)>4$. Together with $h_3\ge h_2+0.8112\ge2.9689+3(q-r)$ and \eqref{eq:W} this gives
+Put $D=h_4-4$. By \Cref{prop:four}, $D>0.555+3\xi$ and $h_1<1.326$. Since $w_4=h_4-h_1$, \Cref{lem:gap} gives
 \[
-h_5\ge2.9689+3(q-r)+0.346475+0.40+0.26439\,W(r),
+ h_5-h_4\ge0.4328+0.1653(4.555-1.326)>0.9662.
 \]
-which is affine in $q-r$ and equal to $4.9562\ldots+2.0267\ldots(q-r)$ when $b_0=0.094$. Use $q-r\ge\omega$.
+To apply \Cref{prop:local} it remains to consider the possibility that $5$ exists and is available after $123$. Then $D_5\subseteq\{1,2,3\}$ and $D_5$ contains $2$ or $3$. Write $B=(T_5-f(4))_+$. If $2\prec5$, the prefixes $14,134$ give $B\ge1$ and $14$ not followed by $2$ gives $B\ge2$. Hence
+\[
+ \pr{B>1}\ge s(\be-C)>0.037,\qquad
+ \E B\ge s(2\be-C+F)>0.206,
+\]
+by $\be>0.18189$, $F\ge\al\be>0.34\be$ and $C<Q\cdot0.287$. If $3\prec5$, the prefixes $14,124,214$ give $B\ge1$ and $142$ gives $B\ge2$. Thus
+\[
+ \pr{B>1}\ge sC>0.037,\qquad
+ \E B\ge s(\be+3C)>0.206
+\]
+since $C>0.4245\cdot0.210$.
 
-Let $l=7$. Then $k\in\{4,5,6\}$. Apply \Cref{prop:mugaps} to the pair $(k-1,k)$ with $\mu=\mu_k\ge W(r)>4$, and \Cref{prop:gaps} to the other three of the pairs $(2,3),\dots,(5,6)$. With \eqref{eq:h2},
+Applying \Cref{prop:local,lem:fourcut} at $m=4$ now yields
 \[
-h_6\ge2.1577+3(q-r)+3\cdot0.8112+0.40+0.11858\,W(r),
+ D<\Gamma_0-\calS-0.185\le0.281(2+D)+0.022+2\xi-0.185 .
 \]
-which is affine in $q-r$ and equal to $5.5395\ldots+2.5715\ldots(q-r)$ when $b_0=0.079$. Use $q-r\ge\omega$.
+This would give $0.719D<0.399+2\xi$, whereas $0.719(0.555+3\xi)>0.399+2\xi$. Hence $\delta(P)>q$, and any pair attaining $\delta(P)$ is incomparable.
 \end{proof}
 
-The element $x$ need not lie above $1$. The following insertion inequality allows $x$ to precede $1$.
-
-\begin{lemma}\label{lem:late}
-Let $y\in T$ with $y\ge4$, let $x=y-1$ and $H=h_x-h_1$, and assume $H\ge3.648+0.556\,\omega$. Put $\gamma=\pr{x\lt1}$ and $\mu=\mu_y$. Then $\gamma\le\omega$ and
-\begin{equation}\label{eq:late}
-h_{y+1}\ge h_x+0.654+1.5\gamma+(0.630-1.37\gamma)(H+\gamma).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Since $x\ge3$, $x$ is not minimal by \Cref{prop:twominimal}. The minimal elements of the nonempty ideal $D_x$ are minimal in $P$, hence lie in $\{1,2\}$. On the event $\{x\lt1\}$ we have $1\notin D_x$, so $2\prec x$ and $f(2)<f(x)<f(1)$, whence $f(1)\ge3$. Thus $\gamma\le\pr{f(1)\ge3}=\omega$. Also $x\parallel y$: $x\prec y$ would give $x\in D_y=\{1\}$, and $y\prec x$ is excluded by \Cref{lem:order}.
-
-Let $P'=P\setminus\{y\}$ and $\sigma=\Pr_{P'}[x\lt1]$. Put
-\[
-p=\pr{y\lt x},\qquad z=\frac1{\pr{f(y)=f(x)+1}},\qquad v=\frac{\mu}{1-\sigma}.
-\]
-By \Cref{lem:tails}, $\pr{f(y)=f(x)+1}>0$, so $z<\infty$.
-
-\emph{Step 1: $z\ge v$.} In a linear extension of $P'$, the slot immediately after $x$ is legal for $y$ only if $1$ precedes $x$. By \eqref{eq:slotcount}, $\pr{f(y)=f(x)+1}\le\Pr_{P'}[1\lt x]/\mu=(1-\sigma)/\mu=1/v$.
-
-\emph{Step 2: $H+\gamma\le q(1-\gamma)v+q^2z$.} Apply \Cref{lem:afterideal} with $D=\{1\}$ and the pair $(x,y)$ in place of $(u,v)$. The conditioning event is $\{1\lt x\}$, of probability $1-\gamma$. Since $y\lt x$ implies $1\lt y\lt x$, the conditional probability of $L<N$ is $p/(1-\gamma)$. In every linear extension of $P'$ with $1\lt x$, the slot immediately after $1$ is legal for $y$ and the insertion keeps $1\lt x$; in extensions with $x\lt1$ every insertion keeps $x\lt1$. By \eqref{eq:slotcount}, $\pr{f(y)=f(1)+1,\ 1\lt x}=(1-\sigma)/\mu$, so the conditional value of $b_0$ is $1/(v(1-\gamma))$. \Cref{lem:afterideal} gives $\E[\min\{N,L\}\mid1\lt x]\le pv$. On $\{1\lt x\}$ we have $\min\{f(x),f(y)\}-f(1)=\min\{N,L\}>0$, and on $\{x\lt1\}$ we have $\min\{f(x),f(y)\}=f(x)<f(1)$. Therefore, writing $f(x)=\min\{f(x),f(y)\}+(f(x)-f(y))_+$,
-\[
-H=\E\bigl(\min\{f(x),f(y)\}-f(1)\bigr)_+-\E\bigl(f(1)-f(x)\bigr)_++\E\bigl(f(x)-f(y)\bigr)_+\le p(1-\gamma)v-\gamma+p^2z,
-\]
-where we used $\E(f(1)-f(x))_+\ge\gamma$ and, by \Cref{lem:tails} with $\ell=p/b_1=pz$, $\E(f(x)-f(y))_+\le p\ell=p^2z$. Since $p\le q$, Step 2 follows.
-
-\emph{Step 3: $h_y-h_x\ge(0.14581-0.694\gamma+\gamma^2/2)z+0.346475+1.5\gamma$.} Let $\Delta=f(y)-f(x)$. Fix $i\ge1$. In a linear extension of $P'$ with $1\lt x$, at most one slot for $y$ gives $\Delta=i$; and if that slot is legal, so is the slot immediately after $x$, since it lies after $1$ and before the given slot, hence before every successor of $y$. By \eqref{eq:slotcount}, $\pr{\Delta=i,\ 1\lt x}\le\pr{\Delta=1}=1/z$. The event $\{1\lt x\lt y\}$ has probability at least $\pr{x\lt y}-\pr{x\lt1}\ge c-\gamma$. A mass $u_0$ distributed on the positive integers with atoms at most $1/z$ has first moment at least $\sum_{i\ge0}(u_0-i/z)_+\ge zu_0^2/2+u_0/2$, by the trapezoid bound used in the proof of \Cref{prop:mugaps}, and this bound increases with $u_0$. Hence $\E[\Delta;\,1\lt x\lt y]\ge z(c-\gamma)^2/2+(c-\gamma)/2$. On $\{x\lt1\}$ we have $x\lt1\lt y$, so $\Delta\ge2$. Finally $\E(-\Delta)_+\le p^2z\le q^2z$ as in Step 2. Adding,
-\[
-h_y-h_x\ge\Bigl(\frac{(c-\gamma)^2}2-q^2\Bigr)z+\frac{c-\gamma}2+2\gamma\ge\Bigl(0.14581-0.694\gamma+\frac{\gamma^2}2\Bigr)z+0.346475+1.5\gamma .
-\]
-
-\emph{Step 4: $\mu>5$.} By Step 2 and $v\le z$, $H+\gamma\le(q(1-\gamma)+q^2)z$. Since $(q(1-\gamma)+q^2)(1+0.76\gamma)\le q+q^2<0.4014$ for $0\le\gamma\le0.0943$ (the coefficient of $\gamma$ in the expansion is $q(0.76q-0.24)<0$), and since $\gamma\le\omega$ and the assumption give $H\ge3.648+0.556\gamma$, we get
-\[
-z\ge\frac{(3.648+1.556\gamma)(1+0.76\gamma)}{0.4014}\ge\frac{3.648+4.328\gamma}{0.4014}.
-\]
-By $\gamma^2/2\ge0.08\gamma-0.0032$, the coefficient of $z$ in Step 3 is at least $0.14261-0.614\gamma>0$. Hence, by \Cref{lem:insertion}(b),
-\[
-\begin{aligned}
-\mu\ge w_y=h_y-h_1=H+(h_y-h_x)&\ge3.648+0.556\gamma+0.346475+1.5\gamma\\
-&\quad+(0.14261-0.614\gamma)\,\frac{3.648+4.328\gamma}{0.4014}.
-\end{aligned}
-\]
-The right side is a concave quadratic in $\gamma\in[0,0.0943]$, and its values at the endpoints are $5.2905\ldots$ and $5.0443\ldots$. Hence $\mu>5$.
-
-\emph{Step 5: $\mu\ge0.9057v-1.1$.} Let $s'=\Pr_{P'}[f(1)=1]$. Let $P_0$ be the poset on $X$ whose relations are those of $P$ except the single relation $1\prec y$. This is a partial order, because $D_y=\{1\}$, so no element lies strictly between $1$ and $y$. The linear extensions of $P_0$ that are not linear extensions of $P$ are those in which $y$ precedes $1$. Removing $y$ from such an extension gives a linear extension of $P'$. Conversely, inserting $y$ into any slot before $1$ in a linear extension $g$ of $P'$ gives a linear extension of $P_0$, because $y$ has no predecessor in $P_0$ and every successor of $y$ lies above $1$. There are $g(1)$ such slots. Hence, using \Cref{lem:minimal}(b) in $P'$ and $e(P')/e(P)=p_y=1/\mu$,
-\[
-e(P_0)=e(P)+e(P')\,\E_{P'}f(1)\le e(P)\Bigl(1+\frac1{\mu s'}\Bigr).
-\]
-The linear extensions of $P_0$ that start with $1$ are exactly those of $P$ that start with $1$; there are $s\,e(P)$ of them. In $P_0$ both $1$ and $y$ are minimal and $P_0\setminus\{y\}=P'$, so \Cref{lem:delete} in $P_0$ gives
-\[
-s'=\pi^{P_0}_1(\{y\})\ge\pi^{P_0}_1(\emptyset)=\frac{s\,e(P)}{e(P_0)}\ge\frac{s}{1+1/(\mu s')},
-\]
-that is, $s'\ge s-1/\mu$. In $P'$ the element $x$ has the same predecessors as in $P$, so the argument of the first paragraph shows that $x\lt1$ forces $f(1)\ge3$ in $P'$ as well. By \Cref{lem:minimal}(b) in $P'$, $\sigma\le(1-s')^2\le(t+1/\mu)^2\le(q+1/\mu)^2$. Since $\mu=(1-\sigma)v$,
-\[
-0.9057v-\mu=(\sigma-0.0943)\,v=\frac{(\sigma-0.0943)\mu}{1-\sigma}\le\frac{0.6141+1/\mu}{1-\sigma}\le\frac{0.8141}{1-0.50705^2}<1.1,
-\]
-where we used $(\sigma-0.0943)\mu\le\bigl((q+1/\mu)^2-0.0943\bigr)\mu\le2q+1/\mu$ (as $q^2<0.0943$) and $1/\mu<0.2$ from Step 4.
-
-\emph{Step 6: conclusion.} By Step 4, \Cref{prop:mugaps} applies to the pair $(y,y+1)$ with $\mu\ge5$, and by Step 5,
-\[
-h_{y+1}-h_y\ge0.11858\mu+0.44\ge0.11858(0.9057v-1.1)+0.44\ge0.1073v+0.308 .
-\]
-Let $C=0.630-1.37\gamma$; as $0\le\gamma\le\omega<0.0943$, we have $C>0.5$. For $0\le\gamma\le0.0943$,
-\[
-0.14581-0.694\gamma\ge Cq^2,\qquad 0.25311-0.694\gamma\ge C\bigl(q^2+q(1-\gamma)\bigr):
-\]
-after moving all terms to the left, the first difference is affine and the second is concave in $\gamma$, and both are positive at $\gamma=0$ and at $\gamma=0.0943$. Using Step 3 (where we drop the term $\gamma^2z/2\ge0$), Step 1 ($z\ge v$) and these inequalities,
-\[
-\begin{aligned}
-h_{y+1}-h_x&\ge(0.14581-0.694\gamma)(z-v)+(0.25311-0.694\gamma)v+0.654475+1.5\gamma\\
-&\ge Cq^2(z-v)+C\bigl(q^2+q(1-\gamma)\bigr)v+0.654+1.5\gamma\\
-&=C\bigl(q^2z+q(1-\gamma)v\bigr)+0.654+1.5\gamma .
-\end{aligned}
-\]
-By Step 2 the last expression is at least $C(H+\gamma)+0.654+1.5\gamma$.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:late}]
-By \Cref{lem:l6k5} we may assume that $l=6$ and $k=4$, or that $l\ge7$; let $X$ be as in \Cref{lem:hx}. By \eqref{eq:h1}, $H\ge X-1.30705-1.444\,\omega$, which is at least $3.648+0.556\,\omega$ in all cases. So \Cref{lem:late} applies. The right side of \eqref{eq:late} is a concave function of $\gamma$, so on $[0,\omega]$ it is at least the smaller of its values at $\gamma=0$ and $\gamma=\omega$:
-\[
-h_{l+1}\ge h_x+0.654+\min\Bigl\{0.630H,\ 1.5\omega+(0.630-1.37\omega)(H+\omega)\Bigr\}.
-\]
-This is increasing in $h_x$ and in $H$, so we may replace $h_x$ by $X$ and $H$ by $X-1.30705-1.444\,\omega$. For $l=6$, $l=7$ and $l=8$, the first entry of the minimum then becomes affine in $\omega$ and the second a concave quadratic in $\omega$, so the resulting lower bound is a concave function of $\omega\in[0,0.0943]$. Its values at $\omega=0$ and $\omega=0.0943$ are $7.908\ldots$ and $7.840\ldots$ for $l=6$, $8.859\ldots$ and $8.792\ldots$ for $l=7$, and $9.958\ldots$ and $9.870\ldots$ for $l=8$. When $l\ge8$ increases by one, $X$ and the lower bound for $H$ increase by $0.8112$, so the lower bound for $h_{l+1}$ increases by at least $0.8112(1+0.630-1.37\cdot0.0943)>1.21$. Hence $h_{l+1}>l+1.782$ in all cases, contradicting \Cref{prop:displacement}, or $h_{n+1}=n+1$ if $l=n$.
-\end{proof}
-
-\subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
 \bibliographystyle{alpha}
 \bibliography{balance-constant-6141-20000}
 \endgroup
-
 \end{document}
