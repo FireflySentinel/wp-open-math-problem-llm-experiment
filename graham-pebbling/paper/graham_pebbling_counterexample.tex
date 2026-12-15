@@ -822,7 +822,7 @@ Let $H$ be the graph defined in \Cref{sec:graph}. It is connected by \Cref{lem:l
 
 The main result has been formalized in Lean~4 with Mathlib. The development is available at
 \url{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/main/graham-pebbling/lean}.
-The file \texttt{Challenge.lean} states the negation of Graham's conjecture as stated in the Formal Conjectures project (\texttt{PebblingNumberConjecture.not\_pebbling\_number\_conjecture}) and the existence of a connected finite graph $H$ with $\pi(K_2\,\square\,H)>\pi(K_2)\,\pi(H)$ (\texttt{PebblingNumberConjecture.exists\_counterexample\_K2}), and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The file \texttt{Challenge.lean} states the negation of Graham's conjecture as stated in the Formal Conjectures project (\path{PebblingNumberConjecture.not_pebbling_number_conjecture}) and the existence of a connected finite graph $H$ with $\pi(K_2\,\square\,H)>\pi(K_2)\,\pi(H)$ (\path{PebblingNumberConjecture.exists_counterexample_K2}), and \texttt{Solution.lean} proves it. The development contains no \texttt{sorry} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection*{Use of AI-assisted tools}
 The results of this paper were obtained with an internal agent harness using OpenAI's GPT-6.3 Astra and Anthropic's Claude Fable~5.2. The author takes full responsibility for the content.
