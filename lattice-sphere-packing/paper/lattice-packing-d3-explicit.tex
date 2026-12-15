@@ -9,6 +9,7 @@
 \usepackage{mathtools}
 \usepackage{cite}
 \usepackage{tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{thm-restate}
 \widowpenalty=10000
@@ -88,6 +89,8 @@ where
 \end{restatable}
 
 In particular $\Xi(H)$ may be replaced by $1$ for large $H$, since the negative term dominates the remaining corrections. For each $\varepsilon>0$ the bound exceeds $2^{-d}d^{3-\varepsilon}$ in all sufficiently large dimensions.
+
+The lattice bound in \Cref{thm:main} is formalized in Lean as \href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/blob/f3703e1a2297969b72e8f1d9490e8ef38e5d12d1/lattice-sphere-packing/lean/SpherePack/MainX.lean#L25}{\texttt{SpherePack.X.main\_explicit}}.
 
 There is a difficulty in making use of a large group of symmetries. Each orbit imposes just one condition on an invariant ellipsoid, but requiring invariance can greatly reduce the number of ellipsoids available. Consider, for example, an abelian group $G$ of odd order $M$ acting by translations on the coordinates of $\R^G$. The matrix of an invariant quadratic form has entries $a_{x-y}$ with $a_z=a_{-z}$. Hence there are only $(M+1)/2$ independent entries, compared with $M(M+1)/2$ for an arbitrary form.
 
