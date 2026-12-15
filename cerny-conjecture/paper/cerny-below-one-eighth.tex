@@ -11,7 +11,6 @@
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{enumitem}
 \usepackage{thm-restate}
-
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -19,6 +18,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+
 \theoremstyle{plain}
 
 \Crefname{theorem}{Theorem}{Theorems}
@@ -44,7 +44,6 @@
 \newcommand{\df}{\operatorname{df}}
 \newcommand{\ev}{\operatorname{ev}}
 \newcommand{\id}{\mathrm{id}}
-
 \newcommand{\Cl}{\operatorname{Cl}}
 
 \title{Reset thresholds of synchronizing automata\\ are at most $\bigl(\frac18-\delta\bigr)n^3$}
@@ -58,34 +57,29 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-An automaton is synchronizing if some word, called a reset word, sends every state to one and the same state. The \v{C}ern\'y conjecture asserts that every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$. The best known general upper bounds are cubic: Frankl and Pin proved the bound $(n^3-n)/6$, and its leading constant was later lowered to about $0.1654$. We prove that there is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states over an arbitrary finite alphabet has a reset word of length at most $(\frac18-\delta)n^3$. If all words of subquadratic length have defect $o(n)$, a counting argument shows that the reset threshold is $o(n^3)$. Otherwise, in a strongly connected automaton we fix a word $v$ of subquadratic length and linear defect $cn$ whose image $R$ is almost as small as the images of words of twice the length, and we study the maps $p\mapsto puv$ of $R$ into itself given by short words $u$. These maps do not all permute the blocks of a common partition of $R$, and together with Hajnal's inequality for intersections of maximum cliques this shows that inside every image $Ru$ almost all pairs of states need long words to be merged. For a set of at least half the size of $R$ we close the images $Ru$ under a neighbourhood rule, obtain a bounded family of closed sets that the letters map into each other, and count the quickly mergeable pairs inside them by the rank of a family of linear functionals. This shows that such a set can be compressed by a word of length $(\frac12c^2+o(1))n^2$. Summing the compression bounds over all sizes, and treating the first half of the defects by an argument of Shitov, gives the result.
+An automaton is synchronizing if some word, called a reset word, sends every state to one and the same state. The \v{C}ern\'y conjecture asserts that every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$. The best known general upper bounds are cubic: Frankl and Pin proved the bound $(n^3-n)/6$, and its leading constant was later lowered to about $0.1654$. We prove that there is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states over an arbitrary finite alphabet has a reset word of length at most $(\frac18-\delta)n^3$. The proof bounds the length of a shortest word which compresses a set of states of given size. If all words of subquadratic length have sublinear defect, then sets of linear size can be compressed by words of subquadratic length. Otherwise we fix a word of subquadratic length and linear defect $cn$, and we show, by means of Hajnal's inequality for intersections of maximum cliques and a rank count for a family of linear functionals, that every set of at least half the size of its image can be compressed by a word of length $(\frac12c^2+o(1))n^2$.
 \end{abstract}
 
 \section{Introduction}
 
-A (complete deterministic finite) automaton $\cA=(Q,\Sigma,\delta)$ consists of a finite set $Q$ of states, a finite alphabet $\Sigma$ and a transition function $\delta\colon Q\times\Sigma\to Q$. We write $qa=\delta(q,a)$ and extend this to a right action of the free monoid $\Sigma^*$ on $Q$, so that $q(uw)=(qu)w$; for $S\subseteq Q$ we put $Sw=\{qw:q\in S\}$. The automaton is \emph{synchronizing} if $|Qw|=1$ for some word $w$; such a word is a \emph{reset word}, and the length of a shortest reset word is the \emph{reset threshold} $\rt(\cA)$. For $n\ge1$ let $R_n$ be the largest reset threshold of a synchronizing automaton with $n$ states over a finite alphabet of any size; by \Cref{lem:merge} below, $R_n<n^3$.
+An automaton with a finite set $Q$ of states over a finite alphabet is \emph{synchronizing} if some input word, called a \emph{reset word}, sends every state to one and the same state, and the length of a shortest reset word is its \emph{reset threshold}. For $n\ge1$ let $R_n$ be the largest reset threshold of a synchronizing automaton with $n$ states over a finite alphabet of any size; by \Cref{lem:merge} below, $R_n<n^3$. \v{C}ern\'y~\cite{Cer64} constructed, for every $n$, a synchronizing automaton with $n$ states and two letters whose reset threshold is $(n-1)^2$. The conjecture that these automata are extremal is known as the \v{C}ern\'y conjecture.
 
-\v{C}ern\'y~\cite{Cer64} constructed, for every $n$, a synchronizing automaton with $n$ states and two letters whose reset threshold is $(n-1)^2$. The conjecture that these automata are extremal is known as the \v{C}ern\'y conjecture.
-
-\begin{conjecture}[\v{C}ern\'y conjecture]\label{conj:cerny}
+\begin{conjecture}[\v{C}ern\'y]\label{conj:cerny}
 Every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$; that is, $R_n=(n-1)^2$.
 \end{conjecture}
 
 The best known general upper bounds on $R_n$ are cubic. Frankl~\cite{Fra82} and Pin~\cite{Pin83} proved that $R_n\le(n^3-n)/6$. The leading constant $\frac16$ was lowered to about $0.1664$ by Szyku{\l}a~\cite{Szy18}, and to $\frac{7}{48}+\frac{15625}{798768}\approx0.1654$ by Shitov~\cite{Shi19}. We prove the following bound.
 
-\begin{theorem}\label{thm:main}
-We have
+\begin{restatable}{theorem}{mainThm}\label{thm:main}
+There is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states has a reset word of length at most $(\frac18-\delta)n^3$. Equivalently,
 \[
 \limsup_{n\to\infty}\frac{R_n}{n^3}<\frac18 .
 \]
-Equivalently, there is an absolute constant $\delta>0$ such that every synchronizing automaton with $n$ states has a reset word of length at most $(\frac18-\delta)n^3$, for all sufficiently large $n$.
-\end{theorem}
+\end{restatable}
 
-\subsection*{Outline of the proof}
+We now describe the proof. By \Cref{lem:reduction} it suffices to consider strongly connected automata. For a set $S$ of states with $|S|\ge2$, let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, and let $E_t$ be the graph of pairs of states that can be merged by a word of length at most $t$. A shortest word compressing $S$ passes through $t$ distinct edges of $E_t$ whenever $t<\tau(S)$. The \emph{defect} of a word $w$ is $n-|Qw|$.
 
-It suffices to consider strongly connected automata (\Cref{lem:reduction}). For a set $S$ of states with $|S|\ge2$, let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, and let $E_t$ be the graph of pairs of states that can be merged by a word of length at most $t$. A shortest word compressing $S$ passes through $t$ distinct edges of $E_t$ whenever $t<\tau(S)$. The \emph{defect} of a word $w$ is $n-|Qw|$.
-
-If every word of length $o(n^2)$ has defect $o(n)$, we show that every set of linear size can be compressed by a word of length $o(n^2)$ (\Cref{prop:smalldefect}); the reset threshold is then $o(n^3)$. Otherwise we choose a length $L=o(n^2)$ such that the largest defect $C$ of a word of length at most $L$ is linear in $n$ and almost the same as the largest defect of a word of length at most $2L+P$, where $P=\lceil n^{5/4}\rceil$. We fix a word $v$ of length at most $L$ and defect $C$, put $R=Qv$, and let $c=\lim C/n>0$ along a subsequence. For a word $u$ of length at most $P$, the \emph{return map} $p\mapsto puv$ sends $R$ into $R$ and is almost injective; the return maps act transitively on $R$, and a linear-algebraic argument shows that they do not all permute the blocks of a common partition of $R$ into at least two blocks (\Cref{lem:noperm}).
+If every word of length $o(n^2)$ has defect $o(n)$, we show that every set of linear size can be compressed by a word of length $o(n^2)$ (\Cref{lem:linear}); the reset threshold is then $o(n^3)$ (\Cref{prop:smalldefect}). Otherwise we choose a length $L=o(n^2)$ such that the largest defect $C$ of a word of length at most $L$ is linear in $n$ and almost the same as the largest defect of a word of length at most $2L+P$, where $P=\lceil n^{5/4}\rceil$. We fix a word $v$ of length at most $L$ and defect $C$, put $R=Qv$, and let $c=\lim C/n>0$ along a subsequence. For a word $u$ of length at most $P$, the \emph{return map} $p\mapsto puv$ sends $R$ into $R$ and is almost injective; the return maps act transitively on $R$, and a linear-algebraic argument shows that they do not all permute the blocks of a common partition of $R$ into at least two blocks (\Cref{lem:noperm}).
 
 Let $S$ be a set of $k\approx sn$ states with $\tau(S)>\beta'n^2$, and let $t=\lfloor\beta n^2\rfloor$ with $\beta<\beta'$. We show that every state of every \emph{short image} $Ru$ ($|u|\le P$) has at least $\min\{n-C,2k\}-o(n)$ neighbours inside $Ru$ in the complement $F_{t+P}$ of $E_{t+P}$ (\Cref{prop:dense}). Otherwise the return maps transport a state with many neighbours in $E_{t+P}$ to every state of $R$, and an analysis of the images of a maximum clique of $F_\theta[R]$ under products of return maps, based on Hajnal's inequality~\cite{Haj65} for intersections of maximum cliques, produces a partition of $R$ that every return map permutes.
 
@@ -93,10 +87,11 @@ If $2k\ge n-C-o(n)$, the short images are therefore almost cliques of $F_{t+P}$.
 
 Summing these bounds over the sizes of the images of shortest words of given defect gives a bound $I(c)n^3$ on the reset threshold with $I(c)<\frac18$ unless $\frac13\le c\le\frac12$. For $\frac13\le c<\frac12$ we bound the length of a word of defect $\lfloor n/2\rfloor$ by the argument of Shitov~\cite[Theorem~2]{Shi19}, and for $c=\frac12$ we use that the compression bound at $s=\frac14$ is smaller than the limit of the bounds for $s<\frac14$.
 
-\subsection*{Organization}
-\Cref{sec:prelim} collects basic facts. \Cref{sec:subq} treats automata in which words of subquadratic length have small defect. \Cref{sec:return} introduces return maps, \Cref{sec:dense} proves that slowly mergeable pairs are dense in short images, and \Cref{sec:large,sec:small} bound the compression times of large and small sets. \Cref{sec:sum} sums these bounds, and \Cref{sec:proof} completes the proof of \Cref{thm:main}.
+The paper is organized as follows. \Cref{sec:prelim} contains the notation, basic facts on shortest merging words, a linear-algebraic lemma on short words, and the reduction to strongly connected automata. In \Cref{sec:outline} we fix the setting for sequences of automata, state \Cref{prop:smalldefect,prop:H}, and deduce \Cref{thm:main} from them. \Cref{prop:smalldefect} is proved in \Cref{sec:subq}. The proof of \Cref{prop:H} occupies \Cref{sec:return,sec:dense,sec:large,sec:small,sec:sum}: \Cref{sec:return} introduces return maps, \Cref{sec:dense} proves that slowly mergeable pairs are dense in short images, \Cref{sec:large,sec:small} bound the compression times of large and small sets, and \Cref{sec:sum} sums these bounds.
 
 \section{Preliminaries}\label{sec:prelim}
+
+An \emph{automaton} $\cA=(Q,\Sigma,\delta)$ consists of a finite set $Q$ of states, a finite alphabet $\Sigma$ and a transition function $\delta\colon Q\times\Sigma\to Q$; all automata are complete and deterministic. We write $qa=\delta(q,a)$ and extend this to a right action of the free monoid $\Sigma^*$ on $Q$, so that $q(uw)=(qu)w$; for $S\subseteq Q$ we put $Sw=\{qw:q\in S\}$. The automaton is \emph{synchronizing} if $|Qw|=1$ for some word $w$; such a word is a \emph{reset word}, and the length of a shortest reset word is the \emph{reset threshold} $\rt(\cA)$.
 
 \subsection{Notation}
 In this section $\cA=(Q,\Sigma,\delta)$ is a synchronizing automaton with $n\ge2$ states. We write $|w|$ for the length of a word $w$ and $\Sigma^{\le\ell}$ for the set of words of length at most $\ell$. The \emph{defect} of a word $w$ is $\df(w)=n-|Qw|$, and for $\ell\ge0$ we put $D(\ell)=\max\{\df(w):w\in\Sigma^{\le\ell}\}$; the function $D$ is nondecreasing with values in $[0,n-1]$.
@@ -146,19 +141,70 @@ Let $A\subseteq Q$ with $|A|\ge2$, and let $W\subseteq Q$. Then there is $u\in\S
 Suppose that $|\{p\in A:pu\in W\}|=1$ for all $u\in\Sigma^{\le n-1}$. The linear functional $\varphi(\xi)=\sum_{q\in W}\xi_q-|A|^{-1}\sum_{q\in Q}\xi_q$ is nonzero: its coefficient at a state outside $W$ is $-|A|^{-1}$, and if $W=Q$ then $\varphi(\xi)=(1-|A|^{-1})\sum_q\xi_q$. Let $\cU_\ell$ be the span of the vectors $\chi_A[u]$ with $u\in\Sigma^{\le\ell}$. Since $\sum_{q\in W}(\chi_A[u])_q=|\{p\in A:pu\in W\}|$ and $\sum_{q\in Q}(\chi_A[u])_q=|A|$, the spaces $\cU_0\subseteq\cU_1\subseteq\cdots\subseteq\cU_{n-1}$ lie in $\ker\varphi$, which has dimension $n-1$, and $\dim\cU_0=1$. Hence $\cU_\ell=\cU_{\ell+1}$ for some $\ell\le n-2$. As $\cU_{\ell+1}=\cU_0+\sum_{a\in\Sigma}\cU_\ell[a]$, this implies $\cU_{\ell+1}=\cU_{\ell+2}$, and then $\cU_{\ell'}=\cU_\ell\subseteq\ker\varphi$ for all $\ell'\ge\ell$. Let $w$ be a reset word with $Qw=\{r\}$. Then $\chi_A[w]=|A|\chi_{\{r\}}$, and $\varphi(\chi_A[w])$ equals $|A|-1$ or $-1$, which is not zero, a contradiction.
 \end{proof}
 
-\section{Automata in which short words have small defect}\label{sec:subq}
+\subsection{Reduction to strongly connected automata}\label{sec:reduction}
 
-\paragraph{Setting.} Throughout \Cref{sec:subq,sec:return,sec:dense,sec:large,sec:small} and in \Cref{sec:sum} we fix an infinite set $\cN$ of positive integers and, for every $n\in\cN$, a strongly connected synchronizing automaton $\cA=\cA_n=(Q,\Sigma,\delta)$ with $n$ states; strongly connected means that for all $p,q\in Q$ there is a word $u$ with $pu=q$. We suppress the dependence on $n$ from the notation. Limits and the symbols $o(\cdot)$ and $O(\cdot)$ refer to $n\to\infty$ within $\cN$, uniformly in all other quantities. We shall repeatedly pass to an infinite subset of $\cN$ (a subsequence); everything proved before remains valid after doing so. We write $h=n-1$. Since a shortest path in a digraph with $n$ vertices has at most $n-1$ arcs,
+An automaton $\cA=(Q,\Sigma,\delta)$ is \emph{strongly connected} if for all $p,q\in Q$ there is a word $u$ with $pu=q$. The \emph{transition digraph} of an automaton has vertex set $Q$ and an arc from $p$ to $pa$ for every $p\in Q$ and $a\in\Sigma$. A strongly connected component of this digraph is \emph{terminal} if no arc leaves it.
+
+\begin{lemma}\label{lem:reduction}
+Let $\cA=(Q,\Sigma,\delta)$ be a synchronizing automaton with $n$ states. Then the transition digraph of $\cA$ has exactly one terminal strongly connected component $Q_0$. The restriction $\cA_0=(Q_0,\Sigma,\delta|_{Q_0\times\Sigma})$ is a strongly connected synchronizing automaton, and $\rt(\cA)\le n(n-1)+\rt(\cA_0)$.
+\end{lemma}
+
+\begin{proof}
+A finite digraph has a terminal strongly connected component, and every vertex can reach one by a path of length at most $n-1$. If $Q_1\ne Q_2$ were two terminal components, then for $p\in Q_1$, $q\in Q_2$ and every word $w$ we would have $pw\in Q_1$ and $qw\in Q_2$, so $p$ and $q$ could not be merged. Hence $Q_0$ is unique, every state can be sent into $Q_0$ by a word of length at most $n-1$, and $Q_0w\subseteq Q_0$ for every word $w$. A reset word of $\cA$ maps $Q_0$ to a single state, so $\cA_0$ is synchronizing, and it is strongly connected by definition.
+
+Starting with the empty word $w$, as long as $Qw\not\subseteq Q_0$ we choose $p\in Qw\setminus Q_0$ and a word $u$ of length at most $n-1$ with $pu\in Q_0$, and replace $w$ by $wu$. Since $Q_0$ is closed under the action, $Qwu\setminus Q_0\subseteq\bigl((Qw\setminus Q_0)\setminus\{p\}\bigr)u$, so the number of states of $Qw$ outside $Q_0$ decreases at each step. After at most $n$ steps we obtain a word $w$ with $|w|\le n(n-1)$ and $Qw\subseteq Q_0$, and $w$ followed by a reset word of $\cA_0$ is a reset word of $\cA$.
+\end{proof}
+
+\section{Structure of the proof}\label{sec:outline}
+
+By \Cref{lem:reduction}, \Cref{thm:main} follows from the following theorem on strongly connected automata.
+
+\begin{theorem}\label{thm:sc}
+There are constants $\gamma_0<\frac18$ and $N$ such that every strongly connected synchronizing automaton with $n\ge N$ states has reset threshold at most $\gamma_0n^3$.
+\end{theorem}
+
+\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{thm:sc}]
+Let $\gamma_0<\frac18$ and $N$ be as in \Cref{thm:sc}. Let $\cA$ be a synchronizing automaton with $n$ states, and let $Q_0$ and $\cA_0$ be as in \Cref{lem:reduction}, with $m_0=|Q_0|\le n$. If $m_0\ge N$, then $\rt(\cA_0)\le\gamma_0m_0^3\le\gamma_0n^3$ by \Cref{thm:sc}; if $m_0<N$, then $\rt(\cA_0)<m_0^3<N^3$ by \Cref{lem:merge}(a). By \Cref{lem:reduction},
+\[
+R_n\le n(n-1)+\gamma_0n^3+N^3
+\]
+for all $n$, so $\limsup_nR_n/n^3\le\gamma_0<\frac18$.
+\end{proof}
+
+We prove \Cref{thm:sc} by considering sequences of automata. \emph{From now on we fix an infinite set $\cN$ of positive integers and, for every $n\in\cN$, a strongly connected synchronizing automaton $\cA=\cA_n=(Q,\Sigma,\delta)$ with $n$ states.} We suppress the dependence on $n$ from the notation. Limits and the symbols $o(\cdot)$ and $O(\cdot)$ refer to $n\to\infty$ within $\cN$, uniformly in all other quantities. We shall repeatedly pass to an infinite subset of $\cN$ (a subsequence); everything proved before remains valid after doing so. We write $h=n-1$. Since a shortest path in a digraph with $n$ vertices has at most $n-1$ arcs,
 \begin{equation}\label{eq:sc}
 \text{for all $p,q\in Q$ there is $u\in\Sigma^{\le h}$ with $pu=q$.}
 \end{equation}
-For $\theta\ge0$ let $M(\theta)$ be the largest degree of a vertex of $E_\theta$; it is nondecreasing in $\theta$ and at most $n$.
+
+We distinguish two cases according to the largest defect of the words of subquadratic length.
 
 \begin{proposition}\label{prop:smalldefect}
 Suppose that $D(t_n)=o(n)$ for every sequence of nonnegative integers $t_n$ ($n\in\cN$) with $t_n=o(n^2)$. Then $\rt(\cA)=o(n^3)$.
 \end{proposition}
 
-The hypothesis is inherited by subsequences, since a sequence defined on a subsequence can be extended by zeros.
+If the hypothesis of \Cref{prop:smalldefect} fails, then, after passing to a subsequence, there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with
+\begin{equation}\label{eq:H}
+D(t_n)\ge\kappa n\qquad\text{for all }n\in\cN.
+\end{equation}
+
+\begin{proposition}\label{prop:H}
+Suppose that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with~\eqref{eq:H}. Then, after passing to a subsequence,
+\[
+\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}<\frac18 .
+\]
+\end{proposition}
+
+\begin{proof}[Proof of \Cref{thm:sc}, assuming \Cref{prop:smalldefect,prop:H}]
+Otherwise there are an infinite set $\cN$ and, for every $n\in\cN$, a strongly connected synchronizing automaton $\cA_n$ with $n$ states such that $\rt(\cA_n)\ge(\frac18-o(1))n^3$. If $D(t_n)=o(n)$ for every sequence $t_n=o(n^2)$, then $\rt(\cA_n)=o(n^3)$ by \Cref{prop:smalldefect}, a contradiction. Otherwise there is a sequence $t_n=o(n^2)$ with $D(t_n)\ne o(n)$; passing to a subsequence, \eqref{eq:H} holds for some $\kappa>0$, and \Cref{prop:H} gives $\limsup\rt(\cA_n)/n^3<\frac18$ along a further subsequence, again a contradiction.
+\end{proof}
+
+\Cref{prop:smalldefect} is proved in \Cref{sec:subq}. The proof of \Cref{prop:H} occupies \Cref{sec:return,sec:dense,sec:large,sec:small,sec:sum}.
+
+\section{Automata in which short words have small defect}\label{sec:subq}
+
+In this section we prove \Cref{prop:smalldefect}. For $\theta\ge0$ let $M(\theta)$ be the largest degree of a vertex of $E_\theta$; it is nondecreasing in $\theta$ and at most $n$.
+
+The hypothesis of \Cref{prop:smalldefect} is inherited by subsequences, since a sequence defined on a subsequence can be extended by zeros.
 
 \begin{lemma}\label{lem:constanta}
 Under the hypothesis of \Cref{prop:smalldefect}, for every $\eta>0$ there is a constant $a>0$ such that $D(\lfloor an^2\rfloor)\le\eta n$ for all large $n\in\cN$.
@@ -202,11 +248,9 @@ Now build a reset word by repeatedly appending a shortest word that compresses t
 
 \section{Return maps}\label{sec:return}
 
-In this section and in \Cref{sec:dense,sec:large,sec:small,sec:sum} we assume, in addition to the setting of \Cref{sec:subq}, that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with
-\begin{equation}\label{eq:H}
-D(t_n)\ge\kappa n\qquad\text{for all }n\in\cN.
-\end{equation}
-Let $P=\lceil n^{5/4}\rceil$.
+In this section and in \Cref{sec:dense,sec:large,sec:small,sec:sum} we assume that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with~\eqref{eq:H}, and we prove \Cref{prop:H}. Let $P=\lceil n^{5/4}\rceil$.
+
+\subsection{A word of subquadratic length and linear defect}
 
 \begin{lemma}\label{lem:L}
 For every $n\in\cN$ there is an integer $L$ with $\max\{P,t_n\}\le L$ such that $L=o(n^2)$ and $D(2L+P)-D(L)=o(n)$.
@@ -226,7 +270,9 @@ R=Qv,\qquad m=|R|=n-C,\qquad B=L+P=o(n^2).
 \]
 By~\eqref{eq:H}, $C\ge D(t_n)\ge\kappa n$. Passing to a subsequence, we assume that $C/n\to c$ for some $c\in[\kappa,1]$, which is fixed from now on.
 
-\paragraph{Return maps.} For $u\in\Sigma^{\le P}$ the \emph{return map} $f_u\colon R\to R$ is defined by $pf_u=puv$; it maps $R$ into $Qv=R$. Let $\fF=\{f_u:u\in\Sigma^{\le P}\}$. Maps act on the right and are composed from left to right, so $p(gg')=(pg)g'$. For $j\ge0$ let $\fF_j$ be the set of products of at most $j$ elements of $\fF$, with $\fF_0=\{\id_R\}$. A map $g\colon R\to Q$ is \emph{realized} by a word $w$ if $pg=pw$ for all $p\in R$, and its \emph{loss} is $\partial(g)=|R|-|Rg|$. A \emph{short image} is a set $Ru$ with $u\in\Sigma^{\le P}$.
+\subsection{Return maps}
+
+For $u\in\Sigma^{\le P}$ the \emph{return map} $f_u\colon R\to R$ is defined by $pf_u=puv$; it maps $R$ into $Qv=R$. Let $\fF=\{f_u:u\in\Sigma^{\le P}\}$. Maps act on the right and are composed from left to right, so $p(gg')=(pg)g'$. For $j\ge0$ let $\fF_j$ be the set of products of at most $j$ elements of $\fF$, with $\fF_0=\{\id_R\}$. A map $g\colon R\to Q$ is \emph{realized} by a word $w$ if $pg=pw$ for all $p\in R$, and its \emph{loss} is $\partial(g)=|R|-|Rg|$. A \emph{short image} is a set $Ru$ with $u\in\Sigma^{\le P}$.
 
 \begin{lemma}\label{lem:return}
 \begin{enumerate}[label=(\alph*)]
@@ -585,48 +631,56 @@ Let $\tilde g(s)=\frac3{16}$ for $\frac14-\eta<s<\frac14$ and $\tilde g(s)=g_{1/
 \]
 \end{proof}
 
-\begin{proposition}\label{prop:H}
-In the setting of \Cref{sec:return} (that is, under~\eqref{eq:H}), $\displaystyle\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}<\frac18$.
-\end{proposition}
+We can now complete the proof of \Cref{prop:H}.
 
-\begin{proof}
+\begin{proof}[Proof of \Cref{prop:H}]
 Recall that $c\in[\kappa,1]$. If $c=1$, then $\rt(\cA)\le\lambda_C+(n-1-C)\binom n2=o(n^3)$. If $0<c<\frac13$ or $\frac12<c<1$, the claim follows from \Cref{cor:I}; if $\frac13\le c<\frac12$, from \Cref{prop:firsthalf}; and if $c=\frac12$, from \Cref{prop:half}.
-\end{proof}
-
-\section{Proof of the main theorem}\label{sec:proof}
-
-\begin{theorem}\label{thm:sc}
-There are constants $\gamma_0<\frac18$ and $N$ such that every strongly connected synchronizing automaton with $n\ge N$ states has reset threshold at most $\gamma_0n^3$.
-\end{theorem}
-
-\begin{proof}
-Otherwise there are an infinite set $\cN$ and, for every $n\in\cN$, a strongly connected synchronizing automaton $\cA_n$ with $n$ states such that $\rt(\cA_n)\ge(\frac18-o(1))n^3$. If $D(t_n)=o(n)$ for every sequence $t_n=o(n^2)$, then $\rt(\cA_n)=o(n^3)$ by \Cref{prop:smalldefect}, a contradiction. Otherwise there is a sequence $t_n=o(n^2)$ with $D(t_n)\ne o(n)$; passing to a subsequence, \eqref{eq:H} holds for some $\kappa>0$, and \Cref{prop:H} gives $\limsup\rt(\cA_n)/n^3<\frac18$ along a further subsequence, again a contradiction.
-\end{proof}
-
-The \emph{transition digraph} of an automaton has vertex set $Q$ and an arc from $p$ to $pa$ for every $p\in Q$ and $a\in\Sigma$. A strongly connected component of this digraph is \emph{terminal} if no arc leaves it.
-
-\begin{lemma}\label{lem:reduction}
-Let $\cA=(Q,\Sigma,\delta)$ be a synchronizing automaton with $n$ states. Then the transition digraph of $\cA$ has exactly one terminal strongly connected component $Q_0$. The restriction $\cA_0=(Q_0,\Sigma,\delta|_{Q_0\times\Sigma})$ is a strongly connected synchronizing automaton, and $\rt(\cA)\le n(n-1)+\rt(\cA_0)$.
-\end{lemma}
-
-\begin{proof}
-A finite digraph has a terminal strongly connected component, and every vertex can reach one by a path of length at most $n-1$. If $Q_1\ne Q_2$ were two terminal components, then for $p\in Q_1$, $q\in Q_2$ and every word $w$ we would have $pw\in Q_1$ and $qw\in Q_2$, so $p$ and $q$ could not be merged. Hence $Q_0$ is unique, every state can be sent into $Q_0$ by a word of length at most $n-1$, and $Q_0w\subseteq Q_0$ for every word $w$. A reset word of $\cA$ maps $Q_0$ to a single state, so $\cA_0$ is synchronizing, and it is strongly connected by definition.
-
-Starting with the empty word $w$, as long as $Qw\not\subseteq Q_0$ we choose $p\in Qw\setminus Q_0$ and a word $u$ of length at most $n-1$ with $pu\in Q_0$, and replace $w$ by $wu$. Since $Q_0$ is closed under the action, $Qwu\setminus Q_0\subseteq\bigl((Qw\setminus Q_0)\setminus\{p\}\bigr)u$, so the number of states of $Qw$ outside $Q_0$ decreases at each step. After at most $n$ steps we obtain a word $w$ with $|w|\le n(n-1)$ and $Qw\subseteq Q_0$, and $w$ followed by a reset word of $\cA_0$ is a reset word of $\cA$.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{thm:main}]
-Let $\gamma_0<\frac18$ and $N$ be as in \Cref{thm:sc}. Let $\cA$ be a synchronizing automaton with $n$ states, and let $Q_0$ and $\cA_0$ be as in \Cref{lem:reduction}, with $m_0=|Q_0|\le n$. If $m_0\ge N$, then $\rt(\cA_0)\le\gamma_0m_0^3\le\gamma_0n^3$ by \Cref{thm:sc}; if $m_0<N$, then $\rt(\cA_0)<m_0^3<N^3$ by \Cref{lem:merge}(a). By \Cref{lem:reduction},
-\[
-R_n\le n(n-1)+\gamma_0n^3+N^3
-\]
-for all $n$, so $\limsup_nR_n/n^3\le\gamma_0<\frac18$.
 \end{proof}
 
 \begingroup
 \small
-\bibliographystyle{alpha}
-\bibliography{cerny-below-one-eighth}
+\begin{thebibliography}{{\v{C}}er64}
+
+\bibitem[{\v{C}}er64]{Cer64}
+J{\'{a}}n {\v{C}}ern{\'{y}}.
+\newblock Pozn\'{a}mka k homog\'{e}nnym experimentom s kone\v{c}n\'{y}mi
+  automatmi.
+\newblock {\em Matematicko-fyzik\'{a}lny \v{c}asopis Slovenskej akad\'{e}mie
+  vied}, 14(3):208--216, 1964.
+
+\bibitem[Fra82]{Fra82}
+P\'{e}ter Frankl.
+\newblock An extremal problem for two families of sets.
+\newblock {\em European Journal of Combinatorics}, 3(2):125--127, 1982.
+
+\bibitem[Haj65]{Haj65}
+Andr\'{a}s Hajnal.
+\newblock A theorem on $k$-saturated graphs.
+\newblock {\em Canadian Journal of Mathematics}, 17:720--724, 1965.
+
+\bibitem[Pin83]{Pin83}
+Jean-\'{E}ric Pin.
+\newblock On two combinatorial problems arising from automata theory.
+\newblock In {\em Combinatorial Mathematics ({M}arseille-{L}uminy, 1981)},
+  volume~17 of {\em Annals of Discrete Mathematics}, pages 535--548.
+  North-Holland, Amsterdam, 1983.
+
+\bibitem[Shi19]{Shi19}
+Yaroslav Shitov.
+\newblock An improvement to a recent upper bound for synchronizing words of
+  finite automata.
+\newblock {\em Journal of Automata, Languages and Combinatorics},
+  24(2--4):367--373, 2019.
+
+\bibitem[Szy18]{Szy18}
+Marek Szyku{\l}a.
+\newblock Improving the upper bound on the length of the shortest reset word.
+\newblock In {\em 35th Symposium on Theoretical Aspects of Computer Science
+  ({STACS} 2018)}, volume~96 of {\em Leibniz International Proceedings in
+  Informatics (LIPIcs)}, pages 56:1--56:13. Schloss Dagstuhl--Leibniz-Zentrum
+  f{\"u}r Informatik, 2018.
+
+\end{thebibliography}
 \endgroup
 
 \end{document}
