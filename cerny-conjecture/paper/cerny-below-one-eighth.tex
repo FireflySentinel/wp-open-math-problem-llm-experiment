@@ -9,645 +9,487 @@
 \usepackage{mathtools}
 \usepackage{cite}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage{enumitem}
 \usepackage{thm-restate}
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\theoremstyle{plain}
-
 \Crefname{theorem}{Theorem}{Theorems}
 \Crefname{lemma}{Lemma}{Lemmas}
 \Crefname{proposition}{Proposition}{Propositions}
+\Crefname{observation}{Observation}{Observations}
 \Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{conjecture}{Conjecture}{Conjectures}
-\Crefname{remark}{Remark}{Remarks}
 \Crefname{section}{Section}{Sections}
 
-\numberwithin{equation}{section}
-
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\cA}{\mathcal A}
-\newcommand{\cV}{\mathcal V}
-\newcommand{\cW}{\mathcal W}
-\newcommand{\cU}{\mathcal U}
-\newcommand{\cK}{\mathcal K}
-\newcommand{\cN}{\mathcal N}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cY}{\mathcal Y}
-\newcommand{\fF}{\mathfrak F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\pairs}{\mathcal P}
 \newcommand{\rt}{\operatorname{rt}}
-\newcommand{\df}{\operatorname{df}}
-\newcommand{\ev}{\operatorname{ev}}
 \newcommand{\id}{\mathrm{id}}
-\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
 
-\title{Reset thresholds of synchronizing automata\\ are at most $\bigl(\frac18-\delta\bigr)n^3$}
-\author{Alex Gu\thanks{%
-University of Chicago,
-Chicago, IL, USA.
-Email: \texttt{phoenix1203@uchicago.edu}.}
-}
+\title{Reset thresholds of synchronizing automata\\
+are at most $\bigl(\frac18-\delta\bigr)n^3$}
+\author{Qiyuan(Alex) Gu\thanks{University of Chicago,
+Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
+
 \begin{document}
 \maketitle
 
 \begin{abstract}
-An automaton is synchronizing if some word, called a reset word, sends every state to one and the same state. The \v{C}ern\'y conjecture asserts that every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$. The best known general upper bounds are cubic: Frankl and Pin proved the bound $(n^3-n)/6$, and its leading constant was later lowered to about $0.1654$. We prove that there is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states over an arbitrary finite alphabet has a reset word of length at most $(\frac18-\delta)n^3$. The proof bounds the length of a shortest word which compresses a set of states in terms of the size of the set. Its main ingredients are Hajnal's inequality for intersections of maximum cliques, applied to graphs of pairs of states which cannot be merged by short words, and a dimension count for a family of linear functionals indexed by pairs of states.
+The \v{C}ern\'y conjecture asserts that every synchronizing automaton on $n$ states admits a reset word of length at most $(n-1)^2$. We prove that, for some absolute $\delta>0$ and all sufficiently large $n$, a word of length at most $(1/8-\delta)n^3$ suffices, independently of the alphabet. For strongly connected automata we relate the time needed to compress a set of states to the smallest image attainable in subquadratic time. If the latter has size $(\alpha+o(1))n$ with $\alpha>0$, then every set of $(\alpha/2+o(1))n$ states can be compressed in at most $\bigl((1-\alpha)^2/2+o(1)\bigr)n^2$ steps. The proof uses Hajnal's inequality for cliques and a count of the pairs of states that occur together in images of a fixed set.
 \end{abstract}
 
 \section{Introduction}
 
-An automaton with a finite set $Q$ of states over a finite alphabet is \emph{synchronizing} if some input word, called a \emph{reset word}, sends every state to one and the same state. Such a word brings the automaton to a known state, whatever its current state is. The length of a shortest reset word is the \emph{reset threshold} of the automaton, and the question of how large the reset threshold of a synchronizing automaton with $n$ states can be has been studied since the 1960s.
+A word read by a finite automaton may determine its final state even when the initial state is unknown. Such a word is called a \emph{reset word}, and an automaton admitting one is \emph{synchronizing}. The length of a shortest reset word is the \emph{reset threshold}. Let $R_n$ denote the largest reset threshold among synchronizing complete deterministic automata on $n$ states, with no restriction on the size of the finite alphabet.
 
-For $n\ge1$ let $R_n$ be the largest reset threshold of a synchronizing automaton with $n$ states over a finite alphabet of any size; by \Cref{lem:merge} below, $R_n<n^3$. \v{C}ern\'y~\cite{Cer64} constructed, for every $n$, a synchronizing automaton with $n$ states and two letters whose reset threshold is $(n-1)^2$. The conjecture that these automata are extremal is known as the \v{C}ern\'y conjecture.
+In 1964, \v{C}ern\'y~\cite{Cer64} exhibited a family of two-letter automata with reset threshold $(n-1)^2$. In these examples one letter acts as a cycle and the other moves a single state to its successor. The conjecture that these examples are extremal bears his name.
 
 \begin{conjecture}[\v{C}ern\'y]\label{conj:cerny}
-Every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$; that is, $R_n=(n-1)^2$.
+For every $n\ge 1$ we have $R_n=(n-1)^2$.
 \end{conjecture}
 
-The best known general upper bounds on $R_n$ are cubic. Frankl~\cite{Fra82} and Pin~\cite{Pin83} proved that $R_n\le(n^3-n)/6$. The leading constant $\frac16$ was lowered to about $0.1664$ by Szyku{\l}a~\cite{Szy18}, and to $\frac{7}{48}+\frac{15625}{798768}\approx0.1654$ by Shitov~\cite{Shi19}. We prove the following bound.
+A natural way to construct a reset word is to reduce the number of possible states successively. A word \emph{compresses} a set $S$ of states if it maps $S$ to a set of smaller cardinality. Write $\tau(S)$ for the minimum length of such a word. For a set of $k\ge 2$ states in a synchronizing automaton, the set-pair theorem of Frankl~\cite{Fra82} and the argument of Pin~\cite{Pin83} give
+\begin{equation}\label{eq:fp}
+ \tau(S)\le \binom{n-k+2}{2}.
+\end{equation}
+Summing over $k$ gives $R_n\le (n^3-n)/6$. Szyku{\l}a~\cite{Szy18} reduced the leading coefficient from $1/6$ to about $0.1664$ by studying words that avoid prescribed states. Shitov~\cite{Shi19} obtained the coefficient $7/48+15625/798768$, approximately $0.1654$. We prove the following bound.
 
-\begin{restatable}{theorem}{mainThm}\label{thm:main}
-There is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton with $n$ states has a reset word of length at most $(\frac18-\delta)n^3$. Equivalently,
+\begin{restatable}{theorem}{resetbound}\label{thm:main}
+There is an absolute constant $\delta>0$ such that, for all sufficiently large $n$, every synchronizing automaton on $n$ states has a reset word of length at most
 \[
-\limsup_{n\to\infty}\frac{R_n}{n^3}<\frac18 .
+ \left(\frac18-\delta\right)n^3.
 \]
 \end{restatable}
 
-We now describe the proof. By \Cref{lem:reduction} it suffices to consider strongly connected automata. For a set $S$ of states with $|S|\ge2$, let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, and let $E_t$ be the graph of pairs of states which can be merged by a word of length at most $t$. If $t<\tau(S)$, then a shortest word compressing $S$ passes through $t$ distinct edges of $E_t$, each of them contained in an image of $S$ (\Cref{lem:merge}). The \emph{defect} of a word $w$ is $n-|Qw|$. A shortest word of defect $r+1$ is longer than a shortest word of defect $r$ by at most $\tau(Qw)$, where $w$ is a shortest word of defect $r$ (\Cref{lem:gap}), and the reset threshold is the length of a shortest word of defect $n-1$. Hence the theorem follows from upper bounds on $\tau(S)$ in terms of $|S|$.
+The estimate~\eqref{eq:fp} treats each cardinality separately. To see what information is lost, suppose that a word $v$ of length $o(n^2)$ maps the whole state set $Q$ onto a set $R$ of size $m$. If a set $S$ takes a quadratic number of steps to compress, then $v$ is injective on $S$. We may therefore start by applying $v$ to $S$. From then on every pair that we encounter belongs to $Rw$ for some word $w$. This restriction is particularly useful when $m$ is as small as possible and $|S|$ is at least about $m/2$. We shall see that in this range one can replace $k$ by $m$ in~\eqref{eq:fp}, up to an error of $o(n^2)$.
 
-We distinguish two cases according to the largest defect of a word of length $o(n^2)$. If this defect is $o(n)$, then every set of linear size is compressed by a word of length $o(n^2)$, and the reset threshold is $o(n^3)$ (\Cref{sec:subq}). Otherwise we fix a word $v$ of length $o(n^2)$ whose defect $C$ is linear in $n$ and almost equal to the largest defect of a word of about twice this length, and we put $R=Qv$ and $c=\lim C/n>0$ along a subsequence. For words $u$ of length at most $P=\lceil n^{5/4}\rceil$, the maps $f_u\colon p\mapsto puv$ send $R$ into itself and are injective up to $o(n)$ states. They act transitively on $R$, and a linear-algebraic argument shows that they do not all permute the blocks of a common partition of $R$ into at least two blocks (\Cref{sec:return}).
-
-The central step concerns a set $S$ of about $sn$ states with $\tau(S)>\beta'n^2$, and the graph $F$ of pairs of states which cannot be merged by a word of length about $\beta n^2$, where $\beta<\beta'$. We show that for every word $u$ of length at most $P$, every state of $Ru$ is adjacent in $F$ to at least $\min\{|R|,2|S|\}-o(n)$ states of $Ru$ (\Cref{prop:dense}). If this failed, then, as the maps $f_u$ act transitively on $R$, every state of $R$ would have many neighbours in $R$ outside $F$, so that all closed neighbourhoods of $F$ inside $R$ would be small. On the other hand, $Sv$ is a large clique of $F$ inside $R$. The images of a maximum clique under products of the maps $f_u$ are again cliques, and Hajnal's inequality~\cite{Haj65} for intersections of maximum cliques shows that their intersections form the blocks of a partition of $R$ which every map $f_u$ permutes, a contradiction.
-
-For sets with $2|S|<|R|$, counting the edges of $F$ gives $\tau(S)\le(\frac12-s-\frac c2(2s-c)_++o(1))n^2$ (\Cref{sec:small}). For larger sets, every set $Ru$ with $|u|\le P$ is a clique of $F$ up to $o(n^2)$ missing pairs. We enlarge these sets by repeatedly adding a state with many neighbours in $F$ inside the current set, show that boundedly many of the resulting sets suffice and that every letter maps each of them into another one, and conclude that every image $Rw$ lies in one of them. A dimension count for the linear functionals $z_p\cdot v_q-z_q\cdot v_p$ associated with pairs of states $p,q$ shows that these sets together contain at most $\frac12(c+o(1))^2n^2$ edges of $E_t$, and hence $\tau(S)\le(\frac12c^2+o(1))n^2$ (\Cref{sec:large}). Summing these bounds over the defect gives $\limsup R_n/n^3<\frac18$ unless $\frac13\le c\le\frac12$. In this range we also bound the length of a word of defect $\lfloor n/2\rfloor$ by the argument of Shitov~\cite[Theorem~2]{Shi19}, and for $c=\frac12$ we use that the bound $\frac18n^2$ for sets of about $n/4$ states gives the bound $\frac3{16}n^2$ for all sets whose size is slightly smaller than $n/4$ (\Cref{sec:sum}).
-
-The paper is organized as follows. \Cref{sec:prelim} contains the notation, basic facts on shortest merging words, a linear-algebraic lemma on short words, and the reduction to strongly connected automata. In \Cref{sec:outline} we fix the setting for sequences of automata, state \Cref{prop:smalldefect,prop:H}, and deduce \Cref{thm:main} from them. \Cref{prop:smalldefect} is proved in \Cref{sec:subq}. The proof of \Cref{prop:H} occupies \Cref{sec:return,sec:dense,sec:large,sec:small,sec:sum}: \Cref{sec:return} introduces the maps $f_u$, \Cref{sec:dense} proves a minimum degree bound for the graphs $F_\theta$ on the sets $Ru$, \Cref{sec:large,sec:small} bound $\tau(S)$ for large and small sets $S$, and \Cref{sec:sum} sums these bounds.
-
-\section{Preliminaries}\label{sec:prelim}
-
-An \emph{automaton} $\cA=(Q,\Sigma,\delta)$ consists of a finite set $Q$ of states, a finite alphabet $\Sigma$ and a transition function $\delta\colon Q\times\Sigma\to Q$; all automata are complete and deterministic. We write $qa=\delta(q,a)$ and extend this to a right action of the free monoid $\Sigma^*$ on $Q$, so that $q(uw)=(qu)w$; for $S\subseteq Q$ we put $Sw=\{qw:q\in S\}$. The automaton is \emph{synchronizing} if $|Qw|=1$ for some word $w$; such a word is a \emph{reset word}, and the length of a shortest reset word is the \emph{reset threshold} $\rt(\cA)$.
-
-\subsection{Notation}
-Let $\cA=(Q,\Sigma,\delta)$ be a synchronizing automaton with $n\ge2$ states. We write $|w|$ for the length of a word $w$ and $\Sigma^{\le\ell}$ for the set of words of length at most $\ell$. The \emph{defect} of a word $w$ is $\df(w)=n-|Qw|$, and for $\ell\ge0$ we put $D(\ell)=\max\{\df(w):w\in\Sigma^{\le\ell}\}$; the function $D$ is nondecreasing with values in $[0,n-1]$.
-
-For distinct states $p,q$ let $\mu(p,q)$ be the length of a shortest word $w$ with $pw=qw$; it is finite because $\cA$ is synchronizing. For a pair $\pi=\{p,q\}$ we also write $\mu(\pi)=\mu(p,q)$. Clearly
-\begin{equation}\label{eq:mushift}
-\mu(p,q)\le|u|+\mu(pu,qu)\qquad\text{for every word $u$ with $pu\ne qu$.}
+More precisely, consider a sequence of strongly connected synchronizing automata with $n\to\infty$. We suppress the index of the sequence. Suppose that for some $c\in[0,1]$ there are words $v$ of length $o(n^2)$ such that
+\begin{equation}\label{eq:minimal}
+ \frac{|Qv|}{n}\longrightarrow 1-c,\qquad
+ \liminf_{n\to\infty}\frac{|Qu|}{n}\ge 1-c
+ \quad\text{for every sequence of words $u$ of length $o(n^2)$.}
 \end{equation}
-For $S\subseteq Q$ with $|S|\ge2$ let $\tau(S)$ be the length of a shortest word $w$ with $|Sw|<|S|$, that is,
+Thus $c$ is the largest fraction of states that can be lost in subquadratic time. Every sequence admits a subsequence satisfying~\eqref{eq:minimal}, by choosing the smallest subsequential limit of $|Qu|/n$ attainable with $|u|/n^2\to0$. This minimum exists by a diagonal choice. Write $x_+=\max\{x,0\}$.
+
+\begin{restatable}{theorem}{compressionbound}\label{thm:compression}
+Assume~\eqref{eq:minimal}. For sets $S\subseteq Q$ with $|S|/n\to s>0$ we have
 \[
-\tau(S)=\min\{\mu(p,q):p,q\in S,\ p\ne q\}.
+ \limsup_{n\to\infty}\frac{\tau(S)}{n^2}\le
+ \begin{cases}
+ \displaystyle\frac12-s-\frac c2(2s-c)_+, & 0<s<\dfrac{1-c}{2},\\[5pt]
+ \displaystyle\frac{c^2}{2}, & \dfrac{1-c}{2}\le s\le 1-c,\\[4pt]
+ 0, & s>1-c.
+ \end{cases}
 \]
-For an integer $\theta\ge0$ let $E_\theta$ be the graph with vertex set $Q$ in which distinct states $p,q$ are adjacent if $\mu(p,q)\le\theta$, and let $F_\theta$ be its complement. Thus $E_\theta\subseteq E_{\theta'}$ and $F_\theta\supseteq F_{\theta'}$ for $\theta\le\theta'$. For a graph $\Gamma$ and a set $Z$ of its vertices, $\Gamma[Z]$ is the induced subgraph, $\deg_\Gamma(p)$ is the degree of a vertex $p$, $N_\Gamma(p)$ is the set of neighbours of $p$, $N_\Gamma[p]=N_\Gamma(p)\cup\{p\}$, $\omega(\Gamma)$ is the largest size of a clique, and $\|\Gamma\|$ is the number of edges. We write $y_+=\max\{y,0\}$.
+If $c=0$, then $\tau(S)=o(n^2)$ for every $s>0$.
+\end{restatable}
 
-\subsection{Shortest merging words}
+For example, if $m\sim n/2$ and $|S|\sim n/4$, the coefficient in~\eqref{eq:fp} is $9/32$, whereas \Cref{thm:compression} gives $1/8$. The improvement holds even when $|S|$ approaches $m/2$ from below. This fact will give the strict inequality in \Cref{thm:main}.
 
-\begin{lemma}\label{lem:merge}
-\begin{enumerate}[label=(\alph*)]
-\item $\mu(p,q)\le\binom n2$ for all distinct $p,q\in Q$; consequently $\tau(S)\le\binom n2$ for every $S\subseteq Q$ with $|S|\ge2$, and $\rt(\cA)\le(n-1)\binom n2<n^3$.
-\item Let $S\subseteq Q$ with $|S|\ge2$ and let $0\le t<\tau(S)$. Then there are $t$ distinct edges $\pi_1,\dots,\pi_t$ of $E_t$ and words $w_1,\dots,w_t$ with $\pi_i\subseteq Sw_i$ for all $i$. In particular, $\|E_t\|\ge t$.
-\end{enumerate}
-\end{lemma}
+The two estimates in \Cref{thm:compression} come from the same graph. Join two states if no word of length at most $t$ merges them. A set that cannot be compressed in $t$ steps is a clique. Hajnal's inequality~\cite{Haj65} will allow us to infer from one such clique a lower bound on the degrees in every image $Ru$ with $u$ short. For smaller sets we count edges directly. For larger sets the graphs induced on the $Ru$ are nearly complete. We first explain how this last property allows the set-pair argument to control pairs in $Rw$ for words $w$ of \emph{arbitrary} length.
 
-\begin{proof}
-Let $p\ne q$, let $\mu=\mu(p,q)$, and let $w=a_1\cdots a_\mu$ satisfy $pw=qw$. For $0\le i<\mu$ put $w_{(i)}=a_1\cdots a_i$ and $\pi'_i=\{pw_{(i)},qw_{(i)}\}$. Since $w$ is a shortest merging word, $pw_{(i)}\ne qw_{(i)}$, and $\mu(\pi'_i)=\mu-i$: the word $a_{i+1}\cdots a_\mu$ merges $\pi'_i$, and $\mu\le i+\mu(\pi'_i)$ by~\eqref{eq:mushift}. In particular, the pairs $\pi'_0,\dots,\pi'_{\mu-1}$ are distinct, so $\mu\le\binom n2$. This proves (a), as a reset word can be built from at most $n-1$ words that each merge two states of the current image.
+\section{Pairs of states and compression}\label{sec:pairs}
 
-For (b), choose $p,q\in S$ with $\mu(p,q)=\tau(S)$. With the notation above, the $t$ pairs $\pi'_i$ with $\tau(S)-t\le i<\tau(S)$ satisfy $\mu(\pi'_i)\le t$ and $\pi'_i\subseteq Sw_{(i)}$.
-\end{proof}
-
-\begin{lemma}\label{lem:pullback}
-Let $X\subseteq Q$, let $w$ be a word, let $p\in X$ and let $\theta\ge0$. Then $p$ has at least $|N_{E_\theta}(pw)\cap Xw|$ neighbours in $E_{\theta+|w|}[X]$.
-\end{lemma}
-
-\begin{proof}
-For every $y\in N_{E_\theta}(pw)\cap Xw$ choose $p_y\in X$ with $p_yw=y$. These states are distinct, they differ from $p$ because $y\ne pw$, and $\mu(p,p_y)\le|w|+\mu(pw,y)\le|w|+\theta$ by~\eqref{eq:mushift}.
-\end{proof}
-
-\subsection{A linear-algebraic lemma on short words}
-
-For a word $u$ let $[u]$ be the $Q\times Q$ matrix with entries $[u]_{p,q}=1$ if $pu=q$ and $[u]_{p,q}=0$ otherwise; then $[uw]=[u][w]$. Vectors in $\Q^Q$ are row vectors, and $\chi_A$ is the indicator vector of $A\subseteq Q$. Thus $(\chi_A[u])_q=|\{p\in A:pu=q\}|$.
-
-\begin{lemma}\label{lem:short}
-Let $A\subseteq Q$ with $|A|\ge2$, and let $W\subseteq Q$. Then there is $u\in\Sigma^{\le n-1}$ such that $|\{p\in A:pu\in W\}|\ne1$.
-\end{lemma}
-
-\begin{proof}
-Suppose that $|\{p\in A:pu\in W\}|=1$ for all $u\in\Sigma^{\le n-1}$. The linear functional $\varphi(\xi)=\sum_{q\in W}\xi_q-|A|^{-1}\sum_{q\in Q}\xi_q$ is nonzero: its coefficient at a state outside $W$ is $-|A|^{-1}$, and if $W=Q$ then $\varphi(\xi)=(1-|A|^{-1})\sum_q\xi_q$. Let $\cU_\ell$ be the span of the vectors $\chi_A[u]$ with $u\in\Sigma^{\le\ell}$. Since $\sum_{q\in W}(\chi_A[u])_q=|\{p\in A:pu\in W\}|$ and $\sum_{q\in Q}(\chi_A[u])_q=|A|$, the spaces $\cU_0\subseteq\cU_1\subseteq\cdots\subseteq\cU_{n-1}$ lie in $\ker\varphi$, which has dimension $n-1$, and $\dim\cU_0=1$. Hence $\cU_\ell=\cU_{\ell+1}$ for some $\ell\le n-2$. As $\cU_{\ell+1}=\cU_0+\sum_{a\in\Sigma}\cU_\ell[a]$, this implies $\cU_{\ell+1}=\cU_{\ell+2}$, and then $\cU_{\ell'}=\cU_\ell\subseteq\ker\varphi$ for all $\ell'\ge\ell$. Let $w$ be a reset word with $Qw=\{r\}$. Then $\chi_A[w]=|A|\chi_{\{r\}}$, and $\varphi(\chi_A[w])$ equals $|A|-1$ or $-1$, which is not zero, a contradiction.
-\end{proof}
-
-\subsection{Reduction to strongly connected automata}\label{sec:reduction}
-
-An automaton $\cA=(Q,\Sigma,\delta)$ is \emph{strongly connected} if for all $p,q\in Q$ there is a word $u$ with $pu=q$. The \emph{transition digraph} of an automaton has vertex set $Q$ and an arc from $p$ to $pa$ for every $p\in Q$ and $a\in\Sigma$. A strongly connected component of this digraph is \emph{terminal} if no arc leaves it.
-
-\begin{lemma}\label{lem:reduction}
-Let $\cA=(Q,\Sigma,\delta)$ be a synchronizing automaton with $n$ states. Then the transition digraph of $\cA$ has exactly one terminal strongly connected component $Q_0$. The restriction $\cA_0=(Q_0,\Sigma,\delta|_{Q_0\times\Sigma})$ is a strongly connected synchronizing automaton, and $\rt(\cA)\le n(n-1)+\rt(\cA_0)$.
-\end{lemma}
-
-\begin{proof}
-A finite digraph has a terminal strongly connected component, and every vertex can reach one by a path of length at most $n-1$. If $Q_1\ne Q_2$ were two terminal components, then for $p\in Q_1$, $q\in Q_2$ and every word $w$ we would have $pw\in Q_1$ and $qw\in Q_2$, so $p$ and $q$ could not be merged. Hence $Q_0$ is unique, every state can be sent into $Q_0$ by a word of length at most $n-1$, and $Q_0w\subseteq Q_0$ for every word $w$. A reset word of $\cA$ maps $Q_0$ to a single state, so $\cA_0$ is synchronizing, and it is strongly connected by definition.
-
-Starting with the empty word $w$, as long as $Qw\not\subseteq Q_0$ we choose $p\in Qw\setminus Q_0$ and a word $u$ of length at most $n-1$ with $pu\in Q_0$, and replace $w$ by $wu$. Since $Q_0$ is closed under the action, $Qwu\setminus Q_0\subseteq\bigl((Qw\setminus Q_0)\setminus\{p\}\bigr)u$, so the number of states of $Qw$ outside $Q_0$ decreases at each step. After at most $n$ steps we obtain a word $w$ with $|w|\le n(n-1)$ and $Qw\subseteq Q_0$, and $w$ followed by a reset word of $\cA_0$ is a reset word of $\cA$.
-\end{proof}
-
-\section{Structure of the proof}\label{sec:outline}
-
-By \Cref{lem:reduction}, \Cref{thm:main} follows from the following theorem on strongly connected automata.
-
-\begin{theorem}\label{thm:sc}
-There are constants $\gamma_0<\frac18$ and $N$ such that every strongly connected synchronizing automaton with $n\ge N$ states has reset threshold at most $\gamma_0n^3$.
-\end{theorem}
-
-\begin{proof}[Proof of \Cref{thm:main}, assuming \Cref{thm:sc}]
-Let $\gamma_0<\frac18$ and $N$ be as in \Cref{thm:sc}. Let $\cA$ be a synchronizing automaton with $n$ states, and let $Q_0$ and $\cA_0$ be as in \Cref{lem:reduction}, with $m_0=|Q_0|\le n$. If $m_0\ge N$, then $\rt(\cA_0)\le\gamma_0m_0^3\le\gamma_0n^3$ by \Cref{thm:sc}; if $m_0<N$, then $\rt(\cA_0)<m_0^3<N^3$ by \Cref{lem:merge}(a). By \Cref{lem:reduction},
+Let $\A$ be a synchronizing automaton with state set $Q$ and alphabet $\Sigma$. Letters act on the right, and we write $p(uv)=(pu)v$ and $Su=\{pu:p\in S\}$ for $p\in Q$, $S\subseteq Q$ and $u,v\in\Sigma^*$. For a pair $e=\{p,q\}$ of distinct states let $d(e)=d(p,q)$ be the least length of a word merging them. Thus $\tau(S)=\min_{e\in\binom S2}d(e)$ for $|S|\ge2$. Set $d(p,p)=0$. Then
+\begin{equation}\label{eq:move}
+ d(p,q)\le |u|+d(pu,qu).
+\end{equation}
+In particular, along a shortest word merging $p$ and $q$, their distance decreases by exactly one at each letter. For an integer $t\ge 0$ let $E_t$ be the graph on $Q$ of pairs at distance at most $t$, and let $F_t$ be its complement. We identify a graph with its edge set when counting edges. For $X\subseteq Q$ put
 \[
-R_n\le n(n-1)+\gamma_0n^3+N^3
+ \pairs_t(X)=E_t\cap\bigcup_{w\in\Sigma^*}\binom{Xw}{2}.
 \]
-for all $n$, so $\limsup_nR_n/n^3\le\gamma_0<\frac18$.
+Here $\binom{X}{2}$ denotes the set of unordered pairs from $X$.
+
+\begin{observation}\label{obs:pairs}
+If $S\subseteq X$, $|S|\ge2$ and $1\le t\le\tau(S)$, then $|\pairs_t(X)|\ge t$.
+\end{observation}
+
+\begin{proof}
+Choose a pair of $S$ at distance $\tau(S)$ and follow a shortest word merging it. The last $t$ pairs before the merger have respective distances $t,t-1,\ldots,1$. Each lies in $Xw$ for the corresponding prefix $w$.
 \end{proof}
 
-We prove \Cref{thm:sc} by considering sequences of automata. \emph{From now on we fix an infinite set $\cN$ of positive integers and, for every $n\in\cN$, a strongly connected synchronizing automaton $\cA=\cA_n=(Q,\Sigma,\delta)$ with $n$ states.} We suppress the dependence on $n$ from the notation. Limits and the symbols $o(\cdot)$ and $O(\cdot)$ refer to $n\to\infty$ within $\cN$, uniformly in all other quantities. We shall repeatedly pass to an infinite subset of $\cN$ (a subsequence); everything proved before remains valid after doing so. We write $h=n-1$. Since a shortest path in a digraph with $n$ vertices has at most $n-1$ arcs,
-\begin{equation}\label{eq:sc}
-\text{for all $p,q\in Q$ there is $u\in\Sigma^{\le h}$ with $pu=q$.}
-\end{equation}
+We recall the case of Frankl's set-pair theorem~\cite{Fra82} in which one of the sets is a pair. Its short proof also explains the binomial coefficient in our bound.
 
-We distinguish two cases according to the largest defect of the words of subquadratic length.
+\begin{lemma}\label{lem:frankl}
+Let $X_1,\ldots,X_l$ be subsets of an $n$-element set, each of size at least $k\ge2$. Suppose $e_i\in\binom{X_i}2$ and $e_j\not\subseteq X_i$ whenever $i<j$. Then $l\le\binom{n-k+2}{2}$.
+\end{lemma}
 
-\begin{proposition}\label{prop:smalldefect}
-Suppose that $D(t_n)=o(n)$ for every sequence of nonnegative integers $t_n$ ($n\in\cN$) with $t_n=o(n^2)$. Then $\rt(\cA)=o(n^3)$.
-\end{proposition}
+\begin{proof}
+Identify the ground set with $n$ distinct real numbers. Put $p_i(x)=\prod_{a\notin X_i}(x-a)$. The polynomial $p_i(x)p_i(y)$ is nonzero on $e_i$ and vanishes on $e_j$ for $j>i$. These polynomials are therefore linearly independent. They are symmetric and have degree at most $n-k$ in each variable. The space of such polynomials has dimension $\binom{n-k+2}{2}$, as a coefficient can be chosen for each unordered pair of exponents, allowing repetition.
+\end{proof}
 
-If the hypothesis of \Cref{prop:smalldefect} fails, then, after passing to a subsequence, there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with
-\begin{equation}\label{eq:H}
-D(t_n)\ge\kappa n\qquad\text{for all }n\in\cN.
-\end{equation}
+To obtain~\eqref{eq:fp}, take the images of $S$ under the proper prefixes of a shortest compressing word, in order. In each image mark the pair that the remaining suffix merges, following the same two original states throughout. No later marked pair can occur in an earlier image, since the shorter suffix would then compress that image. Thus \Cref{lem:frankl} applies with $k=|S|$.
 
-\begin{proposition}\label{prop:H}
-Suppose that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with~\eqref{eq:H}. Then, after passing to a subsequence,
+We shall use the same lemma with a different sequence of sets. Start with a graph $G$ on $n$ vertices. Whenever the addition of one missing edge completes a clique on $k$ vertices, we may add that edge. Write $G^{(k)}$ for the graph obtained by continuing until no further addition is possible. The order is immaterial since adding an edge never prevents any other addition.
+
+\begin{corollary}\label{cor:completion}
+For $2\le k\le n$ we have
 \[
-\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}<\frac18 .
+ |G^{(k)}\setminus G|\le\binom{n-k+2}{2}.
+\]
+Moreover, if $U$ is a clique of $G^{(k)}$ and a vertex $y\notin U$ has at least $k-2$ neighbours in $U$ in $G^{(k)}$, then $U\cup\{y\}$ is a clique of $G^{(k)}$.
+\end{corollary}
+
+\begin{proof}
+For the $i$th added edge $e_i$ take as $X_i$ the vertex set of a $k$-clique that it completes. Every later edge is absent at that time, so \Cref{lem:frankl} gives the bound. For the second assertion, any missing edge from $y$ to $U$ would complete a clique together with $k-2$ neighbours of $y$ in $U$.
+\end{proof}
+
+
+\section{Pairs in images of a fixed set}\label{sec:images}
+
+If $Rw$ were a clique of $F_t$ for every word $w$, then $\pairs_t(R)$ would be empty. We want to bound $|\pairs_t(R)|$ knowing only that the images under short words are nearly complete in $F_{t+P}$. The extra $P$ steps allow us to follow the action of the letters while keeping track of the edges that remain in $F_t$.
+
+\begin{proposition}\label{prop:images}
+Let $R\subseteq Q$ have size $m$ with $m/n\to\alpha>0$. Let $P$ and $t$ be nonnegative integers depending on $n$, with $P/n\to\infty$. Suppose that, uniformly over the words $u$ of length at most $P$,
+\begin{equation}\label{eq:dense}
+ \min_{y\in Ru}\deg_{F_{t+P}[Ru]}(y)\ge m-o(n).
+\end{equation}
+Then
+\[
+ |\pairs_t(R)|\le \binom{n-m}{2}+o(n^2).
 \]
 \end{proposition}
 
-\begin{proof}[Proof of \Cref{thm:sc}, assuming \Cref{prop:smalldefect,prop:H}]
-Otherwise there are an infinite set $\cN$ and, for every $n\in\cN$, a strongly connected synchronizing automaton $\cA_n$ with $n$ states such that $\rt(\cA_n)\ge(\frac18-o(1))n^3$. If $D(t_n)=o(n)$ for every sequence $t_n=o(n^2)$, then $\rt(\cA_n)=o(n^3)$ by \Cref{prop:smalldefect}, a contradiction. Otherwise there is a sequence $t_n=o(n^2)$ with $D(t_n)\ne o(n)$; passing to a subsequence, \eqref{eq:H} holds for some $\kappa>0$, and \Cref{prop:H} gives $\limsup\rt(\cA_n)/n^3<\frac18$ along a further subsequence, again a contradiction.
-\end{proof}
-
-\Cref{prop:smalldefect} is proved in \Cref{sec:subq}. The proof of \Cref{prop:H} occupies \Cref{sec:return,sec:dense,sec:large,sec:small,sec:sum}.
-
-\section{Automata in which short words have small defect}\label{sec:subq}
-
-In this section we prove \Cref{prop:smalldefect}. The main step is \Cref{lem:linear}, which shows that under the hypothesis of \Cref{prop:smalldefect} every set of linear size is compressed by a word of length $o(n^2)$. For $\theta\ge0$ let $M(\theta)$ be the largest degree of a vertex of $E_\theta$; it is nondecreasing in $\theta$ and at most $n$.
-
-The hypothesis of \Cref{prop:smalldefect} is inherited by subsequences, since a sequence defined on a subsequence can be extended by zeros.
-
-\begin{lemma}\label{lem:constanta}
-Under the hypothesis of \Cref{prop:smalldefect}, for every $\eta>0$ there is a constant $a>0$ such that $D(\lfloor an^2\rfloor)\le\eta n$ for all large $n\in\cN$.
-\end{lemma}
-
-\begin{proof}
-Otherwise there is $\eta>0$ such that for every $j\ge1$ the inequality $D(\lfloor n^2/j\rfloor)>\eta n$ holds for infinitely many $n\in\cN$. Choose $n_1<n_2<\cdots$ in $\cN$ with $D(\lfloor n_j^2/j\rfloor)>\eta n_j$, and put $t_{n_j}=\lfloor n_j^2/j\rfloor$ and $t_n=0$ for the other $n\in\cN$. Then $t_n=o(n^2)$ but $D(t_n)\ne o(n)$.
-\end{proof}
-
-\begin{lemma}\label{lem:linear}
-Under the hypothesis of \Cref{prop:smalldefect}, let $0<s\le1$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k$ states, where $k/n\to s$. Then $\tau(S)=o(n^2)$.
-\end{lemma}
-
-\begin{proof}
-Suppose not. Then there is a constant $b_0>0$ such that, after passing to a subsequence, $\tau(S)>b_0n^2$ for all $n$. For $0<b\le b_0$ let $W_b$ be the set of states $y$ such that $\mu(x,y)\le\lfloor bn^2\rfloor$ for some $x\in S$. Then $W_b\cap S=\emptyset$, and $W_a\subseteq W_b$ for $a\le b$. We claim that
-\begin{equation}\label{eq:Wclaim}
-\text{for every $0<b\le b_0$ there is a constant $0<a<b$ with $|W_b\setminus W_a|\ge sn/2$ for all large $n$.}
-\end{equation}
-Applying~\eqref{eq:Wclaim} $K>2/s$ times, starting with $b_0$ and taking each time the constant $a$ obtained as the next $b$, we get constants $b_0>a_1>\cdots>a_K$ such that the $K$ disjoint sets $W_{a_{i-1}}\setminus W_{a_i}$ (with $a_0=b_0$) each have at least $sn/2$ elements, which is impossible for large $n$.
-
-To prove~\eqref{eq:Wclaim}, let $\eta=sb/100$. By \Cref{lem:constanta} and monotonicity of $D$ there is a constant $0<a\le\eta b/16$ with $D(l)\le\eta n$ for all large $n$, where $l=\lfloor an^2\rfloor$; note $l\ge h$ for large $n$. For large $n$ the interval $[\lceil bn^2/2\rceil,\lfloor bn^2\rfloor]$ contains at least $2/\eta$ pairwise disjoint intervals of the form $[\theta,\theta+2l]$ with integer $\theta$. As $M$ is nondecreasing with values in $[0,n]$, one of them, say $[\theta_0,\theta_0+2l]$, satisfies $M(\theta_0+2l)-M(\theta_0)\le\eta n$. Let $\theta_1=\theta_0+2l\le bn^2$ and $M_*=M(\theta_1)$. Since $\theta_1<\tau(S)$, \Cref{lem:merge}(b) gives $\|E_{\theta_1}\|\ge\theta_1\ge bn^2/2$, so $M_*\ge bn$.
-
-(i) \emph{Every $p\in Q$ has at least $M_*-2\eta n$ neighbours in $E_{\theta_0+l}$.} Let $x$ be a vertex of degree $M(\theta_0)\ge M_*-\eta n$ in $E_{\theta_0}$ and choose $w\in\Sigma^{\le h}$ with $pw=x$ by~\eqref{eq:sc}. At most $\df(w)\le D(l)\le\eta n$ neighbours of $x$ lie outside $Qw$, so the claim follows from \Cref{lem:pullback} with $X=Q$, as $|w|\le l$.
-
-(ii) \emph{Every $y\in W_a$ has at most $3\eta n$ neighbours in $S$ in the graph $E_{\theta_1}$.} Choose $x\in S$ and a word $w$ with $|w|\le l$ and $xw=yw=:z$. By (i), $z$ has at least $M_*-2\eta n$ neighbours in $E_{\theta_0+l}$, and at least $M_*-3\eta n$ of them lie in $Qw$. For each such neighbour $z'$ choose $p'$ with $p'w=z'$. Then $p'\notin\{x,y\}$, and $\mu(x,p')\le l+\theta_0+l=\theta_1$ and $\mu(y,p')\le\theta_1$ by~\eqref{eq:mushift}. So $x$ and $y$ have at least $M_*-3\eta n$ common neighbours in $E_{\theta_1}$. None of them lies in $S$, because $\theta_1<\tau(S)$ means that no two states of $S$ are adjacent in $E_{\theta_1}$. As $y$ has at most $M_*$ neighbours in $E_{\theta_1}$, at most $3\eta n$ of them lie in $S$.
-
-(iii) We count the pairs $(x,y)$ with $x\in S$ and $y$ adjacent to $x$ in $E_{\theta_1}$. By (i) and $E_{\theta_0+l}\subseteq E_{\theta_1}$, there are at least $k(M_*-2\eta n)$ of them. In each pair, $y\in W_b$ because $\theta_1\le\lfloor bn^2\rfloor$. By (ii), the pairs with $y\in W_a$ number at most $3\eta n^2$, and the pairs with $y\in W_b\setminus W_a$ number at most $M_*|W_b\setminus W_a|$. Hence, using $M_*\ge bn$ and $\eta=sb/100$,
-\[
-|W_b\setminus W_a|\ge k-\frac{2\eta nk}{M_*}-\frac{3\eta n^2}{M_*}\ge k\Bigl(1-\frac{s}{50}\Bigr)-\frac{3sn}{100}\ge\frac{sn}2
-\]
-for all large $n$. This proves~\eqref{eq:Wclaim} and the lemma.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{prop:smalldefect}]
-Let $0<\zeta<1$. We first show that $\tau(S)=o(n^2)$ uniformly for $S\subseteq Q$ with $|S|\ge\zeta n$. Otherwise there are a constant $b>0$, a subsequence, and sets $S$ with $|S|\ge\zeta n$ and $\tau(S)>bn^2$; passing to a further subsequence, $|S|/n$ converges to some $s\ge\zeta$, contradicting \Cref{lem:linear}.
-
-Now build a reset word by repeatedly appending a shortest word that compresses the current image. While the image has at least $\zeta n$ states, each of the at most $n$ steps costs $o(n^2)$ letters; each of the at most $\zeta n$ remaining steps costs at most $\binom n2$ letters by \Cref{lem:merge}(a). Hence $\rt(\cA)\le o(n^3)+\frac12\zeta n^3$. As $\zeta$ was arbitrary, $\rt(\cA)=o(n^3)$.
-\end{proof}
-
-\section{The image of a word of linear defect}\label{sec:return}
-
-In this section and in \Cref{sec:dense,sec:large,sec:small,sec:sum} we assume that there are a constant $\kappa>0$ and integers $t_n=o(n^2)$ with~\eqref{eq:H}, and we prove \Cref{prop:H}. In this section we fix a word $v$ of subquadratic length and linear defect, and we study the maps of its image $R=Qv$ into itself which are induced by words $uv$ with $u$ short. Let $P=\lceil n^{5/4}\rceil$.
-
-\subsection{A word of subquadratic length and linear defect}
-
-\begin{lemma}\label{lem:L}
-For every $n\in\cN$ there is an integer $L$ with $\max\{P,t_n\}\le L$ such that $L=o(n^2)$ and $D(2L+P)-D(L)=o(n)$.
-\end{lemma}
-
-\begin{proof}
-Let $L_0=\max\{P,t_n\}$, so that $L_0=o(n^2)$, and $L_{i+1}=2L_i+P$. Then $L_i\le2^{i+1}L_0$. Let $K=\lfloor\frac12\log_2(n^2/L_0)\rfloor$, so that $K\to\infty$. Since $\sum_{i=0}^{K-1}(D(L_{i+1})-D(L_i))\le n$, some $i\le K-1$ satisfies $D(L_{i+1})-D(L_i)\le n/K=o(n)$. Take $L=L_i$; then $L\le2^KL_0\le n\sqrt{L_0}=o(n^2)$.
-\end{proof}
-
-For every $n\in\cN$ we fix $L$ as in \Cref{lem:L} and put
-\[
-C=D(L),\qquad e=D(2L+P)-C,\qquad\text{so that}\qquad e=o(n).
-\]
-We fix a word $v$ with $|v|\le L$ and $\df(v)=C$, and we set
-\[
-R=Qv,\qquad m=|R|=n-C,\qquad B=L+P=o(n^2).
-\]
-By~\eqref{eq:H}, $C\ge D(t_n)\ge\kappa n$. Passing to a subsequence, we assume that $C/n\to c$ for some $c\in[\kappa,1]$, which is fixed from now on.
-
-\subsection{Maps of $R$ into itself}
-
-For $u\in\Sigma^{\le P}$ we define $f_u\colon R\to R$ by $pf_u=puv$; it maps $R$ into $Qv=R$. Let $\fF=\{f_u:u\in\Sigma^{\le P}\}$. Maps act on the right and are composed from left to right, so $p(gg')=(pg)g'$. For $j\ge0$ let $\fF_j$ be the set of products of at most $j$ elements of $\fF$, with $\fF_0=\{\id_R\}$. A map $g\colon R\to Q$ is \emph{induced} by a word $w$ if $pg=pw$ for all $p\in R$, and we put $\partial(g)=|R|-|Rg|$. Let $\cY=\{Ru:u\in\Sigma^{\le P}\}$.
-
-\begin{lemma}\label{lem:return}
-\begin{enumerate}[label=(\alph*)]
-\item Every $g\in\fF_j$ is induced by a word of length at most $jB$.
-\item For every map $g\colon R\to Q$ and every $T\subseteq R$ we have $|T|-|Tg|\le\partial(g)$, and at most $\partial(g)$ elements of $Rg$ have two or more preimages under $g$ in $R$.
-\item $\partial(f)\le e$ for $f\in\fF$, and $\partial(g)\le je$ for $g\in\fF_j$. Moreover, $m-e\le|Ru|\le m$ for every $u\in\Sigma^{\le P}$.
-\item For all $p,q\in R$ there is $f\in\fF$ with $pf=q$, and every state lies in a member of $\cY$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) The map $f_u$ is induced by $uv$, and $|uv|\le P+L=B$.
-
-(b) We have $\partial(g)=\sum_{y\in Rg}\bigl(|\{p\in R:pg=y\}|-1\bigr)$. Each term is nonnegative, so the number of $y$ with two or more preimages is at most $\partial(g)$, and $|T|-|Tg|=\sum_{y\in Tg}\bigl(|\{p\in T:pg=y\}|-1\bigr)\le\partial(g)$.
-
-(c) We have $|Ru|\ge|Ruv|=|Qvuv|\ge n-D(2L+P)=m-e$ since $|vuv|\le2L+P$, and $Ruv=Rf_u$. For maps $g,g'$ of $R$ into itself, (b) applied to $T=Rg$ gives $\partial(gg')=(|R|-|Rg|)+(|Rg|-|Rgg'|)\le\partial(g)+\partial(g')$.
-
-(d) Write $q=q'v$ with $q'\in Q$ and choose $u\in\Sigma^{\le h}$ with $pu=q'$ by~\eqref{eq:sc}; then $pf_u=q$, as $h\le P$. Similarly every state is of the form $pu$ with $p\in R$ and $u\in\Sigma^{\le h}$.
-\end{proof}
-
-We say that a map $g\colon R\to R$ \emph{permutes} a partition $\cP$ of $R$ if for every block $P'\in\cP$ the set $P'g$ is contained in a block, and the induced map $\cP\to\cP$ is a bijection.
-
-\begin{lemma}\label{lem:noperm}
-There is no partition of $R$ into at least two blocks that is permuted by every $f\in\fF$.
-\end{lemma}
-
-\begin{proof}
-Suppose that $\cP$ is such a partition. Choose one element from each block and let $A$ be the set of chosen elements, so that $|A|=|\cP|\ge2$. Fix a block $P'$ and let $W=\{x\in Q:xv\in P'\}$. For $u\in\Sigma^{\le h}$ and $p\in A$ we have $pu\in W$ if and only if $pf_u\in P'$. Since $f_u$ maps every block into a block and the induced map on blocks is a bijection, exactly one block is mapped into $P'$, so exactly one $p\in A$ satisfies $pf_u\in P'$. Thus $|\{p\in A:pu\in W\}|=1$ for all $u\in\Sigma^{\le h}$, contradicting \Cref{lem:short}.
-\end{proof}
-
-\section{A minimum degree bound for the sets $Ru$}\label{sec:dense}
-
-In this section we prove the following proposition, which is the main step in the proof of \Cref{prop:H}. It bounds from below the minimum degree of the graphs $F_\theta[Ru]$ with $u\in\Sigma^{\le P}$ when some set $S$ of linear size has large $\tau(S)$.
-
-\begin{proposition}\label{prop:dense}
-Let $0<s\le1$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Let $\beta'>\beta>0$ be constants such that $\tau(S)>\beta'n^2$ for all $n\in\cN$, and put $t=\lfloor\beta n^2\rfloor$. Then
-\[
-\min_{u\in\Sigma^{\le P}}\ \min_{y\in Ru}\ \deg_{F_{t+P}[Ru]}(y)\ \ge\ \min\{m,2k\}-o(n).
-\]
-\end{proposition}
-
-We use the following form of Hajnal's inequality~\cite{Haj65}, which allows the cliques to be slightly smaller than a maximum clique.
-
-\begin{lemma}\label{lem:hajnal}
-Let $G$ be a graph, let $\ell\ge1$ and $\delta\ge0$ be integers with $\omega(G)\le\ell+\delta$, and let $A_1,\dots,A_r$ ($r\ge1$) be cliques of size $\ell$ in $G$. Then
-\[
-\Bigl|\bigcap_{i=1}^rA_i\Bigr|+\Bigl|\bigcup_{i=1}^rA_i\Bigr|\ge2\ell-(r-1)\delta.
-\]
-\end{lemma}
-
-\begin{proof}
-We use induction on $r$; for $r=1$ both sides equal $2\ell$. Let $I$ and $U$ be the intersection and the union of $A_1,\dots,A_{r-1}$, and let $A=A_r$. Every vertex of $I$ lies in each of $A_1,\dots,A_{r-1}$, so it is adjacent to every other vertex of $U$. Hence $(I\setminus A)\cup(A\cap U)$ is a clique: two vertices of $I\setminus A$ are adjacent as $I$ is a clique, two vertices of $A\cap U$ are adjacent as $A$ is a clique, and a vertex of $I\setminus A$ is adjacent to every vertex of $A\cap U\subseteq U$ different from it. The two parts are disjoint, so $|I\setminus A|+|A\cap U|\le\ell+\delta$. Therefore
-\[
-|I\cap A|+|U\cup A|=|I|+|U|+\ell-|I\setminus A|-|A\cap U|\ge|I|+|U|-\delta,
-\]
-and the claim follows from the induction hypothesis.
-\end{proof}
-
-The proof of \Cref{prop:dense} occupies the rest of this section, and we keep the notation of its statement. \emph{Suppose that the assertion fails.} Then there is a constant $\eta>0$ such that, after passing to a subsequence, for every $n$ there are a word $u_0\in\Sigma^{\le P}$ and a state $x_0\in Y_0=Ru_0$ with $\deg_{F_{t+P}[Y_0]}(x_0)<\min\{m,2k\}-\eta n$. We derive a contradiction for all large $n$.
-
-\subsection{Closed neighbourhoods and a large clique}
-
-We first show that the closed neighbourhoods of the graphs $F_\theta[R]$ are small for all $\theta$ beyond a certain time. Since $|Y_0|\ge m-e$, the state $x_0$ has more than $d_0:=m-\min\{m,2k\}+\eta n-e-1$ neighbours in $E_{t+P}[Y_0]$. Choose $p_0\in R$ with $p_0u_0=x_0$. By \Cref{lem:pullback} with $X=R$ and $w=u_0$, the state $p_0$ has more than $d_0$ neighbours in $E_{t+2P}[R]$. Now let $p\in R$. By \Cref{lem:return}(d) there is $f\in\fF$ with $pf=p_0$, induced by a word $w_f$ with $|w_f|\le B$. Since $|R\setminus Rf|\le e$, at least $d_0-e$ neighbours of $p_0$ in $E_{t+2P}[R]$ lie in $Rf=Rw_f$, and \Cref{lem:pullback} with $X=R$ and $w=w_f$ shows that $p$ has at least $d_0-e$ neighbours in $E_{t+2P+B}[R]$. Let $\gamma=\eta/2$. As $F_\theta\subseteq F_{t+2P+B}$ for $\theta\ge t+2P+B$ and $e=o(n)$, we obtain for all large $n$
-\begin{equation}\label{eq:nbhd}
-|N_{F_\theta[R]}[p]|\le m-(d_0-e)=\min\{m,2k\}-\eta n+2e+1\le\min\{m-\gamma n,\ 2k-\gamma n\}
-\end{equation}
-for all $p\in R$ and all $\theta\ge\theta_1:=t+2P+B$.
-
-Next, the image of $S$ under $v$ is a large clique of these graphs. Let $\theta_2=\lfloor\beta'n^2\rfloor-L$. For large $n$ we have $L<\beta'n^2<\tau(S)$, so $|Sv|=k$. If two distinct states $pv,qv$ of $Sv$ ($p,q\in S$) were adjacent in $E_\theta$ for some $\theta\le\theta_2$, then $\mu(p,q)\le L+\theta\le\beta'n^2<\tau(S)$ by~\eqref{eq:mushift}, which is impossible. Hence
-\begin{equation}\label{eq:Sclique}
-Sv\text{ is a clique of size $k$ in $F_\theta[R]$ for every }0\le\theta\le\theta_2.
-\end{equation}
-
-\subsection{Images of a maximum clique}
-
-We now choose a range of times in which the clique number of $F_\theta[R]$ is almost constant. Let $J=\lfloor\frac12\log_2(n^2/B)\rfloor$. Since $L,P,B=o(n^2)$, we have $J\to\infty$, $\theta_2-\theta_1\ge\frac12(\beta'-\beta)n^2$ for large $n$, and the interval $[\theta_1,\theta_2]$ contains $N$ pairwise disjoint intervals $[\theta_1+iJB,\theta_1+(i+1)JB]$, $0\le i<N$, for some $N\ge(\beta'-\beta)n^2/(4JB)$. The function $\theta\mapsto\omega(F_\theta[R])$ is nonincreasing with values in $[0,n]$, so for one of these intervals, say $[\theta_0,\theta_0+JB]$,
-\[
-\delta:=\omega(F_{\theta_0}[R])-\omega(F_{\theta_0+JB}[R])\le\frac nN\le\frac{4JB}{(\beta'-\beta)n}.
-\]
-As $2^J\le n/\sqrt B$, we get $2^J\delta\le4J\sqrt B/(\beta'-\beta)$, and $J\sqrt B/n\le\log_2(n^2/B)/(2\sqrt{n^2/B})\to0$. Hence $2^J\delta=o(n)$. Let $G=F_{\theta_0}[R]$, and let $H$ be a clique of maximum size $\ell$ in $F_{\theta_0+JB}[R]$. Then $\omega(G)=\ell+\delta$, and $\ell\ge k$ by~\eqref{eq:Sclique} because $\theta_0+JB\le\theta_2$.
-
-We claim that $Hg$ is a clique of size $\ell$ in $G$ for every $g\in\fF_J$. By \Cref{lem:return}(a), $g$ is induced by a word of length at most $JB$. Let $x,y\in H$ be distinct. If $xg=yg$, then $\mu(x,y)\le JB$; if $xg\ne yg$ and $xg,yg$ are adjacent in $E_{\theta_0}$, then $\mu(x,y)\le JB+\theta_0$ by~\eqref{eq:mushift}. Both contradict the fact that $x$ and $y$ are not adjacent in $E_{\theta_0+JB}$.
-
-For $0\le j\le J$ let $\cK_j=\{Hg:g\in\fF_j\}$, a family of cliques of size $\ell$ in $G$. Let $b_j$ be the smallest size of a nonempty set of the form $K_1\cap\cdots\cap K_r$ with $1\le r\le2^j$ and $K_1,\dots,K_r\in\cK_j$; such sets exist, for instance $H$. Clearly $b_0=\ell$ and $b_0\ge b_1\ge\cdots\ge b_J$. Let $K=K_1\cap\cdots\cap K_r$ be nonempty, with $r\le2^J$ and $K_i\in\cK_J$, and pick $y\in K$. Every element of $K_1\cup\cdots\cup K_r$ lies in a clique containing $y$, so $K_1\cup\cdots\cup K_r\subseteq N_G[y]$, which has at most $2k-\gamma n$ elements by~\eqref{eq:nbhd}, as $\theta_0\ge\theta_1$. By \Cref{lem:hajnal},
-\[
-|K|\ge2\ell-(r-1)\delta-(2k-\gamma n)\ge\gamma n-2^J\delta,\qquad\text{so}\qquad b_J\ge\gamma n-o(n).
-\]
-Since $\sum_{i=0}^{J-2}(b_i-b_{i+2})=b_0+b_1-b_{J-1}-b_J\le2n$, there is $j\le J-2$ with $b_j-b_{j+2}\le2n/(J-1)=o(n)$. We fix such a $j$, and $K_1,\dots,K_r\in\cK_j$ with $r\le2^j$ such that
-\[
-A=K_1\cap\cdots\cap K_r\qquad\text{has}\qquad b:=|A|=b_j\ge b_J\ge\gamma n-o(n)
-\]
-elements. Write $K_i=Hg_i$ with $g_i\in\fF_j$, and put $\varepsilon_n=b_j-b_{j+2}+4e=o(n)$.
-
-\subsection{An invariant partition}
-
-For $g\in\fF_2$ let
-\[
-U_g=Ag\qquad\text{and}\qquad I_g=(K_1g)\cap\cdots\cap(K_rg).
-\]
-Since $g_ig\in\fF_{j+2}\subseteq\fF_J$, each set $K_ig=H(g_ig)$ belongs to $\cK_{j+2}$ and is a clique of size $\ell$; as $|K_i|=\ell$, the map $g$ is injective on $K_i$. Consequently $|U_g|=b$, $U_g\subseteq I_g$, and $U_g$ is a clique of $G$. Every $y\in I_g\setminus U_g$ has at least two preimages under $g$ in $R$, for otherwise its unique preimage would lie in every $K_i$ and hence in $A$. By \Cref{lem:return}(b),(c), $|I_g\setminus U_g|\le\partial(g)\le2e$. Now let $g,g'\in\fF_2$ with $U_g\cap U_{g'}\ne\emptyset$. Then $I_g\cap I_{g'}$ is a nonempty intersection of at most $2^{j+1}$ members of $\cK_{j+2}$, so $|I_g\cap I_{g'}|\ge b_{j+2}$ and
-\begin{equation}\label{eq:overlap}
-|U_g\cap U_{g'}|\ge b_{j+2}-4e=b-\varepsilon_n\qquad\text{whenever $g,g'\in\fF_2$ and $U_g\cap U_{g'}\ne\emptyset$.}
-\end{equation}
-For large $n$ we have $b-\varepsilon_n>b/2$ and $b-\varepsilon_n>e$, which we assume from now on.
-
-Let $\cU=\{U_g:g\in\fF_2\}$, and for $U,U'\in\cU$ write $U\sim U'$ if $U\cap U'\ne\emptyset$. This is an equivalence relation: if $U\sim U'\sim U''$, then by~\eqref{eq:overlap} both $U$ and $U''$ contain more than half of the $b$ elements of $U'$, so $U\cap U''\ne\emptyset$. The \emph{block} of an equivalence class is the union of its members. Blocks of different classes are disjoint. The sets $U_f$ with $f\in\fF$ cover $R$: given $y\in R$ and $a\in A$, \Cref{lem:return}(d) gives $f\in\fF$ with $af=y$. Hence the blocks form a partition $\cP$ of $R$. Moreover, every block is the union of the sets $U_f$ with $f\in\fF$ in its class, because a point $y$ of the block lies in some $U_f$ with $f\in\fF$, and this $U_f$ meets the member of the class containing $y$.
-
-Suppose first that $\cP$ has only one block. Then every $y\in R$ lies in some $U_f$ with $f\in\fF$ and $U_f\sim U_{\id}=A$. Since $U_f$ is a clique of $G$ containing $y$, \eqref{eq:overlap} gives $|N_G[y]\cap A|\ge|U_f\cap A|\ge b-\varepsilon_n$. Counting the pairs $(y,a)\in R\times A$ with $y\in N_G[a]$ in two ways and using~\eqref{eq:nbhd}, we obtain
-\[
-m(b-\varepsilon_n)\le\sum_{a\in A}|N_G[a]|\le b(m-\gamma n).
-\]
-Hence $\gamma bn\le m\varepsilon_n\le n\varepsilon_n$, that is, $b\le\varepsilon_n/\gamma=o(n)$, contradicting $b\ge\gamma n-o(n)$.
-
-Therefore $\cP$ has at least two blocks. Let $f\in\fF$. For $g\in\fF$ we have $U_gf=A(gf)=U_{gf}\in\cU$. If $g,g'\in\fF$ and $U_g\sim U_{g'}$, then $U_{gf}\cap U_{g'f}\supseteq(U_g\cap U_{g'})f\ne\emptyset$, so $U_{gf}\sim U_{g'f}$. Hence $f$ maps every block into a single block. Suppose that $f$ maps two different blocks into the same block, and choose $g,g'\in\fF$ with $U_g$ and $U_{g'}$ contained in these two blocks. Then $U_g\cap U_{g'}=\emptyset$ but $U_{gf}\sim U_{g'f}$, so by~\eqref{eq:overlap} the set $U_gf\cap U_{g'}f$ has more than $e$ elements. Each of them has a preimage under $f$ in $U_g$ and another one in $U_{g'}$, which contradicts \Cref{lem:return}(b),(c). Therefore $f$ induces an injective, hence bijective, map of $\cP$ to itself, that is, $f$ permutes $\cP$. As $f\in\fF$ was arbitrary, this contradicts \Cref{lem:noperm}. This contradiction proves \Cref{prop:dense}.
-
-\section{Compressing large sets}\label{sec:large}
-
-In this section we bound $\tau(S)$ for sets $S$ of states whose size is at least about half the size of $R$.
-
-\begin{proposition}\label{prop:large}
-Let $0<s\le1$ with $2s\ge1-c$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Then
-\[
-\limsup_{n\to\infty}\frac{\tau(S)}{n^2}\le\frac12c^2.
-\]
-\end{proposition}
-
-The proof occupies the rest of this section. By \Cref{lem:merge}(a) the $\limsup$ is finite. Suppose that it exceeds $\frac12c^2$. Choose constants $\beta,\beta'$ with $\frac12c^2<\beta<\beta'$ and, after passing to a subsequence, $\tau(S)>\beta'n^2$ for all $n$. Let $t=\lfloor\beta n^2\rfloor$. For large $n$ we have $|v|\le L<\tau(S)$, so $|Sv|=k$; hence $k\le m$, $s\le1-c$, and in particular $c<1$. As $2k/n\to2s\ge1-c$ and $m/n\to1-c$, we have $\min\{m,2k\}\ge m-o(n)$. Since $|Ru|\le m$ for $u\in\Sigma^{\le P}$, \Cref{prop:dense} gives
-\begin{equation}\label{eq:sparse}
-\max_{u\in\Sigma^{\le P}}\ \max_{y\in Ru}\ \deg_{E_{t+P}[Ru]}(y)=o(n).
-\end{equation}
-Fix a constant $\varepsilon$ with $0<\varepsilon<1-c$. We shall show that $\beta\le\frac12(c+\varepsilon)^2$; as $\varepsilon$ is arbitrary, this contradicts $\beta>\frac12c^2$. Put
-\[
-b=\lfloor m-\varepsilon n\rfloor\qquad\text{and}\qquad d=b-e;
-\]
-for large $n$ we have $1\le d\le m-e$.
-
-\subsection{Closures}
-
-For $0\le i\le P$ let $G_i=F_{t+P-i}$, so that $G_0\subseteq G_1\subseteq\cdots\subseteq G_P=F_t$. If $0\le i<P$, $\{x,y\}$ is an edge of $G_i$ and $a\in\Sigma$, then
-\begin{equation}\label{eq:shiftedge}
-\{xa,ya\}\text{ is an edge of }G_{i+1}:
-\end{equation}
-indeed $\mu(x,y)>t+P-i\ge1$, so $xa\ne ya$, and $\mu(xa,ya)\ge\mu(x,y)-1>t+P-(i+1)$ by~\eqref{eq:mushift}.
-
-For $0\le i\le P$, a set $U\subseteq Q$ is \emph{$i$-closed} if it contains every state $y$ for which there is a word $w\in\Sigma^{\le i}$ with
-\begin{equation}\label{eq:rule}
-\bigl|\{p\in R:pw\in U\cap N_{G_i}(y)\}\bigr|\ge b .
-\end{equation}
-An intersection of $i$-closed sets is $i$-closed. For $X\subseteq Q$ let $\Cl_i(X)$ be the smallest $i$-closed set containing $X$.
-
-\begin{lemma}\label{lem:closure}
-Let $0\le i\le P$ and $X\subseteq Q$.
-\begin{enumerate}[label=(\alph*)]
-\item If $i<P$ and $a\in\Sigma$, then $\Cl_i(X)a\subseteq\Cl_{i+1}(Xa)$.
-\item If $i<P$, then $\Cl_i(X)\subseteq\Cl_{i+1}(X)$.
-\item $\Cl_i(X)$ is obtained from $X$ by adding states $y_1,\dots,y_r$ one at a time, where each $y_j$ has at least $d$ neighbours in $G_i$ among the states of $X\cup\{y_1,\dots,y_{j-1}\}$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) Let $U'=\Cl_{i+1}(Xa)$ and $U=\{y\in Q:ya\in U'\}$, so that $X\subseteq U$. We show that $U$ is $i$-closed. Let $y\in Q$ and $w\in\Sigma^{\le i}$ satisfy~\eqref{eq:rule}. For every $p\in R$ with $pw\in U\cap N_{G_i}(y)$ we have $pwa\in U'$, and $pwa\in N_{G_{i+1}}(ya)$ by~\eqref{eq:shiftedge}. Thus the word $wa\in\Sigma^{\le i+1}$ satisfies~\eqref{eq:rule} for $U'$, the state $ya$ and the index $i+1$, so $ya\in U'$, that is, $y\in U$. Hence $\Cl_i(X)\subseteq U$, which is the claim.
-
-(b) Every $(i+1)$-closed set is $i$-closed, because $\Sigma^{\le i}\subseteq\Sigma^{\le i+1}$ and $N_{G_i}(y)\subseteq N_{G_{i+1}}(y)$. So $\Cl_{i+1}(X)$ is an $i$-closed set containing $X$.
-
-(c) Start with $U=X$, and as long as some state $y\notin U$ satisfies~\eqref{eq:rule} for some $w\in\Sigma^{\le i}$, add $y$ to $U$. By induction every added state lies in every $i$-closed set containing $X$, and the final set is $i$-closed, so it equals $\Cl_i(X)$. When $y$ is added with the word $w$, the at least $b$ states $p\in R$ counted in~\eqref{eq:rule} are mapped by $w$ into $U\cap N_{G_i}(y)$. The map $p\mapsto pw$ from $R$ to $Q$ satisfies $|R|-|Rw|\le e$ by \Cref{lem:return}(c), so by \Cref{lem:return}(b) their images comprise at least $b-e=d$ states.
-\end{proof}
-
-\subsection{A bounded number of classes}
+To apply \Cref{cor:completion} we want to put each $Rw$ in a clique obtained by adding edges to $F_t$. We can afford to complete a bounded number of the short images at the outset, since by~\eqref{eq:dense} each lacks only $o(n^2)$ edges. We choose these images by comparing the numbers of neighbours they supply at each vertex.
 
 \begin{lemma}\label{lem:classes}
-There is an integer $N_\varepsilon$, depending only on $\varepsilon$, such that for every $n$ the members of $\cY$ can be divided into at most $N_\varepsilon$ classes with the following property. If $X$ and $Y$ lie in the same class, then $\|A\chi_X-A\chi_Y\|_1\le\frac1{16}\varepsilon^2n^2$, where $A$ is the adjacency matrix of $G_0$ and $\chi_X\in\mathbb R^Q$ is the indicator column vector of $X$.
-\end{lemma}
-
-\begin{proof}
-Let $\xi=\varepsilon^2/64$. Write $A=\sum_i\lambda_ix_ix_i^{\mathsf T}$ with an orthonormal basis $(x_i)$ of eigenvectors. Let $A_1$ be the sum of the terms with $|\lambda_i|>\xi n$ and $A_2=A-A_1$. Since $\sum_i\lambda_i^2=\|A\|_F^2\le n^2$, the matrix $A_1$ has rank $r_1\le\xi^{-2}$, and $\|A_2\|\le\xi n$ in the operator norm. For $X\subseteq Q$ we have $\|\chi_X\|_2\le\sqrt n$, so $\|A_2\chi_X\|_2\le\xi n^{3/2}$, and $A_1\chi_X$ lies in the $r_1$-dimensional range of $A_1$ and has norm at most $\|A\|\sqrt n\le n^{3/2}$. The ball of radius $n^{3/2}$ in an $r_1$-dimensional Euclidean space is covered by at most $(3/\xi)^{r_1}\le(3/\xi)^{\xi^{-2}}=:N_\varepsilon$ balls of radius $\xi n^{3/2}$. Assign each $X\in\cY$ to one of these balls containing $A_1\chi_X$. If $X$ and $Y$ are assigned to the same ball, then $\|A\chi_X-A\chi_Y\|_2\le2\xi n^{3/2}+2\xi n^{3/2}$, and therefore $\|A\chi_X-A\chi_Y\|_1\le\sqrt n\cdot4\xi n^{3/2}=\frac1{16}\varepsilon^2n^2$.
-\end{proof}
-
-\begin{lemma}\label{lem:sameclass}
-For all large $n$ the following holds. If $X=Ru$ and $Y=Ru'$ lie in the same class and $|u|,|u'|\le i\le P$, then $\Cl_i(X)=\Cl_i(Y)$.
-\end{lemma}
-
-\begin{proof}
-By~\eqref{eq:sparse} and $|Y|\ge m-e$, every $y\in Y$ has at least $m-o(n)$ neighbours in $G_0$ inside $Y$, that is, $(A\chi_Y)_y\ge m-o(n)$. Let $Y'$ be the set of $y\in Y$ with fewer than $b$ neighbours in $G_0$ inside $X$. For $y\in Y'$ we have $(A\chi_Y)_y-(A\chi_X)_y\ge m-o(n)-b\ge\varepsilon n/2$ for large $n$, so $|Y'|\le\frac{\varepsilon^2n^2/16}{\varepsilon n/2}=\frac{\varepsilon n}8$ by \Cref{lem:classes}.
-
-Let $U=\Cl_i(X)$. Every $y\in Y\setminus Y'$ lies in $U$, with the word $u$ in~\eqref{eq:rule}: every state of $X\cap N_{G_0}(y)\subseteq U\cap N_{G_i}(y)$ has a preimage in $R$ under $u$, so the left-hand side of~\eqref{eq:rule} is at least $|X\cap N_{G_0}(y)|\ge b$. Every $y\in Y'$ lies in $U$ as well, now with the word $u'$: the left-hand side of~\eqref{eq:rule} is at least $|(Y\setminus Y')\cap N_{G_0}(y)|\ge m-o(n)-\frac{\varepsilon n}8\ge b$ for large $n$. Hence $Y\subseteq U$, so $\Cl_i(Y)\subseteq\Cl_i(X)$, and the reverse inclusion follows by symmetry.
-\end{proof}
-
-\subsection{A family of sets mapped into each other by the letters}
-
-\begin{lemma}\label{lem:family}
-For all large $n$ there is a family $\cU$ of at most $N_\varepsilon$ subsets of $Q$ such that:
-\begin{enumerate}[label=(\alph*)]
-\item $R$ is contained in a member of $\cU$;
-\item for every $U\in\cU$ and $a\in\Sigma$, the set $Ua$ is contained in a member of $\cU$;
-\item every $U\in\cU$ is of the form $U=\Cl_i(X_U)$ for some $X_U\in\cY$ and an index $0\le i\le P$.
-\end{enumerate}
-Consequently, for every word $w$ the set $Rw$ is contained in a member of $\cU$.
-\end{lemma}
-
-\begin{proof}
-Number the classes of \Cref{lem:classes} by $j=1,\dots,N'$ with $N'\le N_\varepsilon$. For each $j$ choose $X_j=Ru_j\in\cY$ in class $j$ with $i_j=|u_j|$ as small as possible. For $0\le i\le P$ put $U_{i,j}=\Cl_i(X_j)$ if $i\ge i_j$, and $U_{i,j}=\emptyset$ otherwise. By \Cref{lem:closure}(b), $U_{i,j}\subseteq U_{i+1,j}$, so for each $j$ the sequence $(U_{i,j})_{0\le i\le P}$ changes at most $n+1$ times. Since $N_\varepsilon(n+1)<P$ for large $n$, there is $i<P$ with $U_{i,j}=U_{i+1,j}$ for all $j$. Let $\cU=\{U_{i,j}:i_j\le i\}$. Property (c) holds with $X_U=X_j$.
-
-(a) The set $R=R\cdot(\text{empty word})\in\cY$ lies in some class $j_0$, and $i_{j_0}=0$. By \Cref{lem:sameclass}, $R\subseteq\Cl_i(R)=\Cl_i(X_{j_0})=U_{i,j_0}$.
-
-(b) Let $U=U_{i,j}$ with $i_j\le i$, and let $a\in\Sigma$. The set $X_ja=R(u_ja)$ belongs to $\cY$, as $|u_ja|\le i+1\le P$; let $j'$ be its class, so that $i_{j'}\le i+1$. By \Cref{lem:closure}(a) and \Cref{lem:sameclass},
+Let $A$ be the adjacency matrix of a graph on $n$ vertices and let $\rho>0$. Its vertex subsets can be partitioned into a number of classes bounded in terms of $\rho$ alone, such that for any two sets $X,Y$ in the same class,
 \[
-Ua\subseteq\Cl_{i+1}(X_ja)=\Cl_{i+1}(X_{j'})=U_{i+1,j'}.
+ \|A\ind_X-A\ind_Y\|_1\le \rho n^2,
 \]
-This set is nonempty and equals $U_{i,j'}$, so $i_{j'}\le i$ and $U_{i,j'}\in\cU$.
-
-The last statement follows from (a) and (b) by induction on $|w|$.
-\end{proof}
-
-\subsection{A dimension count}
-
-\begin{lemma}\label{lem:rank}
-Let $1\le d'\le n$, and let $z_p\in\mathbb R^{d'}$ ($p\in Q$) be vectors any $d'$ of which are linearly independent. For every pair $\pi=\{p,q\}$ of distinct states fix an order $(p,q)$ and define a linear functional $\ell_\pi$ on $V=(\mathbb R^{d'})^Q$ by $\ell_\pi(v)=z_p\cdot v_q-z_q\cdot v_p$.
-\begin{enumerate}[label=(\alph*)]
-\item Let $Z\subseteq Q$ with $|Z|\ge d'$ and $v\in V$. Then $\ell_\pi(v)=0$ for all pairs $\pi\subseteq Z$ if and only if there is a symmetric $d'\times d'$ matrix $M$ with $v_p=Mz_p$ for all $p\in Z$.
-\item If $M$ is symmetric, $v_p=Mz_p$ for all $p\in Z$, and $y\in Q$ satisfies $\ell_{\{y,q\}}(v)=0$ for at least $d'$ states $q\in Z$, then $v_y=Mz_y$.
-\item The vectors $(c_\pi)\in\mathbb R^{\binom n2}$ with $\sum_\pi c_\pi\ell_\pi=0$ form a space of dimension $\binom{n-d'}{2}$.
-\end{enumerate}
+where $\ind_X$ is the indicator column of $X$.
 \end{lemma}
 
 \begin{proof}
-(b) For each of the $d'$ states $q$ we have $z_q\cdot v_y=z_y\cdot v_q=z_y\cdot Mz_q=z_q\cdot Mz_y$. These $z_q$ span $\mathbb R^{d'}$, so $v_y=Mz_y$.
-
-(a) If $v_p=Mz_p$ on $Z$ with $M$ symmetric, then $\ell_\pi(v)=z_p\cdot Mz_q-z_q\cdot Mz_p=0$. Conversely, choose $d'$ states of $Z$; their vectors $z_q$ form a basis, and we define $M$ by $Mz_q=v_q$ for these $q$. For two of them, $z_q\cdot Mz_{q'}=z_q\cdot v_{q'}=z_{q'}\cdot v_q=z_{q'}\cdot Mz_q$, so $M$ is symmetric. By (b), $v_p=Mz_p$ for every other $p\in Z$.
-
-(c) By (a) with $Z=Q$, the common kernel of all $\ell_\pi$ is $\{(Mz_p)_{p\in Q}:M\text{ symmetric}\}$, which has dimension $\frac12d'(d'+1)$ because the $z_p$ span $\mathbb R^{d'}$. Hence the functionals $\ell_\pi$ span a space of dimension $nd'-\frac12d'(d'+1)$, and the space of relations has dimension $\binom n2-nd'+\frac12d'(d'+1)=\binom{n-d'}2$.
+Put $\xi=\rho/4$ and retain only the eigenspaces of $A$ with eigenvalues of absolute value greater than $\xi n$, obtaining a matrix $A_0$. The sum of the squares of the eigenvalues of $A$ is at most $n^2$. Hence $A_0$ has rank at most $\xi^{-2}$, and $\|A-A_0\|_{\rm op}\le\xi n$. The vectors $n^{-3/2}A_0\ind_X$ lie in the unit ball of the range of $A_0$. Cover this ball by a bounded number of balls of radius $\xi$ and classify each $X$ by a ball containing its vector. For two sets in the same class we get
+\[
+ \|A(\ind_X-\ind_Y)\|_2
+ \le 2\xi n^{3/2}+\xi n(\|\ind_X\|_2+\|\ind_Y\|_2)
+ \le 4\xi n^{3/2}.
+\]
+The assertion follows by Cauchy--Schwarz.
 \end{proof}
 
-\subsection{Completion of the proof}
-
-Let $\cU$ be the family of \Cref{lem:family}, with the sets $X_U$ of (c). Let $F^*$ be the graph obtained from $F_t$ by adding all pairs of distinct states inside the sets $X_U$, $U\in\cU$. By~\eqref{eq:sparse}, each $X_U$ contains $o(n^2)$ edges of $E_{t+P}\supseteq E_t$, that is, $o(n^2)$ pairs that are not edges of $F_t$. As $|\cU|\le N_\varepsilon$, the graph $F^*$ has $o(n^2)$ edges that are not edges of $F_t$.
-
-Choose vectors $z_p\in\mathbb R^d$ as in \Cref{lem:rank} with $d'=d$; for instance $z_p=(1,\alpha_p,\dots,\alpha_p^{d-1})$ with distinct reals $\alpha_p$. We claim that for every $U\in\cU$ and every pair $\pi\subseteq U$, the functional $\ell_\pi$ is a linear combination of the functionals $\ell_\varrho$ with $\varrho\in F^*$. By linear duality it suffices to show that every $v\in V$ with $\ell_\varrho(v)=0$ for all $\varrho\in F^*$ satisfies $\ell_\pi(v)=0$. Let $U=\Cl_i(X_U)$. The set $X_U$ is a clique of $F^*$ with $|X_U|\ge m-e\ge d$, so by \Cref{lem:rank}(a) there is a symmetric matrix $M$ with $v_p=Mz_p$ for all $p\in X_U$. By \Cref{lem:closure}(c), $U$ arises from $X_U$ by adding states one at a time, each with at least $d$ neighbours among the previous states in $G_i\subseteq F_t\subseteq F^*$. By \Cref{lem:rank}(b) and induction, $v_p=Mz_p$ for all $p\in U$, and then $\ell_\pi(v)=0$ by \Cref{lem:rank}(a).
-
-Let $\Pi$ be the set of pairs that lie inside some member of $\cU$ and are not edges of $F^*$. For $\pi\in\Pi$ write $\ell_\pi=\sum_{\varrho\in F^*}c_{\pi,\varrho}\ell_\varrho$. The corresponding relations, with coefficient $1$ at $\pi$ and $-c_{\pi,\varrho}$ at $\varrho\in F^*$, are linearly independent, since the relation belonging to $\pi$ is the only one with a nonzero coefficient at $\pi$. By \Cref{lem:rank}(c), $|\Pi|\le\binom{n-d}2$. An edge of $E_t$ inside a member of $\cU$ either lies in $\Pi$ or is an edge of $F^*$ that is not an edge of $F_t$. Hence
-\begin{equation}\label{eq:Etcount}
-\text{the number of edges of $E_t$ inside members of $\cU$ is at most }\binom{n-d}2+o(n^2).
-\end{equation}
-
-Finally, $|Sv|=k$, and $\tau(Sv)\ge\tau(S)-|v|>\beta'n^2-L>t$ for large $n$, because $v$ followed by a word compressing $Sv$ compresses $S$. By \Cref{lem:merge}(b) applied to $Sv$, there are $t$ distinct edges $\pi_1,\dots,\pi_t$ of $E_t$ and words $w_1,\dots,w_t$ with $\pi_i\subseteq Svw_i\subseteq Rw_i$, and each $Rw_i$ is contained in a member of $\cU$ by \Cref{lem:family}. By~\eqref{eq:Etcount}, $t\le\binom{n-d}2+o(n^2)$. Since $n-d=C+\varepsilon n+o(n)$, we obtain $\beta\le\frac12(c+\varepsilon)^2$, as claimed. This proves \Cref{prop:large}.
-
-\section{Compressing small sets}\label{sec:small}
-
-For sets of states whose size is less than about half the size of $R$, \Cref{prop:dense} gives a bound on $\tau(S)$ by counting edges.
-
-\begin{proposition}\label{prop:small}
-Let $0<s<\frac12(1-c)$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Then
+\begin{proof}[Proof of \Cref{prop:images}]
+Fix $0<\eps<\alpha$, and put
 \[
-\limsup_{n\to\infty}\frac{\tau(S)}{n^2}\le\frac12-s-\frac c2(2s-c)_+ .
+ H=F_{t+P},\qquad b=\lfloor m-\eps n\rfloor,\qquad
+ e=m-\min_{|u|\le P}|Ru|,\qquad k=b-e+2 .
+\]
+By~\eqref{eq:dense}, $e=o(n)$, and for large $n$ every $Ru$ with $|u|\le P$ has minimum degree at least $b+\eps n/2$ in $H[Ru]$. In particular $2\le k\le n$.
+
+Apply \Cref{lem:classes} to $H$ with $\rho=\eps^2/16$, and let $K$ bound the number of classes. Among the sets $Ru$ with $|u|\le i$, the number of classes represented is nondecreasing in $i$ and starts at one. Thus for some $i<K$ no new class appears at $i+1$. Choose representatives
+\[
+ X_j=Ru_j,\quad |u_j|\le i,\quad 1\le j\le r\le K,
+ \qquad X_1=R
+\]
+for the classes present at $i$. For each letter $a$ and each $j$, write $j\cdot a$ for the index of the representative in the class of $X_ja$. Extend this action on the indices to words. The sets $X_ja$ and $X_{j\cdot a}$ need not be close in symmetric difference. What matters is that most vertices of $X_ja$ have many neighbours in $X_{j\cdot a}$.
+
+Let $G$ be obtained from $F_t$ by making each $X_j$ a clique. We claim that there are cliques $U_j$ of $G^{(k)}$ such that
+\begin{equation}\label{eq:inclusion}
+ X_j\subseteq U_j,\qquad U_ja\subseteq U_{j\cdot a}\quad(a\in\Sigma).
+\end{equation}
+We construct them by enlarging the $X_j$. Regard the inclusion of a state $y$ in $U_j$ as the insertion of $(y,j)$. Initially insert all $(y,j)$ with $y\in X_j$. For every subsequent insertion we will have a word $w$ with $|w|\le P$ such that
+\begin{equation}\label{eq:preimages}
+ \bigl|\{p\in R:(pw,j)\text{ was inserted earlier and }
+                  d(pw,y)>t+P-|w|\}\bigr|\ge b .
+\end{equation}
+The $b$ starting states give at least $b-e=k-2$ distinct neighbours of $y$ in $F_t$ among the states already in $U_j$. Thus \Cref{cor:completion} ensures that $U_j$ remains a clique of $G^{(k)}$.
+
+First insert all the images of the initial pairs under single letters, omitting pairs already present. To see in which order to do so, fix $j,a$ and put $Y=X_ja$, $l=j\cdot a$. Let $Y'$ be the set of vertices in $Y$ with fewer than $b$ neighbours in $X_l$ in the graph $H$. Each vertex of $Y'$ has at least $b+\eps n/2$ neighbours in $Y$. As $Y$ and $X_l$ belong to the same class, \Cref{lem:classes} gives
+\[
+ |Y'|\,\eps n/2\le \|A\ind_Y-A\ind_{X_l}\|_1\le \eps^2n^2/16,
+\]
+where $A$ is the adjacency matrix of $H$. Insert $(y,l)$ first for $y\in Y\setminus Y'$, using $w=u_l$ in~\eqref{eq:preimages}. For $y\in Y'$ at least $b+\eps n/2-|Y'|\ge b$ neighbours lie in $Y\setminus Y'$, so we can now use $w=u_ja$. Both words have length at most $K$.
+
+Process the remaining pairs in order of insertion, beginning with the first pair inserted after the initial sets. When processing $(y,j)$, insert $(ya,j\cdot a)$ for every letter $a$ if it is still absent. If $w$ gave~\eqref{eq:preimages} for $(y,j)$, then $wa$ gives it for $(ya,j\cdot a)$. Indeed, each earlier pair $(pw,j)$ has already been processed, so $(pwa,j\cdot a)$ is present, and~\eqref{eq:move} gives
+\[
+ d(pwa,ya)\ge d(pw,y)-1>t+P-|wa|.
+\]
+This is why~\eqref{eq:preimages} counts starting states in $R$. The same $b$ states work at the next step even if some of their images coincide. There are at most $rn$ insertions, so all words used have length at most $K+rn\le P$ for large $n$. When all pairs have been processed,~\eqref{eq:inclusion} holds.
+
+It follows that $Rw\subseteq U_{1\cdot w}$ for every word $w$. As $G$ has only $o(n^2)$ edges outside $F_t$, \Cref{cor:completion} gives
+\[
+ |\pairs_t(R)|\le |G^{(k)}\setminus G|+|G\setminus F_t|
+ \le\binom{n-b+e}{2}+o(n^2).
+\]
+Dividing by $n^2$ and letting $\eps$ tend to zero proves the proposition.
+\end{proof}
+
+
+\section{Intersections of cliques}\label{sec:cliques}
+
+We turn to the degree hypothesis in \Cref{prop:images}. A clique of size $l$ in a graph $G$ gives a closed neighbourhood of size at least $l$. We shall need a neighbourhood of size close to the smaller of $2l$ and the order of the graph. The reason for the factor two is the following form of Hajnal's clique inequality~\cite{Haj65}. We write $\omega(G)$ for the clique number and $N_G[x]$ for the closed neighbourhood of $x$.
+
+\begin{lemma}\label{lem:hajnal}
+Let $K_1,\ldots,K_r$ be cliques of size $l$ in a graph $G$ with $\omega(G)=l+D$. Then
+\[
+ \left|\bigcap_{i=1}^r K_i\right|+
+ \left|\bigcup_{i=1}^r K_i\right|\ge 2l-(r-1)D.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose that the cliques considered so far have intersection $I$ and union $U$. On adding a clique $K$, the intersection loses $|I\setminus K|$ vertices and the union gains $l-|K\cap U|$. Every vertex of $I$ is adjacent to every other vertex of $U$, so $(I\setminus K)\cup(K\cap U)$ is a clique. The loss therefore exceeds the gain by at most $D$. For the first clique the sum is $2l$.
+\end{proof}
+
+For a family $\F$ of maps from a set $R$ to itself, let $\F_j$ consist of all products of at most $j$ maps from $\F$, including the identity. As with words, maps act on the right. We say that a map \emph{permutes the blocks} of a partition if it sends every block into a block and the induced map on the blocks is a permutation.
+
+\begin{lemma}\label{lem:neighbourhood}
+Let $G$ be a graph on a set $R$ of $m\le n$ vertices, and let $\F$ be a family of maps from $R$ to itself, all depending on $n$. Suppose that for every $p,q\in R$ some $f\in\F$ sends $p$ to $q$, that
+\[
+ e=\max_{f\in\F}(m-|Rf|)=o(n),
+\]
+and that there is no partition of $R$ into two or more blocks whose blocks are permuted by every $f\in\F$. Let $H$ be a clique of size $l=\omega(G)-o(n)$ such that for each fixed $j$ and all sufficiently large $n$, every $Hg$ with $g\in\F_j$ is a clique of size $l$ in $G$. Then
+\[
+ \max_{p\in R}|N_G[p]|\ge \min\{m,2l\}-o(n).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that, on a subsequence, all closed neighbourhoods have size at most $\min\{m,2l\}-\eta n$ for some $0<\eta<1$. If a bounded number of the cliques $Hg$ have a common vertex, their union lies in its closed neighbourhood. By \Cref{lem:hajnal} their intersection then has size at least $\eta n-o(n)$. We use a nearly smallest such intersection to construct a partition.
+
+Fix an integer $J$ with $2/(J-1)<\eta^2/8$. For $0\le j\le J$ let $b_j$ be the minimum size of a nonempty intersection of at most $2^j$ members of $\{Hg:g\in\F_j\}$. For large $n$ we have
+\[
+ l=b_0\ge b_1\ge\cdots\ge b_J\ge\eta n-2^J(\omega(G)-l)\ge\eta n/2.
+\]
+As $\sum_{j=0}^{J-2}(b_j-b_{j+2})\le 2n$, we can choose $j\le J-2$ with $b_j-b_{j+2}\le 2n/(J-1)$. Take an intersection $A=K_1\cap\cdots\cap K_r$ attaining $b=b_j$, and put
+\[
+ U_g=Ag,\qquad I_g=\bigcap_{i=1}^r K_i g\qquad(g\in\F_2).
+\]
+Each $K_i g$ is a clique of size $l$, so $g$ is injective on $K_i$ and $U_g$ is a clique of size $b$. We have $U_g\subseteq I_g$. Each vertex of $I_g\setminus U_g$ has at least two preimages under $g$, since a unique preimage would lie in every $K_i$. There are at most $m-|Rg|\le 2e$ such vertices. Indeed, a map in $\F$ decreases the size of any subset by at most $e$.
+
+Whenever $U_g$ and $U_{g'}$ meet, $I_g\cap I_{g'}$ is a nonempty intersection of at most $2^{j+1}$ translates of $H$ by members of $\F_{j+2}$. Consequently
+\begin{equation}\label{eq:overlap}
+ |U_g\cap U_{g'}|\ge b_{j+2}-4e=b-w,\qquad
+ w=b_j-b_{j+2}+4e<\eta^2n/4
+\end{equation}
+for large $n$. In particular $b-w>b/2$ and $b-w>e$.
+
+Intersection is now an equivalence relation on $\{U_g:g\in\F_2\}$. Indeed, two sets meeting a third each contain more than half of it. The unions of the equivalence classes partition $R$, since already the sets $U_f$ with $f\in\F$ cover $R$ by transitivity. Each block is thus covered by the sets $U_f$ it contains.
+
+There must be at least two blocks. Otherwise, for every $y\in R$ a clique $U_f$ containing $y$ meets $A=U_{\id}$. By~\eqref{eq:overlap} we have $|N_G[y]\cap A|\ge b-w$. Counting the incidences between $A$ and closed neighbourhoods gives
+\[
+ m(b-w)\le \sum_{x\in A}|N_G[x]|\le b(m-\eta n),
+\]
+which is impossible since $mw<\eta^2n^2/4$ and $b\ge\eta n/2$.
+
+Finally, fix $f\in\F$. It sends intersecting sets $U_g,U_{g'}$ with $g,g'\in\F$ to intersecting sets $U_{gf},U_{g'f}$. Thus it sends each block into one block. If two blocks had the same image block, we could take disjoint $U_g,U_{g'}$ in the two blocks whose images meet. By~\eqref{eq:overlap} their images share more than $e$ vertices, each with at least two preimages under $f$. This contradicts $m-|Rf|\le e$. Hence every $f$ permutes the blocks, a contradiction.
+\end{proof}
+
+
+\section{Compression of sets of states}\label{sec:compression}
+
+We now work under~\eqref{eq:minimal}, with $R=Qv$, $m=|R|$ and $P=\lceil n^{3/2}\rceil$. Strong connectivity means that for any two states $p,q$ some word sends $p$ to $q$. A shortest such word has length at most $n-1$. To apply \Cref{lem:neighbourhood}, we also need a consequence of synchronization.
+
+\begin{lemma}\label{lem:short}
+Let $A,W\subseteq Q$ with $|A|\ge 2$. Some word $u$ of length at most $n-1$ satisfies
+\[
+ |\{p\in A:pu\in W\}|\ne 1.
+\]
+\end{lemma}
+
+\begin{proof}
+For a word $u$ let $x(u)$ be the vector whose $q$th entry counts the states of $A$ sent to $q$ by $u$. Appending a letter acts linearly on these vectors. Thus the spaces spanned by the $x(u)$ with $|u|\le i$ stabilize as soon as two consecutive ones coincide. They start in dimension one and have dimension at most $n$, so the vectors with $|u|\le n-1$ span all the $x(u)$. If the assertion fails, the equation
+\[
+ \sum_{q\in W}x_q=\frac{1}{|A|}\sum_{q\in Q}x_q
+\]
+holds on this span. A reset word gives $0$ or $|A|$ on the left and $1$ on the right.
+\end{proof}
+
+Consider the maps of $R$ into itself given by
+\[
+ pf_u=puv,\qquad \F=\{f_u:|u|\le P\}.
+\]
+For $p,q\in R$, a word of length at most $n-1$ sends $p$ to a preimage of $q$ under $v$. Thus some $f_u$ sends $p$ to $q$. Also,
+\begin{equation}\label{eq:almost}
+ m\ge |Ru|\ge |Rf_u|=|Qvuv|=m-o(n)
+ \qquad (|u|\le P).
+\end{equation}
+The error is uniform by~\eqref{eq:minimal}, applied to a choice of $u$ minimizing $|Qvuv|$. Finally, suppose all the maps permute the blocks of a common partition of $R$ into at least two blocks. Take a set $A$ of one representative per block. For a fixed block $D$ put $W=\{x\in Q:xv\in D\}$. For each $u$ of length at most $P$ there is then exactly one $p\in A$ with $pu\in W$, contrary to \Cref{lem:short}.
+
+\begin{proposition}\label{prop:degree}
+Suppose that $|S|=k$, $k/n\to s>0$ and $\tau(S)>\beta'n^2$ for a fixed $\beta'>0$. Let $t=\lfloor\beta n^2\rfloor$ with $0<\beta<\beta'$. Then
+\[
+ \min_{|u|\le P}\ \min_{y\in Ru}\deg_{F_{t+P}[Ru]}(y)
+ \ge \min\{m,2k\}-o(n).
 \]
 \end{proposition}
 
 \begin{proof}
-By \Cref{lem:merge}(a) the $\limsup$ is finite. Suppose that it exceeds the right-hand side. Choose constants $\beta<\beta'$ larger than the right-hand side and, after passing to a subsequence, $\tau(S)>\beta'n^2$ for all $n$. Let $t=\lfloor\beta n^2\rfloor$. Since $2s<1-c$, we have $2k<m$ for large $n$. By \Cref{prop:dense} and \Cref{lem:return}(d), every state $y$ lies in some $Y\in\cY$ and has at least $2k-o(n)$ neighbours in $F_{t+P}[Y]\subseteq F_t$. In particular, as $R\in\cY$, every $p\in R$ has at least $2k-o(n)$ neighbours in $F_t[R]$, and every $q\in Q\setminus R$ has at least $2k-o(n)-(C-1)$ neighbours in $F_t$ inside $R$. Counting degrees,
+Put $B=P+|v|=o(n^2)$. Each map in $\F$ is induced by a word of length at most $B$. Our first aim is to find a time $T$ at which a nearly maximum clique of $F_T[R]$ remains a clique under bounded products of these maps.
+
+Throughout the interval
+\[
+ t+2P+B\le x\le\lfloor\beta'n^2\rfloor-|v|
+\]
+the set $Sv$ is a clique of size $k$ in $F_x[R]$, by~\eqref{eq:move}. The interval has length $(\beta'-\beta+o(1))n^2$. Put $L=\lceil n\sqrt B\rceil$, so $L=o(n^2)$ and $L/B\to\infty$. We can fit a number tending to infinity of consecutive intervals of length $L$ into it. As the clique number decreases by at most $n$ in total, one of these intervals $[T,T+L]$ satisfies
+\[
+ \omega(F_T[R])-\omega(F_{T+L}[R])=o(n).
+\]
+Let $G=F_T[R]$ and choose a maximum clique $H$ of $F_{T+L}[R]$. For fixed $j$ we have $jB\le L$ for all large $n$. By~\eqref{eq:move}, every word of length at most $jB$ sends distinct vertices of $H$ to states at distance greater than $T$. Thus the sets $Hg$, $g\in\F_j$, are cliques of size $|H|$ in $G$.
+
+By \Cref{lem:neighbourhood} and $|H|\ge k$ there is $p\in R$ with at least $\min\{m,2k\}-o(n)$ neighbours in $G$. Fix $y\in Ru$, $|u|\le P$, and take $f\in\F$ sending $p$ to a state $x\in R$ with $xu=y$. Each neighbour of $p$ maps under $fu$ to a state of $Ru$ at distance greater than $T-B-P\ge t+P$ from $y$. By~\eqref{eq:almost} the two maps together lose only $o(n)$ vertices on any subset of $R$. This proves the desired minimum degree bound.
+\end{proof}
+
+When $c=0$, every word of subquadratic length is injective outside a set of $o(n)$ states. In this case we can work directly with neighbourhoods in $E_t$. If one vertex of $S$ merges quickly with $y$, the two states have nearly the same neighbours at a suitable later time. As long as $S$ remains independent, this leaves $y$ few neighbours in $S$.
+
+\begin{lemma}\label{lem:zero}
+If $c=0$ and $|S|/n\to s>0$, then $\tau(S)=o(n^2)$.
+\end{lemma}
+
+\begin{proof}
+Suppose on a subsequence that $\tau(S)>\beta n^2$ for some $\beta>0$. Let $W_i$ be the union of the open neighbourhoods of the states of $S$ in $E_i$. For $i\le\beta n^2$ this union is disjoint from $S$. Pass to a further subsequence and choose integers $h\ge n$ with $h=o(n^2)$ such that $|W_h|/n\to a$, where $a$ is the largest subsequential limit attainable at times $o(n^2)$. Such a choice exists by taking a diagonal subsequence, and increasing $h$ to at least $n$ cannot decrease the limit.
+
+Fix $0<b<\beta$. We show that
+\begin{equation}\label{eq:growth}
+ \liminf_{n\to\infty}|W_{\lfloor bn^2\rfloor}|/n\ge a+s.
+\end{equation}
+Write $M_i$ for the maximum degree in $E_i$. Since $M_i$ is nondecreasing and bounded by $n$, some interval $[i,i+2h]$ in $[bn^2/2,bn^2]$ satisfies $M_{i+2h}-M_i=o(n)$. Indeed, we can again fit a number tending to infinity of such intervals with disjoint interiors. Put $M=M_{i+2h}$. By \Cref{obs:pairs}, $|E_{i+2h}|\ge i+2h$, so $M\ge bn$.
+
+Every state has degree at least $M-o(n)$ in $E_{i+h}$. To see this, send it by a word $u$ of length at most $n-1$ to a vertex of degree $M_i$ in $E_i$. By~\eqref{eq:minimal} with $c=0$, at most $o(n)$ neighbours of that vertex lie outside $Qu$. Taking one preimage of each remaining neighbour gives the assertion by~\eqref{eq:move}.
+
+Now let $y\in W_h$ and choose $x\in S$ and $w$ with $|w|\le h$ and $xw=yw$. All but $o(n)$ of the neighbours of $xw$ in $E_{i+h}$ belong to $Qw$. Their preimages give at least $M-o(n)$ common neighbours of $x$ and $y$ in $E_{i+2h}$. None lies in $S$. Since $y$ has degree at most $M$, it has only $o(n)$ neighbours in $S$. Both error estimates are uniform since $\min_{|w|\le h}|Qw|=n-o(n)$.
+
+Counting edges from $S$ in $E_{i+2h}$ now gives
+\[
+ |S|(M-o(n))\le o(n^2)+M\bigl|W_{\lfloor bn^2\rfloor}\setminus W_h\bigr|.
+\]
+As $M\ge bn$, this proves~\eqref{eq:growth}. Letting $b$ tend to zero along a sequence and taking one sufficiently large index for each $b$ gives times $o(n^2)$ with a limiting fraction at least $a+s$, contrary to the choice of $a$.
+\end{proof}
+
+\compressionbound*
+
+\begin{proof}
+The case $c=0$ is \Cref{lem:zero}. If $s>1-c$, the word $v$ itself compresses $S$ for large $n$. Otherwise put $\lambda=\limsup\tau(S)/n^2$. We may assume $\lambda>0$. Fix $0<\beta<\beta'<\lambda$, pass to a subsequence with $\tau(S)>\beta'n^2$, and put $t=\lfloor\beta n^2\rfloor$ and $k=|S|$.
+
+Suppose first that $2s\ge 1-c$. Then \Cref{prop:degree} gives~\eqref{eq:dense}. Moreover, $|Sv|=k$ and $\tau(Sv)\ge\tau(S)-|v|>t$ for all large $n$. Applying \Cref{obs:pairs} to $Sv\subseteq R$ and then \Cref{prop:images} yields
+\[
+ t\le|\pairs_t(R)|\le\binom{n-m}{2}+o(n^2).
+\]
+It follows that $\beta\le c^2/2$.
+
+If $2s<1-c$, every state belongs to some $Ru$ with $|u|\le P$ by strong connectivity. Hence \Cref{prop:degree} gives minimum degree at least $2k-o(n)$ both in $F_t$ and in $F_t[R]$. Put $C=n-m$. A state outside $R$ has at least $(2k-C)_+-o(n)$ neighbours in $R$. Counting the degrees inside $R$, the full degrees outside $R$, and the remaining contribution of the edges across the cut, we obtain
+\[
+ 2|F_t|\ge 2nk+C(2k-C)_+-o(n^2).
+\]
+By \Cref{obs:pairs}, $t\le |E_t|=\binom n2-|F_t|$, whence $\beta\le 1/2-s-c(2s-c)_+/2$. In both cases we can let $\beta$ increase to $\lambda$.
+\end{proof}
+
+
+\section{The reset threshold}\label{sec:threshold}
+
+For $0\le r\le n-1$ let $\lambda_r$ be the minimum length of a word whose image has size at most $n-r$. Thus $\lambda_0=0$ and $\lambda_{n-1}=\rt(\A)$, the reset threshold of $\A$. Write $\Delta_r=\lambda_{r+1}-\lambda_r$ for $0\le r\le n-2$. Whenever $\Delta_r>0$, a word $w$ attaining $\lambda_r$ satisfies
+\begin{equation}\label{eq:gap}
+ |Qw|=n-r,\qquad \Delta_r\le\tau(Qw).
+\end{equation}
+Indeed, an image of smaller size would already give $\lambda_{r+1}\le\lambda_r$, and we can follow $w$ by any word compressing its image.
+
+A word with more than $n/2$ states in its image has a singleton fibre. This yields a second estimate for the sum up to half rank, by the argument of Shitov~\cite[Theorem~2]{Shi19}.
+
+\begin{lemma}\label{lem:half}
+Let $h=\lfloor n/2\rfloor$ and $0\le C\le h$. Then
+\[
+ \lambda_h\le (h-C+1)\lambda_C+n(h-C)+\frac n4(h-C)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\Delta_r\le n$ for $C\le r<h$, the assertion follows by summation. Otherwise let $\rho$ be the least index in $[C,h)$ with $\Delta_\rho>n$. We have $\lambda_\rho\le\lambda_C+n(\rho-C)$. Let $z$ attain $\lambda_\rho$ and put $T=Qz$. By~\eqref{eq:gap} every word of length at most $n-1$ is injective on $T$.
+
+For $\rho\le r<h$ with $\Delta_r>0$ let $w$ attain $\lambda_r$. Since $|Qw|=n-r>n/2$, some $q\in Q$ is the only preimage of $qw$ under $w$. By \Cref{lem:short} applied to $T$ and $\{q\}$, and by injectivity on $T$, there is a word $u$ of length at most $n-1$ with $q\notin Tu$. Then $Qzuw\subseteq Qw\setminus\{qw\}$. This gives $\Delta_r\le\lambda_\rho+n$ for all $\rho\le r<h$, including the zero differences. Therefore
 \begin{align*}
-2\|F_t\|&=\sum_{p\in R}\deg_{F_t[R]}(p)+\sum_{q\in Q\setminus R}\deg_{F_t}(q)+\bigl|\{\{p,q\}\in F_t:p\in R,\ q\notin R\}\bigr|\\
-&\ge m(2k-o(n))+C(2k-o(n))+C\bigl((2k-C)_+-o(n)\bigr)=2nk+C(2k-C)_+-o(n^2).
+ \lambda_h
+ &\le \lambda_\rho+(h-\rho)(\lambda_\rho+n)\\
+ &\le (h-C+1)\lambda_C+n(h-C)+n(h-\rho)(\rho-C).
 \end{align*}
-By \Cref{lem:merge}(b), $t\le\|E_t\|=\binom n2-\|F_t\|\le\frac12n^2-nk-\frac12C(2k-C)_++o(n^2)$. Hence $\beta\le\frac12-s-\frac c2(2s-c)_+$, a contradiction.
+The last product is at most $n(h-C)^2/4$.
 \end{proof}
 
-For $0\le c<1$ define $g_c\colon[0,1]\to\mathbb R$ by
+To sum the bounds in \Cref{thm:compression} along a sequence satisfying~\eqref{eq:minimal}, define
 \[
-g_c(s)=\begin{cases}\frac12-s-\frac c2(2s-c)_+,&0\le s<\frac12(1-c),\\[2pt] \frac12c^2,&\frac12(1-c)\le s\le1.\end{cases}
+ T(s)=\max\left\{a:\ \frac{|S|}{n}\longrightarrow s,\quad
+ \frac{\tau(S)}{n^2}\longrightarrow a
+ \ \text{along a subsequence, with }|S|\ge2\right\}
+ \qquad(0\le s\le1).
 \]
+The set of limit points of $(|S|/n,\tau(S)/n^2)$ is a closed subset of $[0,1]\times[0,1/2]$ by~\eqref{eq:fp} and a diagonal argument. It projects onto $[0,1]$. Thus the maximum exists and $T$ is upper semicontinuous. In particular, if $s_i\to s$, then $\limsup_i T(s_i)\le T(s)$.
 
-\begin{corollary}\label{cor:g}
-Suppose $c<1$. Let $0<s\le1$, and for every $n\in\cN$ let $S\subseteq Q$ be a set of $k\ge2$ states, where $k/n\to s$. Then $\limsup_{n\to\infty}\tau(S)/n^2\le g_c(s)$.
-\end{corollary}
-
-\begin{proof}
-This is \Cref{prop:small} if $s<\frac12(1-c)$, and \Cref{prop:large} otherwise.
-\end{proof}
-
-\section{Summing over the defect}\label{sec:sum}
-
-In this section we sum the bounds of \Cref{sec:large,sec:small} over the defect and complete the proof of \Cref{prop:H}. For $0\le r\le n-1$ let $\lambda_r$ be the length of a shortest word of defect at least $r$, so that $0=\lambda_0\le\lambda_1\le\cdots\le\lambda_{n-1}=\rt(\cA)$, and let $\Delta_r=\lambda_{r+1}-\lambda_r$ for $0\le r\le n-2$. By the choice of $v$ we have $\lambda_C\le L=o(n^2)$, and $\Delta_r\le\binom n2$ by \Cref{lem:merge}(a).
-
-\begin{lemma}\label{lem:gap}
-Let $0\le r\le n-2$ with $\Delta_r>0$, and let $w$ be a word with $|w|=\lambda_r$ and $\df(w)\ge r$. Then $|Qw|=n-r$ and $\Delta_r\le\tau(Qw)$.
+\begin{lemma}\label{lem:integral}
+For integers $0\le r_n\le n-1$ with $(n-r_n)/n\to x$ we have
+\[
+ \limsup_{n\to\infty}\frac{\rt(\A)-\lambda_{r_n}}{n^3}
+ \le\int_0^x T(s)\,ds .
+\]
 \end{lemma}
 
 \begin{proof}
-If $\df(w)\ge r+1$, then $\lambda_{r+1}\le\lambda_r$. Following $w$ by a shortest word that compresses $Qw$ gives a word of defect at least $r+1$.
+On the interval $((k-1)/n,k/n]$ put $f_n(s)=\Delta_{n-k}/n^2$ if $2\le k\le n-r_n$, and set $f_n$ equal to zero elsewhere in $[0,1]$. Its integral is $(\rt(\A)-\lambda_{r_n})/n^3$. By~\eqref{eq:gap} and~\eqref{eq:fp}, $0\le f_n\le 1/2$. For $0<s<x$, any positive subsequential limit of $f_n(s)$ is bounded by $T(s)$ by~\eqref{eq:gap}, since $k/n\to s$. For $s>x$ we have $f_n(s)=0$ eventually. Applying Fatou's lemma to $1/2-f_n$ gives the result.
 \end{proof}
 
-\begin{lemma}\label{lem:unifgap}
-Suppose $c<1$. Then $g_c$ is lower semicontinuous on $[0,1]$, and $\Delta_r\le\bigl(g_c((n-r)/n)+o(1)\bigr)n^2$ uniformly for $C\le r\le n-2$.
-\end{lemma}
+\resetbound*
 
 \begin{proof}
-The function $g_c$ is continuous on $[0,\frac12(1-c))$ and on $[\frac12(1-c),1]$, and its limit from the left at $\frac12(1-c)$ is $\frac c2-\frac c2(1-2c)_+$, which equals $c^2$ if $c\le\frac12$ and $\frac c2$ if $c>\frac12$; in both cases it is at least $g_c(\frac12(1-c))=\frac12c^2$. Hence $g_c$ is lower semicontinuous.
+First restrict to strongly connected automata. For each $n$ choose such an automaton with largest reset threshold, and pass to a subsequence on which $\rt(\A)/n^3$ tends to its upper limit $L$. Pass to a further subsequence satisfying~\eqref{eq:minimal}. If $c=0$ or $c=1$, then $T(s)=0$ for all $s>0$ by \Cref{thm:compression}, and \Cref{lem:integral} with $r_n=0$ gives $L=0$.
 
-Suppose the second statement fails. Then there is $\varepsilon>0$ such that, after passing to a subsequence, for every $n$ some $r$ with $C\le r\le n-2$ satisfies $\Delta_r>(g_c(s_r)+\varepsilon)n^2$, where $s_r=(n-r)/n$; passing to a further subsequence, $s_r\to s\in[0,1]$. Let $w$ be a word with $|w|=\lambda_r$ and $\df(w)\ge r$, and let $S=Qw$; by \Cref{lem:gap}, $|S|=n-r\ge2$ and $\Delta_r\le\tau(S)$. If $s>0$, \Cref{cor:g} gives $\limsup\tau(S)/n^2\le g_c(s)$; if $s=0$, then $\tau(S)\le\frac12n^2=g_c(0)n^2$. Since $\liminf g_c(s_r)\ge g_c(s)$ by lower semicontinuity, this is a contradiction.
+Let $0<c<1$ and put $a=(1-c)/2$. On $[0,1-c]$ the upper bound of \Cref{thm:compression} is
+\[
+ g_c(s)=
+ \begin{cases}
+ \frac12-s-\frac c2(2s-c)_+, & 0\le s<a,\\[2pt]
+ \frac12 c^2, & a\le s\le 1-c .
+ \end{cases}
+\]
+We have $T\le g_c$ there, with the value at $0$ supplied by~\eqref{eq:fp}, and $T=0$ above $1-c$. The left limit of $g_c$ at $a$ is
+\[
+ g_c(a-)=\frac c2-\frac c2(1-2c)_+=\min\{c^2,c/2\}>\frac{c^2}{2}.
+\]
+Since $T$ is upper semicontinuous and $T(a)\le c^2/2$, it lies below $g_c$ by a fixed positive amount on some interval immediately to the left of $a$. Thus \Cref{lem:integral} gives the \emph{strict} inequality
+\[
+ L\le\int_0^{1-c}T(s)\,ds < I(c):=\int_0^{1-c}g_c(s)\,ds .
+\]
+Integrating the three terms gives
+\[
+ I(c)=\frac{1-c^2}{8}-\frac{c(1-2c)_+^2}{8}+\frac{c^2(1-c)}4,
+ \qquad
+ \frac18-I(c)=
+ \begin{cases}
+ \frac18 c(1-2c)(1-3c),&c\le 1/2,\\[2pt]
+ \frac18 c^2(2c-1),&c\ge 1/2 .
+ \end{cases}
+\]
+This proves $L<1/8$ for $0<c\le 1/3$ and $1/2\le c<1$.
+
+It remains to consider $1/3<c<1/2$. Put $C=n-|Qv|$ and $h=\lfloor n/2\rfloor$. We have $C/n\to c$ and $\lambda_C\le |v|=o(n^2)$. By \Cref{lem:half},
+\[
+ \limsup_{n\to\infty}\frac{\lambda_h}{n^3}\le
+ \frac14\left(\frac12-c\right)^2.
+\]
+Using \Cref{lem:integral} from $h$ onwards and noting that $g_c=c^2/2$ on $[1/2,1-c]$, we obtain
+\begin{align*}
+ L&\le \frac14\left(\frac12-c\right)^2+\int_0^{1/2}g_c(s)\,ds\\
+  &=\frac14\left(\frac12-c\right)^2+I(c)-\frac{c^2}{2}\left(\frac12-c\right)\\
+  &=\frac18+\frac14\left(\frac12-c\right)\left(c^2-2c+\frac12\right)<\frac18 .
+\end{align*}
+Indeed, the last quadratic is decreasing on this interval and equals $-1/18$ at $c=1/3$.
+
+Finally, the transition digraph of an arbitrary synchronizing automaton has a unique terminal strongly connected component $Q_0$. Two states in distinct terminal components could never merge. Every state can reach $Q_0$ in at most $n-1$ steps, and no state leaves it. By sending one state of the current image into $Q_0$ at a time we can therefore send all of $Q$ into $Q_0$ in at most $n(n-1)$ steps. The restriction to $Q_0$ is synchronizing. For any $\gamma$ with $L<\gamma<1/8$, the strongly connected case gives
+\[
+ R_n\le n(n-1)+\gamma n^3+O(1),
+\]
+where the constant covers the finitely many small sizes of $Q_0$. Taking $0<\delta<1/8-\gamma$ proves the theorem.
 \end{proof}
 
-\begin{corollary}\label{cor:I}
-Suppose $c<1$. Then
-\[
-\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}\le I(c):=\int_0^{1-c}g_c(s)\,ds=\frac{1-c^2}8-\frac{c(1-2c)_+^2}8+\frac{c^2(1-c)}4 .
-\]
-Moreover, $I(c)-\frac18=-\frac18c(1-2c)(1-3c)$ for $0\le c\le\frac12$, and $I(c)-\frac18=\frac18c^2(1-2c)$ for $\frac12\le c<1$.
-\end{corollary}
-
-\begin{proof}
-By \Cref{lem:unifgap},
-\[
-\rt(\cA)=\lambda_C+\sum_{r=C}^{n-2}\Delta_r\le L+n^2\sum_{j=2}^{n-C}g_c(j/n)+o(n^3).
-\]
-The function $g_c$ is bounded and Lipschitz on each of the intervals $[0,\frac12(1-c))$ and $[\frac12(1-c),1]$, so $\frac1n\sum_{j=2}^{n-C}g_c(j/n)=\int_0^{(n-C)/n}g_c(s)\,ds+O(1/n)$, which tends to $\int_0^{1-c}g_c$.
-
-For the integral, $\int_0^{(1-c)/2}(\frac12-s)\,ds=\frac18(1-c^2)$. If $c<\frac12$, then $(2s-c)_+$ is positive exactly for $s>\frac c2$, and $\int_{c/2}^{(1-c)/2}\frac c2(2s-c)\,ds=\frac18c(1-2c)^2$; if $c\ge\frac12$, then $(2s-c)_+=0$ for $s<\frac12(1-c)$. Finally $\int_{(1-c)/2}^{1-c}\frac12c^2\,ds=\frac14c^2(1-c)$. The two expressions for $I(c)-\frac18$ follow by expanding.
-\end{proof}
-
-Thus $I(c)<\frac18$ for $0<c<\frac13$ and for $\frac12<c<1$. For $\frac13\le c\le\frac12$ we need two further arguments. The first one bounds the length of a word of defect $\lfloor n/2\rfloor$ by the argument of Shitov~\cite[Theorem~2]{Shi19}.
-
-\begin{proposition}\label{prop:firsthalf}
-If $\frac13\le c<\frac12$, then
-\[
-\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}\le\frac14\Bigl(\frac12-c\Bigr)^2+\int_0^{1/2}g_c(s)\,ds=\frac18+\frac14\Bigl(\frac12-c\Bigr)\Bigl(c^2-2c+\frac12\Bigr)<\frac18 .
-\]
-\end{proposition}
-
-\begin{proof}
-Let $H_0=\lfloor n/2\rfloor$ and $H_0'=\max\{H_0,C\}$. We first show that
-\begin{equation}\label{eq:firsthalf}
-\lambda_{H_0'}\le\frac14\Bigl(\frac12-c\Bigr)^2n^3+o(n^3).
-\end{equation}
-If $C\ge H_0$, then $\lambda_{H_0'}=\lambda_C=o(n^3)$. Let $C<H_0$. If $\Delta_i\le n$ for all $C\le i<H_0$, then $\lambda_{H_0}\le L+n^2=o(n^3)$. Otherwise let $\rho$ be the smallest index with $C\le\rho<H_0$ and $\Delta_\rho>n$; then $\lambda_\rho\le L+n(\rho-C)$. Let $z$ be a word with $|z|=\lambda_\rho$ and $\df(z)\ge\rho$, and let $T=Qz$; by \Cref{lem:gap}, $|T|=n-\rho>n/2\ge2$. Every word $u\in\Sigma^{\le h}$ is injective on $T$, for otherwise $\df(zu)\ge\rho+1$ and $\Delta_\rho\le h<n$.
-
-Let $\rho\le r<H_0$ with $\Delta_r>0$, and let $w$ be a word with $|w|=\lambda_r$ and $\df(w)\ge r$, so $|Qw|=n-r$ by \Cref{lem:gap}. The sets $\{p\in Q:pw=y\}$, $y\in Qw$, are $n-r$ nonempty sets that partition $Q$, so at least $n-2r\ge1$ of them are singletons. Choose a state $q$ that is the only state mapped to $qw$ by $w$. By \Cref{lem:short} with $A=T$ and $W=\{q\}$, there is $u\in\Sigma^{\le h}$ such that the number of $p\in T$ with $pu=q$ is not $1$. Since $u$ is injective on $T$, this number is $0$, that is, $q\notin Tu$. Hence $Q(zuw)=Tuw\subseteq(Q\setminus\{q\})w=Qw\setminus\{qw\}$, so $\df(zuw)\ge r+1$ and $\Delta_r\le\lambda_\rho+h$. This also holds if $\Delta_r=0$. Therefore
-\[
-\lambda_{H_0}\le\lambda_\rho+(H_0-\rho)(\lambda_\rho+h)\le n(H_0-\rho)(\rho-C)+o(n^3)\le\frac n4(H_0-C)^2+o(n^3),
-\]
-which gives~\eqref{eq:firsthalf} because $H_0/n\to\frac12$ and $C/n\to c$.
-
-Now $(n-H_0')/n\to\frac12$, and as in the proof of \Cref{cor:I},
-\[
-\rt(\cA)=\lambda_{H_0'}+\sum_{r=H_0'}^{n-2}\Delta_r\le\lambda_{H_0'}+n^2\sum_{j=2}^{n-H_0'}g_c(j/n)+o(n^3)\le\lambda_{H_0'}+\Bigl(\int_0^{1/2}g_c(s)\,ds\Bigr)n^3+o(n^3).
-\]
-Together with~\eqref{eq:firsthalf} this gives the first inequality. Since $\frac12(1-c)\le\frac12$, we have $\int_0^{1/2}g_c=I(c)-\frac12c^2(\frac12-c)$, and by \Cref{cor:I}, $I(c)-\frac18=-\frac14(\frac12-c)c(1-3c)$. Hence the bound minus $\frac18$ equals
-\[
-\frac14\Bigl(\frac12-c\Bigr)\Bigl(-c+3c^2-2c^2+\frac12-c\Bigr)=\frac14\Bigl(\frac12-c\Bigr)\Bigl(c^2-2c+\frac12\Bigr).
-\]
-The polynomial $c^2-2c+\frac12$ is decreasing on $[0,1]$ and equals $-\frac1{18}$ at $c=\frac13$, so it is negative on $[\frac13,\frac12)$, while $\frac12-c>0$.
-\end{proof}
-
-\begin{proposition}\label{prop:half}
-If $c=\frac12$, then $\displaystyle\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}<\frac18$.
-\end{proposition}
-
-\begin{proof}
-Here $g_{1/2}(s)=\frac12-s$ for $0\le s<\frac14$ and $g_{1/2}(s)=\frac18$ for $\frac14\le s\le1$, and $I(\frac12)=\frac18$. We claim that there is a constant $\eta\in(0,\frac18)$ such that, for all large $n$,
-\begin{equation}\label{eq:quarter}
-\Delta_r\le\frac3{16}n^2\qquad\text{whenever }C\le r\le n-2\text{ and }\frac14-\eta<\frac{n-r}n<\frac14 .
-\end{equation}
-Otherwise, for every $j\ge1$ there are infinitely many $n$ with an index $r$ violating~\eqref{eq:quarter} for $\eta=1/j$. Choosing $n_1<n_2<\cdots$ and such indices $r_j$ for $n_j$, we have $(n_j-r_j)/n_j\to\frac14$. The images $S$ of \Cref{lem:gap} then satisfy $|S|/n\to\frac14$ and $\tau(S)\ge\Delta_r>\frac3{16}n^2$ along this subsequence, while \Cref{cor:g} gives $\limsup\tau(S)/n^2\le g_{1/2}(\frac14)=\frac18$. This contradiction proves the claim.
-
-Let $\tilde g(s)=\frac3{16}$ for $\frac14-\eta<s<\frac14$ and $\tilde g(s)=g_{1/2}(s)$ otherwise. By \Cref{lem:unifgap} and~\eqref{eq:quarter}, $\Delta_r\le(\tilde g((n-r)/n)+o(1))n^2$ uniformly for $C\le r\le n-2$. As in the proof of \Cref{cor:I}, $\tilde g$ is bounded and Lipschitz on each of finitely many intervals, so
-\[
-\limsup_{n\to\infty}\frac{\rt(\cA)}{n^3}\le\int_0^{1/2}\tilde g(s)\,ds=\frac18-\int_{1/4-\eta}^{1/4}\Bigl(\frac12-s-\frac3{16}\Bigr)ds\le\frac18-\frac{\eta}{16}.\qedhere
-\]
-\end{proof}
-
-We can now complete the proof of \Cref{prop:H}.
-
-\begin{proof}[Proof of \Cref{prop:H}]
-Recall that $c\in[\kappa,1]$. If $c=1$, then $\rt(\cA)\le\lambda_C+(n-1-C)\binom n2=o(n^3)$. If $0<c<\frac13$ or $\frac12<c<1$, the claim follows from \Cref{cor:I}; if $\frac13\le c<\frac12$, from \Cref{prop:firsthalf}; and if $c=\frac12$, from \Cref{prop:half}.
-\end{proof}
-
-\subsection*{Use of AI-assisted tools}
-The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
