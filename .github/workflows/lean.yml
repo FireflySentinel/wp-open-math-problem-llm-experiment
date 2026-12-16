@@ -28,8 +28,6 @@ jobs:
             theorems: ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca
           - project: lander-conjecture
             theorems: Lander.not_lander_conjecture Lander.lander_counterexample Lander.flss_question_6_8
-          - project: octal-games
-            theorems: Octal.not_all_finite_octal_games_eventually_periodic Octal.counterexample_P0_nimValue Octal.counterexample_not_eventuallyPeriodic
           - project: cfree-universality
             theorems: CFree.theorem1_criterion CFree.theorem1_wellFoundedTree CFree.computable_criterionTree CFree.isNatTree_criterionTree CFree.theorem2 CFree.theorem2_uniform CFree.strongUniversalIndex_pi11_complete CFree.not_computable_strongUniversal CFree.not_computablePred_hasStrongUniversal CFree.hasStrongUniversalGen_discard_uncountable CFree.theorem3_infinite_forbidden CFree.theorem3_general CFree.hasInfStrongUniversalGen_discard_uncountable CFree.section7_edgeless CFree.section7_edgeless_gen CFree.section7_finite_stripIsolated CFree.section7_connected_iff CFree.section7_infinite_forbidden
           - project: lattice-sphere-packing
@@ -44,7 +42,6 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the Mathlib cache
-        if: matrix.project != 'octal-games'
         run: lake exe cache get
       - name: Build
         run: lake build
