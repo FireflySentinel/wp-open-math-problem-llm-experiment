@@ -8,7 +8,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{cite,enumitem,needspace}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \usepackage{thm-restate}
 \usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
@@ -67,20 +67,20 @@ local Hanf number below the continuum}
 \maketitle
 
 \begin{abstract}
-Shelah conjectured that every sentence of $\Linf$ with a model of cardinality $\aw$ has a model of cardinality $2^{\aleph_0}$. We prove that this conjecture is independent of $\ZFC$, even when $\aw<2^{\aleph_0}$. We construct a forcing extension in which a universal sentence has a model of size $\aw$ but no model of size continuum. The same failure of transfer occurs for the models of a countable complete first-order theory omitting a single partial $1$-type. In this extension both the local Hanf number and Shelah's cardinal $\lw(\aleph_0)$ lie strictly between $\aw$ and the continuum. The construction gives a structure of size $\aw$ in which every finite set of size at least three has finite splitting rank.
+Shelah conjectured that every sentence of $\Linf$ with a model of cardinality $\aw$ has a model of cardinality $2^{\aleph_0}$. We prove that this conjecture is independent of $\ZFC$, even when $\aw<2^{\aleph_0}$. We construct a forcing extension in which a universal sentence has a model of size $\aw$ but none of size $2^{\aleph_0}$. The same failure of transfer occurs for the models of a countable complete first-order theory omitting a single partial $1$-type. In this extension both the local Hanf number and Shelah's cardinal $\lw(\aleph_0)$ lie strictly between $\aw$ and the continuum. The construction gives a structure of size $\aw$ in which every finite set of size at least three has finite splitting rank.
 \end{abstract}
 
 \section{Introduction}
 
 For a sentence $\varphi$ of $\Linf$, let $\Spec(\varphi)$ be the class of infinite cardinalities of its models. If $\Spec(\varphi)$ contains a cardinal $\kappa$, then it contains every infinite cardinal below $\kappa$, by the downward L\"owenheim--Skolem theorem for a countable fragment containing $\varphi$. In the other direction, a model of cardinality $\beth_{\omega_1}$ suffices for the existence of arbitrarily large models. This is the Hanf number theorem for $\Linf$, a consequence of Morley's omitting types theorem~\cite{Mor65,Kei71}.
 
-How large a model suffices if we ask only for a model of cardinality continuum? Write $\cc=2^{\aleph_0}$. In his work on two-cardinal theorems, Shelah proposed the following transfer~\cite[Conjecture~2(C)]{She77}.
+How large a model suffices if the desired cardinality is the continuum $\cc=2^{\aleph_0}$? In first-order logic a related question concerns a distinguished unary predicate $P$. A model has type $(\lambda,\mu)$ if its universe has cardinality $\lambda$ and $P$ has cardinality $\mu$. Shelah~\cite[p.~207]{She75} asked whether a countable theory with a model of type $(\aleph_\omega,\aleph_0)$ must have one of type $(\cc,\aleph_0)$. He proved this in~\cite[Theorem~1(A)]{She77} and proposed the following conjecture for infinitary logic~\cite[Conjecture~2(C)]{She77}.
 
 \begin{conjecture}[Shelah]\label{conj:shelah}
 For every sentence $\varphi$ of $\Linf$, if $\aw\in\Spec(\varphi)$, then $\cc\in\Spec(\varphi)$.
 \end{conjecture}
 
-When $\cc\le\aw$, downward L\"owenheim--Skolem gives the conclusion. Shelah also obtained the consistency of the conjecture with $\aw<\cc$ by adding Cohen reals to a model of $\GCH$~\cite[pp.~3--4 and Claim~2.1]{She99}. Using a Mahlo cardinal, Marangelis~\cite[Corollary~6.7]{Mar24} proved the consistency of failures of transfer to $2^{\aleph_{\alpha+1}}$ for countable $\alpha$. The sentences used there always have models of size $\cc$, and the consistency of the negation of \Cref{conj:shelah} is asked explicitly in~\cite[Open Question~1.3]{Mar24}.
+When $\cc\le\aw$, downward L\"owenheim--Skolem gives the conclusion. Shelah also obtained the consistency of the conjecture with $\aw<\cc$ by adding Cohen reals to a model of $\GCH$~\cite[pp.~3--4 and Claim~2.1]{She99}. Sinapova and Souldatos~\cite{SS20} constructed a sentence whose spectrum contains every infinite cardinal up to $\cc$. Above $\cc$ its spectrum is determined by the numbers of branches of Kurepa trees. Using a Mahlo cardinal, Marangelis~\cite[Corollary~6.7]{Mar24} proved the consistency of failures of transfer to $2^{\aleph_{\alpha+1}}$ for countable $\alpha$. The sentences used there always have models of size $\cc$, and the consistency of the negation of \Cref{conj:shelah} is asked explicitly in~\cite[Open Question~1.3]{Mar24}.
 
 \begin{restatable}{theorem}{transfer}\label{thm:transfer}
 There is a universal $\Linf$-sentence $\psi$ in a countable relational language and a forcing extension in which, for some cardinal $\rho$,
@@ -98,7 +98,7 @@ There is an equivalent formulation in terms of omitting types. For a countable f
     \bigwedge_{p\in\Gamma}\forall\bar x_p
               \bigvee_{\varphi\in p}\neg\varphi(\bar x_p).
 \]
-Conversely, the models of a sentence of $\Linf$ can be expanded, on the same universe, to models of a countable theory omitting countably many types~\cite{Kei71}. For the negative direction one type suffices.
+Conversely, every class of models of an $\Linf$-sentence is the class of reducts of models of a countable first-order theory omitting countably many types~\cite{Kei71}. To see this, write the sentence using negation, existential quantification and countable disjunction, and name its subformulas by predicates. For each disjunction, the implications from its disjuncts are first-order. For the converse one omits the type asserting that the disjunction holds and each disjunct fails~\cite[p.~25]{She99}. For the failure of transfer in \Cref{thm:transfer} one type suffices.
 
 \begin{corollary}\label{cor:type}
 In the extension of \Cref{thm:transfer} there are a countable complete first-order theory $T$ and a partial $1$-type $p$ over the empty set such that some model of $T$ of size $\aw$ omits $p$, whereas every model of $T$ of size at least $\rho$ realizes $p$.
@@ -119,11 +119,13 @@ Let $T$ be the complete theory of the expansion. The expansion omits
 The type is finitely satisfiable in the expansion. In any model of $T$ omitting $p$, the predicate $P$ consists exactly of the named elements. The theory requires that whenever $\alpha_i(\bar x)$ holds, $P(g_i(\bar x))$ holds and, for each $n$, $g_i(\bar x)=e_n$ implies $\beta_{i,n}(\bar x)$. Thus the reduct satisfies $\psi$ and has cardinality less than $\rho$.
 \end{proof}
 
+The two-cardinal theorem gives a model of $T$ of type $(\cc,\aleph_0)$, since the expansion has an elementary substructure of size $\aleph_\omega$ containing all the $e_n$. By \Cref{cor:type}, every such model of type $(\cc,\aleph_0)$ has an element of $P$ distinct from all the $e_n$.
+
 Shelah related \Cref{conj:shelah} to the splitting rank of finite subsets of a structure. Let $\lw(\aleph_0)$ denote the least cardinal $\lambda$ such that in every structure of size $\lambda$ in a countable language the splitting ranks of the nonempty finite subsets have no countable upper bound. We recall the definition in \Cref{sec:coloring}. The inequalities
 \[
      \aw\le\lw(\aleph_0)\le\beth_{\omega_1}
 \]
-follow from~\cite[Conclusion~1.8]{She99}. Shelah asked whether the first inequality could be strict~\cite[p.~3]{She99}. Ros{\l}anowski and Shelah posed the question again in their work on overlapping translations of Borel sets~\cite[Problem~7.8]{RS25}.
+follow from~\cite[Conclusion~1.8]{She99}. Shelah asked whether the first inequality could be strict~\cite[p.~3]{She99}. Ros{\l}anowski and Shelah posed the question again in their work on overlapping translations of Borel sets~\cite[Problem~7.8]{RS25}. The cardinal $\lw(\aleph_0)$ also occurs in the theory of analytic colorings. By a result of Kubi\'s and Shelah~\cite[Corollary~4.4]{KS03}, an analytic coloring with a homogeneous set of size $\lw(\aleph_0)$ has a perfect homogeneous set.
 
 The \emph{local Hanf number below the continuum}, when it exists, is the least infinite cardinal $h_{\cc}<\cc$ such that every sentence of $\Linf$ with a model of size $h_{\cc}$ has a model of size $\cc$. By Shelah's transfer theorem~\cite[Claim~2.1]{She99}, if $\lw(\aleph_0)<\cc$, then $h_{\cc}$ exists and $h_{\cc}\le\lw(\aleph_0)$.
 
@@ -135,9 +137,9 @@ In the extension of \Cref{thm:transfer} we have
 In fact, there is a structure of cardinality $\aw$ in a countable language in which every nonempty finite set has splitting rank at most $\omega+1$, and every finite set of size at least three has rank less than $\omega$.
 \end{restatable}
 
-The two theorems are linked by a rule for splitting finite tuples. To each triple we assign a color, a distinguished point and a natural number. If replacing the distinguished point preserves the color and the number, we require a smaller number on the union of the two triples. The same rule applies to larger sets. It bounds the splitting rank in every model of $\psi$. It also bounds the sizes of models after forcing. For a forcing notion satisfying the countable chain condition, we apply the Erd\H{o}s--Rado theorem in the ground model to the sets of possible values on each tuple.
+Both proofs use a sequence of partial colorings indexed by the natural numbers. Each triple has a distinguished point and a color at some index $n$. If two triples differ only in their distinguished points and have the same color at index $n$, their union must have a distinguished point in their intersection at some index $k<n$. This rule also applies to larger finite sets. It bounds the splitting rank in every model of $\psi$. To bound model sizes after forcing with the countable chain condition (ccc), we apply the Erd\H{o}s--Rado theorem in the ground model to the sets of possible values on each tuple.
 
-The difficulty is to construct such a coloring on $\aw$ with only countably many colors. To do so we use a sequence of colorings with successively larger sets of colors. When two conditions are amalgamated, two points that were in separate conditions may receive the same color over the same finite set. We arrange that a coloring at a higher level already determines how far the number on their union can be decreased. The comparison between successive colorings must work simultaneously for all points of a given color.
+The difficulty is to construct such a coloring on $\aw$ with only countably many colors. We use successively larger sets of colors at higher levels of the forcing. When we amalgamate two conditions, a point from each may have the same color at index $n$ over a common finite set. Comparison with a higher level then supplies a smaller index for the union. This comparison must hold simultaneously for all points of the given color at index $n$.
 
 In \Cref{sec:coloring} we define $\psi$ and bound the splitting rank. \Cref{sec:ccc} gives the bound on sizes of models after forcing. In \Cref{sec:compare} we define the comparison between colorings. We construct the forcing in \Cref{sec:forcing} and prove the two theorems in \Cref{sec:conclusion}.
 
@@ -147,11 +149,11 @@ Let $U$ be a set and $\kappa$ an infinite cardinal. For every $n<\omega$ let $D_
 \[
   \{(v,x):v\in\powfin{U},\ |v|\ge3,\ x\in v\}
 \]
-to $\kappa$. In the expression $D_n(v,x)=c$, we call $x$ the distinguished point, $n$ the height and $c$ the color. For a finite set $u\subseteq U$ and $c<\kappa$ write
+to $\kappa$. Thus $D_n$ is a partial coloring of finite sets with a distinguished point. We write $D_n(v,x)=c$ when $v$ with distinguished point $x$ has color $c$ in $D_n$. For a finite set $u\subseteq U$ and $c<\kappa$ write
 \[
     B_D(u,n,c)=\{x\in U\setminus u:D_n(u\cup\{x\},x)=c\}.
 \]
-In particular this set is empty if $|u|<2$.
+This is the fiber of $c$ under the partial map $x\mapsto D_n(u\cup\{x\},x)$ on $U\setminus u$. It is empty if $|u|<2$.
 
 \begin{definition}\label{def:coloring}
 Write $\mathcal D_\kappa(U)$ for the class of sequences $D=(D_n:n<\omega)$ of partial functions as above satisfying the following two conditions.
@@ -165,7 +167,7 @@ Write $\mathcal D_\kappa(U)$ for the class of sequences $D=(D_n:n<\omega)$ of pa
 \end{enumerate}
 \end{definition}
 
-We refer to elements of $\mathcal D_\kappa(U)$ as colorings of $U$. A coloring restricts to every subset of $U$, since the witness required by \eqref{eq:drop} uses precisely the points in the two sets in its hypothesis. A fiber $B_D(u,0,c)$ contains at most one point. At positive heights the requirement $r\in u$ will allow us to amalgamate colorings. In particular, after deleting the new distinguished point, both $x$ and $y$ remain, as in \Cref{fig:drop}.
+We call a sequence $D$ satisfying \Cref{def:coloring} a coloring on $U$. Its restriction to any subset is again a coloring, since \eqref{eq:drop} involves only points of $u\cup\{x,y\}$. Each fiber $B_D(u,0,c)$ contains at most one point. For $n>0$, the requirement $r\in u$ ensures that deleting $r$ leaves both $x$ and $y$, as illustrated in \Cref{fig:drop}. We use this fact in the amalgamation argument in \Cref{sec:forcing}.
 
 \begin{figure}[ht]
 \centering
@@ -202,7 +204,7 @@ We refer to elements of $\mathcal D_\kappa(U)$ as colorings of $U$. A coloring r
     \node at (1.91,.96) {$k<n$};
   \end{scope}
 \end{tikzpicture}
-\caption{Two triples with the same height and color over $u=\{a,b\}$. The distinguished points are filled. On the right, the new distinguished point is $a$, so the other three points are $b,x,y$.}\label{fig:drop}
+\caption{The implication in \eqref{eq:drop} for $u=\{a,b\}$. Filled points are distinguished. On the left, $x,y\in B_D(u,n,c)$. On the right, $D_k(\{a,b,x,y\},a)=d$ for some $k<n$. The shaded triangle consists of the three points left after deleting $a$.}\label{fig:drop}
 \end{figure}
 
 For $\kappa=\aleph_0$ we can express \Cref{def:coloring} in a countable relational language. For $m\ge2$ and $n,c<\omega$ use an $(m+1)$-ary relation $R_{m,n,c}$. In the structure $M_D$ on $U$, let $R_{m,n,c}(\bar z,x)$ mean that the entries are pairwise distinct and
@@ -224,9 +226,9 @@ and, for each $m,n,c$, the universal closure of
    \bigvee_{\substack{j<m,\ k<n\\ d<\omega}}
            R_{m+1,k,d}(\bar z_{\widehat j},x,y,z_j).
 \]
-Here $\bar z_{\widehat j}$ is obtained by deleting $z_j$. When $n=0$ the empty disjunction is false. Let $\psi$ be the conjunction of these axioms. A structure with universe $U$ satisfies $\psi$ exactly when it is $M_D$ for a coloring $D\in\mathcal D_{\aleph_0}(U)$. In particular, $\psi$ is independent of the cardinality of $U$ and of any parameters used in the forcing construction.
+Here $\bar z_{\widehat j}$ is obtained by deleting $z_j$. When $n=0$ the empty disjunction is false. Let $\psi$ be the conjunction of these axioms. A structure with universe $U$ satisfies $\psi$ exactly when it is $M_D$ for a coloring $D\in\mathcal D_{\aleph_0}(U)$. Thus $\psi$ uses no parameters from the forcing construction.
 
-For a structure $M$ in a countable language and a finite nonempty subset $w$ of its universe, let $\rk(w,M)$ be Shelah's splitting rank~\cite[Definition~1.1, $\ell=0$]{She99}. Enumerate $w$ without repetition as $\bar a$. For each quantifier-free formula $\varphi$ true of $\bar a$ and each coordinate $i$, put
+Let $M$ be a structure in a countable language. We recall Shelah's splitting rank~\cite[Definition~1.1, $\ell=0$]{She99} as in~\cite[Definitions~2.1 and 2.2]{RS25}. Enumerate a nonempty finite $w\subseteq M$ without repetition as $\bar a$. For each quantifier-free formula $\varphi$ true of $\bar a$ and each coordinate $i$, put
 \[
      X_{\varphi,i}=\{b\in M:M\models\varphi(\bar a[i\mapsto b])\},
 \]
@@ -250,11 +252,11 @@ If $M\models\psi$, then
 \end{proposition}
 
 \begin{proof}
-Write $M=M_D$. We show by induction on $n$ that if $v\subseteq w$ and $D_n(v,x)=c$, then $\rk(w,M)<n$. Test the rank at the coordinate of $x$ with the atomic formula expressing $D_n(v,x)=c$, using the variables of $w$ indexed by $v$. When $n=0$, the only possible value for that coordinate is $x$ itself. When $n>0$, rank at least $n$ would give a point $y\notin w$ of the same color at height $n$ over $u=v\setminus\{x\}$ with
+Write $M=M_D$. We show by induction on $n$ that if $v\subseteq w$ and $D_n(v,x)=c$, then $\rk(w,M)<n$. In the definition of rank take the coordinate of $x$ and the atomic formula expressing $D_n(v,x)=c$, using the variables of $w$ indexed by $v$. When $n=0$, the only possible value for that coordinate is $x$ itself. When $n>0$, rank at least $n$ would give a point $y\notin w$ in $B_D(v\setminus\{x\},n,c)$ with
 \[
    \rk(w\cup\{y\},M)\ge n-1 .
 \]
-By \eqref{eq:drop}, $v\cup\{y\}$ has a distinguished point of height $k<n$. The induction hypothesis gives $\rk(w\cup\{y\},M)<k$, a contradiction.
+By \eqref{eq:drop}, $(v\cup\{y\},r)\in\dom D_k$ for some $r\in v\setminus\{x\}$ and $k<n$. The induction hypothesis gives $\rk(w\cup\{y\},M)<k$, a contradiction.
 
 Every set of at least three points contains a triple, so the last bound follows. A pair of rank at least $\omega+1$ would extend to a triple of rank at least $\omega$ by applying the successor clause to a tautology. Applying the same argument to a singleton gives the first bound.
 \end{proof}
@@ -268,7 +270,7 @@ Let $W$ be the ground model and put $\rho=(\beth_{\omega+2}^{+})^W$. In every ex
 \end{proposition}
 
 \begin{proof}
-We work in $W$ and use the Erd\H{o}s--Rado theorem~\cite{ER56} in the form
+We work in $W$ and use the Erd\H{o}s--Rado theorem~\cite{ER56,EHMR84} in the form
 \begin{equation}\label{eq:er}
     \beth_{s-1}(\theta)^+\longrightarrow(\theta^+)^s_\theta
        \qquad (1\le s<\omega,\ \theta\text{ infinite}).
@@ -288,14 +290,37 @@ Suppose $(j,n,c)\in C_s$. Take $u\in[H]^{s-1}$ with uncountably many choices of 
 \[
     q_x\le p,\qquad q_x\Vdash \dot D_n(u\cup\{x\},x)=c.
 \]
-By the countable chain condition, there are distinct $x,y$ for which $q_x$ and $q_y$ have a common extension. It forces $x,y\in B_{\dot D}(u,n,c)$, which is impossible when $n=0$. Otherwise strengthen it once more to decide a witness $r,k$ to \eqref{eq:drop} and the color $d$ at that witness. Thus, if $s<3+n_0$, the set $C_{s+1}$ contains an element $(j',k,d)$ with $k<n$.
+By the countable chain condition, there are distinct $x,y$ for which $q_x$ and $q_y$ have a common extension $q$ (see \Cref{fig:position}). It forces $x,y\in B_{\dot D}(u,n,c)$, which is impossible when $n=0$. Otherwise strengthen it once more to decide a witness $r,k$ to \eqref{eq:drop} and the color $d$ at that witness. Thus, if $s<3+n_0$, the set $C_{s+1}$ contains an element $(j',k,d)$ with $k<n$.
 
-Beginning with $(j_0,n_0,c_0)\in C_3$, we reach height zero after at most $n_0$ steps, which gives the contradiction. Only the sets of possible values had to be homogeneous. At each step the two compatible conditions may be chosen anew.
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[font=\small,pt/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=5pt,line width=.6pt}]
+  \draw[decorate,decoration={brace,amplitude=4pt}] (-2.9,.72)--(2.9,.72)
+     node[midway,above=5pt] {an interval of order type $\omega_1$ in $H$};
+  \draw[line width=.5pt] (-4.95,0)--(-3.58,0) (3.58,0)--(4.95,0);
+  \draw[line width=.95pt] (-3.58,0)--(3.58,0);
+  \node at (-5.32,0) {$\cdots$};
+  \node at (5.32,0) {$\cdots$};
+  \foreach \x/\name in {-3.58/{u_{j-1}},3.58/{u_j}}
+     \node[pt,label=above:$\name$] at (\x,0) {};
+  \foreach \x/\name in {-1.63/x,1.63/y}{
+    \draw[densely dashed] (\x,0)--(\x,-.55);
+    \node[pt,fill=black,label=above:$\name$] at (\x,0) {};
+    \node (q\name) at (\x,-.79) {$q_{\name}$};
+  }
+  \node (q) at (0,-1.73) {$q\Vdash x,y\in B_{\dot D}(u,n,c)$};
+  \draw[-{Stealth[length=1.6mm]},semithick] (qx)--([xshift=-2mm]q.north);
+  \draw[-{Stealth[length=1.6mm]},semithick] (qy)--([xshift=2mm]q.north);
+\end{tikzpicture}
+\caption{Two choices for position $j$ in the proof of \Cref{prop:bound}. Inserting either $x$ or $y$ into $u=\{u_0<\dots<u_{s-2}\}$ puts it in position $j$. Among the uncountably many choices we can find two whose conditions have a common extension. For $j=0$ or $j=s-1$ we leave the interval before or after all of $u$.}\label{fig:position}
+\end{figure}
+
+Beginning with $(j_0,n_0,c_0)\in C_3$, we obtain a triple with second coordinate zero after at most $n_0$ steps. This is impossible by the preceding argument. Only the sets of possible values had to be homogeneous. At each step the two compatible conditions may be chosen anew.
 \end{proof}
 
 \section{Comparison of colorings}\label{sec:compare}
 
-We shall construct a member of $\mathcal D_{\aleph_0}(U)$ using colorings with more colors on larger sets. If a color over $u$ occurs twice in the smaller coloring, the larger one must allow the decrease required by \eqref{eq:drop}. We first describe how to compare a single value of one coloring with another coloring.
+We shall construct a member of $\mathcal D_{\aleph_0}(U)$ using colorings with more colors on larger sets. If a color over $u$ occurs twice in the smaller coloring, the larger one must allow the decrease required by \eqref{eq:drop}. For each distinguished point $x$ of a finite set $v$ we first estimate how small the index of a partial function can be on a subset of $v$.
 
 Write $U_D$ for the underlying set of $D$. For $v\in\powfin{U_D}$ and $x\in v$ put
 \begin{equation}\label{eq:h}
@@ -319,7 +344,7 @@ Write $D\preceq E$ if for every nonempty fiber $B=B_D(u,n,c)$ either $B\subseteq
 \end{equation}
 \end{definition}
 
-For a point in $X_E(u,n)$ a smaller height is already available at some member of $u$. All remaining points have to lie in \emph{one} fiber of $E$. The following lemma explains why the comparison is imposed on an entire fiber at a time.
+For $x\in X_E(u,n)$ we already have $h_E(u\cup\{x\},r)<n$ for some $r\in u$. The remaining points of $B$ must all lie in \emph{one} fiber of $E$. The next lemma explains the need for this requirement.
 
 \begin{lemma}\label{lem:fiber}
 Let $B=B_D(u,n,c)$, where $U_D\subseteq U_E$. Assume that the comparison in \Cref{def:compare} holds for $B$.
@@ -334,9 +359,9 @@ Both statements hold even if $D$ is only a sequence of partial functions, provid
 \end{lemma}
 
 \begin{proof}
-For $x\in X_E(u,n)$ change the distinguished point from $r$ to $x$ in \eqref{eq:h}. For $x\notin X_E(u,n)$ use \eqref{eq:comparison}. Conversely, suppose $B=\{x\}$ and a witness to $h_E(u\cup\{x\},x)\le n$ has distinguished point $z$. If $z\ne x$, its height is less than $n$, so $x\in X_E(u,n)$. If $z=x$, deleting $x$ from its underlying set gives the required $a$ in \eqref{eq:comparison}.
+For $x\in X_E(u,n)$ change the distinguished point from $r$ to $x$ in \eqref{eq:h}. For $x\notin X_E(u,n)$ use \eqref{eq:comparison}. Conversely, suppose $B=\{x\}$ and take $t\subseteq u\cup\{x\}$ and $(t,z)\in\dom E_k$ with $k+\one_{\{z\ne x\}}\le n$. If $z\ne x$, then $z\in u$ and $k<n$, so $x\in X_E(u,n)$. If $z=x$, take $a=t\setminus\{x\}$ and $d=E_k(t,x)$ in \eqref{eq:comparison}.
 
-For (ii), if either point lies in $X_E(u,n)$, enlarge the set in \eqref{eq:h} to $u\cup\{x,y\}$. Otherwise apply \eqref{eq:drop} in $E$ to $x,y\in B_E(a,k,d)$. The resulting distinguished point belongs to $a\subseteq u$, and the height is less than $k\le n$.
+For (ii), if either point lies in $X_E(u,n)$, enlarge the set in \eqref{eq:h} to $u\cup\{x,y\}$. Otherwise apply \eqref{eq:drop} in $E$ to $x,y\in B_E(a,k,d)$. This gives $r\in a\subseteq u$ and $k^\prime<k\le n$ with $(a\cup\{x,y\},r)\in\dom E_{k^\prime}$, as required.
 \end{proof}
 
 \begin{lemma}\label{lem:trans}
@@ -365,7 +390,7 @@ A directed family of colorings ordered by extension has a coloring as its union.
 \begin{proof}
 We take the unions of the underlying sets and of the partial functions. Any triple and any two specified values occur together at some stage, so the two coloring axioms hold in the union.
 
-Let $D=\bigcup_i D_i$ and $E=\bigcup_i E_i$. Fix $u,n,c$ and suppose $Y=B_D(u,n,c)\setminus X_E(u,n)$ contains a point $x_0$. There are only finitely many triples $(a,k,d)$ with $a\subseteq u$, $k\le n$ and $x_0\in B_E(a,k,d)$. Indeed, for fixed $a,k$ there is at most one such $d$. For any finite subset $Y_0$ of $Y$ containing $x_0$, choose $i$ such that $Y_0\subseteq B_{D_i}(u,n,c)$. Then $Y_0$ is disjoint from $X_{E_i}(u,n)$. Hence one of the finitely many triples works for all of $Y_0$. The finite intersection property gives one triple that works for $Y$.
+Let $D=\bigcup_i D_i$ and $E=\bigcup_i E_i$. Fix $u,n,c$ and suppose $Y=B_D(u,n,c)\setminus X_E(u,n)$ contains a point $x_0$. There are only finitely many triples $(a,k,d)$ with $a\subseteq u$, $k\le n$ and $x_0\in B_E(a,k,d)$. Indeed, for fixed $a,k$ there is at most one such $d$. For any finite subset $Y_0$ of $Y$ containing $x_0$, choose $i$ such that $Y_0\subseteq B_{D_i}(u,n,c)$. Then $Y_0$ is disjoint from $X_{E_i}(u,n)$. Hence $Y_0\subseteq B_E(a,k,d)$ for one of the finitely many triples. By the finite intersection property, one fiber contains all of $Y$.
 \end{proof}
 
 \section{A coloring on \texorpdfstring{$\aleph_{\omega_1}$}{aleph omega-one}}\label{sec:forcing}
@@ -387,7 +412,7 @@ All these parameters are computed in $V$. A condition of $\PP$ is a sequence $p=
    D_i^p\preceq D_j^p\quad(i<j<\omega_1).
  \end{gathered}
 \end{equation}
-Here $i$ indexes the colorings, and the partial function at height $n$ in the $i$th coloring is $(D_i^p)_n$. We put $q\le p$ if $D_i^q$ extends $D_i^p$ at every $i$. In particular, the comparison in \eqref{eq:poset} is between different levels of one condition, while extension preserves all previously assigned values at a fixed level.
+At level $i$ we have the sequence $D_i^p=((D_i^p)_n:n<\omega)$ of partial functions. We put $q\le p$ if $D_i^q$ extends $D_i^p$ at every $i$. Thus strengthening a condition preserves the values at each level. The comparison $\preceq$ in \eqref{eq:poset} allows the colors to change from one level to the next.
 
 For $j<\omega_1$ let $\TT_j$ be the forcing defined by the same requirements on the interval $[j,\omega_1)$. Thus $\PP=\TT_0$. By \Cref{lem:union}, every descending sequence of conditions in $\TT_j$ of length at most $\kappa_j$ has a lower bound, obtained by taking unions. Indeed, for $i\ge j$ a union of at most $\kappa_j$ sets of size at most $\kappa_i$ still has size at most $\kappa_i$.
 
@@ -396,14 +421,14 @@ For every $j<\omega_1$ and every $b<\Lambda$, the conditions $p$ with $b\in U_j^
 \end{lemma}
 
 \begin{proof}
-Fix $p\in\TT_j$. If $b$ occurs at any level, let $s$ be the first such level. The sets $U_i^p$ increase with $i$, so we have to add $b$ at the levels below $s$, or at all levels if there is no such $s$.
+Fix $p\in\TT_j$. If $b$ occurs at any level, let $s$ be the first such level. The sets $U_i^p$ increase with $i$, so we construct $q\le p$ by adjoining $b$ below $s$, or at all levels if there is no such $s$.
 
-For each new triple $v$ choose $x_v\in v\setminus\{b\}$, making the same choice at every level where $v$ is new. If $s$ exists, then $v\subseteq U_s^p$, so choose a height $k$ at which $v$ has a distinguished point in $D_s^p$ and put $n_v=k+1$. Otherwise put $n_v=0$. At each level $i$ where $v$ is new, assign a color to $(v,x_v)$ at height $n_v$. At a fixed level choose pairwise distinct colors for the new triples, of which there are at most $\kappa_i$.
+For every triple $v$ formed by adding $b$ to a pair at some level, choose $x_v\in v\setminus\{b\}$ independently of the level. If $s$ exists, then $v\subseteq U_s^p$. Choose $k$ such that $(v,z)\in\dom (D_s^p)_k$ for some $z\in v$, and put $n_v=k+1$. Otherwise put $n_v=0$. When adjoining $b$ at level $i$, extend $D_i^p$ by giving $(D_i^q)_{n_v}(v,x_v)$ distinct colors for distinct triples $v$ at this level. There are at most $\kappa_i$ such triples.
 
-Every new fiber is a singleton since $v\setminus\{x_v\}$ contains $b$ and the new colors are pairwise distinct. In particular the old fibers do not change. For comparison with any higher level where $v$ is new, the same $(v,x_v)$ occurs at the same height. If $s$ exists, then $h_{D_s^p}(v,x_v)\le n_v$ by the choice of $k$, and the same inequality holds above $s$ by \Cref{lem:trans}. Thus \Cref{lem:fiber} gives every required comparison for the new fibers. All old comparisons persist under extension of the higher coloring.
+Since $b\in v\setminus\{x_v\}$, the corresponding fiber was empty in $D_i^p$. It is now a singleton, and all nonempty fibers of $D_i^p$ are unchanged. At every $j>i$ where we also add $b$, the pair $(v,x_v)$ belongs to $\dom (D_j^q)_{n_v}$. If $s$ exists, then $h_{D_s^p}(v,x_v)\le n_v$ by the choice of $k$, and the same inequality holds above $s$ by \Cref{lem:trans}. Thus \Cref{lem:fiber}(i) gives the required comparisons for the singleton fibers. The comparisons for the other fibers persist under extension.
 \end{proof}
 
-It remains to show that $\Lambda$ still has cardinality at least $\aw$ after forcing with $\PP$. For each $i<\omega_1$ we shall preserve $(\kappa_{i+1}^+)^V$ by factoring $\PP$ into a closed forcing followed by a forcing with the corresponding chain condition. Such a factorization is also used by Schilhan and Weinert~\cite[Claim~4.4]{SW24} for families of almost disjoint functions. In our case the second forcing must preserve the comparisons of entire fibers.
+It remains to show that $\Lambda$ still has cardinality at least $\aw$ after forcing with $\PP$. For each $i<\omega_1$ we shall preserve $(\kappa_{i+1}^+)^V$ by factoring $\PP$ into a closed forcing followed by a forcing with the corresponding chain condition. In their construction of strongly almost disjoint functions, Schilhan and Weinert~\cite[Section~4, Claim~4.4]{SW24} use Baumgartner's thinning-out argument~\cite{Bau76} and factor the forcing in this order. Here the generic coloring added by the closed forcing determines which sequences of colorings are allowed in the second forcing.
 
 Fix $i<\omega_1$ and put
 \[
@@ -414,16 +439,41 @@ The closure of $\TT$ implies that it adds no sequences of ordinals of length at 
 \[
      E=\bigcup_{t\in G}D_{i+1}^t .
 \]
-By \Cref{lem:union,lem:density}, $E\in\mathcal D_\lambda(\Lambda)$. In $V[G]$, let $\QQ$ consist of the sequences $(D_j:j\le i)$ satisfying \eqref{eq:poset} on $[0,i]$ with the additional requirement $D_j\preceq E$ for every $j\le i$. The order is again coordinatewise extension.
+By \Cref{lem:union,lem:density}, $E\in\mathcal D_\lambda(\Lambda)$. In $V[G]$, let $\QQ$ consist of the sequences $(D_j:j\le i)$ satisfying \eqref{eq:poset} on $[0,i]$ with the additional requirement $D_j\preceq E$ for every $j\le i$. The order is again coordinatewise extension. \Cref{fig:levels} shows the two parts of a condition.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[font=\small,arr/.style={-{Stealth[length=1.7mm]},semithick}]
+  \draw[decorate,decoration={brace,amplitude=4pt}] (-.6,.53)--(3.45,.53)
+     node[midway,above=5pt] {$[0,i]$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (4.2,.53)--(9.55,.53)
+     node[midway,above=5pt] {$[i+1,\omega_1)$};
+  \draw[densely dashed] (3.83,.83)--(3.83,-2.02);
+  \foreach \a/\b in {p/0,q/-1.55}{
+    \node at (-1.32,\b) {$\a$};
+    \node (\a l) at (0,\b) {$D_0^\a$};
+    \node at (.85,\b) {$\cdots$};
+    \node at (1.68,\b) {$\preceq$};
+    \node (\a i) at (2.55,\b) {$D_i^\a$};
+    \node at (3.83,\b) [fill=white,inner sep=1.2pt] {$\preceq$};
+    \node (\a j) at (5.11,\b) {$D_{i+1}^\a$};
+    \node at (6.4,\b) {$\preceq$};
+    \node (\a k) at (7.69,\b) {$D_{i+2}^\a$};
+    \node at (8.98,\b) {$\cdots$};
+  }
+  \foreach \t in {l,i,j,k} \draw[arr] (p\t)--(q\t);
+\end{tikzpicture}
+\caption{Conditions $q\le p$ and the factorization at $i$, shown for $0<i<\omega_1$. Vertical arrows denote extension of the partial functions at a fixed level. Along each row $\preceq$ allows changes of color. We force first with the tails on the right. The generic union at $i+1$ is the coloring $E$ used to define $\QQ$ on the left.}\label{fig:levels}
+\end{figure}
 
 \begin{lemma}\label{lem:factor}
 For $p\in\PP$, put $t_p=p\restr[i+1,\omega_1)$ and $q_p=p\restr[0,i]$. The map $p\mapsto (t_p,\check q_p)$ is a dense embedding of $\PP$ into $\TT*\dot\QQ$.
 \end{lemma}
 
 \begin{proof}
-The tail forces that $E$ extends $D_{i+1}^p$, so the initial segment of $p$ belongs to $\QQ$ there. The map preserves and reflects the order.
+The condition $t_p$ forces that $E$ extends $D_{i+1}^p$ and hence that $q_p$ belongs to $\QQ$. The map preserves and reflects the order.
 
-For density, start with an iteration condition $(t,\dot q)$. The initial segment has countably many levels, with at most $\kappa$ points and at most $\kappa$ assigned values at each level. Thus it can be coded by a sequence of at most $\kappa$ ordinals. By closure strengthen $t$ to decide $\dot q$ as a ground model sequence $q$.
+For density, start with an iteration condition $(t,\dot q)$. The initial segment has countably many levels, with at most $\kappa$ points and at most $\kappa$ assigned values at each level. Thus it can be coded by a sequence of at most $\kappa$ ordinals. By closure we can strengthen $t$ to decide $\dot q$ as a sequence $q$ in $V$.
 
 For each $j\le i$, the comparison of $D_j^q$ with $E$ can be witnessed by at most $\kappa$ points and assigned values of $E$. Include every point of $U_j^q$. For each fiber $B=B_{D_j^q}(u,n,c)$, choose for each $x\in B\cap X_E(u,n)$ a value of a partial function of $E$ witnessing $h_E(u\cup\{x\},r)<n$ for some $r\in u$. If points remain, choose one triple $(a,k,d)$ as in \eqref{eq:comparison} and include the value $E_k(a\cup\{x\},x)=d$ for each remaining point. There are at most $\kappa$ occurrences of points in nonempty fibers, and hence at most $\kappa$ choices in all. Strengthen the tail again to decide these witnesses.
 
@@ -437,7 +487,7 @@ In $V[G]$, the forcing $\QQ$ satisfies the $\lambda^+$-chain condition.
 \begin{proof}
 Let $(p_\alpha:\alpha<\lambda^+)$ be a sequence of distinct conditions in $\QQ$. We first choose two conditions with isomorphic colorings and matching witnesses for comparison with $E$.
 
-For a condition $p$, enumerate $U_i^p$ without repetition by an ordinal at most $\kappa$. Use positions in this enumeration to code the sets $U_j^p$ and all the partial functions of $D_j^p$ for $j\le i$, retaining the actual colors. For every nonempty fiber $B_{D_j^p}(u,n,c)$, also record one witness $(a,k,d)$ to \eqref{eq:comparison} with $E$, using the positions of the elements of $a$ and the actual color $d<\lambda$. If the fiber is contained in $X_E(u,n)$, record that fact instead. The resulting code is a sequence of length at most $\kappa$ over an alphabet of size $\lambda$, which we identify with $\lambda$.
+For a condition $p$, enumerate $U_i^p$ without repetition by an ordinal at most $\kappa$. Use positions in this enumeration to code the sets $U_j^p$ and all the partial functions of $D_j^p$ for $j\le i$, retaining the actual colors. For every nonempty fiber $B_{D_j^p}(u,n,c)$, also record one witness $(a,k,d)$ to \eqref{eq:comparison} with $E$, using the positions of the elements of $a$ and the actual color $d<\lambda$. If the fiber is contained in $X_E(u,n)$, record that fact instead. These data can be coded by a sequence of at most $\kappa$ ordinals below $\lambda$.
 
 Take a large regular $\chi$ and $N\prec H(\chi)$ of size $\lambda$ with $\lambda+1\subseteq N$ and $\,{}^\kappa N\subseteq N$, containing $E$, the sequence of conditions, the enumerations and the codes. Such an $N$ is obtained as the union of an elementary chain of length $\kappa^+$. At each successor step include all $\kappa$-sequences of elements of the previous model, using $\lambda^\kappa=\lambda$.
 
@@ -445,13 +495,15 @@ Choose $\alpha\in\lambda^+\setminus N$ and put $p=p_\alpha$. The code of $p$ bel
 \[
       A=U_i^p\cap U_i^q=U_i^p\cap N.
 \]
-The bijection $\pi:U_i^p\to U_i^q$ given by corresponding positions fixes $A$ pointwise. It takes $D_j^p$ isomorphically to $D_j^q$ at every $j\le i$ and matches the chosen witnesses for $E$.
+The bijection $\pi:U_i^p\to U_i^q$ given by corresponding positions fixes $A$ pointwise. At every $j\le i$ it is an isomorphism from $D_j^p$ onto $D_j^q$ taking the witnesses chosen for comparison with $E$ to the corresponding witnesses for $q$.
 
 At each level $j\le i$ take the union of the two underlying sets and the two sequences of partial functions. Write $F_j$ for this union. The two colorings agree on $A\cap U_j^p=A\cap U_j^q$, so these unions are functions. Put $P=U_i^p\setminus A$ and $Q=U_i^q\setminus A$. Every subset of $U_j^p\cup U_j^q$ which is contained in neither $U_j^p$ nor $U_j^q$ meets both $P$ and $Q$.
 
-We claim that the comparison in \Cref{def:compare} already holds for the fibers of $F_j$ with respect to each $F_\ell$ for $j<\ell\le i$ and with respect to $E$. The definition makes sense before we verify the two coloring axioms. If $u$ meets $P$ or $Q$, the fiber $B_{F_j}(u,n,c)$ comes from a single condition and the old witnesses suffice. Suppose $u\subseteq A$. For comparison with $F_\ell$, take a witness $(a,k,d)$ on the $p$ side whenever one is needed. Since $\pi$ fixes $u$, it preserves $a\subseteq u$. It also preserves heights, colors and the definition of $X_{D_\ell^p}(u,n)$, carrying that set onto $X_{D_\ell^q}(u,n)$. Thus the same $(a,k,d)$ works on the $q$ side. If every point was in the exceptional set on the $p$ side, the same is true on the $q$ side. Taking unions can only increase the exceptional set. For comparison with $E$ we use the witnesses in the codes. Since $a\subseteq A$ and the codes retain the color $d$ itself, those witnesses agree, including in the case where the entire fiber lies in $X_E(u,n)$. This proves the claim.
+We claim that each fiber of $F_j$ satisfies \Cref{def:compare} with respect to $F_\ell$ for $j<\ell\le i$ and with respect to $E$. The definition makes sense before we verify the two coloring axioms. If $u$ meets $P$ or $Q$, every point of a nonempty fiber $B_{F_j}(u,n,c)$ comes from the same condition, so the claim follows by extension.
 
-We next specify which values to add at each level. In both cases below, we specify a set $v$, a distinguished point $r$ and a height $k$ for which
+Suppose $u\subseteq A$. To compare with $F_\ell$, observe that $\pi$ takes $X_{D_\ell^p}(u,n)$ onto $X_{D_\ell^q}(u,n)$. Both sets are contained in $X_{F_\ell}(u,n)$. If $B_{D_j^p}(u,n,c)$ is contained in the first set, the corresponding fiber for $q$ is contained in the second. Otherwise let $(a,k,d)$ witness \eqref{eq:comparison} for $D_j^p\preceq D_\ell^p$. Since $\pi$ fixes $a\subseteq u$ pointwise and preserves all colors, the same triple witnesses \eqref{eq:comparison} for the corresponding fiber of $D_j^q$. Thus $B_{F_\ell}(a,k,d)$ contains the part of $B_{F_j}(u,n,c)$ outside $X_{F_\ell}(u,n)$. For comparison with $E$ the conclusion follows directly from the codes. They specify either containment in $X_E(u,n)$ for both fibers or the same triple $(a,k,d)$ for both, since $a\subseteq A$ and the color $d$ itself was recorded.
+
+We now extend the partial functions at level $j$ to satisfy \Cref{def:coloring}. In each of the two cases below we choose a finite set $v$, a point $r\in v$ and an integer $k\ge0$ such that
 \begin{equation}\label{eq:need}
    (v\setminus\{r\})\cap P\ne\varnothing,\qquad
    (v\setminus\{r\})\cap Q\ne\varnothing,\qquad
@@ -464,9 +516,11 @@ The color will be chosen afterwards.
 \item Suppose $v$ is a triple with no distinguished point yet. It meets both $P$ and $Q$. Keep one point from each of these sets and let $r$ be the third point of $v$. Since $E$ colors every triple, $k=h_E(v,r)$ is finite. Again \eqref{eq:need} holds.
 \end{enumerate}
 
-For every $(v,r,k)$ specified at level $j$, assign a value at $(v,r)$ of height $k$ at every level $\ell$ with $j\le\ell\le i$. The sets of points increase with the level. At level $\ell$ there are at most $\kappa_\ell$ distinct triples $(v,r,k)$, since $v$ is a finite subset of $U_\ell^p\cup U_\ell^q$ and $k<\omega$. Assign one color to each distinct triple, choosing the colors pairwise distinct at that level.
+Let $D_\ell$ extend $F_\ell$ by defining $(D_\ell)_k(v,r)$ for all triples $(v,r,k)$ chosen at some level $j\le\ell$. There are at most $\kappa_\ell$ such triples because $v$ is a finite subset of $U_\ell^p\cup U_\ell^q$ and $k<\omega$. Give distinct triples at this level distinct colors.
 
-No old value has a set of undistinguished points meeting both $P$ and $Q$. By \eqref{eq:need}, no old fiber acquires a new point, and every new fiber is a singleton. We have supplied all missing witnesses to \eqref{eq:drop} without creating any new pair requiring a witness. Each new singleton fiber compares with the higher levels by the presence there of the same $(v,r,k)$, and with $E$ by \eqref{eq:need} and \Cref{lem:fiber}. The comparisons for the old fibers persist. We have constructed a common extension of $p$ and $q$.
+For each added value, $v\setminus\{r\}$ meets both $P$ and $Q$ by \eqref{eq:need}. No set containing $v\setminus\{r\}$ is contained in either $U_\ell^p$ or $U_\ell^q$. Thus the corresponding fiber was empty in $F_\ell$, and it is a singleton in $D_\ell$. Thus each pair in a common fiber was already in that fiber in $F_\ell$. Cases (i) and (ii) now give $D_\ell\in\mathcal D_{\kappa_\ell}(U_\ell^p\cup U_\ell^q)$.
+
+For $\ell<m\le i$, each added pair $(v,r)\in\dom (D_\ell)_k$ also belongs to $\dom (D_m)_k$. Hence \Cref{lem:fiber}(i) gives the comparison with $D_m$ for its singleton fiber, and \eqref{eq:need} gives the comparison with $E$ by the same lemma. The comparisons already proved for the nonempty fibers of $F_\ell$ persist under extension. Thus $(D_\ell:\ell\le i)$ is a common extension of $p$ and $q$ in $\QQ$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{prop:exists}]
@@ -485,7 +539,7 @@ Recall that $\lw(\aleph_0)$ is the least $\lambda$ for which every structure $M$
 \[
    \rk(M)=\sup\{\rk(w,M)+1:\varnothing\ne w\in\powfin{M}\}\ge\omega_1.
 \]
-We use two known facts. First, a model of size $\lw(\aleph_0)$ of a sentence of $\Linf$ implies the existence of a model of the same sentence of size $\cc$~\cite[Claim~2.1]{She99}. Second, in an extension by a forcing notion satisfying the countable chain condition, $\lw(\aleph_0)$ is at most the ground model value of $\beth_{\omega_1}$~\cite[Corollary~2.8]{RS24}.
+We use two known facts. First, a model of size $\lw(\aleph_0)$ of a sentence of $\Linf$ implies the existence of a model of the same sentence of size $\cc$~\cite[Claim~2.1]{She99}. Second, in an extension by a forcing notion satisfying the countable chain condition, $\lw(\aleph_0)$ is at most the ground model value of $\beth_{\omega_1}$ by Ros{\l}anowski and Shelah~\cite[Proposition~2.10 and Corollary~2.11]{RS19}. See also~\cite[Corollary~2.8]{RS24}.
 
 \transfer*
 
@@ -497,15 +551,15 @@ Let $W$ be the extension given by \Cref{prop:exists} and take $D\in\mathcal D_{\
 \]
 Applying \Cref{prop:bound} to the trivial forcing over $W$ gives $\mu<\rho$. Also $\rho<\nu$.
 
-Over $W$ force with $\Add(\omega,\nu^+)$, the finite partial functions from $\nu^+\times\omega$ to $2$, ordered by reverse inclusion. This forcing satisfies the countable chain condition by the $\Delta$-system lemma applied to the domains, followed by agreement on the finite root. It preserves cardinals and adds $\nu^+$ distinct reals, since two different coordinates can always be made to disagree at a fresh integer.
+Over $W$ force with $\Add(\omega,\nu^+)$, the finite partial functions from $\nu^+\times\omega$ to $2$, ordered by reverse inclusion. This forcing satisfies the countable chain condition by the $\Delta$-system lemma applied to the domains, followed by agreement on the finite root. It preserves cardinals and adds $\nu^+$ distinct reals, since two different coordinates can always be made to disagree at an integer outside the finite set of coordinates already used.
 
-In the resulting extension $\mu$ is still $\aw$. The old coloring $D$ on $\mu$ still satisfies \Cref{def:coloring}, since no new finite subsets of $\mu$ have been added. Thus $M_D\models\psi$ and
+In the resulting extension $\mu$ is still $\aw$. The coloring $D\in W$ on $\mu$ still satisfies \Cref{def:coloring}, since no new finite subsets of $\mu$ have been added. Thus $M_D\models\psi$ and
 \[
        \aw=\mu<\rho<\nu<\cc .
 \]
 By \Cref{prop:bound} there is no model of $\psi$ of size at least $\rho$ in this extension.
 
-For the other direction, start with a model of $\GCH$ and add $\aleph_{\omega_1+1}$ Cohen reals. The old $\beth_{\omega_1}$ is $\aw$ and cardinals are preserved. Hence $\lw(\aleph_0)\le\aw<\cc$ in the extension. Downward L\"owenheim--Skolem and Shelah's transfer theorem give \Cref{conj:shelah}. The relative consistency of $\GCH$ with $\ZFC$ completes the proof.
+For the other direction, start with a model of $\GCH$ and add $\aleph_{\omega_1+1}$ Cohen reals. The ground model satisfies $\beth_{\omega_1}=\aw$ and the forcing preserves cardinals. Hence $\lw(\aleph_0)\le\aw<\cc$ in the extension. Downward L\"owenheim--Skolem and Shelah's transfer theorem give \Cref{conj:shelah}. G\"odel's relative consistency theorem for $\GCH$~\cite{God39} completes the proof.
 \end{proof}
 
 \Needspace{15\baselineskip}
@@ -517,7 +571,7 @@ In the extension constructed in the first part of the proof of \Cref{thm:transfe
 For the assertion about the rank, apply \Cref{prop:rank} to the model $M_D$ of size $\aw$. In particular, $\rk(M_D)\le\omega+2$.
 \end{proof}
 
-In the notation of Ros{\l}anowski and Shelah~\cite[Definition~2.3]{RS25}, the bound on the ranks of finite sets gives $\mathrm{NPr}_{\omega+3}(\aw)$. Thus both the equality $\lw(\aleph_0)=\aw$ and the assertion that $\Pr_\varepsilon(\aw)$ holds for every $\varepsilon<\omega_1$ can fail, answering~\cite[Problem~7.8]{RS25}.
+Ros{\l}anowski and Shelah~\cite[Definition~2.3]{RS25} write $\mathrm{NPr}_\varepsilon(\lambda)$ for the existence of a structure $M$ on $\lambda$ in a countable language with $1+\rk(w,M)\le\varepsilon$ for every nonempty finite $w\subseteq\lambda$. Its negation is $\Pr_\varepsilon(\lambda)$. The bounds in \Cref{prop:rank} give $\mathrm{NPr}_{\omega+3}(\aw)$ in the same extension in which $\lw(\aleph_0)>\aw$. This answers both parts of~\cite[Problem~7.8]{RS25}.
 
 \pdfbookmark[1]{AI Declaration}{ai-declaration}
 \subsection*{AI Declaration}
