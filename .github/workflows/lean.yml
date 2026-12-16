@@ -32,6 +32,7 @@ jobs:
             theorems: CFree.theorem1_criterion CFree.theorem1_wellFoundedTree CFree.computable_criterionTree CFree.isNatTree_criterionTree CFree.theorem2 CFree.theorem2_uniform CFree.strongUniversalIndex_pi11_complete CFree.not_computable_strongUniversal CFree.not_computablePred_hasStrongUniversal CFree.hasStrongUniversalGen_discard_uncountable CFree.theorem3_infinite_forbidden CFree.theorem3_general CFree.hasInfStrongUniversalGen_discard_uncountable CFree.section7_edgeless CFree.section7_edgeless_gen CFree.section7_finite_stripIsolated CFree.section7_connected_iff CFree.section7_infinite_forbidden
           - project: lattice-sphere-packing
             theorems: SpherePack.main SpherePack.main_general SpherePack.latticeDensity_le_packingDensity SpherePack.X.main_explicit SpherePack.X.main_explicit_clean
+            comparator: true
     defaults:
       run:
         working-directory: ${{ matrix.project }}/lean
@@ -54,3 +55,16 @@ jobs:
           lake env lean /tmp/axioms.lean | tee /tmp/axioms.out
           if grep -q sorryAx /tmp/axioms.out; then echo "sorry found"; exit 1; fi
           if grep -o "axioms: \[[^]]*\]" /tmp/axioms.out | tr -d '\n' | grep -vqE '^(axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\])+$'; then echo "unexpected axioms"; exit 1; fi
+      - name: Install bubblewrap for lake comparator
+        if: matrix.comparator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          # Ubuntu 24.04 restricts unprivileged user namespaces with AppArmor; the sandbox of
+          # `lake comparator` needs them.
+          if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Compare the statements with Challenge.lean
+        if: matrix.comparator
+        run: lake comparator --config comparator.json

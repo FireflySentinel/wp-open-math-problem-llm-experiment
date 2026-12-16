@@ -1,5 +1,5 @@
 name = "SpherePack"
-defaultTargets = ["SpherePack", "Solution"]
+defaultTargets = ["SpherePack", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,6 +14,10 @@ rev = "1f414401f69059aa7eead47b53ee40bd38455eeb"
 [[lean_lib]]
 name = "SpherePack"
 globs = ["SpherePack", "SpherePack.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge", "Challenge.+"]
 
 [[lean_lib]]
 name = "Solution"

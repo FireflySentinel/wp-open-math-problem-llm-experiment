@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpherePack.main",
+    "SpherePack.main_general",
+    "SpherePack.latticeDensity_le_packingDensity",
+    "SpherePack.X.main_explicit",
+    "SpherePack.X.main_explicit_clean"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
