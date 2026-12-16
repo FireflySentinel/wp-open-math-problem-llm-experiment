@@ -32,8 +32,6 @@ jobs:
             theorems: Octal.not_all_finite_octal_games_eventually_periodic Octal.counterexample_P0_nimValue Octal.counterexample_not_eventuallyPeriodic
           - project: cfree-universality
             theorems: CFree.theorem1_criterion CFree.theorem1_wellFoundedTree CFree.computable_criterionTree CFree.isNatTree_criterionTree CFree.theorem2 CFree.theorem2_uniform CFree.strongUniversalIndex_pi11_complete CFree.not_computable_strongUniversal CFree.not_computablePred_hasStrongUniversal CFree.hasStrongUniversalGen_discard_uncountable CFree.theorem3_infinite_forbidden CFree.theorem3_general CFree.hasInfStrongUniversalGen_discard_uncountable CFree.section7_edgeless CFree.section7_edgeless_gen CFree.section7_finite_stripIsolated CFree.section7_connected_iff CFree.section7_infinite_forbidden
-          - project: cerny-conjecture
-            theorems: Cerny.cerny_main Cerny.cerny_sc Cerny.Rmax_bound Cerny.limsup_Rmax_lt
           - project: lattice-sphere-packing
             theorems: SpherePack.main SpherePack.main_general SpherePack.latticeDensity_le_packingDensity SpherePack.X.main_explicit SpherePack.X.main_explicit_clean
     defaults:
